@@ -1,0 +1,791 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Polynomial nilpotent matrix tests for the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qtr}{\tau_N}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\dA}{\dd A}
+\newcommand{\dW}{\dd W}
+\newcommand{\sps}{S_{p,N}}
+\newcommand{\tps}{S_{p',N}}
+\newcommand{\pstar}{p_{\!*}}
+\newcommand{\bW}{\overline W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ang}{\vartheta}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\ranx}{\operatorname{ran}}
+\newcommand{\sep}{\operatorname{sep}}
+
+\newcommand{\Jt}{\mathfrak J}
+\newcommand{\Xn}{\mathfrak X}
+\newcommand{\Yh}{\mathcal Y}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Mat}{\mathbb M}
+\newcommand{\stp}{\sigma}
+\newcommand{\trN}{\tau}
+\newcommand{\uss}{\mathfrak u}
+\newcommand{\nnu}{\nu^\circ}
+\newcommand{\dualn}{\Jt^\circ}
+\newcommand{\On}{\mathrm{op}}
+\newcommand{\Hinf}{H^\infty}
+\newcommand{\Upp}{\Upsilon}
+
+\newcommand{\qX}{\mathfrak q}
+\newcommand{\Qn}{\mathfrak Q}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Xb}{\mathcal X}
+\newcommand{\PS}{\Psi}
+\newcommand{\psig}{\mathfrak e}
+\newcommand{\wH}{\mathcal H}
+\newcommand{\WT}{\Theta}
+\newcommand{\kkk}{\mathcal I}
+\newcommand{\smx}{\mathsf M}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\Hdisc}{H^2(\D)}
+
+\newcommand{\mc}{\mathfrak c}
+\newcommand{\RH}{\mathcal R}
+\newcommand{\rhs}{\mathfrak b}
+\newcommand{\HC}{H^2(\D;\C^n)}
+\newcommand{\Sm}{S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\bX}{\mathbf X}
+\newcommand{\colN}{\mathfrak a}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\bA}{\mathbf A}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Two exact formulas}{first}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Polynomial nilpotent matrices and\\[2pt] the bidisk corona problem\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+For a bounded holomorphic row \(F=(f_1,\ldots,f_m)\)
+on \(\sq\), let \(\cm(F)\) be the least uniform Euclidean
+norm of a holomorphic solution to \(FG=1\). Use \(+\infty\)
+if there is none. For an analytic matrix \(X(t)\) similar
+to a nilpotent shift define
+\[
+ B_X(t)=\big(f_1(t,X(t)),\ldots,f_m(t,X(t))\big),\qquad
+ d_X(F)=\inf_{B_XY=I}\sup_{t\in\D}\n{Y(t)}_{\op},
+\]
+using analytic block columns \(Y\). The entries of \(Y\)
+are free to be noncommuting. All substitutions in the second
+variable are finite Taylor sums.
+
+\lbl{Theorem 1.}
+Write \(J_n\) for the nilpotent forward shift of order \(n\).
+Use all polynomial matrices of the form
+\[
+   X=A J_n A^{-1},\qquad
+   A,\ A^{-1}\ \text{polynomial},\qquad
+   X(\zeta)\ \text{unitarily equivalent to }J_n\quad(\zeta\in\T).
+\]
+Then
+\[
+                   \boxed{\qquad\cm(F)=\sup_X d_X(F).\qquad}   \tag{1}
+\]
+For each fixed \(t\), the row \(B_X(t)\) admits a commuting
+right inverse of uniformly bounded norm under the usual
+pointwise lower bound on \(F\). The missing step is a
+uniform analytic choice.
+
+Theorem 2 uses two copies of \(J_n\). This change permits
+strong restrictions on how \(X(t)\) can vary and gives a
+concrete construction from a single scalar polynomial.
+
+\newpage
+\pdfbookmark[0]{Local variation}{two}
+\sect{01\quad TWO EQUAL BLOCKS}{One subspace for the variation}
+Let \(\omega(n)\ge1\) tend to infinity at any prescribed rate.
+Put \(S=J_n\oplus J_n\). Test only matrices \(X\) satisfying
+the following conditions.
+\begin{itemize}\setlength\itemsep{3pt}\setlength\parsep{0pt}
+\item \(X=A S A^{-1}\) with \(A,A^{-1}\) polynomial of
+degree at most \(k\le\omega(n)\), and \(X(1)=S\).
+\item \(X=\Theta^* S\Theta\) on \(\T\) for an inner matrix
+polynomial \(\Theta\) of degree at most \(k\). In particular
+every power of \(X\) has degree at most \(k\).
+\item There is an orthogonal projection \(P\) of rank at most
+\(\omega(n)\), independent of \(t\), such that for all \(t\)
+\[
+ \begin{split}
+ X(t)-S&=P(X(t)-S)P,\\
+ (I-P)\big(X(t)^j-S^j\big)(I-P)&=0\qquad(j\ge0).
+ \end{split}                                                     \tag{2}
+\]
+\item One can also require
+\(\supnorm A+\supnorm{A^{-1}}\le\omega(n)\).
+\end{itemize}
+\lbl{Theorem 2.}
+Even on this class, with \(d_X(F)\) computed in size \(2n\),
+\[
+             \boxed{\qquad \cm(F)=
+                   \limsup_{n\to\infty}\sup_X d_X(F).\qquad}    \tag{3}
+\]
+In fact the limit exists. The exact tests used in the proof
+come from the single congruence
+\[
+                    v\equiv c(t,w)u\pmod{t^k}                 \tag{4}
+\]
+on pairs of Hardy functions, with \(c\) a scalar polynomial
+and \(w\) truncated modulo \(w^n\).
+
+The projection controls differences of all scalar functional
+calculi of \(X(t),S\) in the second line of (2). Neither the
+rank of the projection nor \(k\) is required to stay bounded
+as the family of weights changes.
+
+\newpage
+\pdfbookmark[0]{Necessary conditions}{necessary}
+\sect{02\quad EVALUATION}{Uniform bounds without analytic dependence}
+All matrix functions \(X\) above are contractions in the
+disk, by the boundary condition and the maximum principle.
+They are nilpotent, even if their norm is one. The matrix
+\(H^\infty\) calculus in one disk at a nilpotent contraction
+\(T\) of order at most \(n\) is contractive at every matrix
+size. Indeed
+\[
+       x\longmapsto\big((I-TT^*)^{1/2}T^{*j}x\big)_{0\le j<n}
+\]
+is an isometry by telescoping. It intertwines \(T^*\)
+with the backward shift, and the forward shift is a compression
+of the Hardy shift. Applying this to operator-valued Taylor
+polynomials and then dilations proves the claim.
+
+If \(FG=1\) on \(\sq\), evaluation at \((t,X(t))\)
+therefore produces an analytic right inverse of norm at most
+\(\supnorm G\). Thus \(d_X(F)\le\cm(F)\).
+Conversely suppose only that \(0<\delta\le |F|\le1\).
+For each fixed \(t\), solve the scalar disk problem in \(w\)
+for \(F(t,w)\) by the disk corona theorem, then substitute
+\(X(t)\). This yields commuting right inverses, uniformly
+bounded by a constant depending only on \(m,\delta\).
+This procedure makes no assertion of analyticity in \(t\).
+
+\lbl{A lower bound criterion.}
+For bounded holomorphic matrix data \(B_X\) on the disk,
+\(d_X(F)\) also equals the Hardy space division cost
+\[
+   \sup_{\n h_2=1}\inf_{B_X u=h}\n u_2
+\]
+in the corresponding vector-valued Hardy spaces.
+This follows from the disk Toeplitz corona theorem.
+For clarity, the proofs of (1) and (3) only need that a
+bounded analytic right inverse supplies Hardy space division.
+Section 10 gives a direct proof of the converse as well.
+
+\newpage
+\pdfbookmark[0]{Weights}{weight}
+\sect{03\quad A SCALAR WEIGHT}{The lower bound to be recovered}
+Write \(m_2\) for normalized Haar measure on \(\TT\).
+For a strictly positive continuous weight \(W\) define
+\[
+   \rhs_W(F)=\inf_{\substack{F u=1\\ u\in H^2(\sq)^m}}
+             \left(\frac{\int W|u|^2\dd m_2}
+                         {\int W\dd m_2}\right)^{1/2}.
+\]
+For every bounded holomorphic row,
+\[
+                         \cm(F)=\sup_W\rhs_W(F).                 \tag{5}
+\]
+Here is a proof. Normalize the weights to have integral one.
+If the right side is strictly below \(L\), then for any finite
+list of such weights, including 1, there is one solution with
+all its weighted squared norms less than \(L^2\).
+Otherwise the upward closed convex set of attainable upper
+bounds for the squared norms is disjoint from the open box
+of coordinates below \(L^2\). A separating functional has
+nonnegative coefficients. Normalizing their sum to one
+contradicts the assumption for a convex combination.
+
+The corresponding closed constraints have the finite
+intersection property in a weakly compact Hardy ball.
+A common solution has modulus at most \(L\) almost everywhere
+by testing against continuous densities. The same bound
+holds on the bidisk. This proves (5) since a bounded solution
+also works for every weight.
+
+Uniform relative approximation of weights suffices in (5).
+In particular one can use weights \(1+|c|^2\) for scalar
+analytic polynomials \(c\). Indeed rescale \(W\) so \(W>1\),
+uniformly approximate \(\sqrt{W-1}\) by a trigonometric
+polynomial, and multiply that polynomial by a monomial
+to put all its frequencies in the positive quadrant.
+This preserves its modulus on the torus.
+
+\newpage
+\pdfbookmark[0]{A single shift}{single}
+\sect{04\quad THEOREM 1}{One mixed polynomial and its matrix factor}
+The logarithm of an arbitrary \(W\) gives a second class of
+weights sufficient in (5). Approximate \(\tfrac12\log W\)
+by \(\re(g(t,w)+q(\bar t,w))\), with analytic polynomials
+\(g,q\) and only strictly positive powers of each variable
+in \(q\). This follows by grouping the Fourier terms in a
+real trigonometric polynomial. Approximate \(\exp q\)
+by a polynomial \(C\) in \(q\), with \(C(s,0)=1\) and no
+zeros on \(\Bds\). With \(a=\exp g\) the desired weights are
+\[
+                  |a(t,w) C(\bar t,w)|^2 .                      \tag{6}
+\]
+For a fixed weight of this form let
+\(D(\zeta)=C(\bar\zeta,J_n)\). It is an invertible triangular
+matrix of determinant one. The norms of \(D,D^{-1}\) are
+bounded independently of \(n\), by the scalar bounds for
+\(C,1/C\) and the shift calculus.
+
+There is a polynomial \(A\) with polynomial inverse and
+\[
+                        A^* A=D^*D\qquad\text{on }\T .          \tag{7}
+\]
+Indeed factor the positive matrix weight on the right as
+in Section 5. The resulting \(A,A^{-1}\) are bounded analytic.
+Since \(A=(A^{-1})^* D^*D\) on the boundary, the degree
+of \(A\) is at most the Laurent degree of \(D^*D\).
+The determinant has modulus one on the circle and bounded
+analytic reciprocal, so it is constant. The adjugate formula
+gives a polynomial inverse.
+
+Now \(U=A D^{-1}\) is unitary on \(\T\), and \(D\) commutes
+with \(J_n\). Consequently the polynomial
+\(X=A J_n A^{-1}\) equals \(U J_n U^*\) on \(\T\), as required.
+
+\newpage
+\pdfbookmark[0]{Factorization}{factor}
+\sect{05\quad A CIRCLE ARGUMENT}{A factor and its bounded analytic inverse}
+Here are details of the factorization used in (7), avoiding
+any choice of polynomial matrix factor convention.
+Given \(0<\lambda I\le W_0\le\Lambda I\) on the circle,
+minimize \(\int u^*W_0 u\) over analytic Hardy columns with
+a prescribed constant coefficient. A unique minimizer exists
+by orthogonal projection. Put the minimizers for the standard
+basis in a matrix \(J\), so \(J(0)=I\).
+
+The variational equation says \(W_0 J\) has no strictly
+positive Fourier indices. Then \(J^*W_0J\) is coanalytic
+in \(L^1\) by the same property of \(J^*\). It is self-adjoint
+and hence a constant \(D_0\). The lower bound for \(W_0\)
+and the prescribed means imply \(D_0\ge\lambda I\).
+Thus \(V=J D_0^{-1/2}\) satisfies
+\[
+                V^* W_0 V=I,\qquad
+            V^{-1}=V^*W_0\quad\text{almost everywhere}.
+\]
+The first equality gives boundedness of \(V\), and the
+second gives boundedness of the boundary inverse.
+Moreover \(V^* W_0\) has no negative frequencies by the
+variational equation. Both matrices are therefore bounded
+analytic and their products are the identity by the boundary
+equalities. Taking \(A=V^{-1}\) proves the assertion.
+
+\lbl{Uniformity.}
+In the application to (7), the norms of \(A,A^{-1}\)
+are bounded by those of \(D,D^{-1}\) respectively, by their
+boundary singular values. This control is independent of the
+size \(n\) for each fixed weight. Dependence on the weight
+will disappear after taking the limit for that weight.
+
+\newpage
+\pdfbookmark[0]{Passage to the bidisk}{pass}
+\sect{06\quad PROOF OF THEOREM 1}{Passing through a Taylor truncation}
+Identify \(\C^n\) with the polynomials of degree \(<n\)
+in \(w\), and let \(P_n\) keep precisely these coefficients
+in an analytic function of \(w\). For the matrices of
+Section 4, suppose \(d_X(F)<L\) along a sequence
+\(n\to\infty\). Apply analytic division to the target
+\[
+                         A(t)a(t,J_n)e_0.
+\]
+Multiplying the resulting solution by \(A^{-1}\) on each
+block gives columns \(u_n(t,w)\) of degree \(<n\) in \(w\).
+They satisfy
+\[
+  P_n(F u_n)=P_n a,\qquad
+  \n{P_n(C u_n)}_2 \le L\n{P_n(C a)}_2 .                         \tag{8}
+\]
+Here \(C=C(\bar t,w)\) on the boundary. Indeed \(A\)
+transports the equation by similarity and (7) identifies
+the norm of \(A\) on each column with the norm after
+applying the truncated multiplication by \(C\).
+
+Uniform boundedness of \(D^{-1}\) gives a bounded sequence
+in ordinary bidisk Hardy space. Its weak limit along a
+subsequence satisfies \(Fu=a\).
+The functions \(P_n(Cu_n)\) converge weakly along that
+subsequence to \(Cu\) in \(L^2(\TT)\). This follows by
+testing first against finitely many \(w\) coefficients.
+Thus
+\[
+       \n{Cu}_2\le L\n{Ca}_2 .
+\]
+Divide by \(a\), which has a bounded analytic inverse.
+This gives \(\rhs_{|a C|^2}(F)\le L\).
+Applying (5) and the approximation in Section 4 proves (1)
+with the upper bound already shown in Section 2. \done
+
+In particular arbitrarily large orders are enough. Every
+fixed weight supplies its own sequence of matrices, and a
+uniform estimate on that sequence suffices for that weight.
+
+\newpage
+\pdfbookmark[0]{The graph}{graph}
+\sect{07\quad TWO SHIFTS}{An inner polynomial from a scalar congruence}
+Write \(J=J_n,\ S=J\oplus J\). Take a scalar analytic
+polynomial \(c(t,w)\) and an integer \(k\ge1\) with
+\(k\ge\deg_t c\). Define
+\[
+   C(t)=c(t,J),\qquad
+   D(t)=\begin{pmatrix}I&0\\ C(t)&t^k I\end{pmatrix},\qquad
+   M=D H^2(\D;\C^{2n}).
+\]
+This is the space in (4). It contains the entire subspace
+\(t^k H^2(\D;\C^{2n})\), and is closed. It is invariant under
+\(t\) and \(S\) since \(D\) commutes with both.
+
+There is a \(2n\)-square inner matrix polynomial \(\Theta\)
+of degree at most \(k\) generating \(M\) isometrically.
+Indeed choose an orthonormal basis of \(M\ominus tM\).
+All basis elements have degree at most \(k\).
+Their shifts are mutually orthogonal and span \(M\) by
+iteration, since \(\bigcap_j t^j M=0\).
+The matrix with these columns is isometric pointwise on
+the circle by taking the Fourier coefficients of its Gram
+matrix. Its range there contains the values of \(t^k I\)
+almost everywhere because those columns are in \(M\).
+Hence it is square and unitary on the entire circle.
+
+Write \(D=\Theta A\). Both \(A,A^{-1}\) are analytic
+polynomials of degree at most \(k\). For \(A\), use
+\(\Theta^*D\) on the boundary and the fact that the columns
+of \(D\) lie in \(M\). For the inverse, the columns of
+\(\Theta\) lie in \(M\), and on \(\T\) one has
+\[
+            A^{-1}=D^{-1}\Theta,\qquad
+            D^{-1}=\begin{pmatrix}I&0\\ -t^{-k}C&t^{-k}I\end{pmatrix}.
+\]
+This bounds the positive Fourier degrees since \(D^{-1}\)
+has only nonpositive frequencies. The norms of \(A,A^{-1}\)
+are at most \(1+\supnorm c\) each, by the two block formulas.
+
+\newpage
+\pdfbookmark[0]{One common subspace}{rank}
+\sect{08\quad THE RANK RESTRICTION}{Only two ends of the shift enter}
+Choose the basis so \(\Theta(1)=I\). Then
+\[
+       X=A S A^{-1}=\Theta^* S\Theta\quad\text{on }\T ,
+        \qquad X(1)=S .
+\]
+The boundary formula also applies to every power, proving
+the degree bound. To obtain (2), let \(d=\deg_w c\), with
+\(d=0\) for constant or zero dependence. For \(j\ge1\),
+\[
+ X^j-A^{-*}S^j A^*
+      = A^{-*}[D^*D,S^j]A^{-1}
+      = A^{-*}[D^*,S^j]\Theta .                                 \tag{9}
+\]
+Here \(A^{-*}=(A^{-1})^*\), the commutator means
+\([L,M]=LM-ML\), and the identity uses \(D^*D=A^*A\).
+The subtracted term on the left is coanalytic on \(\T\).
+
+Only the upper right block of \([D^*,S^j]\) can be nonzero.
+Its summands are scalar multiples of
+\([J^{*\ell},J^j]\), \(1\le\ell\le d\).
+This matrix is zero except in the first \(d\) columns
+or the last \(d\) rows. Indeed on a basis vector \(e_a\)
+with \(a\ge d\), the terms cancel unless the forward shift
+overflows and the final index after both shifts lies in the
+last \(d\) positions. For \(j=1\) both its rows and its
+columns are confined to the union of the first and last
+\(d\) positions.
+
+Let \(E_1,E_2\) be those two ends together in the first
+and second blocks respectively. Use all coefficient matrices
+of \(A^{-1}\) and \(\Theta\) to define
+\[
+      \mathcal E=\sum_{r=0}^k
+                \big((A^{-1})_r^* E_1+\Theta_r^* E_2\big).
+\]
+Its dimension is at most \(4d(k+1)\).
+
+\newpage
+\pdfbookmark[0]{Recovering the weight}{recover}
+\sect{09\quad PROOF OF THEOREM 2}{Letting the two truncations grow}
+Take \(P\) to be projection onto \(\mathcal E\).
+By (9) every strictly positive Fourier coefficient of
+\(X^j\) vanishes after compression on both sides to
+\(\mathcal E^\perp\). For \(j=1\) it is supported on
+\(\mathcal E\) on each side separately. The same is true
+for \(X(t)^j-X(1)^j\), proving (2).
+
+Multiplication by \(\Theta\) identifies the disk vector Hardy
+space with \(M\). It intertwines \(X\) with \(S\) and hence
+\(B_X\) with the restriction of \(F(t,S)\).
+This also holds for general bounded analytic data, by the
+finite Taylor sums in \(w\). Thus if \(d_X(F)<L\) we can
+solve on \(M\) with bound \(L\).
+
+Fix \(c\), let \(k,n\to\infty\), and use the target
+\((1,P_n c)\in M\). Write the two solution components
+as columns of functions \(u,v\) of degree \(<n\) in \(w\).
+They satisfy
+\[
+ \begin{gathered}
+      P_n(Fu)=1,\qquad v=P_n(cu)\bmod t^k,\\
+      \n u_2^2+\n v_2^2\le L^2(1+\n{P_n c}_2^2).
+ \end{gathered}                                                  \tag{10}
+\]
+A weak limit \(u_0,v_0\) therefore satisfies \(Fu_0=1\)
+and \(v_0=cu_0\), by testing individual coefficients.
+Thus \(\rhs_{1+|c|^2}(F)\le L\).
+
+For this fixed \(c\), choose \(k=k(n)\uparrow\infty\)
+slowly enough that \(4d(k+1), k\le\omega(n)\) eventually.
+The norm condition on \(A,A^{-1}\) holds eventually too.
+The argument works on every subsequence with the bound \(L\).
+Consequently the liminf of the size-wise suprema is at least
+\(\rhs_{1+|c|^2}(F)\) for every \(c\). Section 3 proves (3).
+\done
+
+\newpage
+\pdfbookmark[0]{Disk division}{leech}
+\sect{10\quad THE DISK INPUT}{Converting Hardy division to a multiplier}
+Here is the elementary kernel proof of the assertion in
+Section 2. Write \(B=B_X\) and let \(T_B\) be multiplication
+by \(B\). Hardy division with bound \(L>0\) implies
+\(T_B T_B^*\ge L^{-2} I\) by duality. Set \(\lambda=1/L\).
+Testing on finite sums of disk reproducing kernels shows that
+\[
+    \frac{B(s)B(t)^*-\lambda^2 I}{1-s\bar t}
+                          =Q(s)Q(t)^*                         \tag{11}
+\]
+for maps from some Hilbert space. Indeed any positive kernel
+has this factorization by taking the completion of its formal
+kernel vectors after factoring out the null space.
+
+Rearrange (11) as equality of the two Gram matrices for
+the following assignment, where \(x\) runs through the output space of
+\(B(t)\).
+\[
+  \binom{B(t)^*x}{\bar t Q(t)^*x}
+                 \ \longmapsto\ \binom{\lambda x}{Q(t)^*x}.
+\]
+It extends by zero off the closed span of the displayed
+inputs to a contraction
+\(\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)\).
+Eliminating the second output and taking adjoints gives
+\[
+       B(t)Z(t)=\lambda I,\qquad
+       Z(t)=a^*+t c^*(I-t d^*)^{-1} b^* .
+\]
+To see that \(Z\) is contractive, let \(y=(I-t d^*)^{-1}b^*x\).
+The adjoint block contraction takes \((x,ty)\) to
+\((Z(t)x,y)\). Comparing squared norms gives the assertion.
+Now \(Z/\lambda\) is the required analytic right inverse.
+The other implication follows by multiplication. \done
+
+This disk argument has no dimension dependence. The cost to
+be estimated in Theorem 2 is already present in (10).
+
+\newpage
+\pdfbookmark[0]{A finite order bound}{upper}
+\sect{11\quad A POSITIVE ESTIMATE}{What one fixed order costs}
+Suppose \(\delta\le |F|\le1\). For the concrete matrices
+of Section 7 one always has
+\[
+         d_X(F)\le (1+K)\,\cm\big((t^k,F)\big),
+                   \qquad K=K_{H^2(\sq)}(F),                  \tag{12}
+\]
+where \(K\) denotes ordinary bidisk Hardy division.
+To see this, take a scalar bounded analytic solution
+\(t^k a+F b=1\). For \(x\in M\), evaluated multiplication
+by \(b(t,S)\) gives a candidate in \(M^m\) with remaining
+right side \(t^k a(t,S)x\). Solve for \(a(t,S)x\) in
+the whole ambient Hardy space with bound \(K\), then multiply
+the answer by \(t^k\) to put it in \(M^m\).
+
+Here ordinary division on each truncated \(w\) block follows
+by lifting to the bidisk with the same norm, solving there,
+then truncating. Bounded analytic multipliers evaluated at
+\(S\) preserve \(M\) by the defining congruence and have the
+usual norm bound. This proves (12) by Section 10.
+
+By \link{https://doi.org/10.1016/S0024-3795(03)00505-6}
+{Trent's bidisk \(H^2\) corona theorem}, \(K\) is bounded
+in terms of \(\delta\). The estimate for a finite Blaschke
+product in \emph{The dimension of a nearly singular bidisk
+corona test}, Theorem 2, therefore gives
+\[
+                  d_X(F)\le C(1+\log(1+k))^\alpha,\qquad
+                          0<\alpha<1 ,                         \tag{13}
+\]
+with parameters depending only on \(m,\delta\). This bound
+is independent of \(n\), the coefficients of \(c\), its degree
+in \(w\), and the condition number of the similarity \(A\).
+It concerns the matrices produced by (4).
+A bound independent of \(k\) on these matrices would give
+the full theorem.
+
+\newpage
+\pdfbookmark[0]{A consequence for pairs}{pair}
+\sect{12\quad TWO GENERATORS}{An equivalent bilinear estimate}
+For a pair \(F=(f,g)\) satisfying \(\delta\le|F|\le1\),
+write \(H=H^2(\sq)\). There is another way to express the
+obstruction in (10), without matrix polynomials.
+Let \(\mathcal B(F)\) be the smallest constant such that
+for any \(a,b\in H^2(\sq;\C^2)\) one can write
+\[
+ \begin{split}
+        \det(a,b)&=(Fa)u+(Fb)v,\qquad u,v\in H,\\
+        \n u_2&\le\mathcal B(F)\n b_2,\qquad
+        \n v_2\le\mathcal B(F)\n a_2 .
+ \end{split}                                                     \tag{14}
+\]
+The equality holds in \(H^1\). Then
+\[
+     \boxed{\quad \mathcal B(F)\le\cm(F)
+                 \le K(1+\mathcal B(F)).\quad}                   \tag{15}
+\]
+Indeed a bounded solution \(Z\) gives
+\(u=\det(Z,b)\) and \(v=\det(a,Z)\) by the two-dimensional
+determinant identity.
+
+Conversely, for any scalar polynomial \(c\), solve \(Fa=1\)
+and \(Fb=c\) in \(H\) with bounds \(K\) and \(K\n c_2\).
+Set \(G=(-g,f)^{\mathsf T}\), so
+\(b-ca=G\det(a,b)\). Write \(\det(a,b)=u+cv\)
+as in (14). Put
+\[
+                  Y=a+Gv,\qquad cY=b-Gu .
+\]
+These two columns satisfy \(FY=1\) and
+\[
+     \n Y_2^2+\n{cY}_2^2
+             \le K^2(1+\mathcal B(F))^2(1+\n c_2^2).
+\]
+Apply (5) with the weights of Section 3. This proves (15).
+Only pairs of right sides \(1,c\) are needed in this direction.
+\done
+
+\newpage
+\pdfbookmark[0]{A scalar Hankel form}{hankel}
+\sect{13\quad DUALITY}{The part of a Hankel form seen by two columns}
+Let \(\ell\) be any linear combination of finitely many Taylor
+coefficient functionals in the two variables, and let
+\(H_\ell x\in H^*\) denote the functional \(y\mapsto\ell(xy)\).
+Then (14) is equivalent, with the same constant \(B\), to
+\[
+ \boxed{\quad
+   |\ell(\det(a,b))|
+       \le B\big(\n b_2\n{H_\ell(Fa)}+
+                       \n a_2\n{H_\ell(Fb)}\big).\quad}          \tag{16}
+\]
+Necessity is immediate. To prove sufficiency, first match
+any finite list of Taylor coefficients in (14).
+The two norm balls for \(u,v\) are weakly compact.
+Their image in the coefficient space is compact, convex
+and balanced. Its support function in the direction \(\ell\)
+is exactly the right side of (16). Separation gives the
+required coefficients. Weak compactness, or the finite
+intersection property, gives the full identity.
+
+Equivalently, in the ring \(\C[t,w]/(t^k,w^n)\) give the
+monomials the orthonormal norm and write \([x]\) for the
+coefficient of \(t^{k-1}w^{n-1}\). In (16) one may use
+\[
+  \ell(x)=[c x],\qquad
+       \n{H_\ell(Fa)}=\n{c F a}_2,\qquad
+       \n{H_\ell(Fb)}=\n{c F b}_2
+\]
+with every product truncated. This follows by reversing the
+two coefficient lists in the bilinear pairing. Every finite
+functional occurs on a sufficiently large rectangle, and
+inputs can be truncated without increasing their norms.
+
+A pointwise estimate would use the untruncated products.
+The two truncated norms can be much smaller.
+A dimension-independent estimate in (16) is still needed,
+even for pairs. For arbitrary row lengths the remaining
+question is the uniform bound in (3).
+
+\end{document}

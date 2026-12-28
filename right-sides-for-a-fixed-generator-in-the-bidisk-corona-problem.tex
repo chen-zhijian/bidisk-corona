@@ -1,0 +1,1432 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Right sides for a fixed generator in the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qtr}{\tau_N}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\dA}{\dd A}
+\newcommand{\dW}{\dd W}
+\newcommand{\sps}{S_{p,N}}
+\newcommand{\tps}{S_{p',N}}
+\newcommand{\pstar}{p_{\!*}}
+\newcommand{\bW}{\overline W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ang}{\vartheta}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\ranx}{\operatorname{ran}}
+\newcommand{\sep}{\operatorname{sep}}
+
+\newcommand{\Jt}{\mathfrak J}
+\newcommand{\Xn}{\mathfrak X}
+\newcommand{\Yh}{\mathcal Y}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Mat}{\mathbb M}
+\newcommand{\stp}{\sigma}
+\newcommand{\trN}{\tau}
+\newcommand{\uss}{\mathfrak u}
+\newcommand{\nnu}{\nu^\circ}
+\newcommand{\dualn}{\Jt^\circ}
+\newcommand{\On}{\mathrm{op}}
+\newcommand{\Hinf}{H^\infty}
+\newcommand{\Upp}{\Upsilon}
+
+\newcommand{\qX}{\mathfrak q}
+\newcommand{\Qn}{\mathfrak Q}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Xb}{\mathcal X}
+\newcommand{\PS}{\Psi}
+\newcommand{\psig}{\mathfrak e}
+\newcommand{\wH}{\mathcal H}
+\newcommand{\WT}{\Theta}
+\newcommand{\kkk}{\mathcal I}
+\newcommand{\smx}{\mathsf M}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\Hdisc}{H^2(\D)}
+
+\newcommand{\ol}{\overline}
+\newcommand{\dir}{\mathfrak d}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\sch}{\mathrm{HS}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ctl}{\mathrm{col}}
+\newcommand{\refn}{\natural}
+\newcommand{\pt}{\partial}
+\newcommand{\GS}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\opb}{\mathrm b}
+
+\newcommand{\cpj}{\mathbb{CP}^{j-1}}
+\newcommand{\Rg}{\mathcal R}
+\newcommand{\en}{\mathcal E}
+\newcommand{\MG}{\Gamma}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\ssL}{\mathcal S}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\BF}{\mathfrak F}
+\newcommand{\Hh}{\mathscr H}
+\newcommand{\Spn}{\mathcal P}
+\newcommand{\Bop}{\mathsf B}
+\newcommand{\Iext}{\iota}
+\newcommand{\jerr}{\mathfrak E}
+
+\newcommand{\Ka}{\mathsf a}
+\newcommand{\Kb}{\mathsf b}
+\newcommand{\srk}{\mathcal S}
+\newcommand{\csn}{\mathfrak c}
+\newcommand{\gxp}{\Gamma}
+\newcommand{\term}{\mathcal J}
+\newcommand{\epsm}{\varepsilon}
+\newcommand{\Axx}{\mathcal X}
+\newcommand{\blf}{\mathcal L}
+\newcommand{\args}{\varphi}
+\newcommand{\nsi}{\Sigma}
+\newcommand{\ww}{\mathsf w}
+\newcommand{\Rr}{\mathsf R}
+\newcommand{\Xd}{\mathsf X}
+\newcommand{\Vd}{\mathsf V}
+\newcommand{\Uh}{\mathsf U}
+\newcommand{\osum}{\mathop{\bigoplus}}
+\newcommand{\lhs}{\ell}
+
+\newcommand{\Car}{\operatorname{Carl}}
+\newcommand{\PhiK}{\Phi_\kappa}
+\newcommand{\skp}{\mathsf p}
+\newcommand{\Wc}{\mathcal W}
+\newcommand{\vpr}{\varrho}
+\newcommand{\skD}{\mathcal O}
+\newcommand{\dtest}{\mathsf d}
+\newcommand{\phiT}{\mathfrak t}
+\begin{document}
+\pdfbookmark[0]{The exponential generator}{start}
+{\color{sea}\sffamily\bfseries RESEARCH NOTE\quad / \quad SEVERAL COMPLEX VARIABLES\par}
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Right sides for a fixed generator\\[2pt] in the bidisk corona problem\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Take \(p(z,w)=zw\) or \(p(z,w)=z\). Write
+\[
+   s(t)=\frac{1+t}{1-t},\quad h(t)=\exp(-s(t)),\qquad
+              L(t)=\log(e+s(t)).
+\]
+Use principal branches. Suppose \(F\) is a holomorphic row on
+\(\sq\) of any finite length with
+\[
+   |F|\le1,\qquad |F|^2+|h(p)|^2\ge\delta^2>0.
+\]
+All row and column norms are Euclidean. Take \(0<\delta<1\).
+
+\lbl{Theorem 1.}
+There is \(0<\gamma<1\) depending only on \(\delta\) such
+that the equation
+\[
+                         FG+h(p)H=\Theta                         \tag{1}
+\]
+has bounded holomorphic solutions in the following cases.
+For \(0<a\le1\), set \(R=1+\log(1/a)\). Then
+\[
+ \begin{aligned}
+  \Theta=h(p)^a:\quad
+       &\supnorm H\le C_\delta,\quad
+       \supnorm G\le C_\delta[R(1+\log R)]^\gamma,\\
+  \Theta=L(p)^{-\lambda},\quad \lambda>\gamma:\quad
+       &\supnorm H\le C_\delta,\quad
+       \supnorm G\le C_{\delta,\lambda}.
+ \end{aligned}                                                    \tag{2}
+\]
+Here \(h^a=\exp(-as)\). The same exponent works for both
+choices of \(p\). The constants are independent of the row length.
+
+The first bound permits sublinear growth in \(\log(1/a)\).
+The estimate on the coefficient of the fixed generator is
+uniform even as \(a\) decreases to zero. A uniform estimate
+also on \(G\) would settle the full problem by Theorem D.
+Sections 23--24 explain the remaining obstruction.
+
+\newpage
+\pdfbookmark[0]{The sublevel theorem}{sub}
+\sect{01\quad THE GENERAL RESULT}{Measuring a sublevel set in the disk}
+Use normalized circle and area measures \(dm,dA\).
+For a nonnegative density \(v\) on \(\D\) put
+\[
+ \Car(v)=\sup_{\n f_{H^2}\le1}\int_\D |f(t)|^2v(t)\,dA(t).
+\]
+This is the squared embedding norm. It works for analytic
+and anti-analytic Hilbert space functions by summing in
+an orthonormal basis. Write \(u=1-|t|^2\).
+
+Take \(\supnorm b\le1\) on the disk, holomorphic, and let
+\(|F|\le1\) on the bidisk. Choose \(0<\eta<1\), and suppose
+\[
+       |F|\ge d>0 \quad\text{when }p\in E=\{|b|<\eta\}.
+\]
+For a bounded analytic row \(\Theta\) on the bidisk with
+\(\supnorm\Theta\le1\), put \(q(t)=\sup_{p=t}|\Theta|\) and
+\[
+  N=1+\Car\left(\frac{q\,\mathbf1_E}{u}\right),\qquad
+  J=1+\Car\left(q\,|b'|\mathbf1_{\{\eta/3<|b|<2\eta/3\}}\right).
+\]
+The supremum is measurable since the projection \(p\) is open.
+Schwarz--Pick gives \(J\le N\).
+
+\lbl{Theorem 2.}
+For \(N<\infty\) there is a solution
+\[
+ \boxed{\quad FG+b(p)H=\Theta,\qquad
+       \supnorm G\le C_{d,\eta}\PhiK(N),\quad
+       \supnorm H\le C_{d,\eta}\PhiK(J).\quad}                     \tag{3}
+\]
+Here \(G\) has matrix operator norm, \(H\) is a row, and
+\[
+ \PhiK(x)=[x(1+\log x)]^\gamma,\qquad
+                    \gamma=2\arccos(\kappa)/\pi .
+\]
+One can take \(0<\kappa<1\) depending only on \(d\).
+Section 16 specifies the choice. In particular
+\(\PhiK(x)=o(x)\). Also \(J\le 1+C\sqrt{N}\) by
+Cauchy--Schwarz and \(\Car(u|b'|^2)\le4\), a consequence
+of Green's identity applied to \(bf\) and \(f\).
+
+\newpage
+\pdfbookmark[0]{A version with powers}{sector}
+\sect{02\quad A SECOND FORM}{Smaller exponents in the right side}
+Suppose \(\theta\) is a nonvanishing analytic function on
+the disk with \(|\theta|\le1\) and \(\re\theta\ge0\).
+Use \(q=|\theta|\) to define \(N,J\) in Section 1.
+
+\lbl{Theorem 3.}
+Under the assumptions of Theorem 2, if \(N<\infty\) and
+\(\gamma<\lambda<1\), one can solve
+\[
+     FG+b(p)H=\theta(p)^\lambda,\quad
+        \supnorm G\le C_{d,\eta,\lambda} N^\lambda,\qquad
+        \supnorm H\le C_{d,\eta,\lambda} J^\lambda.               \tag{4}
+\]
+If \(\Car(|b'|\mathbf1_{\{\eta/3<|b|<2\eta/3\}})\le K\)
+then the last bound can be replaced by \(C_{d,\eta}(1+K)\),
+independent of \(\lambda\). We use the logarithm with
+imaginary part between \(-\pi/2\) and \(\pi/2\).
+
+\lbl{The idea.}
+A smooth reciprocal of \(b\) away from zero solves the
+equation off \(E\). On \(E\) we use the inverse of a
+finite matrix \(K\) coming from an exact complex. It need
+only be invertible there. In the integral identity the term
+involving the coefficient of \(b\) is confined to a transition
+region inside \(E\). The remaining derivative of the inverse
+can require integration over all of \(E\).
+
+We continue both integrals in a resolvent parameter.
+The part of a circle where a positive matrix estimate is
+unavailable has relative length approaching \(\gamma\).
+Varying the power of the right side on this same circle
+gives (4). This uses a different test in each slot of the
+identity from \emph{The power of the logarithm in finite
+corona tests}. The argument below includes the required
+estimates.
+
+\lbl{Conventions.}
+Inner products are linear in the first argument.
+All logarithms are natural. Constants may increase between
+estimates. In the disk argument \(z\) denotes the disk
+variable and \(t\) the resolvent parameter.
+
+\newpage
+\pdfbookmark[0]{The localization on a complex}{disk}
+\sect{03\quad THE DISK ARGUMENT}{A lower bound needed only on the support}
+Let \(\Ka(z)\) be a bounded holomorphic differential on
+a finite graded Hilbert space \(\bigoplus_{j=0}^l E_j\).
+It lowers degree by one. Suppose
+\[
+   \Ka^2=0,\quad K=\Ka+\Ka^*,\qquad
+   K^2\le I\text{ on }\D,\quad K^2\ge\kappa^2 I\text{ on }E.      \tag{5}
+\]
+Write \(A=\Ka|_{E_1},\ D=\Ka|_{E_2}\), using zero
+spaces if needed. Thus \(AD=0\).
+Let \(Q\) be an analytic matrix into \(E_0\) with
+\(\n{Q(z)}\le q(z)\le1\), and write \(M\) for multiplication
+on the appropriate Hardy spaces.
+
+\lbl{Disk estimate.}
+With \(N,J\) defined as in Section 1, we have
+\[
+ \n{M_Q^* x}\le C_{\kappa,\eta}\big(
+         \PhiK(N)\n{M_A^*x}+\PhiK(J)\n{M_b^*x}\big).             \tag{6}
+\]
+Here \(b\) acts by scalar multiplication. The corresponding
+bounds of (4) hold when \(Q=\theta^\lambda I\).
+
+For a smooth real function \(\chi\) equal to zero up to
+\((\eta/3)^2\) and one from \((2\eta/3)^2\) onwards, set
+\[
+     \psi=\chi(|b|^2)/b,\qquad W=1-b\psi,
+\]
+defining the ratio by zero at zeros. Take \(0\le\chi\le1\)
+with derivative bounded in terms of \(\eta\). Then
+\[
+ \begin{split}
+  &|\psi|\le 3/\eta,\quad 0\le W\le\mathbf1_E,\\
+  &|\db\psi|+|\pt W|\le
+                 C_\eta |b'|\mathbf1_{\{\eta/3<|b|<2\eta/3\}} .
+ \end{split}                                                      \tag{7}
+\]
+Both \(W\) and \(\db\psi\) vanish in a neighborhood of
+each point outside \(E\). Products with an inverse defined
+only on \(E\) will be extended there by zero.
+
+\newpage
+\pdfbookmark[0]{The two slots}{slots}
+\sect{04\quad THE IDENTITY}{Two different test vectors}
+It suffices to pair \(Z=Qg\) against \(x\), where \(g,x\)
+are analytic polynomial vectors. Set on the circle
+\[
+ \begin{array}{ll}
+   Y=M_A^*x,& R=A^* x-Y,\\
+   Y_0=M_b^*x,& R_0=\bar b x-Y_0,\\
+   U=A^* R_0-\bar b R=\bar b Y-A^*Y_0,& V=D^*Y=-D^*R.
+ \end{array}
+\]
+Thus \(R,R_0,U,V\) have strictly negative Fourier support.
+The boundary functions \(Y,Y_0\) are polynomials, so these
+negative functions are bounded. We have
+\[
+                 \n U_2\le\n Y_2+\n{Y_0}_2,\quad
+                 \n V_2\le\n Y_2.                               \tag{8}
+\]
+Use the ordinary \(L^2\) norm on the circle.
+For a bounded strictly negative function \(v\) write
+\(v^\refn=\sum_{k\ge1}\ft v(-k)\bar z^{k-1}\).
+This bounded anti-analytic function has boundary value
+\(\zeta v(\zeta)\), and \((A^*v)^\refn=A^* v^\refn\)
+on the disk, with the analogous rule for other multipliers.
+
+On \(E\), let \(\Rr_t=(K-tI)^{-1}\) for \(t\) outside
+\(\Sigma=[-1,-\kappa]\cup[\kappa,1]\). The degree \(+1\)
+part of \(\Rr_0\) is \(P=\Ka^*\Rr_0^2\), and
+\(\Ka P+P\Ka=I\) since \(\Ka\) commutes with \(K^2\).
+Put
+\[
+       a=P|_{E_0},\qquad c=\db a,\qquad e_c=Pc .
+\]
+Then \(Aa=I,\ Ac=0,\ D e_c=c\).
+The smooth column \((aW Z,\psi Z)\) satisfies
+\[
+                     A a W Z+b\psi Z=Z
+\]
+throughout the disk. Bounded radial limits exist almost
+everywhere for all the products here. Indeed the cutoffs
+vanish away from the part with a uniform gap.
+
+\newpage
+\pdfbookmark[0]{Cancellation}{identity}
+\sect{05\quad THE TWO COSTS}{Separating the coefficient of the generator}
+Stokes' formula reads
+\[
+      \int_\T\la f,v\ra\,dm
+                  =\int_\D\la\db f,v^\refn\ra\,dA .
+\]
+Use it for the negative parts of the pairings of \(aWZ\)
+with \(A^*x\) and \(\psi Z\) with \(\bar b x\).
+The derivative \(c W Z\) pairs with \(R^\refn\) as
+\(-e_c W Z\) with \(V^\refn\). The remaining terms combine
+by \(Aa=I\) and \(\db W=-b\db\psi\), giving
+\[
+\begin{split}
+ \la Z,x\ra_{L^2}={}&
+    \la aW Z,Y\ra_{L^2}+\la\psi Z,Y_0\ra_{L^2}\\
+ &+\int_\D \la a(\db\psi) Z,U^\refn\ra\,dA
+   -\int_\D \la e_c W Z,V^\refn\ra\,dA .
+\end{split}\tag{9}
+\]
+Here the second slot for \(a(\db\psi)Z\) is
+\(A^*R_0^\refn-\bar b R^\refn\). The boundary terms are
+bounded in sum by
+\[
+                C_{\kappa,\eta}\n g_2(\n Y_2+\n{Y_0}_2).
+\]
+
+For precision, use Stokes first on \(|z|<r\) with
+\(d\zeta/(2\pi i)\) and \(\la f,v^\refn\ra\).
+Take \(r\uparrow1\) by bounded convergence on the boundary.
+Inside, all terms are absolutely integrable since
+\(\n{c}+\n{e_c}\le C_\kappa/u\) on \(E\)
+by Cauchy's estimate and differentiation of the inverse,
+while \(q\mathbf1_E/u\) is integrable. The tests are bounded.
+This also justifies (9) for nonsmooth boundary data.
+
+\lbl{Where the saving occurs.}
+Only the first area integral can charge \(Y_0\).
+Its coefficient is supported where the reciprocal is
+being cut off. This distinction will survive interpolation.
+
+\newpage
+\pdfbookmark[0]{Continuation}{continue}
+\sect{06\quad THE PARAMETER}{Replacing the two coefficients}
+Write \(\Uh=\pt K=\Ka'\), \(\Vd=\db K=\Uh^*\),
+and use block indices in the order output, input. Define
+\[
+     a_t=[\Rr_t]_{10},\qquad
+        e_t=-[\Rr_t\Rr_{-t}\Vd\Rr_t]_{20}.
+\]
+Then \(a_0=a,\ e_0=e_c\). Indeed
+\(\db\Rr_0=-\Rr_0\Vd\Rr_0\).
+In the product \(\Rr_0\db\Rr_0\), the only possible
+contribution besides \(P c\) in block \(20\) passes through
+block \(30\) of \(\db\Rr_0\), which is zero because
+\(\Rr_0\) changes degree by \(1\) or \(-1\).
+For \(t\ne0\),
+\[
+       e_t=-\frac1{2t}
+             [(\Rr_t-\Rr_{-t})\Vd\Rr_t]_{20}.                   \tag{10}
+\]
+Introduce two functions holomorphic off \(\Sigma\)
+and regular at infinity,
+\[
+ \begin{split}
+  I_1(t)&=\int_\D\la a_t(\db\psi) Z,U^\refn\ra\,dA,\\
+  I_2(t)&=\int_\D\la e_t W Z,V^\refn\ra\,dA .
+ \end{split}                                                     \tag{11}
+\]
+Use the same dominator as in Section 5 on compact parameter
+sets. We will prove
+\[
+ \begin{split}
+  |I_1(0)|&\le C_{\kappa,\eta}\PhiK(J)\n g_2\n U_2,\\
+  |I_2(0)|&\le C_{\kappa,\eta}\PhiK(N)\n g_2\n V_2 .
+ \end{split}                                                     \tag{12}
+\]
+By (8) and (9) this gives (6).
+The first step is an estimate on the real rays \(|t|>1\).
+There the resolvents exist throughout the disk by the
+upper bound in (5).
+
+\newpage
+\pdfbookmark[0]{Energy on the real rays}{positive}
+\sect{07\quad POSITIVITY}{A matrix with harmonic inverse}
+Let \(t\) be real, \(|t|>1\), and
+\(b_t=1+|t|+(|t|-1)^{-1}\).
+Constants written \(C b_t^C\) denote fixed polynomial
+bounds with absolute exponents. For \(f\) analytic or
+anti-analytic, with values in \(E\), we claim
+\[
+ \int_\D \ell\left(\n{\Uh\Rr_t f}^2+\n{\Vd\Rr_t f}^2\right)dA
+            \le C b_t^C\n f_{L^2(\T)}^2,\qquad
+                           \ell=\log(1/|z|^2).                 \tag{13}
+\]
+Use bounded analytic or anti-analytic tests here.
+
+Choose \(P=\pm\Rr_t>0\) with \(Q=P^{-1}\).
+Both have norm bounded by \(b_t\) and \(\pt\db Q=0\).
+For analytic \(f\), differentiating using
+\(\pt P=-P(\pt Q)P\) gives
+\[
+ \begin{split}
+ \pt\db(f^*Pf)
+   ={}&\n{P^{1/2}(f'-(\pt Q)P f)}^2\\
+       &+\n{P^{1/2}(\db Q)P f}^2 .
+ \end{split}                                                     \tag{14}
+\]
+Indeed \(\pt\db P=P(\pt Q)P(\db Q)P+P(\db Q)P(\pt Q)P\),
+and the two cross terms involving \(f'\) complete the first
+square. Green's identity in our normalization is
+\[
+       \int_\D \ell\,\pt\db g\,dA=\int_\T g\,dm-g(0).
+\]
+Thus the two squares in (14) have weighted integral at
+most \(b_t\n f_2^2\). Apply Green also to \(f^*f\)
+to estimate \(f'\) and use \(P\ge b_t^{-1} I\).
+First dilate all the functions by radii below one,
+then apply Fatou to obtain (13). For anti-analytic \(f\) interchange
+\(\pt,\db\) in this calculation. \done
+
+\newpage
+\pdfbookmark[0]{Real rays}{rays}
+\sect{08\quad AN ENDPOINT}{The two real ray bounds}
+For real \(|t|>1,\ r=\pm t,\ N_0=W\) or \(\psi\),
+and a matching anti-analytic test vector \(v\), put
+\(f=\la\Rr_r\Vd\Rr_t N_0 Z,v\ra\).
+Vectors are inserted by zero extension. Then
+\[
+  \abs{\int_\D f\,dA}\le C_\eta b_t^C\n Z_2\n v_2.                \tag{15}
+\]
+For \(N_0=\psi\) the integral means the radial limit.
+Use \(\int f=\int\ell\,\pt(zf)\) by integration by parts.
+The outer boundary term tends to zero. Indeed
+\(u\n{\Uh}\to0\) radially almost everywhere by Cauchy's
+formula on circles of radius \((1-|z|)/2\) and nontangential
+limits. It is bounded everywhere and our tests are bounded.
+
+On differentiating a resolvent the two possible products are
+\[
+ -\Rr_r\Uh\Rr_r\Vd\Rr_t,\qquad
+ -\Rr_r\Vd\Rr_t\Uh\Rr_t .
+\]
+Move the two left factors onto \(v\), apply (13) at
+both ends and use Cauchy--Schwarz. We have \(\pt\Vd=0\).
+The derivative on \(v^*\) costs at most
+\[
+ C_\eta b_t\int_\D \ell\,\n{\db v}\n{\Vd\Rr_t Z}\,dA
+       \le C_\eta b_t^C\n v_2\n Z_2
+\]
+by Green and (13). For \((zZ)'\) use Green and (13) on \(v\).
+For \(\pt N_0\) use \(|\pt N_0|\le C_\eta |b'|\)
+and \(\int\ell |b'|^2 |Z|^2\le4\n Z_2^2\), by applying
+Green to \(b Z\) and \(Z\). These estimates also justify
+absolute convergence after integration by parts.
+
+In \(I_1(t)\), move \(\db\) from \(\psi\) onto \(a_t\)
+by Stokes. The boundary costs at most
+\(C_\eta b_t\n Z_2\n U_2\) and
+\(\db a_t=-[\Rr_t\Vd\Rr_t]_{10}\) allows (15).
+For \(I_2(t)\) apply (10) and (15). Thus
+\[
+ |I_j(t)|\le C_\eta b_t^C\n Z_2\n{v_j}_2,\qquad
+                    v_1=U,\quad v_2=V .
+\]
+
+\newpage
+\pdfbookmark[0]{Choosing the averaging curve}{curve}
+\sect{09\quad INTERPOLATION}{A deformation of the unit circle}
+The map \(w\mapsto 2\kappa w/(1+w^2)\) sends the open
+disk off both real rays starting at \(\pm\kappa\) and
+going outwards. On the circle the image is \(\kappa/\cos\theta\).
+The part landing in \(\Sigma\) has normalized length
+\(\gamma\). We move this part inside the disk.
+
+For small \(\eps>0\) and a fixed large \(D_*>0\) put
+\[
+   h(\theta)=(\cos^2\theta-\kappa^2+D_*\eps)_+^2,\qquad
+     H_0(v)=\int_\T\frac{\zeta+v}{\zeta-v}h(\arg\zeta)\,dm(\zeta).
+\]
+For \(D_*\eps\le1\), the \(C^{1,1}\) norm of \(h\) is
+bounded absolutely. Thus \(H_0\) has uniformly bounded
+continuous first derivatives up to the boundary. Indeed
+the conjugate integral of \(h'\) is continuous and bounded
+by subtracting its value at the singularity in the cotangent
+integral and using the Lipschitz bound.
+Write \(\phi=\theta-\eps\im H_0(e^{i\theta})\).
+Choose \(D_*\) so large that
+\(|\phi-\theta|\le D_*\eps/4\).
+Then \(\phi'\in[1/2,2]\) for small \(\eps\).
+Set
+\[
+       w(v)=v\exp(-\eps H_0(v)),\qquad
+           t(v)=2\kappa w(v)/(1+w(v)^2).
+\]
+On \(\T\), \(w=e^{-\eps h} e^{i\phi}\). On \(h=0\)
+we have \(\cos^2\phi<\kappa^2\), so \(t\) is real with
+\(|t|>1\), allowing infinity. On \(\Omega=\{h>0\}\)
+the image avoids \(\Sigma\), and \(|t|\ge c_\kappa\).
+Consequently \(I_j(t(v))\) is analytic inside and continuous
+on the closed disk. With \(dm=d\theta/(2\pi)\),
+\[
+     \beta=m(\Omega)=\gamma+O_\kappa(\eps),\qquad
+               \int_{\T\setminus\Omega}\log b_t\,dm\le C_\kappa . \tag{16}
+\]
+Use the simple zeros of \(\cos^2\phi-\kappa^2\) and
+\(\cos\phi\) for the integrable logarithms in (16).
+
+\newpage
+\pdfbookmark[0]{Spectral averages}{spectral}
+\sect{10\quad THE ENDS OF THE INTERVALS}{Resolvent bounds including the double root}
+On \(\Omega\) let \(a_*(\theta)=h(\theta)|\sin\phi|\).
+Then \(\int_\Omega |\log a_*|\,dm\le C_\kappa\) because
+the zeros of \(\cos^2\theta-\kappa^2+D_*\eps\) remain
+simple with slopes bounded below for small \(\eps\).
+For any \(x\in\Sigma\) we have
+\[
+  \sup_{\Omega}\frac{a_*}{|x-t|}\le C_\kappa/\eps,\qquad
+       \int_\Omega\frac{a_*^2}{|x-t|^2}\,dm\le C_\kappa/\eps .   \tag{17}
+\]
+Indeed \(x(1+w^2)-2\kappa w=x(w-\omega)(w-\bar\omega)\)
+with \(|\omega|=1\). Let \(\rho_\xi=|e^{i\phi}-\xi|\).
+Since \(2|\sin\phi|\le \rho_\omega+\rho_{\bar\omega}\)
+and \(|w-\xi|\ge c(\rho_\xi+\eps h)\) for
+\(\xi=\omega,\bar\omega\),
+\[
+ \frac{a_*}{|x-t|}\le C_\kappa\left(
+      \frac{h}{\rho_\omega+\eps h}
+            +\frac{h}{\rho_{\bar\omega}+\eps h}\right).
+\]
+This applies also when the roots coincide. On a level
+\(b/2<h\le b\), each squared summand has integral at most
+\(Cb/\eps\), by integrating in \(\phi\) over the whole circle
+with the denominator \(\rho_\xi+\eps b/2\).
+Sum over \(b=4,2,1,\ldots\) decreasing geometrically.
+
+By the spectral theorem, if \(R=a_*\Rr_{\pm t}\) or its
+adjoint at a fixed \(z\), then
+\[
+          \n R\le C_\kappa/\eps,\qquad
+                  \int_\Omega R^* R\,dm\le (C_\kappa/\eps)I .
+\]
+This last assertion is used for \(z\in E\). There is
+no dependence on the separation of the eigenvalues or
+their multiplicities.
+
+\newpage
+\pdfbookmark[0]{The two estimates}{costs}
+\sect{11\quad INTERPOLATION}{Using each area measure separately}
+Over the arcs of Section 9 we have, with \(L_1=J,L_2=N\),
+\[
+   \int_\Omega a_*^2 |I_j(t)|\,dm
+           \le C_{\kappa,\eta}\eps^{-1} L_j\n g_2\n{v_j}_2.      \tag{18}
+\]
+At each \(z\in E\) apply the averaged spectral bound of
+Section 10 to the vectors in (11). For \(I_2\) use (10),
+assigning a weighted resolvent to \(Z\) and the adjoint
+of the other to \(V^\refn\), then Cauchy--Schwarz in
+the angular parameter. The remaining operator \(u\Vd\)
+is bounded by Cauchy's estimate, and \(|1/t|\le C_\kappa\).
+We obtain an area integral bounded by
+\[
+ \frac{C_\kappa}{\eps}
+        \int_E |g|\,|V^\refn|\frac q u\,dA .
+\]
+Use the definition of \(N\) on both vectors.
+For \(I_1\) there is just one resolvent. Use (7), the
+boundedness of \(a_*\) and the density in \(J\) instead.
+
+Assume the two test norms are nonzero, the other case
+being immediate. Apply the logarithmic submean inequality
+to \(I_j(t(v))/(\n g_2\n{v_j}_2)\). On \(\T\setminus\Omega\)
+use Section 8 and (16). On \(\Omega\) apply Jensen's
+inequality to the weighted absolute value using (18),
+and subtract \(2\int_\Omega\log a_*\,dm\).
+Since \(\beta=m(\Omega)\) stays bounded below, this gives
+\[
+   |I_j(0)|\le C_{\kappa,\eta}
+           (L_j/\eps)^\beta\n g_2\n{v_j}_2.
+\]
+For each integral separately choose
+\(\eps=c_\kappa/(1+\log L_j)\) small enough.
+By (16), \((L_j/\eps)^{\beta-\gamma}\le C_\kappa\).
+This proves (12) and (6). \done
+
+\newpage
+\pdfbookmark[0]{Varying the power}{power}
+\sect{12\quad THE POWER ESTIMATE}{Varying the test vector along the circle}
+In the disk version of Theorem 3 choose \(\eps\) fixed
+so that \(\beta<\lambda\). There is a smooth real function
+\(d_0\) on \(\T\), equal to one on \(\overline\Omega\),
+between zero and one elsewhere, with mean \(\lambda\).
+Take a smooth cutoff of mean below \(\lambda\) and mix
+with the constant one. Let \(d(v)\) be its analytic Schwarz
+integral, so \(d(0)=\lambda\), with bounded imaginary part.
+
+For \(\tau>0\), in (11) use
+\[
+    Z_v=\frac{\theta}{\theta+\tau}\theta^{d(v)}g .
+\]
+The norms of the scalar factors are bounded respectively
+by 1 and \(C_{\kappa,\lambda}\), since \(\theta\) is in the
+closed right half-plane. The first factor is also bounded
+by \(|\theta|/\tau\). Thus both integrals are continuous
+on the closed parameter disk and holomorphic inside,
+by domination as in Section 6. On \(\Omega\) the second
+factor is bounded by \(C_{\kappa,\lambda}|\theta|\).
+The proof of (18) still applies since the scalar factors
+commute with the resolvents and can first be estimated
+in modulus. On the other arcs use Section 8.
+
+We obtain bounds by \(C_{\kappa,\eta,\lambda}L_j^\beta
+\n g_2\n{v_j}_2\), hence also with exponent \(\lambda\).
+Use (9) at \(v=0\) with this regularized right side.
+Letting \(\tau\downarrow0\) in the boundary pairing is
+legitimate by bounded convergence. A nonzero bounded
+analytic function has nonzero radial limit almost everywhere,
+here also by Fatou applied to \(-\log|\theta|\).
+
+If \(K\) in Section 2 is finite, use the elementary
+absolute bound in \(I_1(0)\) with \(|Z_0|\le|g|\),
+giving \(C_{\kappa,\eta} K\n g_2\n U_2\) independently
+of \(\lambda,\tau\). The same independence holds in the
+boundary terms. This proves all disk assertions. \done
+
+\newpage
+\pdfbookmark[0]{Products of contractions}{pair}
+\sect{13\quad LIFTING FINITE TESTS}{Two pencils with product equal to the variable}
+Let \(S,T\) be commuting contractions on a finite space
+\(\calE\), with spectra in the open disk. Write
+\(D_S=(I-SS^*)^{1/2}\) and similarly for \(T\).
+For \(p=zw\) choose a unitary \(U\) on
+\(\calE\oplus\calE\) with
+\[
+    U(D_S T^*x,D_T x)=(D_S x,D_T S^*x).
+\]
+Both vectors have squared norm
+\(\n x^2-\n{S^*T^*x}^2\), so one extends an isometry.
+Let \(P\) project on the first summand. Put
+\[
+ \begin{split}
+   Jx(z)&=\sum_{j\ge0} z^j (D_S T^*,D_T)^{\mathsf T}
+                                         (S^*T^*)^j x,\\
+   X(z)&=U^*(I-P+zP),\qquad
+                Y(z)=(P+z(I-P))U.
+ \end{split}                                                      \tag{19}
+\]
+Here the column in \(J\) sends \(y\) to
+\((D_S T^*y,D_T y)\). The map is isometric by telescoping,
+and \(XY=YX=zI\). We check the adjoints.
+For \(y=(S^*T^*)^j x\) the \(j\)-th coefficients of
+\(M_X^*Jx\) and \(M_Y^*Jx\) are respectively
+\[
+             (D_S S^*T^*y,D_T S^*y),\qquad
+                      U^*(D_S T^*y,D_T S^*T^*y).
+\]
+They give \(J S^*x\) and \(J T^*x\), using the defining
+unitary equation for the second.
+
+For a matrix polynomial \(f\) we therefore have
+\[
+    M_{f(X,Y)}^*J=J f(S,T)^*,\qquad
+               \n{f(X(z),Y(z))}\le\supnorm f .                 \tag{20}
+\]
+Identity factors on the external coordinates of \(J\)
+are understood. For the norm bound diagonalize the commuting
+unitaries on the circle and use the maximum principle.
+The same holds for functions analytic past the closed bidisk
+by approximation.
+
+\newpage
+\pdfbookmark[0]{Commuting contractions}{dilate}
+\sect{14\quad THE COORDINATE CASE}{A disk multiplier for the second operator}
+For \(p=z\) take \(X(z)=zI\) and use the following
+construction of \(Y(z)\). The map
+\[
+       Jx(z)=D_S(I-z S^*)^{-1}x
+\]
+is an isometry into \(H^2(\calE)\) by telescoping, and
+\(M_z^*J=JS^*\).
+Choose a unitary block matrix on \(\calE\oplus\calE\)
+with
+\[
+        \begin{pmatrix}\alpha&\beta\\ \gamma&\tau\end{pmatrix}
+                  \binom{D_S x}{D_T S^*x}
+                      =\binom{D_S T^*x}{D_T x}.
+\]
+The columns have equal squared norms
+\(\n x^2-\n{S^*T^*x}^2\) by commutation. The resulting isometry
+of their spans extends to a unitary.
+
+Define
+\[
+        Y(z)=\alpha^*+z\gamma^*(I-z\tau^*)^{-1}\beta^* .
+\]
+This is contractive on the disk. Apply the adjoint unitary
+to \((v,z y)\), where \(y=(I-z\tau^*)^{-1}\beta^*v\).
+The output is \((Y(z)v,y)\). The rational matrix \(Y\)
+extends across the circle by removability of any apparent
+boundary poles. Iterating the second block equation and using
+\(S^n\to0\) in the first gives
+\[
+   D_S T^*x=\alpha D_Sx+
+        \sum_{k\ge1}\beta\tau^{k-1}\gamma D_S S^{*k}x .
+\]
+Apply this also to \(S^{*l}x\) to get \(M_Y^*J=JT^*\).
+
+This proves (20) also here, using the matrix disk
+inequality at \(Y(z)\) for the norm. For completeness,
+for a contraction \(C\) use the isometry
+\[
+       (x_0,x_1,\ldots)\longmapsto
+        (C x_0,(I-C^*C)^{1/2}x_0,x_1,\ldots).
+\]
+To treat degrees through \(n\), retain the first \(n+1\)
+summands and the action on the first \(n\), then extend
+to a unitary. Its first \(n\) powers compress to those of
+\(C\). Apply the spectral theorem with the external matrix
+factor unchanged. This proves the disk inequality.
+
+\newpage
+\pdfbookmark[0]{Uniform extension}{extend}
+\sect{15\quad THE PRODUCT FIBER}{Extending an annulus with an absolute bound}
+For \(0<|c|=r<1\), any bounded analytic matrix \(f\) of
+norm at most one on \(r<|x|<1\) extends from \((x,c/x)\)
+to the bidisk with an absolute bound. Write
+\(f=\sum a_k x^k\). Its two outer traces in \(x\) and
+\(y=c/x\) have norm at most one. One can take weak-star
+limits and identify Fourier coefficients.
+If \(r\le1/2\), use
+\[
+    \sum_{k\ge0}a_k x^k+\sum_{k>0} a_{-k}c^{-k}y^k .
+\]
+The two norms are at most 2 and 3 by subtracting the
+negative frequencies of the respective traces, using
+\(\n{a_{-k}}\le r^k,\ \n{a_k}\le1\) for \(k>0\).
+
+Otherwise put \(n=\lceil (1-r)^{-1}\rceil\) and let \(m_k\)
+be one through \(|k|\le n\), then decrease linearly to
+zero at \(2n\) in absolute index, remaining zero.
+This multiplier is twice a Fej\'er mean minus another,
+of norm at most 3. Put \(L(x)=\sum m_k a_k x^k\). Use
+\[
+ (xy/c)^{2n} L(x)+
+ \sum_{k>0}(1-m_k)a_k x^k+
+ \sum_{k>0}(1-m_k)a_{-k}c^{-k}y^k .
+\]
+The polynomial term has norm at most \(3r^{-2n}\le3e^8\)
+on the torus. In the trace of \(f-L\) the negative tail
+comes from the other trace by convolution, up to reflection
+and rotation, with
+\[
+ \sum_{k>0}(1-m_k)r^k\zeta^k
+       =\frac{(r\zeta)^{n+1}(1-(r\zeta)^n)}{n(1-r\zeta)^2}.
+\]
+Its normalized \(L^1\) norm is at most \(2/[n(1-r^2)]\le2\).
+Subtract the tail to bound the positive series by 6,
+and interchange the variables for the last series.
+On \(xy=0\) use the sum of the two axis functions minus
+their common constant. Denote a common extension bound
+by \(C_0\). For \(p=z\) use \(C_0=1\). \done
+
+\newpage
+\pdfbookmark[0]{The slice inverse}{slice}
+\sect{16\quad THE ONE-VARIABLE INPUT}{Solving on each fiber}
+Let \(K_d\ge1\) be a disk corona bound for finite rows
+with \(d\le |f|\le1\), independent of length. The appendix
+provides a proof. For a row bounded below on a fiber
+\(p=c\), \(c\ne0\), the same bound works intrinsically
+there. Indeed for a product fiber use \(x=e^v\) on the strip
+\(\log |c|<\re v<0\). Map the disk conformally to the strip
+and solve for the periodic data. Average the translated
+solutions over \(v+2\pi i j,\ 0\le j<n\). A normal limit
+solves the same equation and is periodic since the
+difference under translation has norm at most \(2K_d/n\).
+It descends to the annulus.
+
+For the two axes, solve separately by \(g_1(x),g_2(y)\).
+Replace \(g_2\) by
+\[
+             g_2(y)+(I-g_2(y)F(0,y))(g_1(0)-g_2(0)).
+\]
+The pairing stays one, and the values now match.
+A common intrinsic bound is
+\(K'_d=K_d+2K_d(1+K_d)\). For \(p=z\) just take \(K'_d=K_d\).
+
+Use the extension from Section 15, which preserves the
+equation along the given fiber. Choose
+\[
+                    0<\kappa<1,\qquad
+                    \kappa\le1/(C_0 K'_d).                      \tag{21}
+\]
+All constants here are uniform even on very thin annuli.
+The extension is only used on one fiber at a time.
+No holomorphic choice of the solutions in \(c\) is assumed.
+
+\lbl{Substitution.}
+For \(0<r<1\), the matrices \(rX(z),rY(z)\) in Sections
+13--14 are strict contractions. Their \(p\)-value is \(cI\)
+with \(c=r^2 z\) or \(rz\). An analytic function vanishing
+on that fiber vanishes on substitution. Indeed it is
+holomorphically divisible by \(p-c\) by local division
+and removability. At the crossing use the power series.
+No global bound on the quotient is needed.
+
+\newpage
+\pdfbookmark[0]{The complex}{complex}
+\sect{17\quad EXTERIOR POWERS}{Passing the gap to all degrees}
+Set \(A_{i,r}=f_i(rX,rY)\) and \(Q_r=\Theta(rX,rY)\).
+These are analytic contractions, with the row norm bound
+for \(A_r\), by (20) and approximation.
+Pass to locally uniform limits along one sequence \(r\uparrow1\),
+denoted \(A_i,Q\). Use coordinate contraction \(\iota_i\)
+on the exterior algebra of \(\C^m\) with orthonormal wedge
+basis. The degree spaces are this algebra's homogeneous
+parts tensored with the space of the pencils. Put
+\[
+       \Ka_r=\sum_i\iota_i\otimes A_{i,r},\qquad
+                        \Ka=\lim\Ka_r .
+\]
+Then \(\Ka_r^2=0\) by commutation and \(\n{\Ka_r}\le1\)
+by (20), since for a scalar tuple \(v\),
+\(\n{\sum v_i\iota_i}=|v|\) by a unitary change of basis.
+
+For a fixed \(z\in E\), the fiber \(c\) in Section 16
+belongs to \(E\) for \(r\) near one. Choose its extended
+solution \(g\) of norm at most \(1/\kappa\), and put
+\[
+                \Kb_r=\sum_i\iota_i^*\otimes g_i(rX,rY).
+\]
+Again \(\n{\Kb_r}\le1/\kappa\). The rule
+\(\iota_i\iota_j^*+\iota_j^*\iota_i=\delta_{ij}I\)
+and the substitution property imply
+\(\Ka_r\Kb_r+\Kb_r\Ka_r=I\). Take a cluster point
+of \(\Kb_r\) at this \(z\). It gives the same identity
+with \(\Ka\), hence \(\ker\Ka=\rg\Ka\) there.
+
+Every nonzero singular value of \(\Ka\) is at least
+\(\kappa\), since it has a right inverse on its range
+of norm at most \(1/\kappa\). The positive operators
+\(\Ka\Ka^*,\Ka^*\Ka\) have complementary orthogonal supports,
+proving (5). The bottom map is exactly \(A\).
+
+\newpage
+\pdfbookmark[0]{Returning to contractions}{transfer}
+\sect{18\quad THE RIGHT SIDE}{A bound at every finite pair}
+By extending the restriction of \(\Theta\) from the fiber
+\(c\) and using Section 16, we have
+\[
+                       \n{Q_r(z)}\le C_0 q(c).
+\]
+The function \(q\) is continuous. For a coordinate this
+follows by Cauchy estimates in that coordinate. For a
+nonzero product \(c\), every point of the fiber has a
+coordinate of modulus at least \(\sqrt{|c|}\), and the
+smaller has modulus at most \(\sqrt{|c|}\).
+Keep the larger fixed and change the smaller to reach a
+nearby fiber. Cauchy's estimate gives a uniform local
+Lipschitz bound, in both directions. At zero just replace
+the smaller coordinate by zero for the upper bound and
+use openness for the lower bound. Thus \(\n{Q(z)}\le C_0 q(z)\).
+For \(\Theta=\theta(p)^\lambda\) we get \(Q=\theta^\lambda I\)
+exactly.
+
+Apply (6) to \(Q/C_0\) and test on the image of \(J\)
+from Section 13 or 14. By (20) and the limits defining
+\(A,Q\),
+\[
+  M_A^*J=J F(S,T)^*,\quad M_Q^*J=J\Theta(S,T)^*,\quad
+  M_b^*J=J b(p(S,T))^* .
+\]
+Indeed locally uniform bounded convergence gives weak
+operator convergence on Hardy space by testing polynomials.
+The finite matrix substitutions converge in norm by
+Cauchy integrals around their interior spectra.
+For \(b\) use radial approximation.
+
+Thus, with \(B=b(p(S,T))\) and suitable positive constants,
+\[
+   \n{\Theta(S,T)^* x}^2\le
+    C_1^2\n{F(S,T)^* x}^2+C_2^2\n{B^* x}^2,                    \tag{22}
+\]
+where \(C_1=C_{d,\eta}\PhiK(N),\ C_2=C_{d,\eta}\PhiK(J)\).
+We used \((a+b)^2\le2(a^2+b^2)\).
+For Theorem 3 use Section 12 with the corresponding two
+bounds in (4), including the refinement for \(C_2\).
+
+\newpage
+\pdfbookmark[0]{Cone separation}{cone}
+\sect{19\quad FINITE INTERPOLATION}{Separate suprema for the coefficients}
+Write \(R=(C_1 F,C_2 b(p))\). On a finite list \(x_i=(z_i,w_i)\)
+put \(D^1_{ij}=1-z_i\bar z_j,\ D^2_{ij}=1-w_i\bar w_j\) and
+\[
+                H_{ij}=R(x_i)R(x_j)^*-\Theta(x_i)\Theta(x_j)^* .
+\]
+If \(G\ge0,\ D^k\circ G\ge0\) for both entrywise products,
+take Gram vectors with \(G_{ij}=\la v_j,v_i\ra\).
+The maps \(S^* v_i=\bar z_i v_i,\ T^*v_i=\bar w_i v_i\)
+are well-defined commuting contractions on their span,
+with spectra in the open disk. By (22), \(H\circ G\ge0\).
+
+Hence \(H=D^1\circ P+D^2\circ Q\) for some \(P,Q\ge0\).
+Indeed this cone is closed by diagonal bounds and contains
+all positive matrices by Schur multiplication with a
+Szeg\H o kernel. A separating functional
+\(\sum G_{ij}H_{ij}\), with \(G\) Hermitian and nonnegative
+on the cone in this pairing, has \(G\ge0,\ D^k\circ G\ge0\)
+by rank one tests. Strict separation is impossible by
+testing \(H\circ G\) on the all-ones vector.
+
+Combine Gram vectors of \(P,Q\) into \(u_i\) and put
+\(Z=\diag(zI,wI)\). Then
+\[
+     (R(x_i)^*,Z(x_i)^*u_i)\longmapsto(\Theta(x_i)^*,u_i)
+\]
+is isometric on spans. Extend by zero to a contraction
+with blocks \(A,B,C,D\). Write
+\(y=(I-D^*Z)^{-1} B^*\) and \(g=A^*+C^* Z y\).
+The adjoint sends \((v,Zyv)\) to \((gv,yv)\), so \(\n g\le1\).
+Pair with the isometry equations to obtain \(R(x_i)g(x_i)=
+\Theta(x_i)\). Exhaust a dense set and take normal limits.
+Scale the two blocks of \(g\) by \(C_1,C_2\) to finish
+the proofs of Theorems 2 and 3. \done
+
+\newpage
+\pdfbookmark[0]{Half-plane estimates}{half}
+\sect{20\quad THE EXPONENTIAL}{A measure on a half-plane}
+For \(b=h\), take \(\eta=\delta/2\), \(d=\delta/2\)
+in Section 1. Write \(s=x+iy,\ x>0,\ t=(s-1)/(s+1)\).
+Then \(E\) becomes \(x>x_0=\log(1/\eta)>0\). We have
+\[
+          \frac{|t'(s)|}{1-|t(s)|^2}=\frac1{2x},\qquad
+                         |h'(t(s))|\,|t'(s)|=e^{-x}.
+\]
+For a disk polynomial \(f\), let
+\(g(s)=\sqrt{2}\,f(t(s))/(s+1)\). Then
+\[
+     \int_\mathbb R |g(x+iy)|^2\,dy
+        \le\int_\mathbb R |g(iy)|^2\,dy=2\pi\n f_2^2.
+\]
+Use the half-plane Poisson majorant of \(|g|^2\), or the
+maximum principle on half disks followed by integration.
+Consequently if \(q(t(s))\le m(x)\le1\), then
+\[
+             J\le 3,\qquad
+             N\le 1+\int_{x_0}^\infty m(x)\,\frac{dx}{x}.       \tag{23}
+\]
+This follows by change of variables and polynomial density
+with Fatou. In particular the derivative term has a bound
+independent of the right side.
+
+For \(q(t)=|h(t)^a|\), split the last integral for
+\(m(x)=e^{-a x}\) at \(1/a\) if this exceeds \(x_0\).
+The resulting bound is \(C_\delta(1+\log(1/a))\).
+By (3) this proves the first assertion of Theorem 1.
+
+\lbl{A matching lower bound for the parameter.}
+For \(R=1/a\) take the half-plane function
+\(g(s)=\sqrt{2R}/(s+R)\), corresponding to a disk function
+of norm one by the same boundary change of variables.
+The contribution to \(N-1\) from \(x_0<x<R\) is at least
+\(c\log(R/x_0)\) if \(R>x_0\). Indeed the squared line
+norm there is \(2\pi R/(R+x)\). This is a lower bound
+on the measure parameter only.
+
+\newpage
+\pdfbookmark[0]{A decay criterion}{decay}
+\sect{21\quad TRANSLATIONS}{A condition on arbitrary bidisk right sides}
+Keep \(F,h,p\) as in Theorem 1. Let \(\Theta\) be any
+analytic row of norm at most one on \(\sq\). Set
+\[
+   r_0=0,\quad r_j=\exp(2^{j-1})\ (j\ge1),\quad
+       m_j=\sup_{\re s(p)>r_j} |\Theta|,\qquad
+              D_\gamma=\sum_{j\ge0}2^{j\gamma}(1+j)^\gamma m_j .
+\]
+\lbl{Theorem 4.}
+If \(D_\gamma<\infty\), then (1) has a solution with
+\[
+          \supnorm G\le C_\delta D_\gamma,\qquad
+          \supnorm H\le C_\delta\sum_{j\ge0}m_j .                \tag{24}
+\]
+In particular, if
+\[
+    |\Theta|\le [1+\log^+(\re s(p))]^{-\lambda}
+                       \quad\text{with }\lambda>\gamma,
+\]
+the constants for \(G,H\) can be taken to be
+\(C_{\delta,\lambda}, C_\delta\) respectively.
+
+\lbl{Proof.}
+Consider \(Q\) from Sections 17--18 on the disk. Write
+\(\widetilde Q(s)=Q(t(s))\). Translate this analytic matrix
+function after forming the disk model, and set
+\[
+          Q_j(t(s))=\widetilde Q(s+r_j)-\widetilde Q(s+r_{j+1}).
+\]
+Its sum is \(Q\), and
+\[
+      \n{Q_j(t(s))}\le C C_0 m_j\min(1,r_{j+1}/x).
+\]
+For the second bound, use Cauchy's formula on circles
+of radius \(x/2\) about all points of the intervening
+horizontal segment. All these circles stay to the right
+of \(r_j\). Divide by \(C C_0 m_j\) when \(m_j>0\).
+By (23) the normalized matrix has \(J\le3\) and
+\(N\le C_\delta 2^j\).
+
+\newpage
+\pdfbookmark[0]{The resulting estimates}{examples}
+\sect{22\quad CONSEQUENCES}{The logarithmic right side and powers}
+Apply (6) to each normalized matrix and add the estimates.
+The sum converges in multiplier norm. This gives (22) with
+the two constants from (24), up to an absolute factor.
+Use Section 19. No extension of the separate translations
+to bidisk functions was needed. \done
+
+For \(\Theta=L(p)^{-\lambda}\) as in Theorem 1 we have
+\[
+           m_0\le1,\qquad m_j\le 2^{-(j-1)\lambda}
+                                               \quad(j\ge1)
+\]
+since \(|\log(e+s)|\ge\log(e+x)\).
+The series in Theorem 4 converge, with \(\sum m_j\)
+bounded uniformly for \(\lambda>\gamma\), completing (2).
+
+\lbl{A finite order version.}
+Take an integer \(D\ge1,\ n\ge0\), and assume
+\(|F|\le1,\ |F|^2+|p|^{2D}\ge\delta^2\). Then
+\[
+ \begin{gathered}
+        FG+p^D H=p^n,\qquad \supnorm H\le C_\delta,\\
+       \supnorm G\le C_\delta
+          \PhiK\left(1+\log\left(1+\frac{D}{n+1}\right)\right).
+ \end{gathered}                                                    \tag{25}
+\]
+Indeed for radial densities the integral against \(1\)
+already gives the embedding norm by the radial mean
+inequality. Use \(b(t)=t^D,\ q(t)=|t|^n,\ \eta=\delta/2\).
+Thus \(J\le 1+\int_0^1 2D r^D\,dr\le3\), while
+\[
+             N-1=\int_0^{\eta^{2/D}}\frac{v^{n/2}}{1-v}\,dv .
+\]
+The lower cutoff on \(1-v\) is comparable to \(1/D\)
+with constants depending on \(\delta\). Split at
+\(1-v=1/(n+1)\) and use \(v^{n/2}\le e^{-n(1-v)/2}\).
+This gives (25), including \(n=0\) by direct integration.
+One may replace \(t\) by a disk automorphism in the two
+powers by the unitary change of variables for disk Hardy
+space, as in Section 20.
+
+\newpage
+\pdfbookmark[0]{The limit at zero}{limit}
+\sect{23\quad THEOREM D}{What a uniform bound would prove}
+For a row \(R\) on \(\sq\), write \(M(R)\) for the
+least bounded analytic column norm solving \(RG=1\),
+with value \(+\infty\) if there is no solution.
+For fixed \(F\), let \(M_a\) be the analogous cost for
+the row \((F,h(p))\) with right side \(h(p)^a\).
+Then
+\[
+            M_a\uparrow M((F,h(p)))\qquad (a\downarrow0).
+\]
+Use multiplication by \(h^{a'-a}\) for \(a'>a\)
+and take normal limits for the reverse bound.
+
+For completeness let \(R\) be arbitrary with
+\(\delta\le|R|\le1\) and take \(p=zw\). Put
+\(t_j=2^{-j^2}\), \(\rho_j=(1-t_j)/(1+t_j)\), and let
+\(A_j\) act in both coordinates by \(z\mapsto
+(z+\rho_j)/(1+\rho_j z)\). Set
+\[
+ l=\frac{1-zw}{1+zw},\quad c_j=\sqrt{t_j t_{j+1}},\quad
+ u_j=\frac l{l+c_j}-\frac l{l+c_{j-1}},\qquad
+                \Psi=\sum_{j\ge1} u_j^2 A_j^{-1}.
+\]
+Since \(\re(1/u_j)>1\), telescoping gives
+\(\sum |u_j|^2\le1\), with locally uniform tails by the
+same calculation. Thus \(\Psi\) maps the bidisk into itself.
+Direct substitution gives
+\[
+      (l\circ A_j)/t_j\longrightarrow
+                    2(1-zw)/((1+z)(1+w)),
+\]
+of positive real part. Consequently \(u_j\circ A_j\to1\),
+\(\Psi\circ A_j\to\id\), and \(h(p)\circ A_j\to0\)
+locally uniformly. Solve for \((R\circ\Psi,h(p))\),
+compose with \(A_j\) and pass to a normal limit. Conversely
+compose a solution for \(R\) with \(\Psi\).
+This proves the reduction
+\[
+         M(R)=M((R\circ\Psi,h(p)))=\lim_{a\downarrow0}M_a
+\]
+with \(F=R\circ\Psi\).
+
+\newpage
+\pdfbookmark[0]{Why the argument stops}{gap}
+\sect{24\quad THE REMAINING STEP}{What the area estimate loses}
+The measure in Section 20 with \(q=1\) has infinite
+embedding constant, by the same rational test with
+\(R\to\infty\). There is a more local obstruction.
+If \(\Theta=\theta(p)\), \(|\theta|\le1\), and
+\(N\) is finite, then for \(r>x_0\) and \(y\in\mathbb R\),
+\[
+     |\theta(t(r+iy))|\log(r/x_0)\le C N .                       \tag{26}
+\]
+To see this use \(g(s)=\sqrt{2r}/(s+r-iy)\) in the
+embedding. With \(f(s)=\theta(t(s))\), the relevant
+integral is
+\[
+ \int_{x_0}^\infty\frac{dx}{x}
+       \int_\mathbb R
+       |f(x+iv)|\frac{r}{\pi((r+x)^2+(v-y)^2)}\,dv .
+\]
+For \(x_0<x<r/2\) the inner kernel dominates an absolute
+multiple of the Poisson kernel of height \(r-x\).
+Subharmonicity gives the bound from below by
+\(c|f(r+iy)|\). Integration proves (26), using
+\(|f|\le1\) for bounded ratios.
+
+Thus no sequence of such scalar right sides with a
+common bound on \(N\) can converge to \(1\) locally
+uniformly. The decay in Theorem 4 also rules out
+this limit at bounded \(D_\gamma\). A proof from (9)
+for the constant right side would have to control the
+term integrated over all of \(E\) more directly, or use
+additional hypotheses on the disk complex.
+
+The coefficient of the fixed generator in (2) stays
+bounded. The growth allowed for the other coefficients
+prevents a normal limit for them by these estimates alone.
+This leaves the full bidisk corona problem unresolved.
+
+\newpage
+\pdfbookmark[0]{The disk bound}{diskestimate}
+\sect{25\quad APPENDIX}{A disk estimate independent of the row length}
+Take a holomorphic row \(f\) smooth on the closed disk
+with \(\delta\le |f|\le1\). For every analytic or
+anti-analytic vector \(Y\),
+\[
+      \int_\D \ell |f'|^2 |Y|^2\,dA
+                   \le e(1-\delta^2)\n Y_2^2 .                 \tag{27}
+\]
+Indeed let \(\psi=(|f|^2-1)/(1-\delta^2)\).
+For analytic \(Y\) the mixed derivative of \(e^\psi|Y|^2\)
+is \(e^\psi\) times
+\(\n{Y'+(\pt\psi)Y}^2+(\pt\db\psi)|Y|^2\).
+Use Green and conjugate \(Y\) in the other case.
+
+Put \(p=f^*/|f|^2,\ G=p\wedge\db p\). Then
+\[
+       \iota_f G=\db p,\quad |G|\le C_\delta |f'|,\qquad
+                            |\pt G|\le C_\delta |f'|^2 .
+\]
+Here \(\iota_f=\sum f_i\iota_i\).
+Use \(fp=1,\ f\db p=0\) for the first identity and
+\(G=(f^*\wedge(f')^*)/|f|^4\) for the bounds.
+For an analytic scalar polynomial \(y\) and a negative
+Fourier polynomial \(v\) with values in the second exterior
+power we get
+\[
+             \abs{\int_\D\la G y,v^\refn\ra\,dA}
+                          \le C_\delta\n y_2\n v_2.              \tag{28}
+\]
+Use \(\int g=\int\ell\,\pt(zg)\) as in Section 8.
+The term with \(\pt G\) uses (27) on both sides and
+Cauchy--Schwarz. The term with \((zy)'\) uses Green on
+\(zy\) and (27) on \(v^\refn\). For the derivative on
+the conjugate of \(v^\refn\), use Green on \(v^\refn\)
+and (27) on \(y\).
+
+Represent the functional in (28) by a negative Fourier
+vector \(b\) of norm at most \(C_\delta\n y_2\).
+Then \(g=py-\iota_f b\) has no negative modes by Stokes as in Section 5,
+testing against any negative polynomial \(v_1\) and using
+\((\iota_f^* v_1)^\refn=\iota_f^*v_1^\refn\) in (28)
+by density. Thus \(fg=y,\ \n g_2\le C_\delta\n y_2\).
+
+\newpage
+\pdfbookmark[0]{From Hardy space to bounded solutions}{disklift}
+\sect{26\quad APPENDIX}{The slice gap and a bound near one}
+Testing the preceding \(fg=y\) against \(y\) itself
+and using density gives
+\(M_f M_f^*\ge\kappa^2 I\) with \(\kappa=c_\delta>0\).
+On Szeg\H o kernels this implies positivity of
+\[
+             \frac{f(z)f(w)^*-\kappa^2}{1-z\bar w}.
+\]
+On any finite set denote its Gram vectors by \(v_w\)
+with inner products \(\la v_w,v_z\ra\).
+Then \((f(w)^*,\bar w v_w)\mapsto(\kappa,v_w)\) preserves
+Gram matrices, hence extends by zero on the orthogonal
+complement to a contraction
+\(U=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)\).
+Set
+\[
+         g(z)=A^*+z C^*(I-zD^*)^{-1}B^* .
+\]
+The equations of \(U\) give \(f(z)g(z)=\kappa\)
+on the set. Applying \(U^*\) to \((1,zx)\), where
+\(x=(I-zD^*)^{-1}B^*\), gives \((g(z),x)\).
+Thus \(|g|\le1\) everywhere. Use increasing finite subsets
+with dense union and normal families, then dilate and pass
+to the limit for general data on the disk.
+
+\lbl{A quantitative choice when \(\delta\) is near one.}
+For \(y\) analytic scalar and \(v\) strictly negative
+as in Section 5, Green applied to \(\la f^*y,v\ra\) with
+the anti-analytic extension of \(v\) gives
+\[
+          \abs{\int_\T\la f^*y,v\ra\,dm}
+                 \le 2\sqrt{e(1-\delta^2)}\,\n y_2\n v_2 .
+\]
+Indeed \(\db\) first hits \(f^*\), then \(\pt\) hits
+\(y\) or the conjugated extension of \(v\).
+Use (27) and Green on each term. Hence
+\(\n{M_f^*y}^2\ge(\delta^2-4e(1-\delta^2))\n y_2^2\)
+by orthogonal projection. When positive, the square root
+of this coefficient is an admissible \(\kappa\), giving
+\(\gamma=O(\sqrt{1-\delta^2})\).
+
+\end{document}

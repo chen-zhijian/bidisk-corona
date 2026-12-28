@@ -1,0 +1,1000 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={One atomic singular inner function in the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cost}{\mathfrak m}
+\newcommand{\Logt}{\mathcal T}
+\newcommand{\mcH}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Psiop}{\mathcal C_F}
+\newcommand{\Al}{\mathcal A}
+\newcommand{\nuN}{\mathcal N}
+\newcommand{\Logc}{\mathcal L}
+\newcommand{\Ko}{\iota_P}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\MC}{\mathfrak C}
+\newcommand{\Hp}{\{q\in\C:\re q>0\}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\Laq}{\lambda\cdot q}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\pol}{\operatorname{pole}}
+\newcommand{\MCL}{\mathcal M}
+\newcommand{\Tv}{\mathcal T}
+\newcommand{\xj}{\mathbf x}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\defe}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\Tail}{\mathcal M}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\ilim}{\mathop{\rm ess\,sup}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\suppchi}{\mathcal K}
+\newcommand{\Tgt}{\mathcal C}
+\newcommand{\rr}{\mathsf r}
+\newcommand{\ssm}{\mathsf s}
+
+\newcommand{\LX}{\mathcal L}
+\newcommand{\alfa}{\alpha}
+\newcommand{\ck}{\vphantom{\bigg|}}
+\newcommand{\phit}{\varphi}
+
+\newcommand{\Eab}{\mathcal E}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\YY}{\mathsf Y}
+\newcommand{\QQ}{\mathcal Q}
+
+\newcommand{\rad}{\mathsf P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\wtc}{\widetilde\chi}
+\newcommand{\Aa}{\mathfrak A}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\yy}{\mathsf y}
+\newcommand{\slo}{\mathsf L}
+\newcommand{\sqk}{\mathsf J}
+
+\newcommand{\cut}{\mathsf V}
+\newcommand{\opp}{\emph{Oppositely ordered frequency blocks}}
+
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\mm}{\mathsf M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\phii}{\mathsf D}
+\newcommand{\Top}{\mathsf K}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\diagpr}{\operatorname{diag}}
+\newcommand{\ggap}{\mathfrak g}
+
+\newcommand{\rowe}{\mathbf e}
+\newcommand{\Um}{\operatorname{Um}}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Dis}{\mathcal D}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\KK}{\mathsf K}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\Op}{\mathcal B}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{One fixed singular inner function}{main}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 18 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+One atomic singular inner function\\[2pt] in the bidisk corona problem\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Fix the number of generators \(m\ge2\) and any \(0<\eta<1/10\).
+The coordinate \(z\) ranges over \(\D\) throughout. Write the second
+coordinate as \(w\in\D\) or \(q=(1+w)/(1-w)\in\HH=\Hp\).
+Use Euclidean vector norms. Call a bounded holomorphic row
+a corona row if its norm has a positive lower bound.
+Set \(S(w)=\exp(-(1+w)/(1-w))\).
+
+\lbl{Theorem 1.}
+The following two assertions are equivalent.
+\begin{itemize}
+\item Every \(m\)-entry corona row on the bidisk has a bounded
+holomorphic right inverse.
+\item The same holds for corona rows of the special form
+\[
+       \boxed{\quad U_j(z,q)=\exp(-q)+h_j(z,q),
+                         \qquad 1\le j\le m,\quad}                 \tag{1}
+\]
+where \(h_j\) is holomorphic on \(\D\times\C\) and
+\[
+               |h_j(z,q)|\le\eta\exp\big(\eta\max(0,-\re q)\big).
+                                                                   \tag{2}
+\]
+\end{itemize}
+Thus every entry can be within \(\eta\) of the same prescribed function
+of one coordinate. The bound in the other half-plane also separates
+the exponential types. The test is qualitative at fixed \(m,\eta\).
+
+The proof combines the rescaling in Theorem D with a uniform
+deformation of disk corona rows. The deformation takes place
+in \(\Hi(\D_z)^m\). This keeps the dependence on the first variable
+holomorphic while the second boundary variable varies.
+
+There is a finite version with a single leading monomial \(w^N\).
+For two generators it gives a concrete lifting problem for projections
+commuting with rank-one perturbations of truncated shifts.
+These are reductions. The general lifting estimate remains to be proved.
+
+\newpage
+\pdfbookmark[0]{The quantitative finite version}{finite}
+\sect{01\quad STATEMENTS}{A single high power of one variable}
+Write \(M(F)\) for the infimum of the uniform norms of analytic
+solution columns for \(FG=1\), allowing \(+\infty\).
+
+\lbl{Theorem 2.}
+Suppose \(\delta\le |F|\le1\) on \(\D^2\), where \(F\) has \(m\)
+entries of degree at most \(n\ge1\) in \(w\) with coefficients in
+\(A=\Hi(\D_z)\). There is a row \(U\) with
+\[
+ \begin{aligned}
+   &U_j=w^N+h_j,\qquad \deg_w h_j\le \eta N,\qquad
+                             \supnorm{h_j}\le\eta,\\
+   &n\le N\le C n,\qquad |U|\ge1/C,\qquad
+        U-c F\in w^n\Hi(\D^2)^m,\quad 1/C\le c\le1,              \\
+   &C^{-1} M(F)\le M(U)\le C M(F).
+ \end{aligned}\tag{3}
+\]
+Here \(C=C(m,\delta,\eta)\). The leading degree \(N\) can be taken
+to be a fixed integer multiple of \(n\) for given \(m,\delta,\eta\).
+
+For Theorem 1 the construction starting from
+\(\delta\le |F|\le1\) also gives \(U\) with \(|U|\ge1/C\) and
+\[
+        U(z,R_k q)\longrightarrow c F\big(z,(q-1)/(q+1)\big)
+                       \quad\text{locally uniformly},            \tag{4}
+\]
+where \(R_k\to\infty,\ c\ge1/C\).
+The number \(c\) and the lower bound can be chosen independently
+of \(F\) in this class. We can require that \(c\) be independent of
+how small we make the type in (2) with the height \(\eta\) fixed.
+
+\lbl{An immediate use.}
+A uniform estimate on the special rows of (3) implies the
+same estimate up to a change of constants on general rows.
+Indeed, first dilate a general row radially in \(w\) and then
+approximate by its Taylor polynomials in \(w\), uniformly also
+in \(z\) by Cauchy's bound. Preserve a lower bound \(\delta/2\).
+Take normal limits of solutions.
+A variant of the construction below proves this implication
+without using any previous power estimates.
+
+\newpage
+\pdfbookmark[0]{Two topological inputs}{topology}
+\sect{02\quad DISK ROWS}{Why loops of rows can be filled uniformly}
+For a commutative unital complex Banach algebra \(B\), put
+\(\Um_m(B)=\{b\in B^m:bB^m=B\}\), with columns understood in
+the product. We use the two algebras
+\[
+        D=\ell^\infty(\mathbb N,A),\qquad C(\T,D).
+\]
+A bounded sequence of disk rows belongs to \(\Um_m(D)\)
+exactly when it has a common positive pointwise lower bound,
+by the estimates in Carleson's disk theorem.
+For \(C(\T,D)\) the same statement holds for continuous loops of
+such rows. One can choose local inverse columns by dividing a
+fixed inverse by its pairing with a nearby row, then glue with
+a continuous partition of unity on \(\T\).
+
+\lbl{Lemma 1.}
+For \(m\ge2\), both sets \(\Um_m(D)\) and \(\Um_m(C(\T,D))\)
+are path connected.
+
+\lbl{Proof.}
+We use two theorems.
+\begin{enumerate}
+\item By \link{https://arxiv.org/pdf/1905.01532\#page=5}
+{Brudnyi, Theorem 2.1}, the maximal ideal space \(X\) of
+\(D=\Hi(\D\times\mathbb N)\) satisfies
+\[
+                \dim X=2,\qquad\check H^2(X,\mathbb Z)=0.        \tag{5}
+\]
+\item By Novodvorskii's theorem, the Gelfand transform induces
+a bijection on path components from \(\Um_m(B)\) to
+\(\Um_m(C(M(B)))\). See
+\link{https://arxiv.org/pdf/0911.2945\#page=9}
+{Nica, discussion following Theorem 6.1}.
+\end{enumerate}
+The maximal ideal space of \(C(\T,D)\) is \(\T\times X\).
+Indeed restrictions to \(C(\T)\) and the constants in \(D\)
+give a point in this product, and finite sums of products of the
+two types are dense by partitions of unity.
+
+The target for the corresponding continuous maps can be taken
+to be \(S^{2m-1}\) by radial retraction. The space \(X\) has dimension
+at most two. For \(\T\times X\) one also needs the vanishing of
+a possible three-dimensional obstruction when \(m=2\).
+
+\newpage
+\pdfbookmark[1]{Checking the three-dimensional obstruction}{obstruction}
+\sect{02\quad DISK ROWS}{The cohomology calculation}
+Here are details that also cover the lack of metrizability of \(X\).
+Write \(Y=\T\) or a point, and consider \(f:X\times Y\to S^{2m-1}\).
+The map \(x\mapsto f(x,\cdot)\) into \(C(Y,\C^m)\) is continuous.
+Take a finite open cover of \(X\) of order at most three on each
+member of which this map oscillates by less than \(1/8\).
+Let \(L\) be its nerve and \(p:X\to |L|\) the map from a subordinate
+partition of unity. Choose a sample point in each member.
+
+At the vertices of \(L\) take the corresponding sample maps.
+Interpolate affinely over each simplex and normalize to norm one.
+This is well defined, since a point in the common intersection
+provides a comparison unit vector at each \(y\in Y\).
+The resulting \(g:|L|\times Y\to S^{2m-1}\) satisfies
+\(g\circ(p\times1)\simeq f\), by normalized segments.
+
+The complex \(|L|\times Y\) has dimension at most three. A map
+from it to \(S^d\), \(d>3\), is null by cellular approximation.
+For \(d=3\) it is null if the pullback of the degree-three
+generator vanishes. This is the elementary top-dimensional
+case of the Hopf classification theorem. One can collapse the
+two-skeleton in the map, read off the degrees on the three-cells
+and change them by the coboundary of a two-cochain through
+homotopies on the two-cells. All degrees zero permits the final
+contraction relative to the two-skeleton.
+
+For \(Y\) a point there is no such obstruction. For \(Y=\T\)
+the class for \(g\) belongs to
+\[
+              H^3(|L|\times\T,\mathbb Z)\simeq
+                          H^2(|L|,\mathbb Z),
+\]
+naturally by the product formula with the circle.
+By (5) and the definition of \v Cech cohomology as a direct limit,
+it dies on a finite refinement. Refine again to order at most three.
+For the new nerve \(L'\) the refinement map \(r:L'\to L\)
+gives a null map \(g\circ(|r|\times1)\).
+The new partition map composed with \(|r|\) is homotopic to
+\(p\) by straight segments in simplices, since the active members
+contain the point in question. This proves the lemma. \done
+
+\newpage
+\pdfbookmark[1]{A common Lipschitz bound}{uniform}
+\sect{02\quad DISK ROWS}{Extracting quantitative information}
+Put \(\rowe=(1,\ldots,1)\). In the following assertions all
+norms on rows of functions are uniform in \(z\in\D\).
+For \(0<d<B\) define
+\[
+       {\cal V}(d,B)=\{V\in A^m:d\le |V(z)|\le B
+                                                 \text{ on }\D\}.
+\]
+
+\lbl{Lemma 2.}
+There is \(C=C(m,d,B)\) such that every \(V\in{\cal V}(d,B)\)
+can be joined to \(\rowe\) by a \(C\)-Lipschitz path on \([0,1]\)
+in \({\cal V}(1/C,C)\).
+Given also \(L\), every \(L\)-Lipschitz loop on the boundary
+of the unit square in \({\cal V}(d,B)\) extends over the square
+to a \(C'\)-Lipschitz map in \({\cal V}(1/C',C')\), where
+\(C'=C'(m,d,B,L)\).
+
+\lbl{Proof.}
+If the path assertion fails, take one failing row for each integer
+bound tending to infinity. They form one row in \(\Um_m(D)\).
+Lemma 1 gives a path to the constant sequence \(\rowe\).
+Its range has a common positive lower bound and a finite
+upper bound by compactness. Piecewise linear interpolation on
+a sufficiently fine finite mesh preserves half the lower bound
+and gives a Lipschitz path. Its components contradict the choice.
+
+For the second assertion take a sequence of failing loops.
+The common Lipschitz bound makes them a single continuous
+loop in the uniform sequence norm, hence an element of
+\(\Um_m(C(\T,D))\). A path to the constant loop gives a
+continuous filling with values in \(\Um_m(D)\) by identifying the
+top of the cylinder to a point. The resulting compact image
+again has a common positive lower bound.
+
+To make this filling Lipschitz, approximate uniformly by
+piecewise affine interpolation on a fine triangulation.
+Use the approximation on a copy of the square scaled by \(1/2\)
+about the center. In the remaining annulus interpolate along
+rays between the approximate and true boundary maps. These
+are uniformly close, so half the original lower bound is retained.
+The ray projection is Lipschitz on the annulus. This gives a
+common finite bound on all components, a contradiction. \done
+
+\newpage
+\pdfbookmark[1]{On long circles and the line}{homotopy}
+\sect{02\quad DISK ROWS}{From a long curve to a constant}
+Let \(Y\) be the real line or a circle of circumference at least
+two, with its length metric. Suppose \(V:Y\to{\cal V}(d,B)\)
+is \(L\)-Lipschitz. We will use constants depending only on
+\(m,d,B,L\), independent of the length of \(Y\).
+
+\lbl{Consequence of Lemma 2.}
+There exists a map
+\[
+        W:Y\times[0,1]\longrightarrow{\cal V}(1/C,C)
+\]
+with Lipschitz constant at most \(C\),
+\(W(y,0)=V(y)\), and \(W(y,1)=\rowe\).
+Indeed tile \(Y\) by intervals of lengths between one and two.
+At every endpoint use the first part of Lemma 2 to prescribe a
+vertical path. The four sides of each rectangle now have
+uniform bounds. After rescaling to a square the boundary loop is
+uniformly Lipschitz in Euclidean distance because boundary arcs
+have length at most twice the chord for the shorter arc.
+Fill each rectangle by Lemma 2. The sides agree and subdividing
+line segments proves the global bound.
+
+\lbl{A family of inverse columns.}
+There are also uniformly bounded Lipschitz \(A\)-valued columns
+\(u(y,t)\) with
+\[
+                        W(y,t)u(y,t)=1,                         \tag{6}
+\]
+constant on the top edge, where we can use \(u_*=(1,0,\ldots,0)^t\).
+To see this, make a finer rectangular grid with both side
+lengths between \(s/2\) and \(s\). At each vertex take a disk
+corona inverse column of norm \(\le K\), with \(K\) independent
+of the vertex, choosing \(u_*\) at the top.
+For a vertex \(v\) divide its column \(u_v\) by \(W(y,t)u_v\)
+on each incident rectangle. The denominator is within \(1/2\)
+of one for sufficiently small fixed \(s\), by the Lipschitz
+estimate above.
+
+Take a convex combination of these exact local inverses with
+the four bilinear vertex weights. The columns agree along
+common sides. The local estimates give a common Lipschitz
+constant, and the top edge has the specified value.
+No analytic selection with respect to the parameters is used.
+
+\newpage
+\pdfbookmark[1]{Separating consecutive directions}{directions}
+\sect{02\quad DISK ROWS}{Consecutive transverse directions}
+\lbl{Lemma 3.}
+Under the hypotheses on \(V\) on the previous page there is
+a list of Lipschitz maps into \(A^m\)
+\[
+        A_0=V,\ A_1,\ldots,A_l=\rowe,\qquad
+          |A_{j-1}(y,z)\wedge A_j(y,z)|\ge b>0 .                \tag{7}
+\]
+The wedge norm is Euclidean. The length, the norms and
+Lipschitz bounds and \(1/b\) are bounded solely in terms of
+\(m,d,B,L\).
+
+\lbl{Proof.}
+At \(t_j=j/k\) write \(W_j=W(\cdot,t_j),\ u_j=u(\cdot,t_j)\).
+Start with the constant unit row \(D_k=(0,1,0,\ldots,0)\).
+Recursively define
+\[
+                   D_j=D_{j+1}-(D_{j+1}u_j)W_j.
+\]
+Then \(D_j u_j=0\) by (6), also at \(j=k\). Hence
+\[
+             |D_j-D_{j+1}|\le (C_1/k)|D_{j+1}|
+\]
+pointwise. Choose \(k\ge2C_1\) fixed. The row norms \(|D_j|\)
+are bounded above and below by positive constants, and their
+Lipschitz constants are bounded by the finite recursion.
+
+For the contraction of \(W_j\wedge D_j\) against the column
+\(u_j\), the result is \(D_j\). Thus
+\[
+                    |W_j\wedge D_j|\ge |D_j|/\supnorm u.
+\]
+Since \(\supnorm{W_j-W_{j+1}}\le C/k\), the same estimate with
+a factor \(1/2\) holds for \(W_{j+1}\wedge D_j\) if \(k\) was
+chosen still larger. The displayed bounds on \(D_j\) continue
+to hold. Interleave \(D_j\) between \(W_j\) and \(W_{j+1}\)
+to obtain (7). \done
+
+For a pair, the simpler choice
+\(D_j=(-u_{j,2},u_{j,1})\) has determinant one with \(W_j\).
+The construction above needs no choice of a basis of the
+kernels in higher dimensions.
+
+\newpage
+\pdfbookmark[0]{Combining dilations and smoothing}{pack}
+\sect{03\quad PROOF OF THEOREM 1}{Recovering a prescribed row at infinity}
+Let \(F\) satisfy \(\delta\le |F|\le1\). We record the one-coordinate
+form of the rescaling in Theorem D. Set \(M_j=j+1\) and choose
+\(L_j\to\infty\) so the intervals
+\([a_j,b_j]=[L_j/M_j,L_j M_j]\) are disjoint and increasing,
+with \(a_j\ge2^j\). On \(\HH\) put
+\[
+ Y_j(u)=\frac{u}{u+a_j}-\frac{u}{u+b_j},\qquad
+ \Phi(u)=\sum_j(1-1/M_j)Y_j(u)^2\,\frac{u-L_j}{u+L_j}.
+\]
+We have \(|Y_j|^2\le\re Y_j\) since
+\(\re(1/Y_j)=\re(u+a_j+b_j+a_jb_j/u)/(b_j-a_j)\ge1\).
+The real part of \(u/(u+a)\) decreases with \(a>0\), as is
+seen by differentiating for \(\re u>0\). Hence
+\(\sum_j|Y_j|^2\le1\). The series defining \(\Phi\) converges
+locally uniformly by \(|Y_j(u)|\le |u|/a_j\), and
+\(\Phi(\HH)\subset\D\).
+As \(Y_j(L_j q)\to1\) on compact subsets of \(\HH\), all
+other weights together tend to zero there. Thus
+\[
+            \Phi(L_j q)\longrightarrow(q-1)/(q+1).
+\]
+Put \(G(z,q)=F(z,\Phi(q))\).
+
+For smoothing use
+\[
+             K(t)=c_0(\sin(t/4)/(t/4))^4,\qquad
+                  \int_{\mathbb R}K(t)\,dt=1 .
+\]
+It has finite absolute first moment, is nonnegative on the line
+and satisfies \(|K(u+iv)|\le C(1+|u|)^{-4}\exp(|v|)\).
+This follows from the exponential formula away from the origin
+and the removable singularity there.
+
+Choose a large constant \(a\) depending only on \(\delta,m\).
+The row
+\[
+                 B(z,q)=\int_\mathbb R K(t)G(z,q+a+it)\,dt        \tag{8}
+\]
+lies within \(C/a\) of \(G(z,q+a)\) on \(\re q\ge0\) by Cauchy's
+estimate. It satisfies \(\delta/2\le |B|\le1\) there for our choice of
+\(a\), and \(B(z,L_j q)\to F(z,(q-1)/(q+1))\) locally uniformly
+by first restricting to bounded \(t\) and then bounding the tail.
+
+\newpage
+\pdfbookmark[1]{Entire coefficients and boundary estimates}{entire}
+\sect{03\quad PROOF OF THEOREM 1}{Constructing the higher frequencies}
+The integral in (8) agrees with the entire extension in \(q\)
+\[
+                  \int_{\mathbb R}K(t+iq)G(z,a+it)\,dt
+\]
+on the imaginary axis by translation. The identity theorem
+applies since (8) is analytic for \(\re q>-a\).
+Thus \(|B|\le C\exp((-\re q)_+)\) everywhere. Here and below
+the subscript \(+\) denotes the positive part. These statements
+also hold in the norm of \(A^m\) by uniform bounds and Cauchy's
+formula. In particular \(y\mapsto B(\cdot,iy)\) is uniformly
+Lipschitz. Take this as \(V(y)\) in Lemma 3 on the line.
+
+For each \(A_j\) in (7) with \(j\ge1\), form
+\[
+     P_j(z,q)=\int_{\mathbb R} D K\big(D(t+iq)\big)A_j(t,z)\,dt .
+\]
+These functions are entire in \(q\), with norm at most
+\(C_0\exp(D|\re q|)\).
+On \(q=iy\) the error from \(A_j(y)\) is at most \(C/D\)
+by the first moment. Use \(P_l=\rowe\) exactly.
+Choose \(D\ge1\) sufficiently large depending on the bounds
+in (7) and put \(P_0=B\). Then on the imaginary axis
+\[
+               |P_{j-1}\wedge P_j|\ge b/2,\qquad
+                    c_0'\le |P_j|\le C_0 .                     \tag{9}
+\]
+We increase \(C_0\) as needed before proceeding.
+
+Start with \(H_0=B\) and put
+\[
+             H_j=H_{j-1}+M'_j\exp(-\lambda_j q)P_j,
+                       \qquad j=1,\ldots,l.                     \tag{10}
+\]
+Fix the amplitudes first. Choose \(M'_j\ge1\) so large that
+\[
+         C_0\Big(1+C_0\sum_{s<j}M'_s\Big)
+                          \le b M'_j/4 .
+\]
+Then for any positive frequencies,
+\[
+       |H_{j-1}\wedge P_j|\ge b/4\quad(q=iy),                   \tag{11}
+\]
+by (9) at the first step and domination by the last summand
+at subsequent steps. Increasing \(M'_l\) further is allowed.
+
+\newpage
+\pdfbookmark[1]{The lower bound in the half-plane}{interior}
+\sect{03\quad PROOF OF THEOREM 1}{Preserving the lower bound}
+Suppose \(H_{j-1}\) has been constructed and has lower bound
+\(d>0\) on the closed right half-plane. Put
+\[
+                 T_j=\exp(-D q)P_j .
+\]
+It is bounded by \(C_0\) there. The rows \(H_{j-1}\) and \(T_j\)
+have bounded first derivatives there, with bounds depending
+only on the previous choices and \(D,C_0\). Indeed each extends
+with controlled norm to \(\re q\ge-1\).
+By (11), on \(0\le\re q\le r_j\) for sufficiently small fixed
+\(r_j>0\),
+\[
+                |H_{j-1}\wedge T_j|\ge b/8.
+\]
+Thus \(|H_{j-1}+s T_j|\ge b/(8C_0)\) for every scalar \(s\)
+there. This includes \(s=M'_j\exp(-(\lambda_j-D)q)\).
+On \(\re q\ge r_j\) choose \(\lambda_j>D+1\) large enough that
+\[
+                    M'_j C_0\exp(-(\lambda_j-D)r_j)\le d/2 .
+\]
+The new lower bound is at least \(\min(d/2,b/(8C_0))\).
+The upper bound follows from (10).
+
+After the penultimate step, the global bound has the form
+\[
+             |H_{l-1}(z,q)|\le B_1\exp(D_1(-\re q)_+).
+\]
+Here \(B_1,D_1\) depend only on the fixed parameters.
+Take \(M'_l\ge B_1/\eta\), then take
+\(\lambda_l\ge D_1/\eta\) also satisfying the bounds above.
+Set
+\[
+     U(z,q)=(M'_l)^{-1} H_l(z,q/\lambda_l),\qquad
+                  c=(M'_l)^{-1},\qquad R_k=\lambda_l L_k .
+\]
+This gives (1), (2) and the required lower bound.
+All additions in (10) tend uniformly to zero as
+\(\re q\to+\infty\), so (8) gives (4).
+
+Given \(U Y=1\), take a normal limit of \(Y(z,R_k q)\)
+and multiply it by \(c\) to solve for \(F\) in these coordinates.
+The reverse implication holds by restriction to (1). This proves
+Theorem 1. \done
+
+\newpage
+\pdfbookmark[0]{Polynomial rows}{polys}
+\sect{04\quad PROOF OF THEOREM 2}{The finite construction}
+Apply Lemma 3 to the circle of circumference \(2\pi n\) with
+\(V(y)=F(\cdot,\exp(iy/n))\). Its Lipschitz bound is uniform by
+Bernstein's inequality for polynomials, applied to scalar norming
+functionals. Write \(\theta=y/n\).
+Approximate \(A_j(n\theta)\) by a Laurent polynomial
+\(P_j(z,\exp(i\theta))\) in the circle variable with coefficients
+in \(A\), using frequencies from \(-D n\) to \(D n\).
+For this, convolve with the square of a Fej\'er kernel of
+order \(\lfloor D n/2\rfloor\), normalized to integral one.
+For order \(s\) the normalized kernel is bounded by
+\(Cs(1+s|\theta|)^{-4}\) on \([-\pi,\pi]\) by the formula
+with sines, so its first absolute moment is \(O(1/s)\).
+Since the Lipschitz constants are at most \(C n\), a fixed
+integer \(D\) gives (9) on \(|w|=1\) with \(P_0=F\) and
+\(P_l=\rowe\).
+
+Start with \(H_0=F\) and replace (10) by
+\[
+                  H_j=H_{j-1}+M'_j w^{J_j}P_j .                 \tag{12}
+\]
+The same choices of amplitudes give (11) on \(|w|=1\).
+Put \(T_j=w^{D n}P_j\), a polynomial of degree at most
+\(2D n\) with uniform bound \(C_0\).
+Suppose \(H_{j-1}\) has upper and lower bounds independent of
+\(n\) and degree at most \(B' n\). Both it and \(T_j\) have
+\(w\)-derivatives bounded by \(C n\) on \(\bd\) by Bernstein.
+As before, in a collar \(1-|w|\le r_j/n\),
+\[
+                       |H_{j-1}\wedge T_j|\ge b/8
+\]
+for a sufficiently small fixed \(r_j>0\).
+For the rest of the disk take \(J_j=(D+L'_j)n\), with \(L'_j\)
+a positive integer large enough to make
+\(M'_j C_0\exp(-L'_j r_j)\) less than half the previous lower
+bound. Thus (12) preserves uniform lower and upper bounds,
+and all additions are divisible by \(w^n\).
+Finally take \(M'_l\) large and \(N=J_l\) large compared with
+\(\deg_w H_{l-1}\), so \(U=H_l/M'_l\) has the claimed form (3).
+
+\newpage
+\pdfbookmark[1]{Comparison of solution norms}{comparison}
+\sect{04\quad PROOF OF THEOREM 2}{Transferring estimates}
+We first give the qualitative implication for estimates without
+any appeal to a power theorem.
+For fixed \(F\) one may make all additions divisible by any
+prescribed \(w^k\). In the collar proof take the frequencies
+successively larger, retaining the earlier choice of amplitudes
+and the same lower and upper bounds. Increase the last frequency
+also to ensure the degree gap. The resulting \(U\) tend to \(cF\)
+on compact sets by the uniform bound and divisibility.
+Uniform solution bounds for the test class therefore pass to
+\(F\) by normal families, as in Theorem 1.
+
+\lbl{Comparison with \(N\le C n\).}
+Here use equation (166) in Section 65 of the companion note
+\emph{A singular generator in the bidisk corona problem}.
+In the present notation it says that, given a bounded corona
+row \(B\) with fixed bounds and
+\(\supnorm{\partial_w B}\le K n\), there is an analytic column
+\(V_B\) with
+\[
+                   B V_B=w^n,\qquad\supnorm{V_B}\le C_K .        \tag{13}
+\]
+The constant also depends on the row bounds and \(m\).
+This follows there by disk inverses on caps of radius comparable
+to \(1/n\), followed by a bounded number of changes of exponent.
+
+Both \(B=cF\) and \(B=U\) satisfy these hypotheses by Bernstein.
+Write \(B'\) for the other row in the pair. Given \(B'Y=1\),
+form
+\[
+                          h=w^{-n}(B'-B)Y .
+\]
+This is holomorphic, with norm at most \(C\supnorm Y\) by (3)
+and the disk monomial estimate. Then
+\[
+                           B(Y+V_B h)=1 .
+\]
+Taking infima in both orders and using \(M(cF)=M(F)/c\)
+proves the comparison in (3). For finiteness for each fixed
+polynomial row one can take a disk inverse at \(w=0\), correct
+it successively through order \(n-1\) using that inverse and
+then use (13). \done
+
+The analytic \(z\)-coefficients of the new rows need not be
+polynomials. For the implication on uniform bounds one may
+dilate in \(z\) and approximate them by polynomials with
+an arbitrarily small loss in the inequalities.
+
+\newpage
+\pdfbookmark[0]{Operator formulation for two entries}{companion}
+\sect{05\quad A PAIR OF GENERATORS}{A fixed space for a moving quotient}
+Let \((f,g)\) be any corona pair from (1) or (3). In disk coordinates
+write \(\phi=S\) or \(w^N\), and put
+\[
+        p=fg,\quad \Theta=\phi^2,\quad K=H^2\ominus\Theta H^2,
+           \qquad \gamma=2\eta+\eta^2<1 .
+\]
+All Hilbert spaces here are in the variable \(w\). Let \(M_a\)
+denote multiplication by \(a=a(z,\cdot)\) on \(H^2\).
+Since \(\supnorm{p-\Theta}\le\gamma\),
+\[
+  L_z=M_\Theta^* M_p,\qquad R_z=I-M_p L_z^{-1}M_\Theta^*          \tag{14}
+\]
+are well defined and analytic in \(z\), with
+\(\n{L_z^{-1}}\le (1-\gamma)^{-1}\).
+Local operator analyticity follows from uniform Cauchy estimates
+in \(z\). Direct multiplication shows
+\[
+      R_z|_K=I,\qquad \operatorname{ran}R_z=K,\qquad
+                    \ker R_z=pH^2 .
+\]
+Thus \(\rho_z(a)=R_z M_a|_K\) is a unital representation on the
+fixed space \(K\), because \(pH^2\) is invariant under \(M_a\).
+
+\lbl{The shift.}
+Writing \(P_K\) for orthogonal projection, put
+\[
+             T_z=\rho_z(w),\qquad T_{\rm ref}=P_K M_w|_K .
+\]
+Here the second operator is the reference compression.
+For \(u\in K\), the vector \(M_\Theta^* M_w u\) is the constant
+\(\langle u,v\rangle\), where \(v=M_w^*\Theta\in K\) and
+the inner product is linear in the first variable.
+Indeed all strictly positive Fourier coefficients vanish by
+orthogonality. Decomposing \(wu\) gives
+\[
+          T_z u=T_{\rm ref}u+\langle u,v\rangle R_z\Theta,
+                    \qquad \n{R_z\Theta}\le \gamma\n{R_z}.       \tag{15}
+\]
+For \(\Theta=w^{2N}\) the reference compression is the truncated
+shift on powers \(1,w,\ldots,w^{2N-1}\). Only its last column
+is changed. In this case \(L_z 1=1\), since \(p-w^{2N}\) has degree below
+\(2N\). Thus \(R_z\Theta=w^{2N}-p\).
+
+\newpage
+\pdfbookmark[1]{Projection and scalar lift}{projection}
+\sect{05\quad A PAIR OF GENERATORS}{The projection that must be lifted}
+At each \(z\) use the disk corona theorem in \(w\) to write
+\(f a+g b=1\), with uniform bounds in terms of the row bounds.
+The choices can be made locally analytic in \(z\) by dividing by
+the pairing with the new row. Put
+\[
+                e=g b=1-fa,\qquad P(z)=\rho_z(e).               \tag{16}
+\]
+Two choices of \(e\) differ by a multiple of \(p\) in \(\Hi(\D_w)\),
+since \(f,g\) generate the unit ideal there. Thus \(P\) is a
+well-defined bounded analytic operator function. It is idempotent
+by \(e^2-e=-pab\). It commutes with \(T_z\), and its commutator
+with the reference shift has rank at most two by (15).
+In the quotient it projects onto \(gH^2/pH^2\) along \(fH^2/pH^2\).
+
+\lbl{Proposition 3.}
+The pair has a bounded analytic inverse column exactly when
+there is \(E\in\Hi(\D^2)\) with
+\[
+                          \rho_z(E)=P(z)\qquad(z\in\D).          \tag{17}
+\]
+If \(\supnorm E\le C\), the solution entries have norms at most
+\((1+C)/(1-\eta)\).
+
+\lbl{Proof.} Necessity follows by using a global solution in (16).
+Conversely \(\ker\rho_z=p\Hi(\D_w)\).
+Indeed \(\rho_z(h)=0\) implies \(h\in pH^2\) by applying to the
+class of \(1\), represented by \(R_z 1\). The quotient is bounded
+because \(p\) has boundary modulus at least \((1-\eta)^2\) almost
+everywhere and an \(H^2\) function with bounded boundary values
+is bounded. The converse is immediate.
+
+It follows that \(E/g\) and \((1-E)/f\) are analytic in \(w\)
+at each \(z\) and have the stated bounds by the same boundary
+argument. They are jointly analytic. For example the first
+quotient, as a vector of \(H^2\), equals
+\[
+                     (M_\phi^*M_g)^{-1}M_\phi^* E(z,\cdot),
+\]
+analytic in \(z\) by the \(\eta\) bound on \(g-\phi\).
+The two quotients in reverse order solve the equation. \done
+
+\newpage
+\pdfbookmark[1]{Hankel formulation}{hankel}
+\sect{05\quad A PAIR OF GENERATORS}{An equivalent problem with Hankel operators}
+Put \(H_-^2=L^2(\T)\ominus H^2\), with projections \(P_-,P_+\).
+For a bounded symbol \(\sigma\) on \(\T\) write
+\(H_\sigma=P_-M_\sigma|_{H^2}\) and for analytic \(p\) write
+\(K_p=P_+M_p|_{H_-^2}\), using multiplication on \(L^2\).
+The local choices from (16) give
+\[
+          H(z)=H_{e/p},\qquad H K_p H=H,\qquad
+                 H M_g=H_{1/f},\qquad H M_f=0 .                \tag{18}
+\]
+In particular \(H\) is a bounded analytic operator function.
+The first definition is independent of the choice by divisibility.
+Local analyticity follows using the lower bound on boundary
+moduli to invert \(p\) in \(L^\infty(\T)\).
+
+For the second identity, given \(u\in H^2\), observe that
+\[
+           pHu=eu-pP_+((e/p)u)\in H^2 .
+\]
+So \(HK_pHu=P_-(eHu)=H_{e^2/p}u=Hu\).
+The last two identities follow from \(e=1-fa=gb\).
+Thus the ranges are closed, with an analytic generalized inverse
+in the indicated identity. In particular \(K_pH\) is an idempotent.
+
+\lbl{Equivalent lifting condition.}
+There must exist a bounded holomorphic map
+\(\sigma:\D_z\to L^\infty(\T_w)\) with \(H_{\sigma(z)}=H(z)\).
+Indeed (17) gives \(\sigma=E/p\). Conversely
+\(\sigma-e/p\) has zero negative Fourier coefficients at every
+\(z\), as seen by applying its Hankel operator to 1.
+Thus \(E=p\sigma\) has values in the closed subspace of boundary
+values of \(\Hi(\D_w)\) and is holomorphic into that subspace.
+This gives a bounded analytic \(E\) on the bidisk satisfying (17).
+
+For the polynomial test each \(H(z)\) has rank \(N\).
+In fact its kernel is \(fH^2\), since \(e/p=b/f\) and \(b\) is
+invertible modulo \(f\), with inverse \(g\).
+The codimension is \(N\) by (14) with \(f,\phi\) in place of
+\(p,\Theta\). In this case all poles of the rational principal
+part lie at the \(N\) roots of \(f\) counted with multiplicities.
+
+\newpage
+\pdfbookmark[1]{Why a general analytic lifting is impossible}{failure}
+\sect{05\quad A PAIR OF GENERATORS}{The importance of the special identities}
+A uniform analytic selection of symbols fails for general
+bounded analytic families of Hankel operators.
+For \(n\ge1\) define
+\[
+              b(z,w)=\sum_{k=1}^n \frac{z^k w^{-k}}{k},
+                         \qquad H(z)=H_{b(z,\cdot)} .
+\]
+The matrix in the bases \(w^j\), \(w^{-i-1}\) with \(i,j\ge0\)
+has absolute values at most \(1/(i+j+1)\).
+This has uniformly bounded operator norm. For instance the
+Schur test with weights \((i+1)^{-1/2}\) follows by splitting
+the sum at \(j=i\).
+
+If a bounded analytic symbol family \(\sigma\) gives these Hankel
+operators, it agrees with \(b\) in every negative \(w\)-frequency.
+Average \(\sigma(\exp(it)z,\exp(it)w)\) in \(t\).
+For each \(z\) this can be defined weak-star in \(L^\infty\) by
+pairing with \(L^1\) and uses only rotations and integration.
+It has norm at most \(\supnorm\sigma\).
+The difference from \(b\) is constant in \(w\).
+Indeed, a \(w^j\) coefficient with \(j>0\) is analytic in \(z\),
+so multiplication by \(\exp(ijt)\) in the average kills it.
+The constant is independent of \(z\). At \(z=0\) its modulus
+is at most \(\supnorm\sigma\).
+Taking real \(z\uparrow1,\ w=1\) in the resulting continuous
+trigonometric polynomial proves
+\[
+                     2\supnorm\sigma\ge \sum_{k=1}^n 1/k .
+\]
+
+Even a uniform lower bound on the nonzero singular values
+does not suffice. Add \(C w^{-n}\) to \(b\), where \(C\) exceeds
+the common Hankel bound by one. On the first \(n\) coordinates
+this adds \(C\) times the reversing unitary. Its minimum singular
+value is now at least one and the remaining coordinates are
+killed. The averaging argument is unchanged, since the added
+term averages to zero.
+
+These examples do not supply pairs from (1) or (3). For the
+corona problem one has to exploit the extra relations in (18)
+or other features of the data.
+
+\newpage
+\pdfbookmark[0]{A positive lifting theorem}{fixed}
+\sect{06\quad A POSITIVE LIFTING RESULT}{When the kernel is fixed}
+Here is a case in which the generalized inverse identity by itself
+gives an analytic selection. It also explains why the strengthened
+example on the preceding page cannot satisfy all the uniform
+bounds in (18).
+
+\lbl{Theorem 4.}
+Let \(H(z):H^2\to H_-^2\) be a bounded analytic family of Hankel
+operators. Suppose
+\[
+      H K_p H=H,\qquad p\in\Hi(\D^2),\qquad
+                \ker H(z)=\theta H^2\quad\text{for every }z,     \tag{19}
+\]
+for a fixed nonconstant inner function \(\theta\) of \(w\).
+Then \(H=H_\sigma\) for a bounded analytic map
+\(\sigma:\D_z\to L^\infty(\T_w)\), with norm bounded solely
+in terms of \(\supnorm H,\supnorm p\).
+
+Put \(J=H^2\ominus\theta H^2\), \(S_J=P_J M_w|_J\).
+At each \(z\) the range of \(H\) equals \(\bar\theta J\).
+Indeed it is closed since \(HK_p\) is a projection onto it.
+By symmetry of the Hankel matrix in the two standard bases,
+the orthogonal complement of the range is the image of
+\(\ker H\) under the antiunitary \(v\mapsto \bar w\bar v\).
+This image is \(\bar\theta H_-^2\).
+The orthogonal complement in \(H_-^2\) is exactly
+\(\bar\theta J\), by multiplication by \(\theta\).
+
+The map \(D=\theta H|_J:J\to J\) is therefore invertible and
+\[
+               D^{-1}=P_J P_+ M_{p\bar\theta}|_J=:B.             \tag{20}
+\]
+This is (19) on the range, using the kernel to drop any component
+in \(\theta H^2\). Also \(D\) commutes with \(S_J\).
+Indeed \(H M_w=P_-M_w H\) by the Hankel property, and
+\(\theta P_-(\bar\theta\, w u)=P_J(w u)\) for \(u\in J\).
+It follows that \(B\) commutes with \(S_J\) as well.
+
+The next observation uses the scalar symbol \(p\) of the generalized
+inverse. A general operator inverse would not identify an analytic
+function of the two variables.
+
+\newpage
+\pdfbookmark[1]{The commutator determines a scalar function}{commutator}
+\sect{06\quad PROOF OF THEOREM 4}{Extracting the scalar equation}
+For \(v\in J\) we have \(S_Jv=wv-\ell(v)\theta\), where
+\(\ell(v)=\langle v,M_w^*\theta\rangle\). Expanding (20) gives
+\[
+      0=(B S_J-S_J B)v
+       =\widehat{p\bar\theta v}(-1)\,P_J1-\ell(v)P_Jp .          \tag{21}
+\]
+In fact commuting \(w\) past \(P_+\) contributes just the
+coefficient of order \(-1\), and \(P_J M_w P_J=P_J M_w\) on
+\(H^2\). Since \(\theta\) is nonconstant, \(\ell\ne0\) and
+\(P_J1\ne0\). Hence \(P_Jp=c(z)P_J1\), so
+\[
+                           p=c(z)+\theta g .                     \tag{22}
+\]
+Here \(c\) is analytic by taking the coefficient along the fixed
+vector \(P_J1\). The quotient \(g\) initially lies in \(H^2\)
+at each \(z\), hence is bounded for that \(z\) by the boundary
+estimate. Since \(\inf_\D|\theta|=0\), taking a sequence with
+\(\theta\to0\) gives \(|c(z)|\le\supnorm p\).
+For this infimum, a bounded analytic reciprocal of an inner
+function would itself have norm one and force constancy.
+Thus \(\supnorm g\le2\supnorm p\), and \(g\) is jointly analytic
+by \(g(z,\cdot)=M_\theta^*(p-c)\). Formula (20) becomes
+\[
+                       B=P_J M_g|_J ,
+\]
+as \(\bar\theta v\in H_-^2\) for \(v\in J\).
+
+For a normalized Szeg\H o kernel \(k_\lambda\) put
+\(u=D P_J k_\lambda\). Then \(P_J(gu)=P_J k_\lambda\).
+Consequently \(k_\lambda=gu+\theta v\) with
+\(\n{u}_2\le\supnorm H,\ \n{v}_2\le1+\supnorm g\supnorm H\).
+Evaluate at \(\lambda\) and divide by the norm of evaluation to
+obtain
+\[
+       1\le |g(z,\lambda)|\supnorm H
+              +|\theta(\lambda)|(1+\supnorm g\supnorm H).        \tag{23}
+\]
+This is a uniform corona lower bound.
+
+\newpage
+\pdfbookmark[1]{Producing the symbol}{finish}
+\sect{06\quad PROOF OF THEOREM 4}{Producing the analytic symbol}
+The pair \((g,\theta)\) in (23) has one entry depending only on
+\(w\). We include the deduction from the disk tools of Section 9
+of \emph{A singular generator in the bidisk corona problem}.
+After normalization let \(\max(|g|,|\theta|)\ge d>0\), keeping
+\(\theta\) unchanged and replacing \(d\) by a smaller constant
+if needed.
+
+Take a smooth partition in \(w\) with oscillation of \(\theta\)
+less than \(d/4\) on every support, with sum of absolute gradients
+bounded by an admissible density as in (19), (20) of that note.
+On a support meeting \(|\theta|<d/2\) use the column
+\((1/g,0)^t\). On all other supports use \((0,1/\theta)^t\).
+The partition average \(a\) is bounded, holomorphic in \(z\)
+and smooth in \(w\). It solves \((g,\theta)a=1\).
+Its \(\dw\)-derivative is controlled by a constant times the
+same density. Thus
+\[
+     \dw a=(-\theta,g)^t h,\qquad
+                     h=a_1\dw a_2-a_2\dw a_1.
+\]
+The bounded linear disk construction (22) of that note, for
+data dominated by the fixed admissible density, gives
+\(\dw V=h\) with a uniform bound and holomorphic dependence
+on \(z\). Hence \(a-(-\theta,g)^t V\) gives bounded analytic
+coefficients. Undoing any normalization we have
+\[
+                          g u+\theta v=1 .
+\]
+The constants depend only on the bounds in (19).
+
+Since compression to \(J\) is a representation of analytic
+multipliers, \(P_J M_u|_J=B^{-1}=D\).
+Now take \(\sigma=\bar\theta u\) on the \(w\)-circle.
+For \(x\in H^2\), \(P_-(\bar\theta u x)=\bar\theta P_J(u x)\).
+This is \(H x\) by (20) and the kernel in (19).
+The map \(z\mapsto\sigma(z,\cdot)\) is bounded and holomorphic
+in \(L^\infty\), as required. \done
+
+For a general pair from (1) or (3) the kernel in (18) is
+\(f(z,\cdot)H^2\). This subspace varies with \(z\).
+The argument using one fixed disk partition in the last step
+does not apply to such a family.
+\end{document}

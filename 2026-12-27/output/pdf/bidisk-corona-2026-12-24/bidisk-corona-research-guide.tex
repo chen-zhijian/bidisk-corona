@@ -1,0 +1,1141 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,array,booktabs,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={The bidisk corona problem - Research guide},pdfauthor={Research notes}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.135}
+\pagestyle{empty}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\TT}{\T^2}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\dA}{\dd A}
+\newcommand{\dm}{\dd m}
+\newcommand{\HH}{H^\infty(\D^2)}
+
+\definecolor{sand}{HTML}{EDF5F4}
+\definecolor{rust}{HTML}{934020}
+\newcommand{\openq}[1]{\textcolor{rust}{\textbf{#1}}\enspace}
+\newcommand{\note}[1]{\textcolor{sea}{\sffamily\bfseries #1}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{sand}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\refs}[1]{\par\vfill{\small\sffamily\color{slate}#1}\par}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\car}{\operatorname{Car}}
+\newcommand{\proj}{P_{\ker M_z^*}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\sn}{\mathcal H_K}
+\newcommand{\nt}{\mathfrak n}
+\begin{document}
+\pdfbookmark[0]{Research checkpoint}{cover}
+{\sffamily\color{sea}\bfseries RESEARCH GUIDE \hfill 24 DECEMBER 2026}\par
+\vspace{11pt}
+{\color{ink}\fontsize{29}{35}\selectfont
+The bidisk corona problem\par}
+{\color{slate}\Large The slice endpoint and Theorem D\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{9pt}
+\panel{\openq{Status.}The drafts give equivalent tests, estimates and
+special cases. They leave both the proposed slice estimate
+\(S_z\le1\) and the general bounded inverse problem unresolved.
+There is no counterexample in this collection.}
+\vspace{4pt}
+
+\lbl{Start with the distinction.}
+At fixed row length and gap, a uniform corona bound gives
+\(S_z=0\). A proof by contradiction can assume the bound
+fails, in which case \(S_z\ge1\). The endpoint question in
+that argument is whether \(S_z=1\). Even equality would
+leave a further step.
+ 
+\lbl{Latest result.}
+Note 098 relates the endpoint to a projection in weighted
+Hardy spaces. It also identifies the sharp cost of translating
+a singular inner function, conditional on the endpoint.
+The resulting equivalent test uses translates near the unit
+circle. The original generator is at the center.
+
+\begin{tabular}{@{}p{0.15\linewidth}p{0.78\linewidth}@{}}
+\toprule
+\note{Pages} & \note{Reading path}\\ \midrule
+2--4 & Definitions, equivalent tests and a quantitative check\\[3pt]
+5--7 & From a slice to \(zw\), then to the translated generator\\[3pt]
+8--11 & Theorem D, the best growth bound here and two gaps\\[3pt]
+12--14 & Finite tests, measures, powers and related arguments\\[3pt]
+15--16 & Proof locations and a plan for resuming the work\\[3pt]
+17--24 & Supplement on quadratic approximation and powers\\
+\bottomrule
+\end{tabular}
+
+\refs{98 research notes\quad / \quad 7 selected proofs\quad / \quad Project identifiers 001--098}
+
+\newpage
+\pdfbookmark[0]{What the slice estimate means}{setup}
+\sect{01\quad THE PROBLEM}{Which bound would give a solution?}
+Fix a finite length \(m\) and a gap \(0<\delta\le1\).
+All row and column norms below are Euclidean. Given
+\(R\in\HH^{1\times m}\) with \(\delta\le |R|\le1\), write
+\[
+          M(R)=\inf\{\supnorm G: RG=1,\ G\in(\HH)^m\}.
+\]
+Use \(+\infty\) for an empty infimum. The full question asks
+whether every such row has finite cost, for every \(m,\delta\).
+A bound uniform in the row is the quantitative goal.
+
+\lbl{Uniform tests.}
+Put \(\cA=\A\). For uniform estimates one may first work
+with algebra rows \(F\) satisfying the same bounds.
+Dilate \(R\), solve, and pass to a normal limit. Conversely,
+for continuous data, dilate a bounded solution and divide
+by its pairing with the original row, which tends uniformly
+to one. A single admissible algebra row always has a solution
+by the maximal ideal theorem. Uniformity is the issue.
+
+For auxiliary rows \(B\) in a family \(\cB\) define
+\[
+ \cS(\cB)=\lim_{K\to\infty}\ \sup_{F,\,B\in\cB}
+   \inf\{\supnorm Y:FG+BY=1,\ \supnorm G\le K\}.
+\]
+The supremum ranges over \(F\) and \(B\) independently.
+Use algebra solutions here and write \(\cS_\infty\) when
+both data and solutions are bounded holomorphic. Put
+\(S_z=\cS(\{z\})\). Solving on \(z=0\) with the disk
+theorem and extending constantly in \(z\) gives \(S_z<\infty\).
+
+\panel{\lbl{Strict inequality suffices.}If \(S_z<1\), some
+finite \(K\) and \(s<1\) work for every \(F\). Then
+\(G/(1-zY)\) has norm at most \(K/(1-s)\) and solves the
+original equation. In the other direction a uniform inverse
+permits \(Y=0\).}
+
+\refs{096, pp. 1 and 6--8\qquad 098, pp. 2--4\qquad 008, p. 14 for all row lengths}
+
+\newpage
+\pdfbookmark[0]{Three scalar quantities}{thresholds}
+\sect{02\quad THE SLICE}{Variance, a disk radius and the endpoint}
+Let \(\sn(F)\) consist of algebra columns of norm at most
+\(K\) satisfying \((FH)(0,w)=1\). For probabilities \(\mu\)
+on \(\TT\) with first marginal normalized arc length, put
+\[
+ V_K=\sup_{F,\mu}\inf_{H\in\sn(F)}
+ \n{FH-\EE_\mu(FH\mid\zeta)}_{L^2(\mu)},\qquad
+ V=\lim_{K\to\infty}V_K ,
+\]
+where \(\zeta\) is the first coordinate. Above a uniform
+disk solution budget, note 096 gives the equality
+\[
+       V_K=\sup_F\inf_{H\in\sn(F),\,c\in\C}\supnorm{FH-c}.
+\]
+It uses the supremum over rows. The column on the left may
+depend on \(\mu\). A disk of radius \(v<1/2\) containing
+the values of \(FH\) contains \(1\) and stays at least
+\(1-2v\) from zero. Thus \(V_K<1/2\) gives the bound
+\(K/(1-2V_K)\) as an infimum.
+
+Restrict now to probabilities \(\nu\in\cP_z\), meaning
+\(\int zf\dd\nu=0\) for all \(f\in\cA\). Define
+\[
+ A_z=\lim_{K\to\infty}\sup_{F,\nu\in\cP_z}
+                     \inf_{H\in\sn(F)}\n{1-FH}_{L^2(\nu)} .
+\]
+If the uniform bound fails for this \(m,\delta\), note 096
+gives
+\[
+ V\ge\tfrac12,\qquad S_z=V+\frac{1}{4V},\qquad
+ S_z^2=1+A_z^2 .
+\]
+\panel{\lbl{Under failure only.}
+\(\displaystyle S_z=1\ \Longleftrightarrow\
+ V=\tfrac12\ \Longleftrightarrow\ A_z=0.\)
+\par A uniform bound instead gives \(S_z=V=A_z=0\).
+Vanishing of \(A_z\) alone leaves both possibilities.}
+
+\refs{096, Theorems 1--3, pp. 1--10 and p. 20\qquad Symbols \(S\) and \(S_z\) agree.}
+
+\newpage
+\pdfbookmark[0]{A quantitative projection test}{projection}
+\sect{03\quad WEIGHTED HARDY SPACES}{A quantitative test for the endpoint}
+For any probability \(\sigma\) on \(\TT\) let
+\(\cH_\sigma=\overline{\cA}^{L^2(\sigma)}\).
+Use \(M_F:\cH_\sigma^m\to\cH_\sigma\) for multiplication.
+On this space \(M_z\) is an isometry. Set \(P=\proj\).
+For \(t>0\) define
+\[
+ \omega(t)=\sup\{\n{Px}:\n x=1,\ \n{M_F^*x}\le t\},
+\]
+over all \(F,\sigma,x\), taking an empty supremum as zero.
+A direct consequence of 098, Proposition 1, under failure is
+\[
+  S_z=(1-\omega(0+)^2)^{-1/2},\qquad
+  \omega(0+)=\frac{A_z}{\sqrt{1+A_z^2}} .
+\]
+Indeed \(\n{M_z^* x}^2=1-\n{Px}^2\) for unit vectors.
+Taking nearly maximizing witnesses as \(t\downarrow0\)
+gives the infimum in that proposition. The second formula
+uses page 3.
+
+\lbl{A check at finite scales.}
+If \(\omega(t)\le q<1\), splitting unit vectors according
+to whether \(\n{M_F^*x}\le t\) gives
+\[
+       I\le t^{-2}M_F M_F^*+(1-q^2)^{-1} M_z M_z^* .
+\]
+Thus every \(K>1/t,\ s>(1-q^2)^{-1/2}\) works in the
+slice equation on page 2. For each \(\sigma\), first solve
+the weighted Hilbert space problem. Algebra approximation
+and correction by one fixed inverse of \(F\) preserve the
+infimum. Separating continuous majorants of the squared
+norms from an open lower set yields a common column.
+
+Conversely, budgets \(K,s>0\) give
+\[
+  \omega(t)^2\le 1-(1-Kt)_+^2/s^2
+\]
+whenever the test set is nonempty. Take adjoints in
+\(FG+zY=1\) and apply the triangle inequality.
+
+\refs{098, pp. 3--4, equations (2)--(6)\qquad Pages 17--20 give an equivalent quadratic test.}
+
+\newpage
+\pdfbookmark[0]{From one slice to the product}{transport}
+\sect{04\quad CONDITIONAL ON THE ENDPOINT}{How the product enters the proof}
+Assume failure of uniform bounds and, in addition,
+\[
+                             S_z\le1 . \tag{E}
+\]
+Use arbitrary sequences of algebra rows, probabilities
+and unit vectors in the spaces on page 4 with
+\(\n{M_{F_j}^*x_j}\to0\). For \(p=z,w,zw\) let
+\(U=M_p\), with its dependence on \(j\) understood.
+Identify the shift part of \(U\) with \(H^2(\ker U^*)\)
+and denote the corresponding part of \(x_j\) by \(X_j\).
+
+\lbl{Why the value one matters.}
+For \(p=z,w\), automorphisms move the zero to any
+\(a\in\D\). With \(\beta_a(t)=(t-a)/(1-\bar a t)\),
+obtain \(y=1-FG\in\beta_a(p)\cA\) of norm at most
+\(s>1\) at common budget \(K_s\). Then
+\[
+  R=1-F\frac{G}{1-y/s^2},\qquad
+  \n{Rv}^2\le (s^2-1)\n v^2\quad(v\perp\beta_a(p)\cH_\sigma).
+\]
+The small factor as \(s\downarrow1\) drives the estimate.
+
+\lbl{Passage to \(zw\).}
+Note 098 first uses derivatives of Hardy kernels to show
+that the measure
+\(\log(1/|t|^2)\n{X'_j(t)}^2dA(t)\)
+has vanishing mass on unions of Whitney boxes with
+uniformly bounded Carleson packing. Hence for
+\(d_n=\n{U^{*n}x_j}^2\),
+\[
+          d_1\to1,\qquad \sup_{n\ge1}(d_n-d_{2n})\to0 .
+\]
+Apply this to intermediate vectors obtained by the other
+coordinate adjoint. The two adjoints commute. The resulting
+product estimate implies
+\(\sup_a(1-|a|^2)\n{X_j(a)}^2\to0\), giving the moving
+slice estimate and then the box estimate for \(zw\).
+The full tree of boxes has unbounded packing.
+
+\refs{098, pp. 5--11, especially (9), (12), (14)--(17)\qquad No double commutation is assumed.}
+
+\newpage
+\pdfbookmark[0]{Constant limits and sharp bounds}{limits}
+\sect{05\quad CONSTANT LIMITS}{Which auxiliary rows have a sharp cost?}
+Take \(p=z,w\) or \(zw\). Let \(\cF\) be a nonempty
+family of disk algebra rows \(b\) of one fixed finite
+length with norm at most one. Let \(E\) be the compact
+set of all constants \(c\) obtained as
+\[
+ b_j\circ\phi_j\longrightarrow c\quad\text{locally uniformly},
+       \qquad b_j\in\cF,\quad\phi_j\in{\rm Aut}(\D).
+\]
+These are simultaneous limits of the whole row. Write
+\(r=\min_{c\in E}|c|\) and allow \(1/0=\infty\).
+
+\panel{\lbl{098, Theorem 3.}Assume the uniform corona bound
+fails. Then \(\cS(\{b(p):b\in\cF\})\ge1/r\).
+If (E) also holds and every coordinate projection of
+\(E\) has planar area zero, equality holds.}
+
+\lbl{Lower bound.}
+Rescale in the bidisk so \(b_j(p)\) tends to a constant of
+norm \(r\). Insert the given row in the inverse coordinates.
+A cost \(s\) with \(sr<1\) would give \(RG=1-cY\),
+where \(\supnorm{cY}<1\). Division would solve every
+row uniformly. This part uses no endpoint assumption.
+
+\lbl{Upper bound.}
+Under (E), the derivative energy on page 5 concentrates
+where \(b_j\) varies little on fixed hyperbolic disks.
+The images there approach \(E\). A Jensen estimate on
+a set of small image area controls the derivative of the
+multiplier. A kernel estimate removes the analytic
+projection from the main term. Thus the adjoints of
+\(b_j(p)\) on nearly singular unit vectors have norm at
+least \(r-o(1)\). The weighted criterion of 098 gives
+the claimed cost.
+
+For example \(b_n(t)=\beta_c(t^n)\), \(0<|c|<1\), gives
+\(E=\T\cup\{-c\}\) and cost \(1/|c|\) under failure and
+(E), with one common budget over all \(n\) at every
+strictly larger bound.
+
+\refs{098, pp. 12--19\qquad Area enters in (22)--(24). The projection tail is estimated in (25).}
+
+\newpage
+\pdfbookmark[0]{The two limits in the translate parameter}{outer}
+\sect{06\quad THE TRANSLATED EXPONENTIAL}{The outer circle and the center}
+From here take \(p=zw\) and set
+\[
+  q(t)=\frac{1+t}{1-t},\qquad h=\exp(-q(p)),\qquad
+               D(c)=\cS_\infty(\{\beta_c(h)\}).
+\]
+Thus the equation is \(FG+\beta_c(h)Y=1\).
+Under failure of the uniform corona bound, for \(0<|c|<1\),
+\[
+                D(c)\ge\max\{S_z,1/|c|\}.
+\]
+For \(1/|c|\) move both coordinates toward one so
+\(h\to0\). For \(S_z\) use a zero of the translated disk
+function, move it to the origin and let the other
+coordinate tend to one. Divide the limiting residual by
+\(z\) using Schwarz's lemma.
+
+\lbl{Conditional upper bound.}
+Under failure and (E), for every \(0<r<1\),
+\[
+ \cS_\infty(\{\beta_c(h):r\le|c|<1\})=1/r,\qquad D(c)=1/|c| .
+\]
+One approximates the exponential by powers of disk
+automorphisms. For a putative violating sequence of
+translates, a subsequence and all these powers still
+have a set of constant limits of zero area. Applying
+page 6 to this countable family gives a common budget.
+
+\panel{\lbl{Equivalent test under failure.}
+\(\displaystyle S_z=1\quad\Longleftrightarrow\quad
+             \liminf_{|c|\to1}D(c)=1.\)
+\par The upper bound uses (E). Proving that bound by this
+route and then invoking the converse would be circular.}
+
+\openq{The center.}
+At \(c=0\) the generator is \(h\). Under failure the
+same rescaling forces \(D(0)=\infty\). The lower bound
+\(1/|c|\) already diverges as \(c\to0\).
+No uniform estimate at the center follows.
+
+\refs{098, pp. 20--23, equations (28)--(30)\qquad The parameter \(a\) on page 9 changes the target.}
+
+\newpage
+\pdfbookmark[0]{Theorem D and the rescaling}{D}
+\sect{07\quad THEOREM D}{A fixed generator recovers every row}
+For \(p=zw\), Theorem D in 008 separates disk functions
+\(b\) that are invertible factors times finite products of
+interpolating Blaschke products from the remaining ones.
+In the first case corona rows containing \(b(p)\) admit
+bounded solutions. In the second, solving all such rows,
+of unrestricted finite length, is equivalent to the
+full bidisk assertion. The exponential \(h\) on page 7
+belongs to the second case.
+
+\lbl{One explicit map.}
+Note 087 gives a fixed holomorphic self-map \(\Psi\) of
+the bidisk. Put \(t_j=2^{-j^2}\) for \(j\ge0\),
+\(c_j=\sqrt{t_jt_{j+1}}\), \(\rho_j=(1-t_j)/(1+t_j)\).
+Let \(A_j\) act in each coordinate by
+\(z\mapsto(z+\rho_j)/(1+\rho_jz)\). Define
+\[
+ l=\frac{1-zw}{1+zw},\quad
+ u_j=\frac{l}{l+c_j}-\frac{l}{l+c_{j-1}},\quad
+ \Psi=\sum_{j\ge1}u_j^2 A_j^{-1}.
+\]
+Since \(\re(1/u_j)>1\), the sum of \(|u_j|^2\) is at
+most one by telescoping, with locally uniform tails.
+Direct substitution gives
+\[
+       \frac{l\circ A_j}{t_j}\longrightarrow
+       \frac{2(1-zw)}{(1+z)(1+w)} ,
+\]
+of positive real part. Thus \(u_j\circ A_j\to1\),
+\(\Psi\circ A_j\to{\rm id}\), and \(h\circ A_j\to0\)
+locally uniformly.
+
+\panel{\lbl{Identity of costs.}For \(F=R\circ\Psi\),
+\(\ M(R)=M((F,h))\), including infinite values.
+\par Compose a solution for \(R\) with \(\Psi\) and add a
+zero component. For the reverse inequality compose a
+solution for \((F,h)\) with \(A_j\) and take a normal limit.}
+
+\refs{008, pp. 11--14\qquad 087, p. 24\qquad Here Theorem D is the label used in these notes.}
+
+\newpage
+\pdfbookmark[0]{The exact target and the growth estimate}{target}
+\sect{08\quad THE LIMIT IN THE TARGET}{What the best bound here still permits}
+Keep \(F=R\circ\Psi\) from page 8. Let \(M_a\) be the
+infimum of the joint uniform column norm in
+\[
+        FG_a+hH_a=h^a,\qquad h^a=\exp(-a q(zw)).
+\]
+Multiplying by \(h^{a'-a}\) for \(a'>a\) gives monotonicity.
+Normal families and local convergence to one give
+\[
+                \boxed{\quad M(R)=M((F,h))
+                         =\lim_{a\downarrow0} M_a .\quad}
+\]
+For each fixed row a bounded subsequence suffices.
+A uniform estimate in all rows would also give a quantitative
+corona theorem.
+
+\lbl{Current estimate in the drafts.}
+For any \(|F|\le1,\ |F|^2+|h|^2\ge\delta^2\), 093 gives
+a gap \(0<\kappa=\kappa(\delta)<1\) and
+\(\gamma=2\arccos(\kappa)/\pi<1\) such that, for \(0<a\le1\),
+\[
+   \supnorm{H_a}\le C_\delta,\qquad
+   \supnorm{G_a}\le C_\delta[1+\log(1/a)]^\gamma .
+\]
+The constants are independent of finite row length.
+The bound on \(G_a\) may grow. It gives no lower bound
+on \(M_a\). Note 093 removes the factor \(1+\log L\)
+inside \([L(1+\log L)]^\gamma\) in 087 and 092.
+
+\lbl{Exact equations allowing growth.}
+With \(\delta\le|F|\le1\), 092 and 093 construct a single
+holomorphic column on the bidisk satisfying
+\[
+ FG=1,\qquad |G(z,w)|\le C_\delta
+       \left[1+\log\frac{1}{1-|zw|}\right]^\gamma .
+\]
+For the joint gap one can instead solve \(FG+hH=1\)
+with \(H\) bounded and \(|G|\) controlled by
+\(C_\delta[1+\log(1+|q(zw)|)]^\gamma\).
+These pointwise estimates permit unbounded columns.
+
+\refs{087, pp. 21--25\qquad 092, pp. 2--6\qquad 093, pp. 1 and 17--18, equations (17)--(19)}
+
+\newpage
+\pdfbookmark[0]{The remaining area integral}{area}
+\sect{09\quad DIRECT ESTIMATES}{Where the signed integral matters}
+For a scalar disk function \(b\), a cutoff level \(\eta\),
+and a target \(\Theta\), set
+\[
+ E=\{|b|<\eta\},\quad u(t)=1-|t|^2,\quad
+             q_0(t)=\sup_{zw=t}|\Theta(z,w)|.
+\]
+Write \(\car(v)=\sup_{\n f_{H^2}\le1}\int_\D |f|^2v\,dA\)
+for normalized area \(dA\). Notes 087 and 093 use
+\[
+  N=1+\car(q_0\ind_E/u),\qquad
+  J=1+\car(q_0|b'|\ind_{\{\eta/3<|b|<2\eta/3\}}).
+\]
+With the sublevel gap, the bounds for the coefficients of
+\(F\) and \(b(zw)\) are respectively \(C N^\gamma\) and
+\(C J^\gamma\) when \(N\) is finite.
+
+\lbl{The obstruction.}
+Take \(b=\exp(-q)\), \(\Theta=h^a\), \(\eta=\delta/2\).
+The transition term has \(J=O_\delta(1)\).
+The full sublevel term is controlled through
+\(\int_{\log(1/\eta)}^\infty e^{-ax}\,dx/x\).
+At the constant target, testing on half-plane Hardy kernels
+shows \(N=\infty\). This rules out the absolute estimate
+at that target.
+
+\lbl{Inspect 087, equation (9).}
+The last term of the signed identity is
+\[
+         -\int_{\D}\la e_c W Z,V^\natural\ra\,dA,\qquad
+           V=D^*M_A^*x,\quad
+           V^\natural(t)=\sum_{k\ge1}\widehat V(-k)\bar t^{k-1}.
+\]
+Here \(A,D\) are successive maps in the disk complex,
+\(W\) is the sublevel cutoff and \(Z\) contains the target.
+For positive \(a\), ask whether this pairing, on the actual
+bidisk inputs, is bounded by \(C\n g_2\n{M_A^*x}_2\)
+independently of \(a\) and dimension. Preserve the sign and
+the pencil relation. Justify any passage to \(a=0\) separately.
+
+\refs{087, pp. 4--7, 14--19, 21 and 25\qquad 093, pp. 15--18, especially (15)}
+
+\newpage
+\pdfbookmark[0]{Gluing on strips and the quotient}{gluing}
+\sect{10\quad TWO OTHER FORMULATIONS}{Compatible local inverses and an ideal}
+Use \(x(t)=\re q(t)\), \(S_a=\{a/2<x<4a\}\) and
+\(B=(R\circ\Psi,h)\). Note 091 gives a uniformly bounded
+holomorphic inverse \(G_j\) of \(B\) on
+\(\{zw\in S_{2^j}\}\) for each \(j\ge0\).
+For \(x<1\) the last component alone suffices.
+
+\lbl{What simultaneous choice means.}
+Put \(I_j=2^j[5/4,7/4]\), \(d(t)=1-|t|\). On these
+overlaps form
+\[
+ m_j(t)=\sup_{zw=t}|G_{j+1}-G_j|,\qquad
+ v(t)=\sum_{j\ge0}\frac{\ind_{I_j}(x(t))m_j(t)}{d(t)} .
+\]
+The summands are zero outside their overlaps. A common
+bound on the \(G_j\) controls \(d v\). It suffices to have
+\(\int_{Q_I}v\,dA\le C|I|\) on every Carleson box
+\(Q_I\) of depth \(|I|\) over an arc \(I\). Smooth the
+transitions and use the fiberwise correction of 091.
+Conversely a global inverse can be restricted to all
+strips with \(m_j=0\). Individual bounds give no such
+compatibility.
+
+\lbl{An algebraic alternative.}
+Let \(F=R\circ\Psi\) and \(I=F(\HH)^m\). Note 006
+constructs bounded functions and columns with
+\[
+             1=E+hU+FV,\qquad hE=FD,\qquad E^2-E\in I .
+\]
+The row \((F,h)\) is solvable precisely when \(E\) belongs
+to \(I\), equivalently to its norm closure. Indeed an
+approximation to \(E\) within one makes the corresponding
+pairing invertible. The reverse direction uses \(hE=FD\).
+Page 9 gives
+\[
+                     F(EG_a+DH_a)=h^a E .
+\]
+Local convergence of \(h^aE\) to \(E\) gives no conclusion
+about norm approximation in this ideal.
+
+\refs{091, pp. 5--7 and 17--18\qquad 006, pp. 1--11\qquad 087, p. 24}
+
+\newpage
+\pdfbookmark[0]{Finite tests and fractional kernels}{finite}
+\sect{11\quad OPERATOR TESTS}{Three bounds and their limiting parameters}
+\lbl{Finite commuting contractions.}
+For a holomorphic row \(F\) of norm at most one with disk
+inverse bound \(1/\kappa\) on every slice \(F(z,\cdot)\),
+let \(S,T\) be commuting strict contractions on \(\C^n\).
+List the eigenvalues of \((F(S,T)F(S,T)^*)^{1/2}\)
+in \emph{increasing} order. Note 093 gives
+\[
+   s_k\le C_\kappa[1+\log(k/j)]^\gamma s_j,\qquad
+    1\le j\le k\le n,\quad \gamma=2\arccos(\kappa)/\pi .
+\]
+Comparing \(s_1\) and \(s_n\) still costs a power of
+\(1+\log n\). The full problem needs a dimension-free
+lower bound on \(s_1\) at fixed gap.
+
+\lbl{Analytic complexes.}
+For a holomorphic differential \(a\) of degree \(-1\) on
+an \(N\)-dimensional graded space, \(a^2=0\) and
+\(\kappa^2 I\le aa^*+a^*a\le I\) on the disk, 094 gives
+a single analytic splitting \(aX+Xa=I\) with
+\[
+                s_j(X)\le C_\kappa(N/j)^\gamma .
+\]
+Here singular values are \emph{decreasing}. Sharpness
+of the normalized strong Schatten bound at \(1/\gamma\)
+for general complexes in 084 does not establish sharpness
+for complexes coming from scalar bidisk data.
+
+\lbl{Fractional kernels.}
+Note 097 inserts
+\((1-\Phi(p_i)\Phi(p_j)^*)^{-\alpha}\), \(\alpha>0\),
+in each finite admissible kernel test. Uniformly positive
+movement of the disk maps on fixed-radius hyperbolic disks
+gives a bound \(C_\delta(\Lambda/\alpha)^\gamma\)
+for \(0<\alpha\le1\), with \(\Lambda\) the embedding
+parameter of 097. When movement fails, the modified
+tests recover the full cost after a fixed change of row.
+Neither case gives uniform control as \(\alpha\downarrow0\)
+for arbitrary data here.
+
+\refs{093, pp. 1 and 19--23\qquad 094, Theorems 1--2\qquad 084\qquad 097, pp. 2--3}
+
+\newpage
+\pdfbookmark[0]{Boundary probabilities and moving slices}{laws}
+\sect{12\quad BOUNDARY MEASURES}{Which tests still depend on the rank?}
+For \(F\in\cA^{1\times m}\) with the usual gap and a
+probability \(\mu\) on \(\TT\), let
+\[
+ C_F(\mu)=\sup_{\supnorm G\le1}\left|\int FG\dd\mu\right|,
+ \qquad
+ \nt_\mu(v)=\sup_{\supnorm f\le1}\left|\int fv\dd\mu\right|,
+\]
+using algebra columns \(G\) and scalars \(f\). Note 088
+gives \(\inf_\mu C_F(\mu)=1/M(F)\). Indeed normalize a
+solution for one inequality. For the other, separation on
+the real parts of the pairings gives a single column with
+positive real part of \(FG\) above any smaller positive
+threshold. Divide by \(FG\).
+
+\lbl{A restricted family.}
+Suppose that conditional on the first coordinate, the second
+coordinate has a mixture of at most \(d\) harmonic measures
+of the disk, including boundary atoms. Centers and weights
+can vary measurably. For a disk gap parameter
+\(0<\kappa\le 1/100\) as in note 095,
+\[
+ \begin{split}
+ C_F(\mu)&\ge c_\kappa[d\log(2d)]^{-\eta},\\
+ \eta&=1-\frac{\arcsin(0.97\kappa)+\arcsin(0.07\kappa)}{\pi}.
+ \end{split}
+\]
+This improves the exponent in 088 and 089 in the stated
+range. The proof in 095 controls \(\nt_\mu(1-FG)\)
+for a single column via conditional singular values.
+A bound independent of \(d\) is missing.
+
+\lbl{Different tests.}
+The pairing \(C_F(\mu)\), the seminorm \(\nt_\mu\), the restricted
+quadratic error on page 3 and the weighted Hardy space
+operator test on page 4 use different quantifiers.
+For a measure representing the origin one has
+\(C_F(\mu)=|F(0,0)|\) immediately. The fixed-measure
+reductions in 061 and 075 use varying right sides or vectors.
+
+\refs{088, section 19\qquad 089, especially (9)\qquad 095, pp. 1--2 and 18--23}
+
+\newpage
+\pdfbookmark[0]{Special cases and limitations}{pairs}
+\sect{13\quad OTHER RESULTS}{Approximate powers and special data}
+\lbl{Pairs via a Dini estimate.}
+For \(u\) continuous on the closed bidisk, \(\supnorm u\le1\),
+take \(a,b\in\cA\) of norm at most one with
+\(\supnorm{u^2-a},\supnorm{u^3-b}\le t\). Then
+\(\supnorm{a^3-b^2}\le5t\). Notes 005 and 090 show
+how an unrestricted estimate for \(\dist(u,\cA)\)
+integrable against \(dt/t\) near zero would settle the
+corona problem for pairs.
+
+\lbl{Geometries treated.}
+For \(0<t<1/10\), the drafts obtain
+\[
+            \dist(u,\cA)\le C t^{1/6}\log(\e/t)
+\]
+when the nonzero defect function \(a^3-b^2\) has a zero
+set of either of the following forms.
+\begin{itemize}\setlength\itemsep{1pt}\setlength\topsep{1pt}
+\item A union of entire vertical and horizontal coordinate
+slices with discrete parameter sets, as in 090.
+\item A union of entire levels \(zw=t_j\), as in 091.
+\end{itemize}
+Additional weighted hypotheses allow some partial levels
+and moving zeros. An unrestricted defect need not have
+these forms. The pair criterion alone also leaves longer
+rows to be considered.
+
+\lbl{Other useful distinctions.}
+Note 091 also solves rows when the product projection
+of a sublevel set of one entry meets disk boxes with
+bounded Carleson packing. Note 008 treats interpolating
+levels. Notes 001, 056 and 059 describe limits of tests
+by analytic disks. Their examples concern the stated
+comparisons of norms and hypotheses. They do not provide
+a sequence disproving the full fixed-gap estimate.
+
+\lbl{Earlier methods.}
+The index groups additional drafts by topic, including
+frequency and tree models, fixed Hardy space models,
+moments, operator tests and algebraic criteria. Each
+entry gives the local hypotheses or a direction to the
+precise result.
+
+\refs{005, pp. 6--9\qquad 090, pp. 1, 5 and 17--20\qquad 091, pp. 8--9 and 13--16}
+
+\newpage
+\pdfbookmark[0]{A map to the seven selected proofs}{map}
+\sect{14\quad READING MAP}{Where to find each argument}
+The selected volume contains this guide followed by seven
+complete notes. The middle column gives physical pages
+in that volume. The last column uses the page numbers
+of the individual notes.
+
+{\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{@{}p{.11\linewidth}p{.16\linewidth}p{.63\linewidth}@{}}
+\toprule
+\note{ID} & \note{Volume} & \note{Local pages and purpose}\\
+\midrule
+Guide & 1--24 & 2--4 for the endpoint, 8--11 for Theorem D,
+17--24 for the supplement\\[4pt]
+096 & 25--44 & 1--10 for the half-radius and quadratic identities,
+20 for the thresholds\\[4pt]
+098 & 45--67 & 3--4 for the projection test, 12 for Theorem 3,
+20--23 for the translated exponential\\[4pt]
+008 & 68--85 & 11--14 for Theorem D, the rescaling lemma and
+the disk condition\\[4pt]
+087 & 86--112 & 6 for the signed identity, 21 and 24--25 for
+the cost limit and the obstruction\\[4pt]
+093 & 113--135 & 1 for the pure power estimate, 15--18
+for the identity and its application\\[4pt]
+092 & 136--150 & 3--6 for assembling one holomorphic solution
+from shifted equations\\[4pt]
+091 & 151--168 & 5--7 for the correction and 17--18 for
+the strips and their overlaps\\
+\bottomrule
+\end{tabular}}
+
+\lbl{Full collection.}
+The longer volume starts with these same 24 guide pages.
+It then contains notes 001--098 in ID order, for 1,804
+pages in all. Use its bookmarks or the offline index for
+section names and physical pages. The printed page numbers
+belong to the individual documents.
+
+\lbl{Files.}
+Extract the complete archive before opening
+\texttt{index.html}. The \texttt{notes} folder retains
+the individual PDFs and their editable \LaTeX\ sources.
+The CSV and JSON catalogs give page ranges and checksums.
+
+\refs{The note numbers are internal project identifiers. They imply no publication status or priority.}
+
+\newpage
+\pdfbookmark[0]{Restart questions and verification cautions}{restart}
+\sect{15\quad FOLLOW-UP RESEARCH}{Three tests for the next argument}
+\panel{\lbl{First target.}Can one prove \(\omega(t)\to0\) as
+\(t\downarrow0\) uniformly in the row and the probability
+on page 4? Equivalently, prove \(B_z=0\) as on pages 17--18.
+If uniform bounds fail, this is exactly \(S_z=1\).}
+
+\lbl{1.\ Check quantifiers first.}
+Allow \(\sigma,F,x\) to vary together. A result just for
+Haar measure or for the constant vector leaves the main
+supremum open. An independent estimate for
+\(D(c)\) along a sequence \(|c|\to1\) would also suffice
+if the costs tend to one. The derivation in 098
+already uses (E) for its upper bound.
+
+\lbl{2.\ Look for a strict improvement.}
+For fixed \(m,\delta\), a single finite \(K\) with \(V_K<1/2\)
+finishes the uniform problem. At equality the disk on
+page 3 can touch zero. If working through Theorem D,
+a bounded subsequence for both columns on page 9 for
+each fixed row would suffice for existence. Control of
+the singular coefficient alone is already available.
+
+\lbl{3.\ Test proposed cancellations.}
+Compare 087 (9) and 093 (15), including the derivative
+of the conjugate transpose of the reflected test.
+Check constants against the half-plane kernels of 087,
+then test simultaneous choices in 091 on successive
+strips. A divergent absolute estimate leaves room for
+signed cancellation.
+
+\openq{Verification scope.}
+These are working proofs. The collection preserves the
+corrected reflected derivatives in 085--088 and the factor
+of two in 079, section 9. See 036, section 8 for a caveat
+about pointwise kernel projections. Compilation, link and
+checksum checks establish file consistency. They do not
+constitute independent mathematical review or formal
+verification. Use the exact hypotheses in the source
+before combining results.
+
+\refs{For a short handoff open RESTART.md. For the dependencies and checks open proof-map.md.}
+% Supplement to the dated research guide
+
+\newpage
+\pdfbookmark[0]{Supplement. Powers and quadratic approximation}{appendix}
+\sect{A1\quad A FINITE BUDGET}{A quadratic test without interpolation}
+The project note on power transfer dated 24 December
+proposes a quadratic characterization and an equality
+for powers. This supplement gives a direct dual proof
+at each budget, checks the power argument and identifies
+the two orders of limits. The input for the power estimate
+is 093 (18), also a special case of 097 (19).
+
+Keep the algebra row class on page 2. For \(N\ge1\) let
+\(\cP_N\) be the probabilities on \(\TT\) annihilating
+\(z^N\cA\). In particular \(\cP_1=\cP_z\). Put
+\[
+\begin{split}
+ b_K(F,\nu)&=\inf_{\substack{G\in\cA^m\\
+                      \n G_{L^2(\nu)}\le K}}\n{1-FG}_{L^2(\nu)},\\
+ B_{N,K}&=\sup_{F,\,\nu\in\cP_N} b_K(F,\nu),\qquad
+ B_N=\lim_{K\to\infty} B_{N,K}.
+\end{split}
+\]
+There is no interpolation condition on \(G\). Write
+\(B_z=B_1\) to match the project note. In contrast,
+\(A_z\) on page 3 uses both exact slice interpolation
+and a uniform norm budget.
+
+In the definition of \(\omega(t)\) on page 4 replace
+\(P\) by \(P_N=P_{\ker (M_z^*)^N}\) and call the result
+\(\omega_N(t)\). For all \(K>0\) one has
+\[
+ \boxed{\displaystyle B_{N,K}=\sup_{0<t\le1}
+                          \big(\omega_N(t)-Kt\big).}              \tag{A1}
+\]
+In particular \(B_N=\omega_N(0+)\). If the uniform
+corona bound fails, 098, Proposition 1, then gives
+\[
+     B_N^2=1-S_{z^N}^{-2},\qquad
+          S_{z^N}=\cS(\{z^N\}) .                                \tag{A2}
+\]
+A uniform bound gives \(B_N=S_{z^N}=0\) directly.
+
+\refs{Supplement A\quad / \quad Definitions from 096, p. 8 and 098, pp. 2--4\quad / \quad Proof on p. 18}
+
+\newpage
+\pdfbookmark[1]{Proof by projection and duality}{quadproof}
+\sect{A2\quad DUALITY}{Why the restricted measures suffice}
+\lbl{Lower bound in (A1).}
+Take an arbitrary probability \(\sigma\) and a unit vector
+\(x\in\cH_\sigma\) with \(\n{M_F^*x}\le t\).
+Put \(u=P_Nx\), \(r=\n u\). When \(r>0\),
+\(\nu=|u|^2\sigma/r^2\) lies in \(\cP_N\), since
+\(z^N f u\perp u\) for \(f\in\cA\). For a column in the
+definition of \(b_K(F,\nu)\), use \(uG\in\cH_\sigma^m\)
+and \(\n{uG}\le rK\). Thus
+\[
+\begin{split}
+ r^2=\la x,u\ra
+   &\le |\la x,u(1-FG)\ra|+|\la M_F^*x,uG\ra|\\
+   &\le r\n{1-FG}_{L^2(\nu)}+trK .
+\end{split}
+\]
+This gives \(B_{N,K}\ge r-Kt\), also true for \(r=0\).
+
+\lbl{Upper bound.}
+For \(\nu\in\cP_N\), the constant \(1\) belongs to
+\(\ker (M_z^*)^N\) on \(\cH_\nu\).
+The algebra columns in the budget ball are dense in
+the Hilbert space ball by approximation and rescaling.
+Separating \(1\) from the image of that ball, or projecting
+onto its closed convex image, gives
+\[
+ b_K(F,\nu)=\sup_{\n x\le1}
+       \{\re\la 1,x\ra-K\n{M_F^*x}\}.
+\]
+For unit \(x\) the first term is at most \(\n{P_N x}\).
+Take \(t=\n{M_F^*x}\in(0,1]\), positive by existence of
+an algebra inverse for this row. Homogeneity and the
+zero vector give the result since the right side of
+(A1) is nonnegative.
+
+For \(K\ge1\) the right side lies between
+\(\omega_N(0+)\) and \(\omega_N(1/K)\).
+For (A2) use \(\n{(M_z^*)^N x}^2=1-\n{P_Nx}^2\)
+on the unit sphere and take nearly maximizing sequences
+as \(t\downarrow0\). \done
+
+\refs{Thus \(B_z=0\) is equivalent to \(S_z\le1\), with either outcome for the uniform bound.}
+
+\newpage
+\pdfbookmark[1]{Reduction to positive polynomial densities}{smooth}
+\sect{A3\quad THE MEASURE CLASS}{Positive polynomial densities suffice}
+At every fixed \(N,K\), one may compute \(B_{N,K}\)
+using only strictly positive trigonometric polynomial
+densities on \(\TT\). This also holds for the unrestricted
+supremum over all probabilities.
+
+\lbl{Proof.}
+Let \(\rho_l\) be positive trigonometric polynomial
+probability densities forming an approximate identity
+for normalized Haar measure \(dm_2\) on \(\TT\).
+For instance, mix the product Fej\'er kernels with
+a positive constant of mass tending to zero.
+If \(X\) has law \(\nu\) and \(U\) is independent with
+law \(\rho_l\,dm_2\), let \(\nu_l\) be the law of
+the coordinatewise product \(XU\).
+Convolution preserves the required vanishing moments.
+For a column \(G\) of \(L^2(\nu_l)\) norm at most \(K\),
+put
+\[
+        J(x)=\int G(xu)\rho_l(u)\,dm_2(u).
+\]
+It belongs to \(\cA^m\), and Jensen gives
+\(\n J_{L^2(\nu)}\le K\). Insert \(F(xu)\) in the
+integral and use Cauchy--Schwarz in \(u\) for the error.
+This gives
+\[
+ \begin{split}
+ b_K(F,\nu)&\le b_K(F,\nu_l)+K e_l(F),\\
+ e_l(F)^2&=\sup_{x\in\TT}\int
+           |F(xu)-F(x)|^2\rho_l(u)\,dm_2(u).
+ \end{split}
+\]
+The error tends to zero for each fixed \(F\) by uniform
+continuity. This direction of the inequality is essential
+when taking the supremum over measures. \done
+
+For \(N=1\), the density has exactly the form
+\[
+      1+2\re\sum_{j=1}^d f_j(\zeta)\bar w^j ,
+\]
+where the \(f_j\) are analytic polynomials and positivity
+is imposed. Indeed the moments against
+\(\zeta^k w^l\) vanish for \(k\ge1,\ l\ge0\). Reality
+supplies the conjugate coefficients.
+
+\refs{The smoothing scale can depend on \(F\) and \(K\). A common degree bound is not used.}
+
+\newpage
+\pdfbookmark[1]{The order of polynomial truncations}{finitequad}
+\sect{A4\quad POLYNOMIAL TESTS}{An order of finite problems}
+For \(d\ge1\) restrict \(F\) to polynomials of degree at
+most \(d\) in each variable satisfying the original bounds.
+Restrict \(\nu\in\cP_N\) to trigonometric polynomial
+densities of degrees at most \(d\) in each coordinate,
+bounded below by \(1/d\). Further restrict \(G\) in
+\(b_K\) to polynomials of bidegree at most \((L,L)\).
+Call the maximum of the resulting minima \(b_{d,L}(N,K)\).
+
+\panel{\lbl{Exact formula.}
+\(\displaystyle B_{N,K}=\sup_{d\ge1}\ \lim_{L\to\infty}
+                         b_{d,L}(N,K).\)
+\par Each inner minimization is a finite quadratic problem
+with a quadratic norm constraint. The outer maximum over
+the data need not be convex.}
+
+\lbl{Proof.}
+For fixed \(d,L\) the data form a compact coefficient set.
+Fourier coefficients are bounded by the mass for the
+densities and by the norm bound for the rows.
+The lower density bound controls all feasible column
+coefficients. The minimum depends continuously on the
+data. For the lower limit take convergent minimizing
+subsequences. For the upper limit rescale one feasible
+column by factors tending to one to meet nearby budgets.
+As \(L\) increases, the minima decrease to \(b_K(F,\nu)\)
+by polynomial approximation. On the compact data set
+their maxima decrease to the supremum of that limit,
+by nesting the closed superlevel sets.
+
+Page 19 treats the measures. For the rows, a nonconstant
+\(F\) has norm strictly below one on each compact
+subbidisk by the maximum principle. Dilate, then scale
+up by a factor arbitrarily close to one to obtain strict
+margins on both bounds. Approximate by polynomials within
+the margins. Constant rows already qualify. Finally
+\[
+       |b_K(F,\nu)-b_K(F',\nu)|\le K\supnorm{F-F'} .
+\]
+Taking the increasing union in \(d\) proves the formula. \done
+
+\refs{The budget \(K\) must be common to all \(d\) in a proof that \(B_z=0\).}
+
+\newpage
+\pdfbookmark[1]{The power transfer estimate}{transfer}
+\sect{A5\quad POWER TRANSFER}{Sharp control of the second coefficient}
+Set \(s=S_z\) and
+\(L(D,n)=1+\log(1+D/(n+1))\).
+For each \(\varepsilon>0\), all integers \(D>n\ge0\)
+and every admissible algebra row there are algebra
+coefficients satisfying
+\[
+ \boxed{\begin{gathered}
+ FG+z^DH=z^n,\qquad \supnorm H\le s+\varepsilon,\\
+ \supnorm G\le C_{\delta,m,\varepsilon}L(D,n)^\gamma .
+ \end{gathered}}                                                  \tag{A3}
+\]
+Here \(0<\gamma<1\) is the exponent in 093 (18)
+for the coordinate \(p=z\). The proof uses that estimate
+and the averaging device of 028, section 8.
+
+\lbl{Input.}
+For any integer \(j\ge1\), 093 (18) with exponent \(D+j\)
+gives
+\[
+ FA+z^{D+j}B=z^n,\qquad
+ \supnorm A\le C_\delta L(D+j,n)^\gamma,\qquad
+ \supnorm B\le C_\delta .
+\]
+The full row gap suffices. To use algebra columns,
+dilate a bounded holomorphic solution. At fixed \(D,n,j,F\)
+the equation error tends uniformly to zero by continuity
+of \(F\), boundedness of the coefficients and convergence
+of the monomials. Correct the error by a fixed algebra
+inverse of \(F\), absorbing one unit into the constant.
+No bound on that individual inverse is needed.
+
+\lbl{Moving the zero.}
+Choose \(\tau,\eta>0\), \(d=D-n\), \(r=\exp(-\tau/d)\).
+For \(a=r\xi,\ \xi\in\T\), choose \(W_a\) with
+\[
+ c_a=1-FW_a\in(z-a)\cA,\qquad
+ \supnorm{c_a}\le s+\eta,\qquad \supnorm{W_a}\le K_\eta .
+\]
+The definition of \(s\) and disk automorphisms give
+these estimates with \(\eta/2\) first. Page 22 explains
+how to ensure continuity with the stated slack.
+
+\refs{028, p. 15, equation (29)\qquad 093, p. 18, equation (18)\qquad 097, p. 19, equation (19)}
+
+\newpage
+\pdfbookmark[1]{Averaging and exact cancellation}{averages}
+\sect{A6\quad THE AVERAGE}{A factor of prescribed order}
+Near a fixed \(a_0\), divide \(W_{a_0}(z,w)\) by
+\((FW_{a_0})(a,w)\), uniformly close to one.
+The new residual vanishes at \(z=a\). Shrink the
+neighborhood so the residual bound is \(s+\eta\)
+and the budget at most twice the original one.
+A finite partition of unity on \(r\T\) gives continuous
+choices, still denoted \(W_a\), with a common budget
+\(K_\eta\) independent of \(r,F\).
+
+For \(|z|=1\) use \(P_a(z)=(1-r^2)/|z-a|^2\) and
+normalized arc measure in \(\xi\). Set
+\[
+\begin{split}
+ T&=\int_\T (z/a)^d P_a(z)c_a\,dm(\xi),\\
+ V_j&=\int_\T (z^{d+j}/a^d-a^j)P_a(z)W_a\,dm(\xi).
+\end{split}
+\]
+Use the identity on the circle
+\[
+    P_a(z)=\frac{(1-r^2)z}{(z-a)(1-\bar a z)} .
+\]
+The factor \(z-a\) cancels in each integrand. The
+quotients depend continuously on \(a\) in the algebra
+norm, as is seen on \(\TT\) since \(r<1\).
+Hence \(T\in z^{d+1}\cA,\ V_j\in\cA^m\). The Poisson
+integrals of \(1\) and \((z/a)^d\) both equal one.
+Consequently
+\[
+ \begin{gathered}
+  \supnorm T\le e^\tau(s+\eta),\qquad
+  \supnorm{V_j}\le(e^\tau+1)K_\eta,\\
+  z^j(1-T)=FV_j+E_j,\qquad
+  \supnorm{E_j}\le(1+s+\eta)e^{-\tau j/d}.
+ \end{gathered}                                                  \tag{A4}
+\]
+Indeed on \(\TT\) the difference \(E_j\) is the average
+of \(a^j P_a(z)(1-c_a)\). The left side minus \(FV_j\)
+already defines an algebra element. Its boundary
+estimate therefore holds on the bidisk.
+
+\refs{The Poisson weight occurs on the boundary. Cancellation gives the analytic extension.}
+
+\newpage
+\pdfbookmark[1]{Each fixed power has the same cost}{samecost}
+\sect{A7\quad THE EXACT EQUATION}{Combining the two estimates}
+Multiply the input equation on page 21 by \(1-T\),
+use (A4), and add \(z^nT\). Since \(D=n+d\), this gives
+\[
+ \begin{split}
+ z^n={}&F\big[A(1-T)+z^D B V_j\big]\\
+       &+z^D\big[T/z^d+B E_j\big].
+ \end{split}                                                     \tag{A5}
+\]
+In particular there is no division of an approximation
+error by \(z^j\). The only division uses the exact order
+of \(T\), and \(\supnorm{T/z^d}=\supnorm T\) by the
+boundary norm. The second bracket has norm at most
+\[
+        e^\tau(s+\eta)+C_\delta(1+s+\eta)e^{-\tau j/d}.
+\]
+Choose \(\tau,\eta\) so the first term is below
+\(s+\varepsilon/2\), then choose \(j=\lceil Ld\rceil\)
+with \(L\ge1\) sufficiently large for the second term
+to be at most \(\varepsilon/2\).
+Since \(D+j\le(L+2)D\), the bound on \(A\) grows at
+most by a factor depending on \(L,\gamma\).
+Use the bound on \(V_j\) in (A4) to finish (A3). \done
+
+\panel{\lbl{For each fixed \(N\).}Taking \(n=0,D=N\)
+gives \(S_{z^N}\le S_z\). Divisibility gives the reverse
+inequality. Therefore
+\[
+                     S_{z^N}=S_z,\qquad B_N=B_z .
+\]
+The second assertion follows by (A2) under failure and
+directly under a uniform bound.}
+
+If \(s>1\), (15) of 096 now applies starting at \(B=z\)
+and \(D=z^N\) in the notation of that note. For its
+extremal residuals \(R_j\), take comparison residuals
+\(T_{j,N}\in z^N\cA\) of norm at most \(s+\varepsilon\)
+from (A3), at a common budget for fixed \(N,\varepsilon\).
+Then
+\[
+ \limsup_j\n{R_j-T_{j,N}}_{L^2(\sigma_j)}^2
+                       \le (s+\varepsilon)^2-s^2 .
+\]
+
+\refs{096, pp. 11--14\qquad The budget in (A3) can grow with the power \(N\).}
+
+\newpage
+\pdfbookmark[1]{An obstruction to switching the limits}{orders}
+\sect{A8\quad THE QUANTIFIERS}{Two limits that can differ}
+Assume the uniform corona bound fails and put \(s=S_z\).
+For every finite \(K>0\) one has
+\[
+                        \sup_{N\ge1}B_{N,K}=1 .                  \tag{A6}
+\]
+Indeed first allow every probability. Choose a nearly
+singular unit vector \(x\) for \(F,\sigma\) as on page 4
+and put \(d\nu=|x|^2d\sigma\). For any admissible \(G\)
+of \(L^2(\nu)\) norm at most \(K\),
+\[
+ \left|\int FG\dd\nu\right|
+        =|\la M_F(xG),x\ra|\le K\n{M_F^*x}.
+\]
+The residual norm is at least \(1-K\n{M_F^*x}\).
+Such adjoint norms can be arbitrarily small by 098.
+The zero column gives the reverse bound. By page 19
+positive polynomial densities suffice, and each belongs
+to \(\cP_N\) once \(N\) exceeds its first-coordinate
+degree. This proves (A6).
+
+\panel{\lbl{Under failure.}The preceding results give
+\[
+ \sup_N\lim_{K\to\infty}B_{N,K}=\sqrt{1-s^{-2}}<1,\qquad
+ \lim_{K\to\infty}\sup_N B_{N,K}=1 .
+\]
+Under (E) the first value is zero and the second is one.}
+
+\lbl{An intermediate scale.}
+Write \(L_N=1+\log(1+N)\). In fact
+\[
+        \lim_{K\to\infty}\sup_N B_{N,K L_N^\gamma}=B_z .
+\]
+For the upper estimate use (A3) with \(n=0,D=N\) and
+divide its \(G\) by \((s+\varepsilon)^2\).
+Since \(\int z^NH\dd\nu=0\) for \(\nu\in\cP_N\), expansion
+of the squared residual gives at most
+\(1-(s+\varepsilon)^{-2}\).
+Let \(\varepsilon\downarrow0\) after taking the budget limit.
+The term \(N=1\) proves the reverse bound. \done
+
+\refs{The missing estimates remain those on p. 16. No exchange of the two limits is justified.}
+\end{document}

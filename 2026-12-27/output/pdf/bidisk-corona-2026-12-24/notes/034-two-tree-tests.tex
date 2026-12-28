@@ -1,0 +1,631 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Two tree tests for the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cost}{\mathfrak m}
+\newcommand{\Logt}{\mathcal T}
+\newcommand{\mcH}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Psiop}{\mathcal C_F}
+\newcommand{\Al}{\mathcal A}
+\newcommand{\nuN}{\mathcal N}
+\newcommand{\Logc}{\mathcal L}
+\newcommand{\Ko}{\iota_P}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\MC}{\mathfrak C}
+\newcommand{\Hp}{\{q\in\C:\re q>0\}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\Laq}{\lambda\cdot q}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\pol}{\operatorname{pole}}
+\newcommand{\MCL}{\mathcal M}
+\newcommand{\Tv}{\mathcal T}
+\newcommand{\xj}{\mathbf x}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\defe}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Two equivalent tests}{first}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 18 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Two tree tests for the bidisk\\[1pt] corona problem\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+For a fixed length \(m\) consider the following assertion for
+every \(0<\delta\le1\). Every holomorphic row \(F\) on \(\D^2\)
+with \(\delta\le |F|\le1\) admits a holomorphic column \(G\) with
+\[
+                 FG=1,\qquad \supnorm G\le C(m,\delta).
+\]
+Use Euclidean norms. We give two equivalent tests for this assertion.
+
+\lbl{I. Affine changes on two trees of circles.}
+In each of two groups of circle variables expose one variable at
+a time. The data are affine in each newly exposed variable when
+the earlier ones are held fixed. Changes can be required to be
+arbitrarily small. The desired solution need only have a specified
+one-sided Fourier support in each group. Sections 1--3 prove
+the equivalence, including uniform lower bounds on the disks that
+are used to encode the trees.
+
+\lbl{II. Three choices per step.}
+Use two finite walks in the disk, each taking one of three
+equally likely directions. Assign a bounded solution of the
+single linear equation independently at every pair of leaves.
+The quantity to minimize is a sum of squares of conditional
+averages of these assigned values. Section 4 gives the finite test.
+We identify the limit of its minimum exactly for each fixed row
+and prove a quantitative estimate in the necessary direction.
+
+\lbl{Connection to Theorem D.}
+By Theorem D and Section 31 of \emph{A singular generator in
+the bidisk corona problem}, the assertion for all lengths is
+also equivalent to qualitative solvability of the augmented
+problems with the fixed singular generator. The tests below
+give reductions. A bound uniform in the depth of the two trees
+in I, or the vanishing required in II, is still needed.
+
+\newpage
+\pdfbookmark[0]{The circle test}{circle}
+\sect{01\quad TWO GROUPS OF CIRCLES}{The exact support condition}
+Use normalized product Haar measure on \(\T^p\times\T^q\),
+with variables \(\xi_1,\ldots,\xi_p\) and \(\eta_1,\ldots,\eta_q\).
+An integer vector is allowed if it is zero or its \emph{last}
+nonzero coordinate is positive. Let \(\LL\) be the bounded
+functions supported in Fourier series on pairs of allowed vectors.
+In each group this uses the lexicographic order read from the end.
+There is no bound on the earlier coordinates and they can be negative.
+
+For any integrable function \(f\) denote by \(f_{ij}\) its mean
+over variables after the first \(i\) in the first group and the
+first \(j\) in the second. Thus \(f_{00}\) is constant.
+In the test \(f\) is a trigonometric polynomial row in \(\LL\).
+Require every nonzero vector in either group on its support to
+have last nonzero coordinate exactly 1. Equivalently a new difference
+in each group has the form
+\[
+  f_{ij}-f_{i-1,j}=\xi_i A_{ij},\qquad
+  f_{ij}-f_{i,j-1}=\eta_j B_{ij},                               \tag{1}
+\]
+where the first coefficient is independent of \(\xi_i\) and the
+second of \(\eta_j\). Each identity is used when its indices exist.
+
+\lbl{Test I.}
+Fix any function \(\lambda(\delta)\) with \(0<\lambda(\delta)\le\delta/4\).
+For each \(\delta\), require the following for all finite \(p,q\).
+If
+\[
+ \begin{gathered}
+  \delta\le |f_{ij}|\le1\quad(0\le i\le p,\ 0\le j\le q),\\
+ \supnorm{A_{ij}},\ \supnorm{B_{ij}}\le\lambda(\delta),
+ \end{gathered}                                                  \tag{2}
+\]
+then a column \(g\in\LL^m\) exists with
+\[
+                 fg=1\quad\text{a.e.},\qquad \supnorm g\le C_\delta .
+\]
+The constant can depend on \(m,\delta\) and the fixed choice of
+\(\lambda\). No affineness is required of the solution.
+
+\lbl{Theorem 1.}
+Test I is equivalent to the assertion on page 1, for each fixed \(m\).
+It suffices even to use \(p=q\).
+
+\newpage
+\pdfbookmark[0]{Encoding the circles}{encode}
+\sect{02\quad FROM THE BIDISK TO TEST I}{Checking the whole bidisk after substitution}
+Fix the data of I. For integers \(L\) tending to infinity substitute
+\[
+        \xi_i=z^{L^{i-1}},\qquad \eta_j=w^{L^{j-1}}.               \tag{3}
+\]
+For every vector on the finite support the sign of the resulting
+exponent is eventually the sign of its last nonzero coordinate,
+with zero sent to zero. Thus the result is a polynomial row \(F_L\)
+of norm at most one, by the torus bound.
+
+We claim that for all sufficiently large \(L\),
+\[
+                        |F_L|\ge\delta/3\quad\text{on }\bd^2.      \tag{4}
+\]
+Consider any sequence \((z_L,w_L)\), passing to a subsequence
+to make all the powers in (3) converge.
+In each group there is an initial string of limiting values on
+the circle, followed by at most one further value of modulus
+strictly between zero and one, and then only zeros. Indeed each
+next power is the \(L\)-th power of its predecessor.
+
+For a monomial whose last nonzero coordinate in one group
+occurs where the limiting value is zero, the \emph{whole} factor
+for that group tends to zero. The combined exponent is at least
+half the largest power of \(L\) occurring there, for large \(L\).
+This handles all the negative earlier indices even at zero.
+Otherwise the earlier factors have limits of modulus one and
+the last exponent is 1.
+
+It follows that the limiting value is a partial mean \(f_{ij}\)
+evaluated on histories of unit moduli with possibly a final
+disk value in each group. Drop a final interior value by replacing
+it by zero, which takes the previous mean by (1). The difference
+has norm at most \(\lambda(\delta)\), even when the other group
+also has an interior final value, by the maximum principle in
+that variable. Dropping both changes the value by at most
+\(2\lambda(\delta)\le\delta/2\). This proves (4) by contradiction.
+
+The bidisk assertion supplies solutions \(G_L\) to the rows \(F_L\)
+with a common norm bound. We next separate their coefficients.
+
+\newpage
+\pdfbookmark[1]{Extracting coefficients}{extract}
+\sect{02\quad THE LIMIT}{Recovering both Fourier conditions}
+Let \(\pi_L\) be the map (3) on \(\T^2\).
+The images of Haar measure under \(\pi_L\) converge weakly
+to product Haar measure \(\sigma\).
+Indeed for any fixed nonconstant monomial at least one of the two
+resulting exponents is eventually nonzero. Trigonometric polynomial
+approximation proves the assertion for continuous tests.
+
+Send the boundary functions \(G_L\) times Haar measure through
+\(\pi_L\) as vector measures. One may use the weak-star boundary
+limit of radial dilations, so the trace has only nonnegative
+frequencies and the equation holds there by polynomial multiplication.
+A weak-star limit along a subsequence is \(g\dd\sigma\) with
+\(\supnorm g\le C(m,\delta/3)\). In fact the pairing of the limit
+with each continuous row \(a\) is bounded in modulus by
+\(C(m,\delta/3)\int |a|\dd\sigma\).
+Testing with multiples of \(f\) gives \(fg=1\).
+
+At each forbidden pair of indices the pushed coefficient uses
+a negative index of \(G_L\) in at least one coordinate for all
+large \(L\). Consequently \(g\in\LL^m\), proving necessity. \done
+
+\lbl{Why two groups matter.}
+In the converse we approximate powers of the disk coordinates by
+processes of the form (1). A positive power in the first group
+multiplied by \emph{any} function of the second group will still
+give zero mean against \(g\), provided that power has mean zero.
+This follows from the support in the first group. The corresponding
+condition in the other group is independent. If one interleaves
+the two lists and asks for the last nonzero coordinate of the combined
+list to be positive, that reasoning no longer works.
+
+For instance, in the order \(\xi_1,\eta_1\) the function
+\(\bar\xi_1\eta_1\) is allowed by the combined order. Its product
+with \(\xi_1\bar\eta_1\) has mean one. The proof below needs this
+mean to vanish whenever the first factor in the product is a solution
+component and the second is such a test.
+
+\newpage
+\pdfbookmark[0]{A stopped walk with affine powers}{walk}
+\sect{03\quad FROM TEST I TO THE BIDISK}{Keeping powers affine}
+Fix a polynomial row \(F\) of degree at most \(d\ge1\) in each
+variable satisfying the bounds on page 1. For an integer \(K\to\infty\)
+put \(h=1/K,\ T=K^3,\ \sigma=K^{-1/2}\). Here \(\sigma\)
+is an error tolerance. In the first group run a walk \(X_0=0\) and
+store \(P_i^0=1,\ P_0^l=0\) for \(1\le l\le d\). At step \(i\)
+set
+\[
+ \begin{split}
+ e_{i-1}&=\max_{1\le l\le d}|P_{i-1}^l-X_{i-1}^l|,\\
+ D_i&=h\,u(|X_{i-1}|)v(e_{i-1}),\qquad X_i=X_{i-1}+D_i\xi_i,\\
+ P_i^l&=P_{i-1}^l+l X_{i-1}^{l-1}D_i\xi_i\quad(1\le l\le d).
+ \end{split}                                                      \tag{5}
+\]
+Use continuous cutoffs in \([0,1]\). Take \(u=1\) through \(1-2h\)
+and zero from \(1-h\), and \(v=1\) through \(\sigma/2\) and zero
+from \(\sigma\), with linear transitions.
+Then \(|X_i|\le1\) and
+\[
+                   |P_i^l-X_i^l|\le\sigma+C_d h^2                \tag{6}
+\]
+on \emph{every} history, since each error changes by at most
+\(C_d D_i^2\) and all increments stop once the threshold is reached.
+
+\lbl{The walk approaches the circle.}
+We have \(\EE\sum_{i=1}^T D_i^2=\EE|X_T|^2\le1\) by independence
+and the zero mean of \(\xi_i\). Each difference \(P_i^l-X_i^l\)
+is a martingale with squared terminal norm at most
+\(C_d\EE\sum D_i^4\le C_d h^2\), since all positive powers of
+\(\xi_i\) have zero mean. Its maximum exceeds or equals \(\sigma/2\)
+with probability at most \(4 C_d h^2/\sigma^2\), by stopping at
+the first such time and using the submartingale of squared moduli.
+
+\newpage
+\pdfbookmark[1]{Approximating the data}{approx}
+\sect{03\quad THE POLYNOMIAL ROW}{Controlling every partial mean}
+The probability that \(|X_i|\) never exceeds \(1-2h\)
+and that all errors stay below \(\sigma/2\) is at most
+\(1/(Th^2)\), by summing the squared increments on this event.
+So the walk hits \(|X|>1-2h\) by time \(T\) with probability
+tending to one. Stopping the submartingale \(|X_i|^2\) at the
+first hit or time \(T\) gives \(\EE|X_T|^2\to1\).
+Since \(\EE X_T^l=0\) for \emph{all} positive integers \(l\),
+the laws converge weakly to Haar measure on \(\T\).
+Indeed every limit is supported on the circle and is determined
+there by these moments and their conjugates.
+
+Use an independent copy \(Y_j,Q_j^l\) in the second group.
+For \(F=\sum c_{ab} z^a w^b\) form
+\[
+                       f_{ij}=\sum c_{ab} P_i^a Q_j^b .
+\]
+These are precisely the partial means of \(f_{TT}\) and satisfy
+(1). Uniformly in \(i,j\), (6) gives
+\[
+         |f_{ij}-F(X_i,Y_j)|\le C_F(\sigma+h^2),
+        \qquad |A_{ij}|,\ |B_{ij}|\le C_F h .                    \tag{7}
+\]
+Constants in this approximation may depend on the fixed polynomial.
+
+\lbl{Polynomial approximation of the histories.}
+All the coefficients \(l X_{i-1}^{l-1}D_i\) in (5) are continuous
+functions of finitely many past circles. Approximate these
+coefficients by trigonometric polynomials on those circles and use
+their sums of increments to replace \(P_i^l\), and likewise \(Q_j^l\).
+For fixed \(K\) all lists are finite, so one can make the new
+partial means \(\widetilde f_{ij}\) differ from \(f_{ij}\) by
+at most \(h\) throughout. Each new increment still has (1).
+Apply Test I to \(\widetilde f_{TT}/2\) with lower bound
+\(\delta/4\). All of (2) holds for large \(K\), including the
+prescribed arbitrarily small positive bound on the increments.
+
+\newpage
+\pdfbookmark[1]{Passing to a solution}{pass}
+\sect{03\quad RETURN TO THE TORUS}{Recovering a bounded analytic column}
+After rescaling the resulting columns we have \(g_K\in\LL^m\)
+of uniformly bounded norm \(B\), depending only on \(m,\delta\)
+and the chosen \(\lambda\), and
+\[
+                \supnorm{F(X_T,Y_T)g_K-1}\longrightarrow0 .       \tag{8}
+\]
+Send \(g_K\) times product Haar measure through the endpoint
+map \((X_T,Y_T)\) into \(\bd^2\).
+As on page 4, a subsequential weak-star limit is \(G\) times
+torus Haar measure, \(\supnorm G\le B\), because the two walk
+laws converge independently. From (8) it follows that \(FG=1\)
+almost everywhere on the torus.
+
+Fix \(a>0\) integral. The function \(X_T^a\) is the sum of its
+successive changes. Each change is a polynomial in the newest
+variable with no constant term and continuous coefficients in
+the past, by the binomial formula in (5). Hence its spectrum
+is strictly positive in the stated order. Approximation of
+the coefficients shows that
+\[
+            \EE[X_T^a H(Y_T)g_K]=0
+                           \qquad(H\in C(\bd)).
+\]
+Indeed a forbidden first-group frequency would be needed in
+\(g_K\) for a constant term. This also holds with the two walks
+interchanged. In the limit take both powers and conjugate powers
+for \(H\). Thus every Fourier coefficient of \(G\) having a
+negative index in at least one variable vanishes.
+
+Product Poisson extension gives a bounded holomorphic column of
+norm at most \(B\) whose product with \(F\) is 1 by the Fourier
+identity. This proves sufficiency for polynomials. \done
+
+\lbl{General data.}
+Approximate radial dilations of any row on page 1 uniformly by
+polynomials. After dividing by 2, use the polynomial result with
+lower bound \(\delta/4\) for sufficiently good approximations.
+A rescaling and a locally uniform subsequential limit give the
+required solution. This completes Theorem 1.
+
+\newpage
+\pdfbookmark[0]{The three-choice test}{three}
+\sect{04\quad A FINITE QUADRATIC MINIMUM}{Only one moment per branching}
+Now use \(h=1/K,\ T=K^3\) with integer \(K\ge3\).
+Take two independent lists \(\xi_i,\eta_j\) of independent uniform
+cube roots of unity, each of length \(T\). Use
+\[
+   X_0=0,\qquad X_i=X_{i-1}+D_i\xi_i,\quad
+             D_i=h\,{\bf1}_{\{|X_{i-1}|<1-h\}},
+\]
+and the identical rule for \(Y\) with the \(\eta\)'s.
+Write \(Z=(X_T,Y_T)\). The entire tree is finite.
+For a column \(g\) assigned to pairs of leaves set
+\[
+ \begin{split}
+  A_i(g)&=\EE[\xi_i g\mid \xi_1,\ldots,\xi_{i-1},\ \text{all }\eta],\\
+  B_j(g)&=\EE[\eta_j g\mid \eta_1,\ldots,\eta_{j-1},\ \text{all }\xi],\\
+  E_K(g)&=\sum_{i=1}^T \EE|A_i(g)|^2+
+                         \sum_{j=1}^T \EE|B_j(g)|^2 .
+ \end{split}                                                      \tag{9}
+\]
+For a polynomial row on page 1 and \(R>1/\delta\), define
+\[
+     \boxed{\quad\defe_K(F,R)=
+        \min\{E_K(g): F(Z)g=1,\quad |g|\le R\}.\quad}               \tag{10}
+\]
+Constraints hold at every pair of leaves. The feasible set is
+nonempty since \(F(Z)^*/|F(Z)|^2\) works. It is compact and convex.
+
+\lbl{Test II.}
+For each \(\delta\) require some \(R=R(m,\delta)>1/\delta\)
+for which \(\liminf_{K\to\infty}\defe_K(F,R)=0\)
+for every such polynomial row \(F\).
+
+\lbl{Theorem 2.}
+Test II is equivalent to the assertion on page 1.
+In fact the limit in (10) exists, with the exact formula on page 9.
+One may equivalently require
+\(\defe_K(F,R)\le C_{m,\delta}(d/K)^2\) for all \(K\ge3\)
+and all such rows of degrees at most \(d\ge1\) in each variable,
+allowing a change of \(R\).
+
+\newpage
+\pdfbookmark[1]{The limiting quantity}{limit}
+\sect{04\quad THE LIMIT FORMULA}{Two negative Fourier projections}
+On the torus let \(P_z^-,P_w^-\) denote the orthogonal projections
+to strictly negative indices in the respective variable, with
+no restriction on the other index. We claim that
+\[
+ \lim_{K\to\infty}\defe_K(F,R)=
+ \min_{\substack{FG=1\ {\rm a.e.\ on}\ \T^2\\ |G|\le R}}
+     \left(\n{P_z^-G}_2^2+\n{P_w^-G}_2^2\right).                  \tag{11}
+\]
+The minimum on the right exists by weak compactness of the bounded
+closed convex feasible set in \(L^2\) and weak lower semicontinuity.
+It vanishes exactly when a bounded analytic solution of norm
+at most \(R\) exists, by product Poisson extension and conversely
+by taking weak-star boundary values.
+
+\lbl{Discrete projections.}
+In the space of leaf functions with the probability \(L^2\) norm,
+put
+\[
+                P_X^-g=\sum_i\bar\xi_i A_i(g),\qquad
+                P_Y^-g=\sum_j\bar\eta_j B_j(g).
+\]
+The summands in the first expression are the orthogonal projections
+onto the mutually orthogonal spaces of \(\bar\xi_i\) times arbitrary
+functions of the variables in the conditioning of \(A_i\).
+For two different indices integrate first over the later variable.
+The second expression has the same property. Hence (9) equals
+\(\n{P_X^-g}_2^2+\n{P_Y^-g}_2^2\).
+
+\lbl{The laws.}
+Again \(\EE\sum D_i^2\le1\), so the probability of not stopping by
+time \(T\) is at most \(1/(Th^2)\). On stopping the endpoint has
+modulus at least \(1-h\). For each positive integer \(l\),
+\(\abs{\EE X_T^l}\le C_l\EE\sum D_i^3\le C_l h\).
+Indeed the first two powers of the new phase have zero mean in
+the binomial expansion. As on page 6 this proves weak convergence
+of the laws of \(Z\) to torus Haar measure.
+
+\newpage
+\pdfbookmark[1]{Testing against polynomials}{proj}
+\sect{04\quad THE PROJECTION CALCULATION}{A monomial and its conjugate}
+For a trigonometric polynomial \(a\) on \(\T^2\) denote by \(a[Z]\)
+the result of replacing positive powers by the corresponding powers
+of the endpoints and negative powers by conjugate powers.
+Then
+\[
+         \n{P_X^-(a[Z])-(P_z^-a)[Z]}_2\longrightarrow0,           \tag{12}
+\]
+and likewise in the other coordinate.
+
+\lbl{Proof.}
+For \(l\ge1\) subtract the linear terms from the increments of
+\(X_i^l\). Each difference has size at most \(C_l D_i^2\)
+and conditional mean at most \(C_l D_i^3\) in modulus.
+The centered differences have squared norm of their sum at most
+\(C_l\EE\sum D_i^4\le C_l h^2\), by martingale orthogonality.
+The sum of the conditional means has \(L^1\) norm at most \(C_l h\)
+and is bounded by \(C_l T h^3=C_l\), so tends to zero in \(L^2\).
+It follows that
+\[
+              X_T^l=\sum_i l X_{i-1}^{l-1}D_i\xi_i+o_{L^2}(1).
+\]
+The sum is killed by \(P_X^-\), since \(\EE\xi_i^2=0\).
+Its conjugate is fixed by that projection. The constant is killed.
+Multiplication by any monomial in the second endpoint or its conjugate
+does not change these statements. Linearity proves (12). \done
+
+\lbl{Lower bound in (11).}
+Take minimizers \(g_K\) along a subsequence realizing the lower limit.
+Push the columns \(g_K\) times the probabilities to the endpoints.
+As before a subsequential limit is a feasible \(G\) times Haar measure.
+Self-adjointness and (12) give, for every trigonometric test column,
+\[
+        \EE\la P_X^-g_K,a[Z]\ra\longrightarrow
+                         \int_{\T^2}\la P_z^-G,a\ra\dd m ,
+\]
+using inner products linear in the first entry and product Haar measure \(m\)
+in this formula. Use two test columns for the pair of projections.
+Their joint \(L^2\) norm at the endpoints converges to the torus
+norm by convergence of the laws. Cauchy--Schwarz and density
+give the claimed lower bound.
+
+\newpage
+\pdfbookmark[1]{Preserving the constraints}{upper}
+\sect{04\quad PROOF OF THE UPPER BOUND}{Continuous feasible columns suffice}
+On \(\bd^2\) write \(p=F^*/|F|^2\), with \(|p|\le1/\delta<R\).
+Every feasible \(G\) on \(\T^2\) in (11) is an \(L^2\) limit of
+restrictions of continuous \(H\) satisfying
+\[
+                    FH=1,\quad |H|\le R\quad\text{on }\bd^2 .
+                                                                    \tag{13}
+\]
+To see this, approximate \(G\) in \(L^2\) by trigonometric
+polynomials and extend each continuously by conjugate powers
+as on page 10. At each point project onto the closed convex set
+of columns satisfying (13) there. This projection is continuous
+in the point and the input \(v\). Indeed write
+\[
+              u=(I-pF)v,\qquad H=p+
+            \min\left\{1,\frac{\sqrt{R^2-|p|^2}}{|u|}\right\}u ,
+\]
+taking the added vector zero when \(u=0\).
+This follows by orthogonal projection to the affine plane followed
+by projection to the ball in that plane. At each fixed boundary
+point the projection is nonexpansive and fixes \(G\) almost everywhere.
+This proves the approximation statement.
+
+For any such \(H\), take \(g_K=H(Z)\).
+For a trigonometric polynomial \(a\) close to the trace of \(H\)
+in \(L^2\), the squared distance between \(g_K\) and \(a[Z]\)
+converges to the same squared distance on the torus, by continuity.
+Using (12), contractivity of the projections, and then arbitrarily
+close approximations gives
+\[
+                 E_K(H(Z))\longrightarrow
+                         \n{P_z^-H}_2^2+\n{P_w^-H}_2^2 .
+\]
+The \(g_K\) are feasible. First take the upper limit of the minima
+and then approximate a minimizer in (11), proving equality. \done
+
+\lbl{Consequence.}
+Equation (11) and polynomial approximation on smaller bidisks
+as on page 7 already prove the qualitative equivalence in Theorem 2.
+The number of leaves is exponential in \(K^3\).
+Equation (10) is intended as a finite inequality for proof.
+
+\newpage
+\pdfbookmark[0]{An occupation estimate}{occupation}
+\sect{05\quad THE RATE IN TEST II}{Time spent near the circle}
+We give the quantitative necessity in Theorem 2. The following
+estimates take account of stopping. For \(0<\theta\le1\) define
+\[
+      s(z)=1+\theta-|z|^2,\qquad
+           W_b=\sum_{i=1}^T D_i^2\,s(X_{i-1})^{-b-2}.
+\]
+For \(b=1,2\) and \(h\le c\theta\) for a sufficiently small
+absolute \(c>0\), we claim
+\[
+         \EE W_b\le C\theta^{-b},\qquad
+                         \n{W_b}_2\le C\theta^{-b}.               \tag{14}
+\]
+Take \(v(z)=s(z)^{-b}\).
+At \(z=X_{i-1}\), the conditional expectation of
+\(v(z+D_i\xi_i)-v(z)\) equals
+\[
+  D_i^2\big(b s^{-b-1}+b(b+1)|z|^2s^{-b-2}\big)
+                                   +O(D_i^3 s^{-b-3}).
+\]
+The two uniform root moments remove the linear and pure quadratic
+terms. The mixed term is \(D_i^2\partial_z\partial_{\bar z}v\).
+On the segment of the step the denominator is comparable to
+\(s(z)\), since its change is at most \(3h\). This proves the
+remainder bound by third derivatives.
+
+Since \(s(z)+|z|^2\ge1\), the expectation is at least
+\(c_1 D_i^2 s^{-b-2}\) for \(c\) small. Telescoping and
+\(v\le\theta^{-b}\) give the first estimate, also conditionally
+for the sum of all later terms at any node.
+If \(w_i\) is the \(i\)-th summand of \(W_b\), then \(w_i\)
+is known before step \(i\). Thus
+\[
+       \EE W_b^2\le2\sum_i\EE\left(w_i\sum_{j\ge i}w_j\right)
+                       \le C\theta^{-b}\EE W_b .
+\]
+This proves (14). \done
+
+\newpage
+\pdfbookmark[1]{Using an extension of the row}{rate}
+\sect{05\quad A UNIFORM ESTIMATE}{How the degree enters}
+Suppose that \(F\) has a holomorphic solution \(G\) bounded by
+\(R\) on the larger bidisk of radius \(1+\theta\).
+Take \(g=G(Z)\).
+In the first group hold the entire second walk fixed.
+The first three derivatives of \(G(z,Y_T)\) are bounded by
+\(C R s(z)^{-l}\), \(1\le l\le3\), by Cauchy's estimates since
+\(s(z)\le 2(1+\theta-|z|)\).
+
+For \(h\le c\theta\), subtract the first order term from each
+increment of \(G(X_i,Y_T)\). The difference is bounded by
+\(C R D_i^2 s^{-2}\) with \(s=s(X_{i-1})\).
+Its conditional mean has norm at most \(C R D_i^3 s^{-3}\),
+since the second phase moment vanishes. As in (12), the linear
+parts and initial value are killed by \(P_X^-\).
+The squared norm of the sum of the centered differences is bounded by
+\(C R^2 h^2\EE W_2\). The sum of the conditional means has
+\(L^2\) norm at most \(C R h\n{W_1}_2\).
+Apply (14) and repeat with the other walk. This gives
+\[
+                         E_K(g)\le C R^2 (h/\theta)^2 .           \tag{15}
+\]
+For \(h>c\theta\) use contractivity and \(E_K(g)\le2R^2\).
+
+\lbl{Under the bidisk assertion.}
+For degree at most \(d\ge1\) in each variable, polynomial reversal
+bounds \(|F|\) by \((1+\theta)^{2d}\) on the larger bidisk.
+Bernstein's inequality on that bidisk bounds the two partial
+derivatives by \(d(1+\theta)^{2d}\), by scalar testing.
+Take \(\theta=\delta/(32d)\). Comparison to the radial
+projections coordinate by coordinate shows
+\(\delta/2\le |F|\le 2\) there.
+By scaling, the asserted bidisk estimate therefore provides \(G\)
+with norm \(R=R(m,\delta)\) there, increased to exceed \(1/\delta\).
+Equation (15) proves the rate claimed on page 8. \done
+
+Thus any proof of the vanishing in Test II with a uniform \(R\)
+would automatically give this rate after a possible change of
+that bound. No estimate tending to zero for all rows with
+\(R\) depending only on \(m,\delta\) has been obtained here.
+\end{document}

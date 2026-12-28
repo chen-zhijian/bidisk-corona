@@ -1,0 +1,952 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={The slice endpoint and constant disk limits},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{empty}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\TT}{\T^2}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\dA}{\dd A}
+\newcommand{\dm}{\dd m}
+\newcommand{\HH}{H^\infty(\D^2)}
+
+\renewcommand{\AA}{\mathcal A}
+\newcommand{\mathscr}[1]{\mathcal{#1}}
+\newcommand{\HHs}{\mathcal H}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\mE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\bT}{\mathbb T}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\ub}{\mathbf b}
+\newcommand{\norminf}[1]{\n{#1}_\infty}
+\begin{document}
+\pdfbookmark[0]{Status and principal conclusion}{cover}
+{\sffamily\color{sea}\bfseries SEVERAL COMPLEX VARIABLES\hfill 24 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+The slice endpoint and\\[1pt] constant disk limits\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{9pt}
+Fix the row length and lower bound. Suppose there is
+no uniform corona bound. The endpoint in note 096 is the
+assertion that for each \(\eps>0\) there is a common finite
+budget for \(G\) in
+\[
+                  FG+zY=1,\qquad \supnorm Y\le1+\eps .
+\]
+This note gives equivalent Hilbert space tests for that
+assertion and proves consequences conditional on it.
+
+\lbl{A sharp consequence.}
+Take \(p=z,w\) or \(zw\). For \(0<|c|<1\), replace \(z\) in this
+equation by
+\[
+               \frac{p^n-c}{1-\bar c p^n}
+                      \qquad(n=1,2,\ldots).
+\]
+Under the endpoint assertion, the optimal limiting bound
+for \(Y\), with the budget for \(G\) uniform in \(n\),
+is exactly \(1/|c|\). The same answer holds with \(p^n\)
+replaced by the single function \(\exp(-(1+p)/(1-p))\)
+in the bounded holomorphic formulation. Conversely,
+upper bounds tending to one for these translates as
+\(|c|\to1\) imply the slice endpoint.
+
+\lbl{Method.}
+Nearly singular vectors have small derivative energy on
+any collection of boxes with bounded Carleson packing.
+This permits a calculation for families of disk functions
+whose constant limits form a set of area zero.
+
+\lbl{Status.}
+The upper estimate at the endpoint remains a hypothesis.
+Even assuming it, the bound \(1/|c|\) degenerates at the
+value \(c=0\) needed in Theorem D. These arguments do
+not establish the full corona theorem.
+
+\newpage
+\pdfbookmark[0]{Uniform coefficient costs}{cost}
+\sect{01\quad CONVENTIONS}{Which coefficient is controlled}
+Put \(\AA=\A\), the disk algebra on the closed bidisk.
+Fix \(m\ge1\) and \(0<\delta\le1\). Allow all rows
+\(F\in\AA^{1\times m}\) with \(\delta\le |F|\le1\),
+using Euclidean norms. For a nonempty family of auxiliary
+rows \(B\) in \(\AA\) define
+\[
+ \cS(\mathscr B)=\lim_{K\to\infty}\sup_{F,\,B\in\mathscr B}
+   \inf\big\{\supnorm Y:\ FG+BY=1,\ \supnorm G\le K\big\}.       \tag{1}
+\]
+Both columns are in the algebra. An empty infimum is
+infinite. In the supremum \(F\) ranges over all the allowed
+rows independently of \(B\). Write \(S_z=\cS(\{z\})\).
+
+For each fixed \(F\) there is a solution for \(1\), by the
+maximal ideal theorem and polynomial density. A character
+is determined by its two coordinate values in \(\bd\).
+The same optimal cost as an infimum is obtained with
+bounded holomorphic columns. Dilate such a solution and
+divide by its pairing with the original \(F\), uniformly
+close to one. Normal families give the equivalence of
+uniform bounds on the algebra and on the open bidisk.
+
+A uniform bound makes (1) zero for every family. Assume
+henceforth that the uniform bound fails for this \(m,\delta\).
+Then \(S_z\ge1\) by division. The endpoint condition is
+\[
+                            S_z\le1 .                            \tag{E}
+\]
+This is equivalent to \(S_z=1\) under the standing failure
+assumption. The lower bound uses the fact that a residual
+of norm strictly less than one can be removed by division.
+
+\newpage
+\pdfbookmark[0]{Hilbert space criterion}{Hilbert}
+\sect{02\quad AN EXACT TEST}{Nearly singular vectors}
+For any probability \(\sigma\) on \(\TT\) let
+\(\HHs=\overline{\AA}^{\,L^2(\sigma)}\).
+Use \(M_F\) for multiplication from \(\HHs^m\) to \(\HHs\).
+Consider arbitrary sequences of rows, probabilities and
+vectors with
+\[
+               \n{x_j}=1,\qquad \n{M_{F_j}^* x_j}\to0 .
+                                                                  \tag{2}
+\]
+The spaces may vary. For a family \(\mathscr B\) let \(r_*\)
+be the infimum of \(\liminf_j\n{M_{B_j}^*x_j}\) over (2)
+and \(B_j\in\mathscr B\).
+
+\lbl{Proposition 1.}
+Under the failure assumption, sequences (2) exist and
+\[
+                        \cS(\mathscr B)=1/r_*                     \tag{3}
+\]
+with \(1/0=+\infty\). We use uniformly bounded families.
+
+\lbl{Proof.}
+Taking adjoints in (1) proves the lower bound. Conversely
+let \(s>0\) satisfy \(s r_*>1\), allowing \(r_*=\infty\)
+if there is no test. Then some \(L>0\) gives, uniformly,
+\[
+ I\le L^2 M_F M_F^*+s^2 M_B M_B^*.                               \tag{4}
+\]
+Otherwise take \(L=j\) and unit witnesses violating (4).
+They satisfy (2) with \(\limsup\n{M_{B_j}^*x_j}\le1/s\).
+This also explains the use of a strict inequality in
+choosing \(s\).
+
+Apply (4) to the row of operators
+\(D=[L M_F,s M_B]\). The vector
+\(D^*(DD^*)^{-1}1\) has norm at most one and maps to \(1\).
+Rescaling gives a solution in \(\HHs\) with
+\(\int(|G|^2/L^2+|Y|^2/s^2)\dd\sigma\le1\).
+
+\newpage
+\pdfbookmark[1]{One column for all probabilities}{minimax}
+\sect{02\quad THE SEPARATION STEP}{Recovering the uniform norm}
+For this fixed pair \(F,B\), approximate the Hilbert
+solution by columns in \(\AA\). Their errors tend to zero
+in \(L^2(\sigma)\). Correct each error exactly by multiplying
+it by one fixed algebra solution for \(F\). Its norm can
+depend on \(F\) since we take an infimum at this step.
+We have proved
+\[
+   \inf_{FG+BY=1}\int_{\TT}
+       (|G|^2/L^2+|Y|^2/s^2)\dd\sigma\le1
+                 \quad\text{for every }\sigma.                  \tag{5}
+\]
+For each \(\eta>0\) some exact algebra solution has the
+integrand less than \(1+\eta\) everywhere. Indeed the set
+of continuous real majorants of these integrands is convex
+by convexity of squared norm and the affine constraint.
+If it misses the open convex set of functions strictly
+below \(1+\eta\), separate the two. Upward closure forces
+the functional to be positive. Normalizing gives a
+probability contradicting (5).
+
+Thus there is a uniform budget \(L\sqrt{1+\eta}\)
+at cost \(s\sqrt{1+\eta}\). Let \(\eta\) decrease to zero
+and take the infimum over \(s\). If \(r_*=0\), the lower
+bound has already given infinity. With \(B=0\), the
+argument also shows that absence of (2) implies uniform
+solvability, which proves the existence assertion. \done
+
+\lbl{The single slice.}
+For \(U=M_z\), an isometry, the identity
+\(\n{U^*x}^2=\n x^2-\n{P_{\ker U^*}x}^2\) gives
+\[
+  \text{\rm(E)}\quad\Longleftrightarrow\quad
+               \n{P_{\ker M_z^*}x_j}\to0
+                    \quad\text{in every test (2)}.               \tag{6}
+\]
+This equivalence alone gives no estimate for the projection.
+
+\newpage
+\pdfbookmark[0]{Testing a family of slices}{slices}
+\sect{03\quad MOVING THE ZERO}{A small residual on a kernel space}
+Let \(p\in\AA\) be unimodular on \(\TT\) and write
+\(\beta_a(t)=(t-a)/(1-\bar a t)\). Assume for now that
+\[
+             \cS(\{\beta_a(p):a\in\D\})\le1 .                  \tag{7}
+\]
+For \(p=z\) or \(w\) this follows from (E) by disk
+automorphisms and interchange of the coordinates.
+We will deduce it for \(p=zw\) as well.
+
+For each \(1<s<2\), (7) provides a common finite bound
+\(K_s\) for columns \(G_a\) with
+\(y_a=1-FG_a\in\beta_a(p)\AA\) and \(\supnorm{y_a}\le s\).
+Put
+\[
+ V_a=\frac{G_a}{1-y_a/s^2},\qquad
+ R_a=1-FV_a=\frac{(s^2-1)y_a}{s^2-y_a}.
+\]
+Then \(\supnorm{V_a}\le K_s/(1-1/s)\), \(\supnorm{R_a}\le3\),
+and direct multiplication gives
+\[
+ |R_a|^2\le (s^2-1)\re\frac{s^2+y_a}{s^2-y_a}.                 \tag{8}
+\]
+The fraction differs from \(1\) by an element of
+\(\beta_a(p)\AA\). Hence for \(v\perp\beta_a(p)\HHs\),
+\(v\in\HHs\),
+\[
+                       \n{R_a v}^2\le (s^2-1)\n v^2.          \tag{9}
+\]
+Here \(\int h|v|^2\dd\sigma=0\) for \(h\in\beta_a(p)\AA\)
+because \(hv\in\beta_a(p)\HHs\). This regularization also
+appears in note 096, Section 9.
+
+\newpage
+\pdfbookmark[1]{The shift representation}{Wold}
+\sect{04\quad ONE ISOMETRY}{The part seen by the backward shift}
+Decompose the isometry \(U=M_p\) on \(\HHs\) as
+\[
+ \HHs=\HHs_u\oplus\bigoplus_{k\ge0}U^k\WW,\qquad
+     \WW=\ker U^*,\qquad \HHs_u=\bigcap_{k\ge0} U^k\HHs .
+\]
+Indeed the successive differences of the decreasing spaces
+\(U^k\HHs\) are \(U^k\WW\), and \(U\) is unitary on the
+intersection. Identify the orthogonal sum with
+\(H^2(\WW)\) by \(U^k v\mapsto t^k v\). For \(x\in\HHs\)
+write \(X(t)=\sum_{k\ge0}x_k t^k\) for this component.
+
+If \(v\in\WW\), then the image of the measure
+\(|v|^2\sigma\) under \(p\) equals \(\n v^2\) times normalized
+arc measure \(m_{\T}\). All nonconstant moments vanish
+by orthogonality. Put
+\[
+ u(a)=1-|a|^2,\quad k_a(t)=\frac{\sqrt{u(a)}}{1-\bar a t},
+                  \qquad P_a=|k_a|^2\text{ on }\T .
+\]
+Then \(k_a(p)v\perp\beta_a(p)\HHs\), by the scalar Hardy
+kernel formula on the shift part. In particular (9)
+applies to \(k_a(p)v\).
+
+Use normalized area \(dA\) on \(\D\) and put
+\(\ell(t)=\log(1/|t|^2)\). Integration of the monomials gives
+\[
+       \n{X}_{H^2}^2= \n{X(0)}^2+
+                    \int_\D\ell(t)\n{X'(t)}^2\dA(t).           \tag{10}
+\]
+All arguments also work with a zero shift part.
+
+\newpage
+\pdfbookmark[0]{Energy on Carleson boxes}{boxes}
+\sect{05\quad A LOCALIZATION LEMMA}{What the slice estimate forces}
+For dyadic arcs \(I\) of normalized length \(d_I=|I|\)
+use the boxes
+\[
+   W_I=\{t:\ t/|t|\in I,\quad d_I/2<1-|t|\le d_I\}.
+\]
+Assign zero to the root box. A collection \(\cJ\) has
+packing bound \(D\) if
+\[
+                  \sum_{I\in\cJ,\ I\subset J}d_I\le D|J|
+                          \quad\text{for all dyadic }J.          \tag{11}
+\]
+Use inclusion allowing equality. The same bound up to an
+absolute factor holds for any arc by dyadic covering.
+
+\lbl{Lemma 2.}
+Under (7), for tests (2) and their shift components \(X_j\)
+relative to \(p\), for every fixed \(D<\infty\),
+\[
+ \n{X_j(0)}^2+
+ \sup_{\cJ\ {\rm satisfying}\ (11)}
+     \sum_{I\in\cJ}\int_{W_I}\ell(t)\n{X_j'(t)}^2\dA(t)
+                  \longrightarrow0 .                           \tag{12}
+\]
+The collection can depend on the vectors.
+
+\lbl{A summation fact.}
+For points \(a_I\in\overline{W_I}\cap\D\) one has
+\[
+ \sum_{I\in\cJ}d_I\left(\int_{\T} P_{a_I}|h|^{3/2}
+                                      \dd m_{\T}\right)^{4/3}
+                    \le C D\n{h}_{L^2(\T)}^2 .                 \tag{13}
+\]
+Indeed the Poisson average is bounded by an absolute
+multiple of \(\inf_I \mathcal M(|h|^{3/2})\), with
+\(\mathcal M\) the uncentered maximal operator on arcs.
+Use concentric doubled arcs and sum the geometric tail.
+For each level of the maximal function take the maximal
+dyadic subarcs of its superlevel set. Use (11), integrate
+the levels and apply the \(L^{4/3}\) maximal inequality.
+
+\newpage
+\pdfbookmark[1]{A synthesis estimate}{synthesis}
+\sect{05\quad THE PROOF}{Summing localized errors}
+Take any finite subcollection and vectors \(v_I\in\WW\).
+For \(a=a_I\) set
+\[
+       L_a(t)=\frac{u(a)^{3/2}t}{(1-\bar a t)^2}.
+\]
+On the circle \(|L_a|=\sqrt{u(a)}P_a\), with
+\(u(a)\asymp d_I\). We claim, for \(\epsilon=\sqrt{s^2-1}\),
+\[
+\begin{split}
+ \left\|\sum_I R_a L_a(p)v_I\right\|&\le
+      C\sqrt D\,\epsilon^{2/3}\left(\sum_I\n{v_I}^2\right)^{1/2},\\
+ \left\|\sum_I V_a L_a(p)v_I\right\|&\le
+      C_s\sqrt D\left(\sum_I\n{v_I}^2\right)^{1/2}.              
+\end{split}\tag{14}
+\]
+Here \(C_s\) can depend on the common budget.
+
+To test the first sum against \(H\in L^2(\sigma)\), use
+the densities, relative to \(m_{\T}\), of the images under \(p\)
+of \(|R_a v_I|^2\sigma\) and \(|H|^2\sigma\).
+Write them as \(\n{v_I}^2 g_I^2\) and \(h^2\), omitting
+zero vectors and using just the absolutely continuous part
+for \(H\). This suffices since the first measure has no
+singular part. Conditional Cauchy--Schwarz gives the bound
+\[
+      \sum_I\sqrt{u(a)}\n{v_I}\int_\T P_a g_I h\dd m_{\T}
+\]
+for the absolute pairing. Here \(0\le g_I\le3\) by the
+marginal identity, and \(\int P_a g_I^2\dd m_{\T}\le\epsilon^2\)
+by (9). The \(L^3(P_a\,dm_{\T})\) norm of \(g_I\) is at most
+\(3^{1/3}\epsilon^{2/3}\). Use H\"older, (13) and
+Cauchy--Schwarz in \(I\). The second bound follows by the
+same argument using only \(\supnorm{V_a}\le C_s\).
+
+\newpage
+\pdfbookmark[1]{Recovering derivatives}{derivative}
+\sect{05\quad THE PROOF, CONTINUED}{From a localized test to the derivative}
+The decomposition \(1=R_a+FV_a\) and (14) show that
+\[
+ \left|\left\la x,\sum_I L_{a_I}(p)v_I\right\ra\right|
+ \le \sqrt D\big(C\epsilon^{2/3}\n x+C_s\n{M_F^*x}\big)
+                        \left(\sum_I\n{v_I}^2\right)^{1/2}.
+\]
+Inner products are linear in the first slot. By the Taylor
+series, the pairing on the left before taking absolute value
+is exactly
+\(\sum_I u(a_I)^{3/2}\la X'(a_I),v_I\ra\).
+Consequently
+\[
+   \sum_I u(a_I)^3\n{X'(a_I)}^2
+      \le D\big(C\epsilon^{2/3}\n x+C_s\n{M_F^*x}\big)^2.       \tag{15}
+\]
+Since \(\int_{W_I}\ell\,dA\le C d_I^3\), take points
+maximizing the derivative norm on the closed boxes.
+The root box uses the integrability of the logarithm.
+Take the supremum over finite subcollections, then the
+limit along (2) with \(s\) fixed. Finally let \(s\downarrow1\).
+This proves the area part of (12). The value at zero
+follows by applying (3) to \(B=p\). \done
+
+\lbl{A feature of the test.}
+The ordinary first power of the kernel has only one
+Cauchy denominator. The square in \(L_a\) permits (13)
+to control the entire sum. The estimate gives no uniform
+bound for the sum over all boxes without the packing
+condition. There is one full unit of arc length in
+each generation of the complete tree.
+
+\newpage
+\pdfbookmark[0]{Moving from one coordinate to the product}{product}
+\sect{06\quad AN EQUIVALENT CONDITION}{A single octave}
+Define \(d_n(U,x)=\n{U^{*n}x}^2\), \(n\ge0\).
+For \(p=z\), (E) is equivalent to the following for
+all (2), where \(U=M_z\),
+\[
+      d_1(U,x_j)\to1,\qquad
+      \sup_{n\ge1}\big(d_n(U,x_j)-d_{2n}(U,x_j)\big)\to0.        \tag{16}
+\]
+The first part alone implies (E) by (6).
+We prove that (7) gives (16) with \(U=M_p\).
+
+In the representation of Section 4 the difference is
+\(\sum_{n\le k<2n}\n{x_k}^2\).
+For \(n\ge2\) consider \(1/(4n)<1-|t|<1/(2n)\).
+This annulus meets at most three dyadic generations.
+Each of the indicated coefficients contributes at least
+a fixed multiple of its squared norm to the integral in
+(10) over the annulus. Indeed the radial factor
+\(k^2 |t|^{2k-2}\) is bounded below by \(c n^2\), the
+weight is at least \(c/n\), and the area at least \(c/n\).
+Angular integration removes the cross terms.
+For \(n=1\) use the same annulus with fixed endpoints.
+Formula (12) proves the assertion, including the
+first part by the value at zero.
+
+\lbl{The product.}
+Under (E), (16) holds for both \(Z=M_z\) and \(W=M_w\).
+For \(U=ZW\) compare successively
+\[
+      \n{Z^{*n}W^{*n}x_j},\quad
+      \n{Z^{*2n}W^{*n}x_j},\quad
+      \n{Z^{*2n}W^{*2n}x_j}.
+\]
+These adjoints commute with \(M_F^*\) in the sense of
+componentwise application. All intermediate vectors are
+therefore bounded and still have image tending to zero.
+
+\newpage
+\pdfbookmark[1]{Testing all centers at once}{allcenters}
+\sect{06\quad THE PRODUCT, CONTINUED}{No loss at moving centers}
+The differences of squared norms in the last display
+tend uniformly to zero. To see this, choose any sequence
+of indices \(n_j\) and apply (16) to \(W^{*n_j}x_j\),
+then to \(Z^{*2n_j}x_j\). The difference assertion in
+(16) extends to bounded vectors with \(\n{M_F^*x}\to0\)
+by considering subsequences with norms converging to zero
+or bounded below and normalizing in the latter case.
+The assertion at exponent one follows in the same way.
+Thus (16) holds for \(p=zw\).
+
+For any of these isometries, (16) implies
+\[
+            \sup_{a\in\D} u(a)\n{X_j(a)}^2\longrightarrow0.      \tag{17}
+\]
+On compact subdisks, the initial coefficients tend to
+zero by (16) and the remaining series is uniformly small.
+For \(N=1/u(a)\to\infty\), use Cauchy--Schwarz on the
+normalized series \(\sqrt{u(a)}\sum x_{j,k}a^k\).
+The part \(k<\eta N\) costs at most
+\((\eta+1/N)^{1/2}\). The part \(k>L N\) costs at most
+\(\e^{-L/2}\). The intervening range is covered by a
+bounded number of octaves at fixed \(\eta,L\), so its
+coefficient norm tends uniformly to zero. Let \(\eta\)
+decrease to zero and \(L\) increase to infinity.
+
+On the unitary part \(\beta_a(U)\) is unitary.
+On the shift part the squared norm lost upon applying
+\(\beta_a(U)^*\) equals \(u(a)\n{X_j(a)}^2\), by projection
+onto \(k_a\WW\). Thus (3) gives (7) for \(p=zw\).
+In particular the full estimate (12) now applies to all
+three choices of \(p\). No commutation of \(Z\) with
+\(W^*\) was used.
+
+\newpage
+\pdfbookmark[0]{Constant limits of disk functions}{constant}
+\sect{07\quad THE MAIN CONDITIONAL RESULT}{A sharp coefficient cost}
+Let \(\cF\) be a nonempty family of disk algebra rows
+\(b=(b_1,\ldots,b_d)\), \(d\) fixed, with \(\supnorm b\le1\).
+Define \(E\subset\C^d\) as the set of all constant limits
+\[
+        b_j\circ\phi_j\longrightarrow c
+       \quad\text{locally uniformly in }\D,\qquad
+        b_j\in\cF,\quad \phi_j\in{\rm Aut}(\D).                 \tag{18}
+\]
+Here the sequence subscript denotes an entire row.
+The set is compact by a diagonal choice and contains all
+boundary values of each row by continuity and changes of
+variable tending to a boundary point.
+Let \(E_i\) be its \(i\)-th coordinate projection.
+
+\lbl{Theorem 3.}
+Set \(r=\min_{c\in E}|c|\) and \(p=z,w\) or \(zw\).
+Under failure of uniform corona bounds one has
+\[
+                \cS(\{b(p):b\in\cF\})\ge 1/r.                 \tag{19}
+\]
+If (E) holds and all \(E_i\) have planar area zero, then
+\[
+          \boxed{\displaystyle
+                \cS(\{b(p):b\in\cF\})=1/r .}                  \tag{20}
+\]
+We use \(1/0=\infty\). Thus a zero constant limit by
+itself already forces infinite cost in (1) under failure.
+
+A constant limit of a single component after changes
+of variable is in \(E_i\) only if the other components can
+also be made constant. The proof below localizes the
+\emph{whole} row first. In particular the projections in
+the hypothesis refer to simultaneous limits.
+The hypothesis allows uncountable sets such as circles.
+
+\newpage
+\pdfbookmark[1]{The lower bound by rescaling}{lower}
+\sect{08\quad THE LOWER BOUND}{Putting the bad row back}
+Take a limit \(c\) in (18) of norm \(r\).
+There are bidisk automorphisms \(A_j\) with
+\[
+                    b_j(p\circ A_j)\to c
+\]
+locally uniformly. For a coordinate use \(\phi_j\) in
+that coordinate. For \(p=zw\), set \(a_j=\phi_j(0)\).
+If the centers stay in a compact subdisk along a
+subsequence, (18) already gives \(b_j\to c\) locally
+uniformly on that subsequence. Otherwise take
+\(|a_j|\to1\) and
+\[
+ A_j(z,w)=\left(\phi_j(z),\frac{q_j+w}{1+q_j w}\right),
+        \quad 0<q_j<1,\quad 1-q_j=o(1-|a_j|).
+\]
+The second coordinate differs from one by
+\(o(1-|a_j|)\) on compact subsets. On a fixed compact
+subdisk the distance of \(\phi_j(z)\) to the circle is
+at least a fixed multiple of \(1-|a_j|\). Thus
+\(p\circ A_j\) has pseudohyperbolic distance tending to
+zero from \(\phi_j(z)\). Schwarz--Pick on each component
+proves the required convergence.
+
+Suppose a common budget \(K\) gave an upper bound \(s\)
+with \(s r<1\) in (1). For an arbitrary admissible \(R\)
+apply the equation to \(F=R\circ A_j^{-1}\) and \(b_j(p)\),
+then compose with \(A_j\). Normal families give
+\[
+              RG+cY=1,\qquad \supnorm G\le K,\quad
+                               \supnorm Y\le s .
+\]
+Division by \(1-cY\) gives a common bound \(K/(1-sr)\).
+The algebra convention from Section 1 permits bounded
+holomorphic limits. This contradiction proves (19),
+including the case \(c=0\). \done
+
+\newpage
+\pdfbookmark[0]{Where a test can have energy}{where}
+\sect{09\quad LOCALIZATION IN THE SOURCE}{Seeing only constant limits}
+Fix a sequence (2) and \(b_j\in\cF\). Put
+\(\dd\lambda_j=\ell(t)\n{X_j'(t)}^2\dA(t)\). Its mass
+is at most one. Let \(\rho(t,a)=|\beta_a(t)|\) and
+\(D(a,R)=\{t:\rho(t,a)<R\}\).
+For \(0<R<1,\ \epsilon>0\), the set
+\[
+        \{a:\sup_{t\in D(a,R)}|b_j(t)-b_j(a)|>\epsilon\}
+                                                                  \tag{21}
+\]
+is covered by boxes with packing bound depending only
+on \(R,\epsilon\).
+
+Indeed, for \(R'=(1+R)/2\) each such \(a\) satisfies
+\(\int_{D(a,R')}|b_j'|^2\,dA\ge c_{R,\epsilon}>0\).
+Move \(a\) to zero, use the oscillation along a radius
+and the derivative submean inequality on the larger disk.
+The unweighted derivative integral is conformally invariant.
+In each box meeting (21) take one such center. The enlarged
+disks have bounded overlap, since on each disk depths
+are comparable to the center depth and angular widths are
+\(O_{R'}(d_I)\). The measure
+\(u(t)|b'_j(t)|^2dA(t)\) has mass at most \(C|J|\) in
+a box of depth \(|J|\) over an arc \(J\). For this use
+(10) after a disk automorphism centered under \(J\),
+where the transformed logarithmic weight is at least
+\(c u(t)/|J|\). The assertion follows by summing over
+the enlarged disks in a fixed enlargement of this box.
+
+Thus the sets in (21) have \(\lambda_j\)-mass tending to zero by (12). For each neighborhood
+\(O\) of \(E\), the set \(\{t:b_j(t)\notin O\}\) is in a set
+of type (21) for some fixed \(R,\epsilon\). Otherwise
+take \(R\uparrow1,\epsilon\downarrow0\) and a convergent
+subsequence of center values outside \(O\), contradicting
+(18). Hence \(\lambda_j\{b_j\notin O\}\to0\).
+
+\newpage
+\pdfbookmark[1]{The derivative of the multiplier}{smallimage}
+\sect{10\quad LOCALIZATION IN THE IMAGE}{A small area estimate}
+For a scalar disk function \(b\) of norm at most one and
+a measurable \(V\subset\D\) of normalized area \(v>0\),
+\[
+     \int_{b^{-1}(V)}\ell\, |b'|^2 \n{f}^2\dA
+       \le C v\log(\e/v)\,\n f_{H^2}^2 .                         \tag{22}
+\]
+This includes Hilbert space valued \(f\). Constant functions
+\(b\) are immediate.
+
+First, for any \(a\in\D\) change variables with multiplicity
+and apply Jensen's formula to a disk automorphism of the
+target composed with \(b\), centering the source at \(a\).
+This gives
+\[
+   \int_{b^{-1}(V)}\log(1/\rho(t,a)^2)|b'(t)|^2\dA(t)
+       \le \int_V \log\frac{4}{|\xi-b(a)|^2}\dA(\xi)
+       \le C v\log(\e/v).
+\]
+Indeed the sum over the preimages of \(\xi\ne b(a)\)
+of the source logarithm is at most the corresponding
+target logarithm, since the transformed function has
+norm at most one. For the last bound integrate over
+the disk of area \(v\) centered at \(b(a)\), which
+maximizes the integral by radial monotonicity.
+
+For the box estimate use the center under each arc as in
+Section 9 and \(\ell\le C u\) outside the half disk.
+For the remaining compact disk use \(a=0\).
+This bounds the mass of \(\ind_{b^{-1}(V)}\ell|b'|^2dA\)
+over each arc box by \(C v\log(\e/v)\) times arc length.
+The Hardy space Carleson embedding gives (22). Explicitly
+the level sets of \(\n{f(t)}\) lie under corresponding
+superlevel arcs of a nontangential maximal function
+bounded in \(L^2\) by the boundary norm, by Poisson
+majorization. Sum over the component arcs and integrate
+the levels.
+
+\newpage
+\pdfbookmark[0]{The derivative representation}{identification}
+\sect{11\quad THE DERIVATIVE FORMULA}{Two contributions from a multiplier}
+Let \(\Pi\) be orthogonal projection onto the analytic
+subspace of \(L^2(\ell\,dA,\WW)\). By (10) the map
+\[
+       J:X\longmapsto(X(0),X')
+\]
+is unitary from \(H^2(\WW)\) onto \(\WW\) plus that
+analytic subspace. Every analytic derivative in the
+weighted space has a primitive in \(H^2\) by (10).
+Fix a component \(b=b_{j,i}\) of the row in Section 9.
+The derivative rule gives, for \(f\in H^2(\WW)\),
+\[
+  \la X_j,b f\ra
+     =\la X_j(0),b(0)f(0)\ra
+        +\int\ell\,\la X_j',b f'\ra\dA
+        +\int\ell\,\la X_j',b'f\ra\dA .                         \tag{23}
+\]
+The first term tends to zero uniformly on the unit
+ball by (12).
+
+The last term does so as well. Enclose \(E_i\) in a
+planar open set of arbitrarily small area and use its
+intersection with \(\D\) for \(V\). On \(b^{-1}(V)\)
+apply Cauchy--Schwarz, (10) and (22). The complement
+has \(\lambda_j\)-mass tending to zero by Section 9
+unless \(b\) is a unimodular constant, in which case
+the last term is zero. On that complement apply (22)
+with the full disk. First take the limit in \(j\), then
+let the area decrease to zero.
+
+Since the middle term in (23) represents
+\((0,\Pi(\bar b X_j'))\), we have
+\[
+        J M_b^* X_j=(0,\Pi(\bar b X_j'))+o(1)                  \tag{24}
+\]
+in norm, with \(M_b\) on the vector Hardy space.
+The image area hypothesis was used only in estimating
+the last term of (23).
+
+\newpage
+\pdfbookmark[1]{A kernel estimate}{kernel}
+\sect{12\quad REMOVING THE PROJECTION}{An integrable kernel tail}
+For the logarithmic weight the analytic projection has kernel
+\[
+ K(z,t)=\frac{1+z\bar t}{(1-z\bar t)^3},
+\]
+since \(\int |t|^{2n}\ell(t)\,dA(t)=(n+1)^{-2}\).
+Fix \(0<\alpha<1/2\). The positive kernel
+\[
+       \frac{(1-\rho(z,t)^2)^{-\alpha}}{|1-z\bar t|^3}          \tag{25}
+\]
+defines a bounded operator on \(L^2(\ell\,dA)\).
+
+Use Schur's test with weight \(u^{-1/2}\).
+By symmetry it is enough to bound
+\[
+ \int_\D\frac{\ell(t)\,u(t)^{-1/2-\alpha}}%
+                  {|1-z\bar t|^{3-2\alpha}}\dA(t)
+                       \le C_\alpha u(z)^{-1/2+\alpha}.
+\]
+The central half disk costs a constant. On its complement
+use \(\ell(t)\le C u(t)\).
+The angular integral of the denominator to the indicated
+negative power is at most
+\(C_\alpha (u(z)+u(t))^{-2+2\alpha}\), by splitting at
+angular distance \(1-|zt|\) from the closest direction.
+The remaining radial integral is bounded by
+\[
+ C_\alpha\int_0^1
+       \frac{s^{1/2-\alpha}}{(u(z)+s)^{2-2\alpha}}\dd s
+                    \le C'_\alpha u(z)^{-1/2+\alpha}.
+\]
+The extra factor \(u(z)^{-\alpha}\) in (25) now gives
+the desired Schur weight. In particular the absolute
+kernel \(|K|\) restricted to \(\rho(z,t)>R\) has operator
+norm at most \(C_\alpha(1-R^2)^\alpha\).
+
+\newpage
+\pdfbookmark[1]{The sharp upper bound}{upper}
+\sect{12\quad COMPLETION OF THE PROOF}{Recovering the constant limits}
+Subtract \(\bar b(z) X_j'(z)\) from
+\(\Pi(\bar b X_j')(z)\). The difference is
+\[
+  \int_\D K(z,t)\big(\bar b(t)-\bar b(z)\big)X_j'(t)
+                                               \ell(t)\dA(t).
+\]
+Its far part, \(\rho(z,t)>R\), has norm at most
+\(C_\alpha(1-R^2)^\alpha\). In the near part, inputs
+\(t\) in (21) have norm tending to zero by (12) and
+Section 9. Use boundedness of the absolute kernel.
+All remaining inputs cost \(C\epsilon\). Take \(j\to\infty\)
+and then \(R\uparrow1,\epsilon\downarrow0\). We have proved
+\[
+                   J M_b^* X_j=(0,\bar b X_j')+o(1)             \tag{26}
+\]
+in the full weighted space, directly from (24).
+
+Return to \(B_j=b_j(p)\). On the shift part we may now
+sum (26) over the fixed number of components. The squared
+output norm there equals
+\[
+                \int |b_j(t)|^2\dd\lambda_j(t)+o(1)
+                  \ \ge\ r^2\n{X_j}_{H^2}^2-o(1)
+\]
+in the lower-limit sense, by (10), (12) and Section 9.
+On the unitary part apply the continuous functional
+calculus on the circle. Every boundary value of \(b_j\)
+belongs to \(E\), so the squared norm there is at least
+\(r^2\) times the squared input norm.
+The two parts reduce \(M_{B_j}\) componentwise by polynomial
+approximation. Consequently \(r_*\ge r\) in (3).
+Equations (3) and (19) give (20). \done
+
+\newpage
+\pdfbookmark[0]{Applications and meaning of the endpoint}{applications}
+\sect{13\quad POWERS}{Arbitrarily many roots of a level}
+Let \(b_n(t)=t^n\), \(n\ge1\). The constant limits of
+this family in (18) are precisely \(\T\cup\{0\}\).
+For bounded \(n\) use a fixed power and compactness of
+the automorphisms away from boundary centers.
+If \(n\to\infty\) and
+\(|a_n|^n\to s\in(0,1)\), then
+\[
+            (1-|a_n|^2)n|a_n|^{n-1}\to 2s\log(1/s)>0.
+\]
+With \(a_n=\phi_n(0)\) this is the modulus of the first
+derivative of the composition at zero. It excludes a
+constant limit. Zero occurs at the original center for
+growing powers, and boundary values supply \(\T\).
+
+For a fixed \(0<|c|<1\), composition with \(\beta_c\)
+therefore gives \(E=\T\cup\{-c\}\).
+Under (E) and the failure assumption, Theorem 3 gives
+\[
+       \boxed{\quad
+          \cS(\{\beta_c(p^n):n\ge1\})=|c|^{-1} .\quad}          \tag{27}
+\]
+In (1), (27) allows a single budget at every fixed
+strictly larger bound. No rate for that budget follows.
+
+\lbl{A converse.}
+If (27) holds for \(p=z\) and \(c\)'s tending in modulus
+to one, the \(n=1\) test gives \(S_z\le1/|c|\) by a disk
+automorphism, so (E) follows. Here the \(n=1\) test alone suffices.
+Thus proving those upper bounds independently, even
+only near the outer circle, would reach the endpoint.
+
+\newpage
+\pdfbookmark[1]{The shifted singular generator}{singular}
+\sect{14\quad THEOREM D}{A translated exponential}
+For \(p=z,w\) or \(zw\) write
+\[
+        h=\exp\left(-\frac{1+p}{1-p}\right).
+\]
+Use \(\cS_\infty\) for (1) with bounded holomorphic
+data satisfying the same bounds and bounded holomorphic
+solutions. Under (E) and failure we claim
+\[
+                  \cS_\infty(\{\beta_c(h)\})=1/|c|
+                         \quad(0<|c|<1).                        \tag{28}
+\]
+For the upper bound let \(a_n=\exp(-1/n)\).
+The family
+\[
+          \beta_c\left(\left(\frac{a_n-t}{1-a_n t}\right)^n\right)
+\]
+has the same set of constant limits as that in (27).
+The reflection and automorphism of the source can be
+absorbed in the changes in (18), with a fixed power
+also treated by boundary values. The inner powers
+converge on compact subsets to \(\exp(-(1+t)/(1-t))\)
+by taking logarithms near one.
+Use (20) with a fixed strict margin, dilating the given
+row by radii increasing to one. A normal limit preserves
+both bounds and gives the upper estimate.
+
+For the reverse bound take automorphisms \(A_j\) moving
+each coordinate toward one by \(z\mapsto(z+r_j)/(1+r_jz)\)
+with \(r_j\uparrow1\). Then \(h\circ A_j\to0\) locally
+uniformly. For the product write \(q(z)=(1+z)/(1-z)\).
+The exponent before negation is
+\[
+    \frac{L_j^2 q(z)q(w)+1}{L_j(q(z)+q(w))},
+           \qquad L_j=(1+r_j)/(1-r_j).
+\]
+The leading coefficient has positive real part, as the
+reciprocal of \(1/q(z)+1/q(w)\). Use Section 8 with
+the limit \(-c\). \done
+
+\newpage
+\pdfbookmark[1]{The converse at the outer circle}{converse}
+\sect{15\quad A CONVERSE}{A single zero detects the slice}
+Define \(D(c)=\cS_\infty(\{\beta_c(h)\})\), \(0<|c|<1\).
+Without using (E), one has
+\[
+                       D(c)\ge\max(S_z,1/|c|)                   \tag{29}
+\]
+under the failure assumption. The second lower bound was
+proved in Section 14. For the first take \(p=zw\) and
+more generally take any disk function \(b\) of norm at most
+one with \(b(v)=0\) for some \(v\in\D\).
+We show \(\cS_\infty(\{b(zw)\})\ge S_z\).
+
+Let \(\phi\) be a disk automorphism with \(\phi(0)=v\).
+Use \(A_j(z,w)=(\phi(z),(w+r_j)/(1+r_j w))\) as in
+Section 14, so \(b(p\circ A_j)\to b(\phi(z))\).
+Compose the data \(R\circ A_j^{-1}\) and the corresponding
+equations back by \(A_j\). A normal limit gives
+\[
+           RG+b(\phi(z))Y=1,\qquad
+               \supnorm G\le K,\quad\supnorm Y\le s ,
+\]
+for every admissible algebra row \(R\), when \(K,s\)
+were available uniformly in the original equation.
+The residual \(1-RG\) vanishes on \(z=0\) and has norm at
+most \(s\). Schwarz's lemma gives the same bound after
+division by \(z\). Dilate the entire equation, absorb the
+dilation factor in the coefficient of \(z\), and divide
+by the new pairing with \(R,z\). It tends uniformly to
+one by continuity of \(R\) and the budget bound.
+This proves the assertion after taking infima.
+
+For \(p=z,w\) the argument just uses a disk automorphism
+and possibly a coordinate interchange. The function
+\(\beta_c(\exp(-(1+t)/(1-t)))\) has a zero because the
+exponential maps the left half-plane onto the punctured
+disk. This proves (29). \done
+
+\newpage
+\pdfbookmark[1]{Uniformity in the translate}{uniform}
+\sect{15\quad UNIFORMITY IN THE TRANSLATE}{An equivalent endpoint test}
+In fact under (E) and failure we have, for \(0<r<1\),
+\[
+     \boxed{\quad
+       \cS_\infty(\{\beta_c(h): r\le |c|<1\})=1/r .\quad}       \tag{30}
+\]
+It suffices to prove the upper bound. If it fails, for
+some \(s>1/r\) there are \(c_j\) and rows for which
+\(\supnorm Y\le s\) is impossible at budget \(j\).
+Take a subsequence with \(c_j\to c_*\in\bd\).
+
+Use the family of disk algebra functions in Section 14,
+allowing all \(n\ge1\) and these countably many \(c_j\).
+Its constant limits lie in
+\[
+                  \T\ \cup\ \{-c_j:j\ge1\}\ \cup\ \{-c_*\}.
+\]
+Indeed when the translating parameters converge to an
+interior value, Section 13 applies by uniform convergence
+of the outer automorphisms. If they tend to the circle
+and a composition tends to an interior constant, the
+values of the inner powers at the centers must tend in
+modulus to one. For any \(v\in\D\) with \(|v|^n\to1\),
+\[
+  \frac{(1-|v|^2)n|v|^{n-1}}{1-|v|^{2n}}
+       =\frac{n |v|^{n-1}}{1+|v|^2+\cdots+|v|^{2n-2}}
+                   \longrightarrow1 .
+\]
+This normalized derivative is invariant under source and
+target automorphisms. Convergence to an interior constant
+would force it to tend to zero at the center.
+
+The limit set thus has zero area and minimum modulus at
+least \(r\). Apply (20) with a bound strictly between
+\(1/r\) and \(s\), then take the normal limits in Section 14
+with a common budget. This contradicts the choices at
+budgets \(j\). Together (29)--(30) show that (E) is
+equivalent under failure to
+\(\liminf_{|c|\to1}D(c)=1\). \done
+
+\newpage
+\pdfbookmark[0]{Unresolved steps}{remaining}
+\sect{16\quad WHERE THE ARGUMENT ENDS}{Two distinct estimates are missing}
+\lbl{First gap.}
+The implication from (7) to (12) uses the small factor
+in (9). A uniform bound \(S_z\le C_\delta\) with
+\(C_\delta>1\) leaves that factor bounded away from zero.
+For (E) it would suffice to prove (6) directly on the
+weighted spaces of Section 2. Note 096, Sections 7--9,
+gives the equivalent restricted quadratic error \(A_z=0\)
+under the same failure assumption.
+
+\lbl{Second gap.}
+Suppose (E) holds. If \(c\to0\), (28) still permits the
+coefficient of the auxiliary function to grow as
+\(1/|c|\). For the fixed \(h\) itself the same rescaling
+as in Section 14 gives infinite uniform cost under failure.
+The equivalence on page 22 concerns the outer circle.
+It leaves the limit at zero open.
+
+In Theorem D one instead has a fixed self-map \(\Psi\)
+and data \(F=R\circ\Psi\). For the targets \(h^a\) with
+\(a\downarrow0\), notes 087 and 093 give a bound for
+the coefficient of \(h\) independent of \(a\).
+They allow growth of the coefficient of \(F\).
+Formula (28) estimates a different equation, with a
+translated generator and target one. The proofs do
+not give the missing uniform control for either limit.
+
+\lbl{Reading order.}
+The endpoint equivalence and the change to \(zw\) are
+in Sections 2--6. Sections 7--12 give the general
+constant-limit result. Sections 13--15 require only that
+result and elementary changes of variable.
+The earlier notes used for motivation are 010 for
+constant limits, 028 for shift projections and 096 for
+regularizing residuals. The arguments above include the
+parts needed here. All statements are research drafts.
+\end{document}

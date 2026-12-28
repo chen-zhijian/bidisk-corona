@@ -1,0 +1,561 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.04in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,array,booktabs,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{456174}
+\definecolor{sand}{HTML}{F0F5F4}
+\definecolor{rust}{HTML}{9C4524}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={The bidisk corona problem - Research guide and checkpoint},pdfauthor={Research notes}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.11}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small THE BIDISK CORONA PROBLEM\hspace{1em}/\hspace{1em}RESEARCH GUIDE \hfill}
+\raggedbottom
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\openq}[1]{\textcolor{rust}{\textbf{#1}}\enspace}
+\newcommand{\note}[1]{\textcolor{sea}{\sffamily\bfseries #1}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{sand}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sq}{\D^2}
+\newcommand{\ttor}{\T^2}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\HH}{H^\infty(\D^2)}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\supn}[1]{\norm{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\rC}{\mathcal C}
+\newcommand{\Car}{\operatorname{Car}}
+\newcommand{\dd}{\,d}
+\newcommand{\dm}{\,dm}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arctest}{\operatorname{arccos}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\Rr}{\mathsf R}
+\newcommand{\bp}{\bar\partial}
+\newcommand{\pt}{\partial}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\ddp}{\partial_{\bar z}}
+\newcommand{\ms}{\mathfrak M}
+\newcommand{\zbr}{\bar z}
+\newcommand{\rr}{\operatorname{Re}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ess}{\operatorname*{ess\,sup}}
+\newcommand{\ph}{\varphi}
+\newcommand{\bm}[2]{\newpage\pdfbookmark[0]{#1}{#2}}
+\newcommand{\ruta}[3]{\noindent\parbox[t]{.13\linewidth}{\sffamily\bfseries\color{sea}#1}\hfill\parbox[t]{.83\linewidth}{\textbf{#2}\enspace #3}\par}
+\begin{document}
+\pdfbookmark[0]{Research checkpoint}{start}
+\thispagestyle{empty}
+{\color{sea}\sffamily\bfseries SEVERAL COMPLEX VARIABLES\hfill 20 DECEMBER 2026\par}
+\vspace{15pt}
+{\color{ink}\fontsize{30}{34}\selectfont\bfseries
+The bidisk corona problem\par}
+{\color{slate}\Large Research guide and checkpoint\par}
+\vspace{7pt}
+{\color{sea}\hrule height 1.2pt}
+\vspace{9pt}
+\panel{\openq{Status.}The full \(H^\infty\) corona problem on the bidisk
+remains unresolved in this work. We have an exact reduction to
+one fixed singular generator, bounds for nonconstant right sides,
+and restrictions on measures that could witness failure.}
+
+\lbl{The question.}
+For each finite holomorphic row \(R\) on \(\D^2\) satisfying
+\(0<\delta\le |R|\le1\), must there be a bounded holomorphic column
+\(Y\) with \(RY=1\)? Put
+\[
+ M(R)=\inf_{RY=1}\supn Y,\qquad \inf\varnothing=+\infty .
+\]
+The guide uses Euclidean row and column norms. Early notes
+sometimes use maximum norms. For fixed length they give
+equivalent existence statements.
+
+\lbl{Shortest route back into the argument.}
+Theorem D in \note{008} leads to
+\(h(z,w)=\exp(-(1+zw)/(1-zw))\).
+For a fixed composition \(\Psi\) and \(F=R\circ\Psi\), the exact cost
+for \(FG+hH=h^a\) increases to \(M(R)\) as \(a\downarrow0\).
+Note \note{087} bounds \(H\) uniformly and gives sublinear
+growth in \(\log(1/a)\) for \(G\). The missing step is uniform
+control of the whole column along some sequence \(a\downarrow0\).
+
+\vspace{3pt}
+\ruta{2--5}{The fixed generator.}{Reduction, quotient, best right-side estimate and its precise limitation.}
+\ruta{6--9}{Independent tests.}{Finite operators, the dual measure, moving slices and the two directions together.}
+\ruta{10--12}{How to resume.}{Proof checks, scope, reading order and the next concrete question.}
+
+\vfill
+{\color{slate}\small\sffamily 89 working notes \quad / \quad 1,587 pages of notes \quad / \quad PDF and \LaTeX\ sources\par}
+\bm{Theorem D and the exact cost}{reduction}
+\sect{01\quad FIXED GENERATOR}{Theorem D as an identity of costs}
+Use \(p=zw,\ s(t)=(1+t)/(1-t)\) and \(h=\exp(-s(p))\).
+The relevant part of Theorem D says that solving all
+rows with this prescribed entry and an arbitrary finite
+remaining row suffices. Here is the quantitative version.
+
+For \(j\ge0\) set \(t_j=2^{-j^2},\ c_j=\sqrt{t_jt_{j+1}}\).
+For \(j\ge1\) put \(\rho_j=(1-t_j)/(1+t_j)\) and let \(A_j\)
+act in each coordinate by \(z\mapsto(z+\rho_j)/(1+\rho_j z)\).
+Set
+\[
+ l=\frac{1-zw}{1+zw},\qquad
+ u_j=\frac l{l+c_j}-\frac l{l+c_{j-1}},\qquad
+ \Psi=\sum_{j\ge1}u_j^2 A_j^{-1}.
+\]
+Since \(\rr(1/u_j)>1\), we have
+\(|u_j|^2\le\rr u_j\). Telescoping gives \(\sum|u_j|^2\le1\)
+and locally uniform convergence. Thus \(\Psi\) maps the
+bidisk into itself. Direct substitution gives
+\[
+ \frac{l\circ A_j}{t_j}\longrightarrow
+       \frac{2(1-zw)}{(1+z)(1+w)} .
+\]
+The limit has positive real part. It follows that
+\(u_j\circ A_j\to1,\ \Psi\circ A_j\to\mathrm{id}\)
+and \(h\circ A_j\to0\), locally uniformly.
+
+Let \(F=R\circ\Psi\), and define \(M_a\) by taking the
+infimum of \(\supn{(G,H)^{\mathsf T}}\) subject to
+\(FG+hH=h^a=\exp(-a s(p))\). Then
+\[
+             \boxed{M(R)=M((F,h))=\lim_{a\downarrow0}M_a.}       \tag{1}
+\]
+Composition proves one direction of the first equality.
+For the other, compose a solution with \(A_j\) and take a
+normal limit. Multiplying by \(h^{a'-a}\) for \(a'>a\)
+gives monotonicity. Normal limits prove the last equality,
+including the case of infinite cost.
+
+\lbl{References.}\note{008} \S7 and \note{087} \S23.
+The map is fixed independently of \(R\).
+
+\bm{Algebraic obstruction}{ideal}
+\sect{02\quad THE QUOTIENT}{The element that would have to vanish}
+Let \(A_\infty=\HH\), \(I=F A_\infty^m\). In this section
+we may start with any bounded row \(F\) for which \((F,h)\)
+has a positive pointwise lower bound. Note \note{006}
+constructs bounded analytic functions and columns satisfying
+\[
+     1=E+hU+FV,\qquad h E=F D,\qquad E^2-E\in I .              \tag{2}
+\]
+The ideal here is algebraic. In the quotient the class of
+\(E\) is determined by \([h][E]=0\) and
+\(1-[E]\in[h](A_\infty/I)\). For a second such class
+\([E']\) one gets \([E](1-[E'])=[E'](1-[E])=0\).
+
+\lbl{Equivalent conclusions for this row.}
+\[
+ \begin{gathered}
+    1\in (F,h)\quad\Longleftrightarrow\quad E\in I
+                \quad\Longleftrightarrow\quad
+                    E\in\overline I^{\,\|\cdot\|_\infty}.
+ \end{gathered}
+\]
+Multiply a solution by \(E\) for the first implication.
+If \(\supn{E-FW}<1\), then \(hU+F(V+W)\) differs from
+one by less than one in norm and is invertible. This
+proves the implication from the closure to solvability.
+
+\lbl{How the later estimate enters.}
+For \(FG_a+hH_a=h^a\) we have the exact identity
+\[
+                   F(EG_a+D H_a)=h^a E .                       \tag{3}
+\]
+Consequently the sublinear bound on the next page also
+improves the earlier logarithmic upper bound for division
+of \(h^a E\), up to constants from (2). A uniformly
+bounded sequence of columns solving (3), even different
+ones, would put \(E\) in \(I\) by normal limits.
+
+\panel{\openq{Limit to avoid.}On compact subsets \(h^a\to1\).
+In the supremum norm \(\supn{1-h^a}\ge1\) for every \(a>0\),
+by taking \(zw\to1\) along the positive radius. Local
+convergence alone gives no conclusion in the norm quotient.}
+
+\lbl{Read.}\note{006} \S\S5--7 and \note{087} \S\S20--24.
+
+\bm{Right sides and the estimates}{estimates}
+\sect{03\quad THE MAIN QUANTITATIVE RESULT}{What can be solved with this generator}
+Take \(p=zw\) or \(p=z\), \(h=\exp(-s(p))\),
+\(|F|\le1,\ |F|^2+|h|^2\ge\delta^2>0\). Put
+\[
+  \Phi_\gamma(x)=[x(1+\log x)]^\gamma,\qquad
+                    0<\gamma=\tfrac{2}{\pi}\arccos\kappa<1 .
+\]
+Here \(\kappa\) is a spectral gap obtained from the disk
+corona estimate and extension on a product fiber, as in
+\note{087} \S16. It can be chosen in terms of \(\delta\).
+The symbol \(\kappa\) on later pages refers to the relevant
+gap in that particular argument.
+
+\lbl{Small powers.}
+For \(0<a\le1\), \(R_a=1+\log(1/a)\), the estimates in
+\note{087}, Theorem 1 give
+\[
+ \boxed{\begin{gathered}
+              FG_a+hH_a=h^a,\\
+   \supn{H_a}\le C_\delta,\qquad
+   \supn{G_a}\le C_\delta\Phi_\gamma(R_a).
+ \end{gathered}}                                                 \tag{4}
+\]
+The constants are independent of the finite row length.
+Since \(\gamma<1\), the bound for \(G_a\) is \(o(R_a)\).
+It need not remain bounded as an upper bound.
+
+\lbl{Slower decay.}
+For an analytic scalar \(\Theta\) satisfying
+\[
+       |\Theta|\le (1+\log^+\rr s(p))^{-\lambda},
+                                      \qquad \lambda>\gamma ,
+\]
+there are solutions to \(FG+hH=\Theta\) with
+\(\supn G\le C_{\delta,\lambda}\) and \(\supn H\le C_\delta\).
+In particular one can use
+\(\Theta=[\log(e+s(p))]^{-\lambda}\) on principal branches.
+See \note{087} \S\S21--22.
+
+\lbl{Powers of a monomial.}
+With \(h\) replaced by \(p^D\), the corresponding gap, and
+right side \(p^n\), \(D\ge1,\ n\ge0\), one obtains
+\[
+ \supn H\le C_\delta,\qquad
+ \supn G\le C_\delta\Phi_\gamma(1+\log(1+D/(n+1))).
+\]
+This also isolates the growing parameter at \(n=0\).
+
+\bm{Where the estimate loses uniformity}{where}
+\sect{04\quad THE UNSOLVED STEP}{The two terms have different costs}
+In the general disk estimate of \note{087} put
+\(E_b=\{|b|<\eta\}\), \(q(t)=\sup_{p=t}|\Theta|\), and
+\(\Car(v)=\sup_{\norm f_{H^2}\le1}\int_\D |f|^2v\,dA\)
+for normalized area. The two parameters are
+\[
+ \begin{split}
+ N&=1+\Car\big(q\,\mathbf 1_{E_b}/(1-|t|^2)\big),\\
+ J&=1+\Car\big(q\,|b'|\,\mathbf 1_{\{\eta/3<|b|<2\eta/3\}}\big).
+ \end{split}
+\]
+For \(FG+b(p)H=\Theta\) the estimates for \(G,H\) use
+\(\Phi_\gamma(N),\Phi_\gamma(J)\), respectively.
+
+\lbl{Where this split comes from.}
+In the disk model let \(A\) be the degree-one differential,
+\(D\) the next one, \(A a_0=I\), \(D e_c=\bp a_0\).
+Cut off \(1/b\) smoothly to \(\psi\) and put \(W=1-b\psi\).
+In the notation of \note{087} (9), the two area terms are
+\[
+   \int \ip{a_0(\bp\psi)Z}{U^\natural}\,dA
+        -\int\ip{e_c W Z}{V^\natural}\,dA .                     \tag{5}
+\]
+Only the first term involves the test on the coefficient
+of \(b\). Its support is the transition region. The second
+extends over the sublevel set. Here \(V=D^*M_A^*x\)
+on the circle and \(\natural\) is the reflected negative
+Fourier series of \note{087} \S4.
+
+\lbl{A lower bound on this method.}
+For \(b(t)=e^{-s(t)}\), the half-plane variable is
+\(s=x+iy\) and \(E_b\) becomes \(x>x_0=\log(1/\eta)\).
+For \(\Theta=h^a\) one has \(J\le3\), while \(N\) grows
+like \(1+\log(1/a)\) for small \(a\). The normalized test
+\(\sqrt{2r}/(s+r)\), with \(r=1/a\), sees the logarithm.
+For \(\Theta=1\), letting \(r\to\infty\) gives \(N=\infty\).
+
+\openq{Interpretation.}This proves failure of the absolute
+embedding estimate at the endpoint. It gives no lower
+bound tending to infinity for the actual solution cost.
+
+\bm{Finite commuting contractions}{finite}
+\sect{05\quad FINITE OPERATOR TESTS}{What the smallest singular value would prove}
+For commuting strict contractions \(S,T\) on \(\C^n\)
+and a row \(\delta\le |F|\le1\), put
+\[
+     s_1\le\cdots\le s_n,\qquad
+     s_j=\text{ordered eigenvalues of }
+          \Big(\sum_i f_i(S,T)f_i(S,T)^*\Big)^{1/2}.
+\]
+A positive bound for \(s_1\) independent of \(n\) and the
+test pair would give the corona estimate. For the converse,
+apply a bounded inverse to the pair and use the bidisk
+contraction inequality. The finite interpolation argument
+for the forward direction is in \note{085} \S\S22, 27.
+
+\lbl{Quantitative result.}
+If \(1/\kappa\) is a common bound for inverses of all disk
+slices \(F(z,\cdot)\), put \(\gamma=2\arccos(\kappa)/\pi\).
+Then \note{085}, Theorem 1 gives, with \(L=1+\log(k/j)\),
+\[
+ \boxed{\quad s_k\le C_\kappa[L(1+\log L)]^\gamma s_j
+                              \qquad(1\le j\le k\le n).\quad}    \tag{6}
+\]
+A common eigenvector of \(S^*,T^*\) gives \(s_n\ge\kappa\).
+Taking \(k=n\) gives a lower bound for every \(s_j\).
+At \(j=1\) the bound still decreases with \(n\).
+
+\lbl{Why the operator examples matter.}
+In the larger class of pointwise exact analytic Hilbert
+complexes, \note{084} constructs examples with the same
+critical power, up to the secondary logarithm in the upper
+bound. Its \S14 explains restrictions on realizing the
+operators by scalar functions of a pair of contractions.
+Those examples do not disprove the scalar corona assertion.
+
+\lbl{Use in further work.}
+Any argument that drops all the structure of the lifted
+pair except exactness and a pointwise gap confronts these
+examples. The pencils in \note{087} (19) commute and their
+product is the disk coordinate times the identity. Both
+facts remain available in the actual problem.
+
+\bm{The measure formulation}{dual}
+\sect{06\quad THE DUAL PROBLEM}{One probability detects a large cost}
+Write \(A=\A\). For \(F\in A^{1\times m}\) with
+\(\delta\le |F|\le1\) on the closed bidisk define
+\[
+ \rC_F(\mu)=\sup_{G\in A^{m\times1},\ \supn G\le1}
+                         \abs{\int_{\ttor}FG\,d\mu}.
+\]
+Here the measures are probabilities. The exact identity is
+\[
+             \boxed{\quad \inf_\mu \rC_F(\mu)=1/M(F).\quad}      \tag{7}
+\]
+For continuous data the optimal norm is unchanged if one
+uses only columns from \(A\). Indeed dilate an analytic
+solution slightly, then divide by its new pairing with \(F\),
+which is uniformly close to one.
+
+\lbl{Proof of (7).}
+A normalized solution gives the lower bound. For \(b>0\)
+strictly below the left side, there is a column of norm
+at most one for which \(\rr(FG)>b\) on the torus.
+Otherwise separate the convex set of those real parts from
+the open convex set of functions strictly above \(b\).
+The separating functional is positive since the second
+set is unbounded upwards in every positive direction.
+Normalizing and rotating the columns gives a probability
+with \(\rC_F(\mu)\le b\), a contradiction. Divide by \(FG\)
+using the minimum principle to get \(M(F)\le1/b\).
+
+\lbl{The exact quantifier.}
+A particular row in \(A\) with strictly positive lower
+bound has an algebra inverse. For the open bidisk it would
+suffice to control all radial dilations of each fixed
+\((R\circ\Psi,h)\) in (1), with a positive lower bound in
+(7) independent of the radius.
+
+\openq{A trap.}By \note{088} \S19 one may use trigonometric
+polynomial densities in (7) through Fej\'er smoothing. The
+degrees needed have no common upper bound. A positive
+estimate at each fixed degree does not pass through the
+infimum without uniform control.
+
+\bm{One moving coordinate}{moving}
+\sect{07\quad CONDITIONAL MEASURES}{A bound that uses the whole singular spectrum}
+Disintegrate \(\mu=\lambda(d\zeta)\mu_\zeta(dw)\) on
+\(\T^2\). On the closure of \(A(\D)\) in \(L^2(\mu_\zeta)\)
+take the bilinear form \(B_\zeta(u,v)=\int uv\,d\mu_\zeta\)
+and its approximation numbers \(\sigma_j(\zeta)\).
+For \(0<t<1\) put
+\[
+     L_\mu(t)=1+\ess_{\zeta\,[\lambda_{\mathrm{ac}}]}
+                         \sum_j\log^+(\sigma_j(\zeta)/t).
+\]
+The exceptional case \(\lambda_{\mathrm{ac}}=0\) uses \(L_\mu=1\).
+For the disk algebra inverse bound \(1/\kappa>1\) put
+\[
+                \beta=\tfrac12+\arccos(\kappa)/\pi<1 .
+\]
+For \(0<s<1/4\), \note{088}, Theorem 2 gives
+\[
+     s L_\mu(s/2)^\beta\le c_\delta
+                  \quad\Longrightarrow\quad
+                     \rC_F(\mu)\ge s/16 .                        \tag{8}
+\]
+Here and on the next page constants do not grow with row length.
+
+\lbl{Finite and infinite rank.}
+Mixtures of at most \(d\) harmonic measures on each slice
+give \(\rC_F(\mu)\ge c'_\delta[d\log(2d)]^{-\beta}\).
+For \(\sigma_j(\zeta)\le C j^{-a}\) uniformly with
+\(a>\beta\), one has \(L_\mu(s/2)\lesssim_{a,C}1+s^{-1/a}\).
+Thus a uniform positive bound holds in that class, including
+the example with decay of order \(1/j\) in \note{088} \S18.
+
+\lbl{Source of the power.}
+Analytic minors select a local approximation to a whole row
+of functionals. The expected number of changes is bounded
+by a logarithmic height \(L\). One analytic vector stays
+fixed throughout. On two real rays an energy bound costs
+\(\sqrt L\), while a Cauchy transform of a measure of
+variation \(O(L)\) controls the other arcs. Logarithmic
+means give the exponent \(\beta\). See \note{088} \S\S2--11
+for the disk proof and \S\S12--17 for its application.
+
+\bm{Combining both directions}{mixed}
+\sect{08\quad THE LAST ARGUMENT}{One solution for many moments}
+For \(L\ge1\) allow \(t=t(\zeta)\in(0,1]\) to vary so that
+\(\sum_j\log^+(\sigma_j(\zeta)/t(\zeta))\le L\)
+on the absolutely continuous part. Take \(t=0\) on a
+support of the singular part. Write \(K_L=C_\delta L^\beta\).
+Given \(\eps>0\), \note{089}, Theorem 2 gives a column
+\(G\in A^{m\times1}\) with
+\[
+ \supn G\le K_L,\qquad
+ \sup_{\substack{a\in A\\\supn a\le1}}
+       \abs{\int a(1-FG)\,d\mu}
+                  \le K_L\int t\,d\lambda+\eps.                \tag{9}
+\]
+Finite rank \(d\) permits \(t=e^{-L/d}\) on those slices.
+
+\lbl{Two directions.}
+Take two tests, one with at most \(d\) moving harmonic
+measures per vertical slice and the other with at most
+\(k\) per horizontal slice. Use (9) for each. With
+\(R_i=1-FG_i\), the column \(G_1+R_1G_2\) has residual
+\(R_1R_2\). On either measure, the other residual divided
+by its supremum is an admissible test in (9). Consequently
+every convex combination satisfies
+\[
+ \boxed{\quad \rC_F(\mu)\ge
+         c_\delta [d k\,\log^2(2d k)]^{-\beta}.\quad}           \tag{10}
+\]
+This argument is valid for arbitrary first marginals in
+the respective directions. For compact unions of sets
+with the corresponding finite fibers, \note{089} \S8 gives
+a uniform approximation with explicit error dependence.
+
+\lbl{A positive fraction of the slices.}
+With a Haar first marginal, rank at most \(d\) on a set of
+Haar measure \(p>0\) is enough for a bound independent
+of the other slices. In fact for \(u\ge1\),
+\[
+            e^{pu}\le C_\delta(du)^\beta
+                           (1+e^u\rC_F(\mu)).
+\]
+Choose \(u\) so the left side is at least twice the
+polynomial factor. The result is \(\rC_F(\mu)\ge e^{-u}\).
+The assumption on the marginal matters.
+
+\bm{Checks and limitations}{checks}
+\sect{09\quad PROOF CHECKS}{Corrections and limits of the evidence}
+\lbl{Differentiating a reflected test.}
+In \note{085} \S12 and \note{087} \S8 an earlier draft
+incorrectly omitted the derivative of \(v^*\) for an
+anti-analytic column \(v\). With \(V=\bp K\) and resolvents
+\(R_t\), the relevant extra term after integration by parts
+is bounded by a constant times
+\[
+  \int_\D \log(1/|z|^2)
+           \norm{\bp v}\,\norm{V R_t Z}\,dA .
+\]
+Use Cauchy--Schwarz, Green's identity on \(v\), and the
+positive-resolvent estimate on \(Z\). This gives the same
+real-ray bound. The archived versions include the term.
+The analogous one-variable disk arguments in
+\note{085--088} also include differentiation of the reflected
+factor. The rescaling in \note{079} \S9 uses the corrected
+factor of two. Use the archived versions for these details.
+
+\lbl{Projection warning.}
+Note \note{036} \S8 tests the projection assertion discussed
+there with \(F=(1,z+w)/6\). The kernel is generated by
+\(N=(-(z+w),1)^{\mathsf T}\). For \(s=z/w\) its scalar
+weight is \(3+s+\bar s\). If projecting \(N\bar s\) onto
+the part analytic in \(z\) produced an element also analytic
+in \(w\), rotation invariance would force a constant scalar
+coefficient \(c\). Orthogonality to \(1\) and \(s\) would
+give \(1=3c\) and \(0=c\). This concerns one projection
+argument. It does not invalidate the scalar Hardy division
+theorem. The independent calculation in that note uses
+ambient projections.
+
+\lbl{Research status.}
+These files are mathematical working drafts. The handoff
+checks document structure, the principal implications and
+selected proof steps. There has been no independent review
+or full formal verification of the 89 notes. Claims about
+other papers in older notes should be checked against the
+specific cited versions before use. No priority claim is made.
+
+\bm{Reading map}{map}
+\sect{10\quad HOW TO USE THE COLLECTION}{Which proof to open}
+The three-digit labels refer to the searchable index.
+The labels stay fixed across the guide, catalog and archive.
+Section numbers below belong to the original notes.
+
+\ruta{008}{Theorem D.}{Start with \S7 for the fixed-generator dichotomy and the next two sections for rescaling. The original question about the ball is treated separately here.}
+\ruta{006}{Quotient argument.}{Read pp. 1--11. Section 7 lists the exact equivalent conclusions for the idempotent. The complete note has 164 pages.}
+\ruta{087}{Main estimate.}{Read pp. 1--3 and \S\S20--24, then work backwards from (9) in \S5. Sections 13--19 explain why a lifted disk inequality gives bounded bidisk coefficients.}
+\ruta{085}{Finite test.}{Theorem 1 and \S\S17--22 give the conclusion and its bidisk application. For the selection step see \S\S23--24 or \note{080}. Compare \note{063} and \note{084} for the larger class of complexes.}
+\ruta{088}{Moving slices.}{This is the main version of the estimate in \note{086}. The disk argument is self-contained. The measure application uses the whole analytic row of local approximants.}
+\ruta{089}{Two directions.}{Start with Theorem 2. Sections 6--8 combine the tests. Sections 9--10 give the logarithmic condition when a marginal is Haar.}
+
+\lbl{Other routes.}
+For structured data see \note{003}, \note{014}, \note{020},
+\note{033} and \note{038}. For alternate sufficient criteria
+see \note{005}, \note{034}, \note{051} and \note{053}.
+For fixed Hardy models see \note{061}, \note{066},
+\note{069}, \note{071} and \note{075--079}.
+Compare \note{001}, \note{056}, \note{059} and \note{068}
+before substituting disk or averaged norm tests.
+
+\lbl{Files.}
+Open \texttt{index.html} for the searchable outlines.
+The selected volume follows the six entries above, with a
+marked excerpt from \note{006}. The archive includes the
+full original note and all source files.
+
+\bm{Resume here}{resume}
+\sect{11\quad RESTART POINT}{The target for the next session}
+\panel{\textbf{Primary question.} Fix \(R\) and \(\Psi\) as on page 2.
+Can one find some \(a_j\downarrow0\) and columns solving
+\[
+     (R\circ\Psi)G_j+hH_j=h^{a_j},\qquad
+          \sup_j\supn{(G_j,H_j)^{\mathsf T}}<\infty ?
+\]
+A bound depending on \(R\) is enough for this existence
+question. By (1), this is an equivalent endpoint problem.}
+
+\lbl{First check.}
+Read \note{087} (9) with the normalization and negative
+Fourier convention in \S4. In (5) of this guide, the
+second integral uses \(V=D^* M_A^*x\), not an arbitrary
+anti-analytic test. The pencils also satisfy \(XY=YX=tI\).
+A signed bound on that integral uniform as \(a\downarrow0\),
+on these actual data, would complete the existing route.
+The half-plane test rules out simply reusing \(N\).
+
+\lbl{Alternative check.}
+In (7) use normalized radial dilations of the composed
+row in (1). Formula (9) gives a means of combining different
+families of measures. To make that sufficient one still
+needs a uniform estimate for arbitrary tests. There is no
+argument here that every probability admits a decomposition
+with controlled \(d,k\) in (10). Even the uniform mixture
+of the curves \(zw=e^{2\pi i j/N}\) has conditional rank
+\(N\) in both directions. Rank growth alone would give
+no counterexample.
+
+\lbl{What would count as a negative answer.}
+For example, an explicit fixed \(R\) with a positive gap
+and radial test probabilities making the left side of (7)
+tend to zero would suffice. A growing upper estimate, a
+family whose pointwise gap goes to zero, or a bad general
+matrix complex proves no such statement.
+
+\vfill
+{\color{sea}\sffamily\bfseries CHECKPOINT\hfill FULL ENDPOINT UNRESOLVED\par}
+\end{document}

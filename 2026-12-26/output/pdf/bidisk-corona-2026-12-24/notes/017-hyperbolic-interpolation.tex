@@ -1,0 +1,850 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Analytic interpolation on a hyperbolic strip},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cost}{\mathfrak m}
+\newcommand{\Logt}{\mathcal T}
+\newcommand{\mcH}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Psiop}{\mathcal C_F}
+\newcommand{\Al}{\mathcal A}
+\newcommand{\nuN}{\mathcal N}
+\newcommand{\Logc}{\mathcal L}
+\newcommand{\Ko}{\iota_P}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\MC}{\mathfrak C}
+\newcommand{\Hp}{\{q\in\C:\re q>0\}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\Laq}{\lambda\cdot q}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\pol}{\operatorname{pole}}
+\newcommand{\MCL}{\mathcal M}
+\newcommand{\Tv}{\mathcal T}
+\newcommand{\xj}{\mathbf x}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\defe}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\Tail}{\mathcal M}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\ilim}{\mathop{\rm ess\,sup}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\suppchi}{\mathcal K}
+\newcommand{\Tgt}{\mathcal C}
+\newcommand{\rr}{\mathsf r}
+\newcommand{\ssm}{\mathsf s}
+
+\newcommand{\LX}{\mathcal L}
+\newcommand{\alfa}{\alpha}
+\newcommand{\ck}{\vphantom{\bigg|}}
+\newcommand{\phit}{\varphi}
+
+\newcommand{\Eab}{\mathcal E}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\YY}{\mathsf Y}
+\newcommand{\QQ}{\mathcal Q}
+
+\newcommand{\rad}{\mathsf P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\wtc}{\widetilde\chi}
+\newcommand{\Aa}{\mathfrak A}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\yy}{\mathsf y}
+\newcommand{\slo}{\mathsf L}
+\newcommand{\sqk}{\mathsf J}
+
+\newcommand{\cut}{\mathsf V}
+\newcommand{\opp}{\emph{Oppositely ordered frequency blocks}}
+
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\mm}{\mathsf M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\phii}{\mathsf D}
+\newcommand{\Top}{\mathsf K}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\diagpr}{\operatorname{diag}}
+\newcommand{\ggap}{\mathfrak g}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{The two interpolation results}{main}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 18 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Analytic interpolation on\\[2pt] a hyperbolic strip\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Work in \(H^\infty(\D^2)\), with \(z,w\) the variables.
+For \(R\ge1\) let \(\JJ_R\) consist of functions with Taylor
+indices in \(kl\ge R\). Write \(\JJ_{>R}\) for the version
+with strict inequality. These are ideals since the product
+of the indices increases under addition of nonnegative indices
+to a pair with \(kl>0\).
+
+\lbl{Theorem 1.}
+Fix \(1\le A\le B<\infty\). Let \(\supnorm h\le1\)
+and suppose that every Taylor index of \(h\) satisfies
+\[
+                         R\le kl\le A R .
+\]
+There is a polynomial \(H\) with
+\[
+                     h-H\in\JJ_{>B R},                            \tag{1}
+\]
+which admits the following bounded absolute sum. Set
+\(n=\lceil\log_2(B R)\rceil,\ p_i=2^i,\ q_i=2^{n-i}\)
+for \(0\le i\le n\). For constants \(c=c(B)>0,\ C=C(B)\),
+\[
+ \boxed{\begin{gathered}
+   H=\sum_{i=0}^n z^{\lceil c p_i\rceil} w^{\lceil c q_i\rceil} g_i,
+        \qquad  \sup_{\D^2}\sum_{i=0}^n |g_i|\le C .
+ \end{gathered}}                                                   \tag{2}
+\]
+The \(g_i\) may also be taken polynomial.
+There is no smallness assumption on consecutive bands.
+The price is the unrestricted error in (1) above \(BR\).
+
+\lbl{Theorem 2.}
+For \(a,b\in\JJ_R\) of norm at most one, (1)--(2)
+hold with \(h=ab\), without any upper support assumption
+on \(a,b\).
+
+The first result uses a linear packing estimate and the second
+uses its square version. We prove both and apply them to
+the bidisk corona equation. We do not obtain an identity
+for \(h\) itself with the bound in (2).
+
+\newpage
+\pdfbookmark[0]{Why absolute sums matter}{why}
+\sect{01\quad THE CORONA QUESTION}{Why the remainder matters}
+Let \(F\) be a bounded analytic row with
+\(0<\delta\le |F|\le1\) throughout the bidisk. The full
+corona problem asks for a bounded analytic column \(G\)
+such that \(FG=1\). By Theorem D of
+\emph{A singular generator in the bidisk corona problem}
+it suffices to solve the augmented problems there with a fixed
+singular inner generator.
+
+Consider first \(F=F(0,0)+h\) with \(h\) supported on
+\(R\le kl\le A R\), using Euclidean norms for rows.
+A representation (2) for \(h\) itself, uniformly in \(R\),
+would prove the corona bound for these data by the
+character argument on pages 3--7 of
+\opp. Indeed, splitting \(h\) at \(z\) degree \(p_i\)
+by a smooth cutoff gives a part of \(z\) degree at most
+\(p_i\) and a part of \(w\) degree at most \(2A R/p_i\),
+with both norms bounded. These are exactly the low degree
+pieces needed at the monomials in (2).
+
+\lbl{The difference in (1).}
+For any fixed \(B\), (1) preserves all the coefficients in
+the original strip as well as the zero coefficients below it
+and through the larger strip. It can change \(h\) elsewhere.
+The proof also allows independent changes in the signs of
+the original smooth bands, as explained on page 11.
+
+For general support one has the elementary inclusion
+\[
+                        (\JJ_R)^d\subseteq\JJ_{d^2 R}.
+\]
+In fact \((\sum k_j)(\sum l_j)\ge(\sum\sqrt{k_j l_j})^2\).
+For \(B\ge4\), Theorem 2 goes further for products of two
+functions, by extracting (2) through the level \(BR\).
+
+\lbl{Plan.}
+Pages 3--6 establish the packing estimates. Pages 7--10
+turn them into analytic weights. Pages 11--12 prove the
+theorems. The last part gives a corona consequence and an
+estimate along intervals of indices that is useful in trying
+to remove the remainder.
+
+\newpage
+\pdfbookmark[0]{A covering estimate}{cover}
+\sect{02\quad RECTANGLES ON THE TORUS}{Counting rectangles near the edge}
+Use normalized angles of period one and normalized measure.
+Let \(\cR_i\) be the dyadic grid of rectangles \(I\times J\)
+of side lengths \(1/p_i,1/q_i\).
+For any subcollection of the union of these grids, let
+\(\Omega\) be its union. For a rectangle \(D\),
+\(tD\) denotes concentric dilation by \(t\) in both
+coordinates. An interval of length at least one covers the
+circle. Endpoints of grid intervals can be ignored in
+measure statements.
+
+We need an enlargement \(\Omega^*\), of measure at most
+\(C|\Omega|\), such that for every integer \(k\ge0\)
+\[
+     \sum_{D\,:\,2^kD\not\subset\Omega^*}|D|
+                             \le C(k+1)|\Omega|.                 \tag{3}
+\]
+Here and below the rectangles in the sum are from the
+chosen subcollection. This is a special case of the
+covering argument of Journ\'e. Compare Section 3 of
+\link{https://www.math.brown.edu/jpipher/themejourne_final.pdf}{Cabrelli,
+Lacey, Molter and Pipher}. We give the proof for this grid.
+
+Let \(\mm\) be the uncentered strong maximal operator,
+using products of arcs, and set
+\(E(U)=\{\mm\ind_U>1/16\}\).
+The iteration of the two one-variable maximal inequalities
+bounds \(\mm\) on \(L^2\), so \(|E(U)|\le C|U|\).
+
+\lbl{One side.}
+Among rectangles in \(U\) from grids of one fixed area,
+those whose dilation in \(x\) alone by \(2^k\) escapes
+\(E(U)\) have total area at most \(C(k+1)|U|\).
+To see this, split into \(k+2\) classes by first side
+length exponent modulo \(k+2\). In one class, consider
+\(I\times J\) and earlier rectangles in order of decreasing
+first side length. Each earlier intersecting rectangle
+has first side containing \(I\) of length at least
+\(2^{k+2}|I|\), and second side contained in \(J\).
+
+\newpage
+\pdfbookmark[1]{Both coordinates}{both}
+\sect{02\quad THE COVERING ESTIMATE}{Passing to dilation in both coordinates}
+If those earlier rectangles cover half of \(I\times J\),
+their second sides cover at least half of \(J\).
+They share the first dyadic ancestor of \(I\) of length
+\(2^{k+2}|I|\). That ancestor and \(2^k I\) lie in an arc
+of length at most twice the ancestor length. Using its
+product with \(J\) in the maximal function shows that
+\(2^k I\times J\subseteq E(U)\).
+If there are no earlier intersecting rectangles, no such
+argument is needed.
+
+Thus every rectangle under consideration has at least half
+its area outside the earlier ones in its class. This proves
+the one-side bound, including the version interchanging
+the coordinates.
+
+\lbl{Both sides.}
+Take \(\Omega^*=E(E(\Omega))\).
+Discard the rectangles failing the first-side test
+with exponent \(k+3\) in \(\Omega\). Their total area
+is already bounded as in (3).
+
+For each remaining \(I\times J\), cover \(2^k I\)
+by the dyadic ancestor of length \(2^k|I|\) and its
+two neighbors, taking just the circle if the length is
+at least one. These intervals times \(J\) all lie in
+\(E(\Omega)\). For first sides of length strictly less
+than one in this new grid, the rectangles have the
+same area \(2^k/(p_i q_i)\) at all the indices.
+Remove duplicates and apply the one-side bound in
+\(y\) to this collection in \(E(\Omega)\).
+A failure in (3) requires a failure for one of the
+covering rectangles. At most \(3\cdot 2^k\) original
+rectangles can charge a given new rectangle, and each
+has \(2^{-k}\) times its area. This gives the stated bound.
+
+The case of new first sides equal to the whole circle
+uses only the indices \(i\le k\). Each original grid has
+disjoint rectangles, so these indices cost at most
+\((k+1)|\Omega|\) altogether. This proves (3). \done
+
+\newpage
+\pdfbookmark[0]{First and second powers}{packing}
+\sect{03\quad THE PACKING ESTIMATES}{Two powers of the local maximum}
+Let \(P_i\) be a Fourier multiplier with smooth symbol
+\(\psi(k/p_i,l/q_i)\) supported in
+\([a,b]^2\) for \(0<a<b<\infty\).
+Constants can depend on this symbol and on \(a,b,B\).
+For a scalar \(f\) of norm at most one in \(L^\infty(\T^2)\)
+put
+\[
+                 d_D=\max_{\overline D}|P_i f|,\quad D\in\cR_i.
+\]
+For every subcollection with union \(\Omega\) we have
+\[
+ \begin{array}{ll}
+    \displaystyle\sum_D |D|\,d_D^2\le C|\Omega|&
+                                    \text{for arbitrary \(f\)},\\[4pt]
+    \displaystyle\sum_D |D|\,d_D\le C|\Omega|&
+                \text{if \(\supp\ft f\subset
+                    \{k,l\ge1,\ kl\le 2^n\}\).}
+ \end{array}                                                      \tag{4}
+\]
+In particular the second bound does not require a lower
+support condition. The scalar estimates give finite vector
+versions by summation.
+
+\lbl{Test functions.}
+For \(u_D\) attaining the maximum, take \(K_D\)
+so that \(\int f K_D=|D|d_D\). Use the multiplier
+kernel at \(u_D\) against the integration variable, times
+\(|D|\) and a unit scalar adjusting the phase.
+Its frequencies lie in the negative of the symbol box
+at scale \(i\). For any fixed \(N\) it satisfies
+\[
+   |K_D(x,y)|\le C_N
+       (1+p_i d(x,u_D^1))^{-N}(1+q_i d(y,u_D^2))^{-N},            \tag{5}
+\]
+by periodizing a Schwartz kernel. Here \(d\) is arc
+distance. At each individual index the absolute kernels
+therefore have sum bounded by \(C\). Also
+\[
+                  \sum_D\int_{(\Omega^*)^c}|K_D|\le C|\Omega|.   \tag{6}
+\]
+Indeed, sum on the rings \(2^{k+1}D\setminus 2^kD\),
+using (3) with \(k+1\) and decay in (5) with \(N=8\).
+The first two rings cost a constant by (3) as well.
+
+\newpage
+\pdfbookmark[1]{The positive product}{riesz}
+\sect{03\quad PROOF OF (4)}{Why the upper support bound gives a first power}
+Write \(S=\sum_D |D|d_D^2\). Then
+\[
+            S=\int f\sum_D d_D K_D,\qquad
+             \n{\sum_D d_D K_D}_2^2\le C S .
+\]
+For the second claim use Plancherel and bounded overlap
+of the symbol boxes over \(i\). At one index use
+\(|\sum d_D K_D|^2\le\sum |K_D|\sum d_D^2 |K_D|\)
+and (5). Since \(d_D\le C\), (6) and Cauchy--Schwarz
+on \(\Omega^*\) give \(S\le C|\Omega|+C|\Omega|^{1/2}S^{1/2}\).
+This proves the first bound of (4).
+
+Now suppose the upper support bound holds. Take
+\(g_i=c\,\re\sum_{D\in\cR_i} K_D\) for the chosen rectangles,
+with \(c>0\) small enough that \(|g_i|\le1/2\).
+Split the indices into residue classes modulo a large
+integer \(L=L(a,b)\).
+Within one class use \(Z=\prod_i(1+g_i)\).
+In a product of at least two distinct factors \(g_i\),
+let \(u,v\) be the least and greatest indices.
+Every resulting frequency satisfies
+\[
+           |k|\ge a p_v/2,\qquad |l|\ge a q_u/2,
+                    \qquad |k l|>2^n .
+\]
+In fact choose \(b/(2^L-1)<a/2\) and
+\(a^2 2^L/4>1\). The smaller scales in each
+coordinate cannot cancel the largest one.
+
+It follows that \(\int Z=1\) and
+\[
+     \int f(Z-1)=\frac c2\sum_{i,D\in\cR_i}|D|d_D ,
+\]
+summing within the class. Here \(\int f\bar K_D=0\)
+by support. Since \(Z\ge0\),
+\[
+   \int|Z-1|=2\int (1-Z)_+
+       \le 2|\Omega^*|+2\int_{(\Omega^*)^c}\sum_i|g_i|
+       \le C|\Omega|
+\]
+by (6) and \(1-\prod_i(1-|g_i|)\le\sum_i|g_i|\).
+Sum over the fixed number of classes to finish (4). \done
+
+\newpage
+\pdfbookmark[0]{Turning packing into weights}{weight}
+\sect{04\quad ANALYTIC WEIGHTS}{The input to the construction}
+Let \(u_i\) be trigonometric polynomials with support in
+\[
+                       [a p_i,b p_i]\times[a q_i,b q_i].          \tag{7}
+\]
+Assume \(0<a<1<b\).
+Let \(m_i\) be a nonnegative step function constant
+on \(\cR_i\) and majorizing \(|u_i|\).
+Write \(m_D\) for its value on \(D\in\cR_i\). Suppose
+\[
+        \sum_{D\in\mathcal U} |D|m_D\le K\left|\bigcup_{D\in\mathcal U}D\right|
+                             \qquad\text{for every subcollection.} \tag{8}
+\]
+In particular \(0\le m_i\le K\).
+
+\lbl{Weight lemma.}
+There are continuous functions \(A_i,T_i\) with
+\[
+ \begin{array}{ll}
+  A_i-1:\quad k\ge M p_i,\quad |l|\le a q_i/4,\\
+  T_i-1:\quad l\ge M q_i,\quad |k|\le a p_i/4 ,
+ \end{array}                                                      \tag{9}
+\]
+where these inequalities specify the Fourier supports.
+Here \(M\) can be any positive integer. With constants
+depending only on \(K,a,M\),
+\[
+ \supnorm{A_i}+\supnorm{T_i}\le C,\qquad
+                  \sum_i m_i |A_i T_i|\le C\quad\text{a.e.}        \tag{10}
+\]
+The weights depend on the majorants, so one choice works
+simultaneously for all inputs bounded by those majorants.
+
+The products \(u_i A_i T_i\) in (7) are analytic since
+the losses permitted by (9) leave positive exponents in
+both variables. The new terms in \(u_i(A_iT_i-1)\)
+all have \(kl\ge (3aM/4)\,2^n\).
+We first build real functions controlling both
+coordinates, then produce the factors (9) separately.
+
+\newpage
+\pdfbookmark[1]{Positive functions}{positive}
+\sect{04\quad THE PROOF}{A positive operator on the torus}
+Let \(\Top_p\) denote convolution in one variable with
+the probability kernel proportional to
+\(p(1+p d(x,0))^{-6}\). The normalization constants are
+bounded above and below. Put
+\(L_i=\Top_{p_i}^x\Top_{q_i}^y\).
+For nonnegative \(v\) and \(s,t\in\T^2\) with coordinates
+numbered 1 and 2,
+\[
+  L_i v(s)\le
+    (1+p_i d(s_1,t_1))^6(1+q_i d(s_2,t_2))^6 L_i v(t) .         \tag{11}
+\]
+This follows from the triangle inequality in the kernels.
+Also \(L_i |v|\le C\mm v\) by summing on dyadic rings.
+
+The positive operator \(\TT v=\sum_i L_i(m_i L_i v)\)
+satisfies \(\n{\TT}_{2\to2}\le C K\).
+Indeed if \(L_i|v|>t\) anywhere in \(D\in\cR_i\),
+then \(\mm v>c t\) throughout \(D\) by (11).
+By (8) and the layer cake formula,
+\[
+         \sum_i\int m_i|L_i v|^2
+             \le C K\int|\mm v|^2\le C' K\n v_2^2 .
+\]
+Use symmetry of the kernels and Cauchy--Schwarz for the
+operator bound. For \(D_0=2+2C' K\) take the \(L^2\) sum
+\[
+  H_0=\sum_{j\ge0}(\TT/D_0)^j1,\quad
+  w_i=L_i H_0,\quad v_i=L_i(m_i w_i).
+\]
+Thus \(H_0\ge1\), \(w_i\ge1\), and
+\[
+            \sum_i v_i\le D_0 H_0,\qquad
+                 m_i w_i\le C v_i\le C' D_0 w_i .                \tag{12}
+\]
+For the first comparison with \(v_i\), integrate on the
+same grid rectangle and use (11) for \(w_i\).
+For the second use \(L_i v_i\ge c v_i\)
+from (11), then apply \(L_i\) to the sum bound.
+The functions \(w_i,v_i\) are Lipschitz for the fixed list.
+
+\newpage
+\pdfbookmark[1]{The two tails}{tails}
+\sect{04\quad THE PROOF}{The two ratios}
+Write \(V=\sum_j v_j\), and
+\[
+        V_i^x=\sum_{j>i} v_j,\qquad V_i^y=\sum_{j<i} v_j,
+        \qquad G_i^x=V_i^x/w_i,\quad G_i^y=V_i^y/w_i .
+\]
+We seek
+\[
+             |A_i|\le C/(1+G_i^x),\qquad
+             |T_i|\le C/(1+G_i^y).                               \tag{13}
+\]
+Indeed \(V=V_i^x+V_i^y+v_i\), so (12) would give
+\[
+ m_i |A_iT_i|\le
+          \frac{C m_i w_i}{w_i+V_i^x+V_i^y}\le C'\frac{v_i}{V}
+\]
+where \(V>0\). This proves (10) by summation, including
+the zero case by (12).
+
+\lbl{The first ratio.}
+For \(j>i\) one has \(q_j\le q_i\).
+Thus \(V_i^x\) varies in the second variable by at most
+the factor \((1+q_i d(y,t))^6\) of (11).
+It follows by integration over distance at most \(1/q_i\)
+that \(\Top_{q_i}^y V_i^x\ge c V_i^x\).
+Consequently
+\[
+              \Top_{p_i}^x V_i^x\le C L_i V_i^x
+                                        \le C D_0 w_i.           \tag{14}
+\]
+Fix \(x,y\), and for \(s\ge1\) take the arc \(J\)
+about \(x\) of radius \(s/p_i\), capped at the circle.
+By (14) and (11) on \(w_i\),
+\[
+       \avg_J G_i^x(\cdot,y)\le C D_0(1+s)^{12}.
+\]
+In fact the average of \(V_i^x\) is at most
+\(C D_0(1+s)^6 w_i(x,y)\) by the kernel lower bound.
+Concavity of the logarithm gives a bound
+\(C(K)(1+\log(1+s))\) for the average of
+\(\log(1+G_i^x)\) on the same arc.
+
+\newpage
+\pdfbookmark[1]{A gap and a degree bound}{makegap}
+\sect{04\quad THE PROOF}{Keeping the analytic gap and the second degree}
+Put \(N=M p_i,\ r=\exp(-1/N)\).
+The Poisson average in \(x\) of \(\log(1+G_i^x)\)
+at radius \(r\) is bounded by \(C(K,M)\).
+Indeed use the preceding arc estimate with \(s=2^j\);
+the Poisson kernel is bounded by \(C M\) times
+a sum of the corresponding normalized arc indicators
+with coefficients \(2^{-j}\).
+
+For each \(y\) use the outer function \(O\) in the first
+disk of boundary modulus \(1/(1+G_i^x)\), positive at zero.
+Explicitly exponentiate minus the analytic Schwarz integral
+of \(\log(1+G_i^x)\). The Lipschitz condition for each fixed
+list gives joint continuity up to the circle. In the
+conjugate integral one can subtract the value at the
+evaluation angle, leaving a bounded integrand and using
+dominated convergence. The Poisson bound gives
+\(\supnorm{1/O(r\,\cdot)}\le C(K,M)\).
+
+Choose a fixed smooth compactly supported cutoff \(\phi\)
+equal to one on \([-1,1]\).
+Form the polynomial \(P\) from the Taylor coefficients of
+\(1/O\) by the multiplier \(\phi(k/N)\).
+It is bounded by \(C(K,M)\) on the circle, since from
+\(1/O(r\,\cdot)\) its multiplier is
+\(\phi(k/N)\exp(k/N)\), of uniformly bounded kernel \(L^1\)
+norm by periodization. Hence \(OP-1\) starts above degree \(N\)
+and \(OP\) satisfies the first bound in (13).
+
+Finally convolve \(OP\) in \(y\) with a trigonometric kernel
+of integral one of degree \(\le a q_i/4\), with bound
+\(C(a)q_i(1+q_i d(y,0))^{-16}\).
+Use a smooth Fourier cutoff equal to one at zero, supported
+inside \((-a/4,a/4)\) at scale \(q_i\).
+By (11) for the numerator and denominator, changing \(y\)
+to \(t\) costs at most \((1+q_i d(y,t))^{12}\) in the
+first bound of (13). Thus the convolution \(A_i\) retains
+that bound with a new constant. It also retains the gap
+since the constant one is preserved.
+Interchange the variables and reverse the list to get \(T_i\).
+This proves the weight lemma. \done
+
+\newpage
+\pdfbookmark[0]{Proofs of the interpolation results}{proofs}
+\sect{05\quad THEOREM 1}{Prescribing each band separately}
+Let \(\chi\) be a smooth even cutoff equal to one through
+absolute value \(1/2\), zero from one onward. Write
+\(\phii_i^x\) for the multiplier
+\[
+                   \chi(k/(2p_i))-\chi(k/p_i).
+\]
+Its positive frequencies satisfy \(p_i/2<k<2p_i\).
+These multipliers sum to one for \(1\le k\le 2^n\)
+by telescoping. For \(h\) of Theorem 1, take
+\(u_i=\phii_i^x h\). On the support we have
+\[
+       l\ge R/(2p_i)\ge q_i/(4B),\qquad
+                                  l\le 2 A R/p_i\le 2q_i .
+\]
+Here \(B R\le2^n<2 B R\).
+We may insert a smooth cutoff in \(l/q_i\) equal to one
+on \([1/(4B),2]\) and supported inside \([1/(8B),4]\).
+Likewise the negative part of the first multiplier can
+be removed. Thus (4) gives (8) for
+\(m_D=\max_{\overline D}|u_i|\), since \(AR\le2^n\).
+
+Apply (9)--(10), taking \(M>4/a\) and
+\(a\) small enough for (7).
+Then \(\sum u_i A_i T_i\) agrees with \(\sum u_i=h\)
+through \(BR\), and each summand has initial degrees
+at least \(a p_i/2,a q_i/2\) in its two variables.
+Divide by the corresponding monomial with rounded-up
+degrees. On the torus the absolute sum stays bounded
+by (10), and the maximum principle for the sum norm
+proves (2). The polynomial version follows by the cutoff on page 13. \done
+
+In fact we can replace every \(u_i\) in the conclusion
+by \(\alpha_i u_i\), \(|\alpha_i|\le1\), using the very same
+weights. The resulting sum agrees through \(BR\) with
+\(\sum\alpha_i u_i\), even if this last polynomial has
+much larger norm. One may also multiply the individual
+weighted terms by arbitrary analytic contractions,
+preserving the bound and all the corresponding coefficient
+identities through \(BR\).
+
+\newpage
+\pdfbookmark[1]{Two functions supported above a level}{prod}
+\sect{05\quad THEOREM 2}{Why a square estimate suffices for products}
+For a fixed \(B\) larger than or equal to one let \(\theta\)
+be a smooth function equal to one on
+\([1/(8B^2),4B]\), supported in \([1/(16B^2),8B]\).
+Use the two multipliers
+\[
+ \begin{split}
+      P_i(k,l)&=(\chi(k/(2p_i))-\chi(k/p_i))\,
+                             \ind_{\{k>0\}}\theta(l/q_i),\\
+      Q_i(k,l)&=\theta(k/p_i)\theta(l/q_i).
+ \end{split}
+\]
+The first symbol is smooth in the scaled variables since
+the difference vanishes near zero.
+
+We claim that for \(a_1,a_2\in\JJ_R\) the sum
+of \(u_i=(P_i a_1)(Q_i a_2)\) agrees with
+\(a_1a_2\) through \(BR\).
+Consider a contributing pair of indices \((k',l'),(k'',l'')\)
+whose sum \((k,l)\) has \(kl\le B R\).
+Then \(k',k'',l',l''\ge1\) and \(k'\le2^n\).
+For every nonzero band difference at \(k'\),
+\[
+   l\le 2q_i,\quad
+   l'\ge q_i/(4B),\quad k\le4B p_i,\quad
+   k''\ge p_i/(4B),\quad l''\ge q_i/(8B^2).
+\]
+Indeed the first two inequalities follow as on page 11.
+The third follows from \(kl\le2^n\) and the second,
+and the last two use \(k''l''\ge R\).
+All inserted \(\theta\)'s thus equal one, so telescoping
+proves the claim.
+
+For inputs of norm at most one use the first bound of (4)
+on each factor and \(2st\le s^2+t^2\).
+This gives (8) for the maxima of the products, with
+a bound depending only on \(B\).
+The support condition (7) holds with constants depending on
+the same parameter. Apply pages 7--10 and divide by
+the monomials as on page 11. Use page 13 to finish. \done
+
+For general \(H^\infty\) inputs it suffices to apply (4)
+to radial dilations and pass to the limit in the finitely
+many coefficients. No boundary regularity is required.
+
+\newpage
+\pdfbookmark[0]{The corona calculation}{cor}
+\sect{06\quad CORONA EQUATIONS}{A residual above a prescribed level}
+We can choose polynomials in both theorems.
+After forming all the summands before division in (2),
+apply to each the same product of smooth cutoffs in
+\(k/2^n,l/2^n\) equal to one through one in absolute value.
+The kernels have uniformly bounded \(L^1\) norm.
+The absolute sum bound changes by at most a fixed factor,
+the lower degrees are preserved, and all required nonzero
+coefficients lie in the part retained. No new terms are
+introduced by the cutoffs.
+
+\lbl{A consequence for arbitrary higher terms.}
+Suppose \(F=F_0+f\) is a row of norm at most one with
+\(|F_0|\ge\delta>0\), \(F_0\) constant and
+\(f\in\JJ_R^m\), meaning each entry belongs to \(\JJ_R\).
+There is a column \(G_0\) and a scalar \(t\) given by
+\[
+      G_0=F_0^*/|F_0|^2,\qquad t=fG_0 .
+\]
+For every fixed \(B\ge1\) there is a polynomial \(H\)
+of the form (2) with bound depending only on \(B,\delta\)
+for which
+\[
+             G=G_0(1-t+H),\qquad 1-FG\in\JJ_{>BR}.               \tag{15}
+\]
+Thus, apart from the linear correction, the required
+terms have the bounded absolute sum even for unrestricted
+higher Taylor terms in \(F\).
+
+Indeed \(\supnorm t\le2/\delta\).
+Take \(d\ge2\) with \((d+1)^2>B\).
+Use Theorem 2 on \(t\) and \(t^{j-1}\) after scaling,
+for \(2\le j\le d\), and add with alternating signs.
+This gives (2) for a polynomial \(H\) agreeing with
+\(\sum_{j=2}^d(-t)^j\) through \(BR\).
+Now use \(FG_0=1+t\) and \(t^{d+1}\in\JJ_{>BR}\).
+When \(f\) has support in \(R\le kl\le A R\), \(A\le B\),
+Theorem 1 treats the linear term too.
+
+The calculation requires the lower bound only at the
+origin. It gives no small norm for \(1-FG\), even under
+the full pointwise hypothesis.
+
+\newpage
+\pdfbookmark[0]{The interval estimate}{intervals}
+\sect{07\quad AN INTERVAL ESTIMATE}{Two estimates with a moving endpoint}
+Here is a further consequence of packing (8).
+Normalize to \(K=1\), so \(m_i\le1\). Give the torus its
+product probability, and write \(E_i\) for averaging on the
+rectangles of \(\cR_i\).
+A function of the whole first coordinate and the second
+coordinate through depth \(n-i\) is allowed arbitrary dependence
+on \(x\), but must be constant in \(y\) on each second
+interval of \(\cR_i\). We call these the first functions at
+\(i\). The second functions at \(i\) have the reversed rule.
+
+\lbl{Theorem 3.}
+There are nonnegative first and second functions \(B_i^x,B_i^y\)
+at each \(i\) such that
+\[
+ \begin{split}
+          E_i\exp(c B_i^x),\ E_i\exp(c B_i^y)&\le C,\\
+          \Lambda_{s,t}:=\sum_{s\le j\le t}m_j
+                                  &\le B_s^x+B_t^y\quad(s\le t).
+ \end{split}                                                       \tag{16}
+\]
+Here \(c>0,C<\infty\) are absolute.
+Thus two separate conditional bounds control \emph{every}
+interval, even if its endpoints are chosen after both
+coordinates are known.
+
+\lbl{A sharper description.}
+There is a pointwise split \(m_i=a_i+b_i\), with
+nonnegative measurable terms, such that
+\[
+          \sum_{i\ge s}a_i\le B_s^x,\qquad
+                            \sum_{i\le t} b_i\le B_t^y.            \tag{17}
+\]
+In fact take
+\(r=\max_s(\Lambda_{s,n}-B_s^x)_+\).
+Lay out the \(m_i\)'s as successive intervals of these
+lengths and put the final length \(r\) into the \(b_i\)'s.
+Then the first sum in (17) is
+\((\Lambda_{s,n}-r)_+\).
+The second is \((r-\Lambda_{t+1,n})_+\le B_t^y\)
+by (16), with an empty sum equal to zero.
+The split itself may depend on both complete coordinates.
+
+\newpage
+\pdfbookmark[1]{Iterating the average}{iteration}
+\sect{07\quad THE PROOF}{An estimate for increasing chains of indices}
+Use the positive operator
+\(Tv=\sum_i m_i E_i v\).
+The proof on page 8 with the dyadic averages in place
+of \(L_i\) gives an absolute bound on \(\n T_{2\to 2}\).
+Here \(m_i\) is constant on the grid, so
+\(E_i(m_i E_i v)=m_i E_i v\).
+Choose \(D>1\) larger than twice that bound, and take
+\(H=\sum_{j\ge0}(T/D)^j 1,\ w_i=E_i H\).
+These \(w_i\) are new weights for this section.
+Then \(w_i\ge1\) and
+\[
+                  E_i\sum_j m_j w_j\le D w_i .                   \tag{18}
+\]
+
+Fix a rectangle at \(s\), with \(y\) through depth \(n-s\)
+and \(x\) through \(s\) known. As \(i\) increases from \(s\),
+keep this information and reveal \(x\) through \(i\).
+Values of \(m_i,w_i\) are then known.
+For an expression involving only \(m_j,w_j\) with \(j\ge i\),
+the conditional average at this point is exactly \(E_i\)
+of that expression. Indeed the extra known bits in \(y\)
+are unused and the remaining \(x\) bits are independent
+and uniform. This explains why (18) can be iterated even
+though the rectangle grids themselves are not nested.
+
+For a sufficiently small absolute \(\gamma>0\) put
+\[
+    Z_i^x=\sum_{j\ge i} m_j\,\frac{w_j}{w_i}
+                               \exp(\gamma\Lambda_{i,j}).
+\]
+Then \(E_i Z_i^x\le C\).
+To see this, bound the exponential by
+\(e^\gamma\prod_{i\le l<j}(1+2\gamma m_l)\).
+On expanding, the terms with \(k\) intermediate indices
+are increasing chains of length \(k+1\), with the final
+weight \(w_j\). At the last intermediate index average
+the sum over \(j\) using (18), then repeat for each
+earlier index. Before division by \(w_i\) the bound is
+\(D^{k+1}w_i\), excluding the factor
+\(e^\gamma (2\gamma)^k\). Sum for \(2\gamma D<1\).
+Likewise \(E_i Z_i^y\le C\) for the sum over \(j\le i\)
+with \(\Lambda_{j,i}\).
+
+\newpage
+\pdfbookmark[1]{First and last units}{units}
+\sect{07\quad FINISHING THE PROOF}{Comparison on the first and last units of mass}
+For \(i\ge s\) define \(a_{s,i}\) as the portion of \(m_i\)
+in the first unit of mass starting at \(s\).
+That is,
+\[
+ a_{s,i}=\min(m_i,(1-\Lambda_{s,i-1})_+),\qquad
+                     L_s^x=\sum_{i\ge s} a_{s,i} Z_i^x.
+\]
+Use \(b_{t,j}\) from the last unit ending at \(t\) and
+\(L_t^y=\sum_{j\le t}b_{t,j} Z_j^y\) in reverse.
+Since \(a_{s,i}\) is known when \(x\) through \(i\)
+has been revealed in the procedure on page 15,
+\[
+          E_s L_s^x\le C E_s\sum_{i\ge s} a_{s,i}\le C,\qquad
+                            E_t L_t^y\le C .
+\]
+
+Suppose \(\Lambda_{s,t}=M_0\ge2\).
+Then the portions \(a_{s,i}, b_{t,j}\) are each probability
+weights, supported in \([s,t]\). For each pair of positive
+portions \(i\le j\) and \(\Lambda_{i,j}\ge M_0-2\).
+Since \(b_{t,j}\le m_j,\ a_{s,i}\le m_i\),
+\[
+ \begin{split}
+ L_s^x&\ge e^{\gamma(M_0-2)}
+                    \sum_{i,j}a_{s,i} b_{t,j} w_j/w_i,\\
+ L_t^y&\ge e^{\gamma(M_0-2)}
+                    \sum_{i,j}a_{s,i} b_{t,j} w_i/w_j .
+ \end{split}
+\]
+The product of the sums is at least one by Cauchy--Schwarz.
+Take
+\[
+                B_s^x=1+\frac{1}{2\gamma}\log(1+L_s^x)
+\]
+and similarly \(B_t^y\). This proves (16), including the
+case \(M_0<2\) and the exponential bounds. \done
+
+\lbl{The remaining question.}
+The functions in (16) are real majorants. The analytic
+weights in (9) interpolate through a prescribed level but
+can create higher coefficients. We have not found weights
+giving both the exact sum \(h\) and (2) in full generality.
+Even such an improvement for one strip would still leave
+the problem of treating arbitrary collections of strips.
+\end{document}

@@ -1,0 +1,808 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Uniform matrix inverses on branched covers},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cost}{\mathfrak m}
+\newcommand{\Logt}{\mathcal T}
+\newcommand{\mcH}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Psiop}{\mathcal C_F}
+\newcommand{\Al}{\mathcal A}
+\newcommand{\nuN}{\mathcal N}
+\newcommand{\Logc}{\mathcal L}
+\newcommand{\Ko}{\iota_P}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\MC}{\mathfrak C}
+\newcommand{\Hp}{\{q\in\C:\re q>0\}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\Laq}{\lambda\cdot q}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\pol}{\operatorname{pole}}
+\newcommand{\MCL}{\mathcal M}
+\newcommand{\Tv}{\mathcal T}
+\newcommand{\xj}{\mathbf x}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\defe}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\Tail}{\mathcal M}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\ilim}{\mathop{\rm ess\,sup}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\suppchi}{\mathcal K}
+\newcommand{\Tgt}{\mathcal C}
+\newcommand{\rr}{\mathsf r}
+\newcommand{\ssm}{\mathsf s}
+
+\newcommand{\LX}{\mathcal L}
+\newcommand{\alfa}{\alpha}
+\newcommand{\ck}{\vphantom{\bigg|}}
+\newcommand{\phit}{\varphi}
+
+\newcommand{\Eab}{\mathcal E}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\YY}{\mathsf Y}
+\newcommand{\QQ}{\mathcal Q}
+
+\newcommand{\bB}{\mathcal B}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\bT}{\mathcal T}
+\newcommand{\bud}{B}
+\newcommand{\cc}{\mathcal E}
+\newcommand{\AAx}{\mathscr A}
+\newcommand{\ch}{\chi}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\st}{\mathcal S}
+\newcommand{\ok}{\mathcal K}
+
+\newcommand{\op}{\mathcal L}
+\newcommand{\K}{K_B}
+\newcommand{\Sd}{S_B}
+\newcommand{\cv}{\operatorname{cv}}
+\newcommand{\Sat}{S_{B}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Ha}{H^2}
+\newcommand{\mut}{\mathfrak m}
+\newcommand{\rd}{\rho}
+\newcommand{\ds}{\mathcal D}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{The result}{front}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 18 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Uniform matrix inverses\\[1pt] on branched covers\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Let \(F=(f_1,\dots,f_m)\) be a bounded analytic row on the
+bidisk with \(0<\delta\le |F|\le1\), using the Euclidean norm.
+For \(d\ge1\) set
+\[
+ S_d(t)e_j=e_{j+1}\quad(0\le j<d-1),\qquad
+                    S_d(t)e_{d-1}=t e_0.
+\]
+
+\lbl{Theorem A.}
+For every holomorphic \(q:\D\to\D\), put \(W(z)=S_d(q(z))\).
+There exist analytic \(d\)-square matrices \(Y_j(z)\) with
+\[
+   \boxed{\qquad
+   \sum_{j=1}^m f_j(z,W(z))Y_j(z)=I_d,\qquad
+       \sup_{z\in\D}\left\|\sum_{j=1}^m Y_j(z)^*Y_j(z)\right\|^{1/2}
+                        \le C(\delta).\qquad}                     \tag{1}
+\]
+In particular the bound is independent of \(q,d,m\).
+The functions \(f_j\) are evaluated in the second variable
+by the analytic functional calculus.
+
+This gives a uniform Hilbert space estimate on
+\(w^d=q(z)\), including curves with arbitrarily many sheets
+and two branch values approaching each other. We also prove
+a version for \(B(w)=q(z)\) with a finite Blaschke product
+\(B\). It uses the distribution of the critical values of
+\(B\), without a bound on its degree or their multiplicities.
+
+\lbl{What would settle the problem.}
+In (1) one would need the \(Y_j\) to commute with \(W\)
+with a common bound. Even \(q=0\) with this extra requirement
+would imply the full bidisk theorem by taking \(d\to\infty\).
+The proof below obtains (1) without that requirement.
+Section 8 gives a quantitative version of this distinction.
+
+\newpage
+\pdfbookmark[0]{The model}{model}
+\sect{01\quad A FINITE BLASCHKE PRODUCT}{Multiplication on the fibers}
+For a nonconstant finite Blaschke product \(B\) of degree \(d\)
+write
+\[
+        E=H^2(\D)\ominus B H^2(\D),\qquad \dim E=d .
+\]
+Indeed for a single disk automorphism the orthogonal complement
+is spanned by the reproducing kernel at the zero. Apply
+\(K_{ab}=K_a\oplus a K_b\) for inner functions \(a,b\), using
+\(K_a=H^2\ominus aH^2\). In particular the functions in \(E\)
+are rational, regular on the closed disk.
+
+The unitary map
+\[
+   J:H^2(\D;E)\longrightarrow H^2(\D),\qquad
+   J\left(\sum_{k\ge0} t^k e_k\right)(w)
+                         =\sum_{k\ge0} B(w)^k e_k(w)               \tag{2}
+\]
+comes from orthogonality and
+\(\bigcap_{k\ge0}B^k H^2=0\).
+Under this identification multiplication by \(B\) is the shift
+in \(t\), and multiplication by \(w\) is multiplication by an
+analytic contraction \(\Sd(t)\) on \(E\).
+Indeed an operator commuting with the shift acts by
+multiplication, as follows by applying it to constants
+and then to polynomials. Kernel evaluation gives the
+pointwise operator norm bound.
+For \(B(w)=w^d\) and basis \(1,w,\ldots,w^{d-1}\) this is
+exactly \(S_d(t)\) of Theorem A.
+
+At a regular value \(t\), write \(\lambda_1,\ldots,\lambda_d\)
+for the roots of \(B(w)=t\). Evaluation at each root satisfies
+\[
+                    (\Sd(t)e)(\lambda_i)=\lambda_i e(\lambda_i).
+                                                                    \tag{3}
+\]
+This follows from (2) on multiplying \(e\) by \(w\).
+These evaluations are independent. Indeed
+\(k_\lambda^B(w)=(1-\overline{B(\lambda)}B(w))/(1-\bar\lambda w)\)
+is the reproducing kernel of \(E\), by orthogonal projection.
+It gives a nonzero evaluation at each root, and the eigenvalues
+in (3) are distinct.
+
+\newpage
+\pdfbookmark[0]{The general statement}{general}
+\sect{02\quad THEOREM B}{A condition on the critical values}
+By continuity the eigenvalues of \(\Sd(t)\) at any \(t\in\D\)
+are precisely the roots, counted with multiplicities.
+For a bounded analytic scalar function \(a\), the multiplier
+of \(J^{-1} M_a J\) is \(a(\Sd(t))\).
+This follows on regular fibers from (2)--(3), and elsewhere
+by holomorphic dependence in the functional calculus.
+The same argument applies to matrix functions and shows
+complete contractivity. In particular
+\[
+             R(z,t)=F(z,\Sd(t)):E^m\longrightarrow E
+                         \quad\text{has norm at most one}.        \tag{4}
+\]
+
+Put \(\beta_a(t)=(t-a)/(1-\bar a t)\),
+\(\rho(a,t)=|\beta_a(t)|\), and
+\(\ds(a,r)=\{t:\rho(a,t)<r\}\).
+Write \(\cv(B)\) for the critical values in \(\D\).
+Assume there is a holomorphic \(p:\D\to\D\) such that
+\[
+        \osc_{\ds(a,1/2)}p\ge\epsilon
+                       \quad\text{for every }a\in\cv(B).          \tag{5}
+\]
+Oscillation is Euclidean diameter. Use any fixed
+\(0<\epsilon<1\).
+
+\lbl{Theorem B.}
+For \(W(z)=\Sd(q(z))\), (1) holds with constant
+\(C(\delta,\epsilon)\) under (5).
+
+For Theorem A take \(p(t)=t\). The only possible critical
+value is zero. More generally this choice works when all
+critical values lie in \(|t|\le r<1\), with a constant depending
+on \(r\). Precomposing the parameter by a disk automorphism
+gives the same conclusion for any one disk of fixed
+pseudohyperbolic radius containing them. Section 6 allows
+critical values approaching the boundary.
+
+\lbl{Proof outline.}
+At any fixed parameter \(t\), the bidisk \(H^2\) corona theorem
+gives a bounded analytic matrix inverse in \(z\). Away from
+the critical values we use the disk corona theorem on each
+branch. We join these choices using a disk partition for
+\(p\circ q\) and a single bounded \(\bar\partial\) correction.
+
+\newpage
+\pdfbookmark[0]{The local inverses}{local}
+\sect{03\quad CONSTANT PARAMETERS}{A disk multiplier argument}
+We first record the disk lifting step. Suppose \(A(z)\) is
+a bounded analytic operator from \(H_1\) to \(H_2\) and
+\(M_A M_A^*\ge c^2 I\) on \(H^2(\D;H_2)\), with \(c>0\).
+There is an analytic column operator \(D(z)\) with
+\(A D=I,\ \supnorm D\le1/c\).
+
+Indeed testing on sums of reproducing kernels gives a
+positive kernel and hence a factorization
+\[
+    \frac{A(z)A(w)^*-c^2 I}{1-z\bar w}=L(z)L(w)^* .
+\]
+The factorization follows by completing the space of formal
+kernel vectors with the given inner products, modulo null
+vectors. Equality of Gram matrices gives an isometry on the
+closed span of the following inputs, extended by zero to
+a contraction on the full space.
+\[
+     \begin{pmatrix}a&b\\ d&e\end{pmatrix}
+       \binom{A(w)^*x}{\bar w L(w)^*x}=\binom{cx}{L(w)^*x}.
+\]
+The second equation eliminates \(L(w)^*x\). Taking adjoints
+in the first gives \(A(z)D(z)=I\) with
+\[
+                 c D(z)=a^*+z d^*(I-z e^*)^{-1}b^* .
+\]
+For \(y=(I-ze^*)^{-1}b^*v\), the adjoint contraction maps
+\((v,zy)\) to \((cD(z)v,y)\). Thus \(\|cD(z)\|\le1\).
+
+\lbl{Application.}
+By the \link{https://arxiv.org/pdf/math/0409494\#page=5}
+{\(H^2\) theorem of Treil and Wick, Theorem 0.2},
+\(M_F M_F^*\ge c_\delta^2 I\) on the bidisk Hardy space.
+Take scalar output and \(p=2\), decreasing the lower bound
+if needed to meet their normalization. The constant is
+independent of \(m\). This is the only bidisk solvability
+result used here.
+
+\newpage
+\pdfbookmark[1]{Freezing a contraction}{freeze}
+\sect{03\quad CONSTANT PARAMETERS}{Why the bound does not depend on the degree}
+Fix \(t_0\in\D\). The adjoint \(\Sd(t_0)^*\) is the restriction
+of \(M_w^*\) to a coinvariant subspace, up to a unitary
+identification. In fact use the isometry
+\[
+  e\ \longmapsto\ J\left(\frac{\sqrt{1-|t_0|^2}}{1-\bar t_0 t}e\right).
+\]
+The adjoint intertwining for all analytic \(a(w)\) follows
+from kernel evaluation and (2). Tensor this isometry with
+the identity in \(H^2_z\). For \(R_0(z)=R(z,t_0)\) it gives
+\[
+                       M_{R_0}M_{R_0}^*\ge c_\delta^2 I.
+\]
+One can check the intertwining first for polynomials in both
+variables and then for bounded analytic functions by radial
+approximation, or evaluate adjoints on kernel vectors in \(z\).
+
+By page 4 there is an analytic \(D_0(z)\), of norm
+at most \(C_0=1/c_\delta\), with \(R_0D_0=I\).
+As \(R\) is a contraction, scalar Schwarz applied after
+centering the parameter gives
+\[
+                \|R(z,t)-R(z,t_0)\|\le2\rho(t,t_0).
+\]
+Consequently on any open region in \(z\) where
+\(\rho(q(z),t_0)<r_0=1/(8C_0)\) we can use
+\[
+         \Psi(z)=D_0(z)[R(z,q(z))D_0(z)]^{-1},
+                         \qquad\|\Psi(z)\|\le2C_0.                \tag{6}
+\]
+No commutation with the model matrix is asserted for this
+inverse.
+
+\lbl{Another inverse used only pointwise.}
+At each \(z\) one can solve \(F(z,w)b(w)=1\) on the \(w\)-disk
+with a disk corona bound \(C_1(\delta)\) independent of length,
+by \link{https://arxiv.org/pdf/math/0409494\#page=4}{Treil and Wick,
+Theorem 0.1}. Evaluation at \(W(z)\) gives a commuting right
+inverse of the same bound. This observation alone would not
+give analytic dependence on \(z\).
+
+\newpage
+\pdfbookmark[1]{The regular fibers}{regular}
+\sect{03\quad REGULAR PARAMETERS}{Simultaneous choices on inverse branches}
+Let \(\Omega\subset\D\) be simply connected and suppose
+\[
+       \rho(q(z),\cv(B))\ge \eta>0\qquad(z\in\Omega).             \tag{7}
+\]
+Take distance to the empty set as one. All roots of
+\(B(w)=q(z)\) can be labeled holomorphically on \(\Omega\),
+by the covering property over regular values and simple
+connectivity. On each branch \(\lambda_i(z)\) solve
+\[
+                   F(z,\lambda_i(z))b_i(z)=1
+\]
+with \(|b_i|\le C_1(\delta)\) by a conformal map and the disk
+theorem. Use the basis of evaluations (3) to prescribe the
+diagonal values \(b_i(z)\) of a column of commuting matrices
+\(\Psi(z)\). It is holomorphic since the evaluation matrix
+and its inverse are holomorphic. It solves the desired equation.
+
+To check its norm without estimating a change of basis, fix
+\(z\). On the sublevel set
+\[
+              \{w:|\beta_{q(z)}(B(w))|<\eta/2\}
+\]
+each component contains exactly one root. Indeed \(B\) is
+proper and unbranched over the corresponding disk. Put the
+constant vector \(b_i(z)\) on the component of \(\lambda_i(z)\).
+The disk interpolation lemma on page 9 yields a bounded analytic
+column on \(\D\) with the prescribed values at the roots and
+norm at most \(C(\eta) C_1(\delta)\).
+Its evaluation on \(\Sd(q(z))\) is exactly \(\Psi(z)\) by
+(3), so (4) gives the bound.
+
+This argument needs the interpolation only for the norm at
+the individual point. The original definition by diagonal
+values has already proved holomorphy in the parameter.
+
+\newpage
+\pdfbookmark[0]{Disk estimates}{disk}
+\sect{04\quad TWO DISK ESTIMATES}{A partition for a bounded analytic function}
+For \(v:\D\to\D\) holomorphic and \(s>0\) there is a locally
+finite smooth nonnegative partition \(\theta_\nu\) of unity
+with
+\[
+ \osc_{\supp\theta_\nu} v<s,\qquad
+ \sigma=\sum_\nu|\nabla\theta_\nu|,\qquad
+ \sup_z (1-|z|)\sigma(z)+
+          \sup_I |I|^{-1}\int_{Q_I}\sigma\,dA\le K(s).             \tag{8}
+\]
+Here \(dA\) is Euclidean area, \(I\) ranges over arcs of
+normalized length \(|I|\), and
+\(Q_I=\{r\xi:\xi\in I,\ 1-|I|\le r<1\}\).
+
+We include details of the disk tools used in Section 9 of
+\emph{A singular generator in the bidisk corona problem}.
+Near the circle work with \(u(x+iy)=v(e^{2\pi i(x+iy)})\)
+on the periodic upper half-plane. Integration of
+\(\Delta |u|^2=4|u'|^2\) against \(y\) times a cutoff on a
+doubled box shows
+\[
+                 \int_{I\times(0,|I|)} |u'|^2 y\,dx\,dy
+                                     \le C |I|.                  \tag{8a}
+\]
+Indeed derivatives of the cutoff of orders one and two cost
+\(C/|I|\) and \(C/|I|^2\). The boundary term at the bottom
+is \(O(|I|)\). Shift the function upwards before integrating
+and use Fatou.
+
+Fix \(0<h\ll\min(s,1)\). On dyadic intervals denote the means
+of the boundary trace by \(m_I\). Starting with the whole period
+as a stop, select the maximal proper descendants \(I\) of a stop
+\(L\) for which \(|m_I-m_L|>h\), then repeat.
+The sum of lengths of stops contained in a dyadic \(J\) is at
+most \((1+h^{-2})|J|\). The first stops in \(J\) are disjoint,
+and the subsequent squared changes, weighted by length, total
+at most \(|J|\) by orthogonality of the stopped martingale.
+One can first stop the construction at finite depth.
+
+\newpage
+\pdfbookmark[1]{The packing bound}{packing}
+\sect{04\quad THE PARTITION}{Labels and smoothing}
+Label a box \(I\times[\ell/2,\ell]\), \(\ell=|I|\), by the
+most recent stop \(L\) including \(I\) if it is a stop.
+If the oscillation on \(I\times[h\ell,\ell]\) exceeds \(h\),
+call the box exceptional. A segment in this rectangle contains
+a point where \(|u'|\ge c h/\ell\). The disk mean inequality
+in radius \(h\ell/4\) charges at least \(c(h)\ell\) in (8a)
+on an enlarged box of heights between \(h\ell/2\) and \(2\ell\).
+The enlargements overlap at most \(C(h)\) times. Thus the sum
+of the exceptional lengths in each testing box is \(O_h(|I|)\),
+using (8a) on a fixed enlargement.
+
+On any other box \(u\) differs by at most \(4h\) from \(m_L\).
+The mean along \(I\) at height \(h\ell\) differs from \(m_I\)
+by at most \(2h\) by integration around the rectangle, using
+boundedness on the two vertical edges. Use the oscillation
+and the stopping rule for the two remaining errors.
+Subdivide exceptional boxes into \(O_h(1)\) pieces, each
+with its own label and with diameter small enough to give
+oscillation \(h\) by the Cauchy estimate.
+
+Smooth the indicator of each label by a nonnegative smooth
+mollifier with radius \(c h y\), for small absolute \(c\).
+The sum stays one. The extra oscillation is \(O(h)\), and
+the sum of absolute derivatives is \(O_h(1/y)\). The derivatives
+vanish away from thickened exceptional boxes and thickened
+edges of stopping rectangles \(I\times(0,\ell]\).
+The integral of \(dx\,dy/y\) on each of these neighborhoods
+is \(O_h(\ell)\) for an individual box or edge, using width
+\(O(hy)\) for a vertical edge. In a testing box of width \(b\),
+the packing bounds control all terms with \(\ell\lesssim b\).
+Larger vertical edges lie on a common dyadic grid of spacing
+comparable to \(b\), so their union costs \(O_h(b)\).
+This proves (8) near the circle. On the remaining compact disk
+use small fixed disks and a smooth partition, blending on a
+compact annulus. \done
+
+\newpage
+\pdfbookmark[1]{A bounded correction}{jones}
+\sect{04\quad A BOUNDED CORRECTION}{An integral and a sublevel interpolation}
+If \(\sigma\) satisfies the bound in (8) with \(K\ge1\), any
+measurable finite dimensional normed-space data \(|D|\le\sigma\)
+have a solution \(\db U=D\,d\bar z\), \(\supnorm U\le C K\).
+Use \(\mu=\sigma\,dA\) and the
+\link{https://doi.org/10.1007/BF02392970}{Jones kernel}
+\[
+\begin{split}
+   P_v(z)&=\int_{|\xi|\ge |v|}\frac{1+z\bar\xi}{1-z\bar\xi}
+                                             \,d\mu(\xi),\\
+   L(z,v)&=\frac{1-|v|^2}{\pi(z-v)(1-z\bar v)}
+                          \exp\big((P_v(v)-P_v(z))/K\big).
+\end{split}
+\]
+The residue gives \(\partial_{\bar z}L=\delta_v\).
+Writing \(P(z,\xi)=(1-|z\xi|^2)/|1-z\bar\xi|^2\), we have
+\(\re P_v(v)\le C K\). Indeed for \(|\xi|\ge|v|\) the numerator
+is at most \(2(1-|v|^2)\), and \(|1-v\bar\xi|\le2^j(1-|v|)\)
+has mass at most \(C K 2^j(1-|v|)\). Sum the dyadic rings.
+
+Where \(|z-v|<(1-|v|)/2\) integrate the singularity using
+the pointwise part of (8). Elsewhere
+\(|1-z\bar v|\le5|z-v|\), so the integral of \(|L|\)
+against \(\mu\) is bounded by \(C K\) using
+\[
+   \int P(z,v)\exp\left(-\frac1K
+        \int_{|\xi|\ge |v|}P(z,\xi)\,d\mu(\xi)\right)d\mu(v)
+                            \le K .
+\]
+This follows by integrating the derivative of the exponential
+of the radial tail. Take \(U(z)=\int L(z,v)D(v)\,dA(v)\).
+
+\lbl{Interpolation.}
+For a Schur function \(b\), suppose \(u\) is analytic of norm
+at most one on \(|b|<r\). Use (8) for \(b\) with oscillation
+less than \(r/8\), summing the labels meeting \(|b|<r/4\)
+to give a cutoff \(\theta\). Solve
+\(\db U=u\,\db\theta/b\) by the bound above, extending the
+data by zero off the transition. Then \(\theta u-bU\) is
+analytic, agrees with \(u\) at the zeros of \(b\), and has
+norm at most \(C(r)\). The bound is independent of dimension.
+
+\newpage
+\pdfbookmark[0]{Joining the choices}{joining}
+\sect{05\quad PROOF OF THEOREM B}{Where to use each local inverse}
+We need a consequence of (5). There are constants
+\(\eta,\tau>0\) depending only on \(r_0,\epsilon\) such
+that any connected open \(T\subset\D\) with
+\(\osc_T p<\tau\) satisfies one of the following conditions.
+\begin{itemize}\setlength\itemsep{2pt}
+\item \(T\subset\ds(a,r_0)\) for some critical value \(a\).
+\item Every point of \(T\) has distance at least \(\eta\)
+from the critical values.
+\end{itemize}
+Indeed take \(\eta=r_0/4\). If the conclusion fails with
+oscillations tending to zero, change variables by \(\beta_a\)
+for a critical value approached within \(\eta\) in each example.
+The translated functions have a subsequence converging on
+compact sets, and (5) makes the limit nonconstant.
+The translated connected sets meet each circle of radius
+between \(r_0/3\) and \(2r_0/3\). Their images approach a
+single value along a further subsequence. By compactness the
+limit function takes that value at a point of every such
+circle, contradicting the identity theorem. A singleton \(T\)
+satisfies the same conclusion directly.
+
+Apply (8) to \(p\circ q\) with oscillation less than \(\tau/8\).
+For each label choose an open disk of radius \(\tau/4\)
+containing the image of its support, centered at an image point.
+Every component \(\Omega\) of the inverse image of this disk
+under \(p\circ q\) is simply connected. For every Jordan curve
+in the component the maximum principle applied to the difference
+from the disk center includes its interior as well.
+
+The set \(q(\Omega)\) satisfies the dichotomy above. Use (6)
+in the first case, and the regular construction on page 6
+in the second. Thus on a neighborhood of each label support
+we have a holomorphic right inverse \(\Psi_\nu\) of
+\(A(z)=R(z,q(z))\), with a common bound \(C(\delta,\epsilon)\).
+Use the choices separately on distinct components.
+
+\newpage
+\pdfbookmark[1]{Exterior correction}{exterior}
+\sect{05\quad PROOF OF THEOREM B}{The correction works for matrix columns}
+Set \(\Psi=\sum_\nu\theta_\nu\Psi_\nu\).
+Then \(A\Psi=I\), and for \(L=\partial_{\bar z}\Psi\) we have
+\[
+             A L=0,\qquad
+             \|L(z)\|\le C(\delta,\epsilon)\sigma(z).
+\]
+We use a pointwise column \(D\) with \(A D=I\), commuting
+entrywise with \(A\), with norm bounded by \(2C_1(\delta)\).
+To make this choice measurable, use the pointwise solution
+on page 5 at a center \(z_0\) and evaluate the same disk
+column on \(W(z)\) nearby. Divide by its pairing with the row
+there, which remains invertible on a neighborhood. All entries
+in this operation are functions of \(W(z)\).
+Use a countable subcover, taking the first applicable choice.
+
+Identify columns with maps \(E\to\C^m\otimes E\).
+For \(i<j\) set \(H_{ij}=D_i L_j-D_j L_i\) as the entries
+of a map \(H:E\to\bigwedge^2\C^m\otimes E\).
+For a skew array \(V\) define \((\iota_A V)_j=\sum_i A_i V_{ij}\)
+using the skew extension to all pairs. We have
+\[
+           \iota_A H=L,\qquad A\iota_A=0,\qquad
+     \|H\|\le\sqrt2\|D\|\|L\|,\quad
+     \|\iota_A\|\le\sqrt2\|A\| .                                  \tag{9}
+\]
+The first identity uses \(A_iD_j=D_jA_i\) and \(AL=0\).
+The second uses only commutation of the \(A_i\).
+For the norm bounds square and sum over pairs, or use the
+skew embedding in \(\C^m\otimes\C^m\otimes E\).
+The entries of \(L\) need no commutation property.
+
+Use page 9 to obtain \(\partial_{\bar z} V=H\) with a uniform
+operator norm bound. Then \(Y=\Psi-\iota_A V\) satisfies
+\(A Y=I\) and \(\partial_{\bar z}Y=0\) distributionally by (9).
+Its analytic representative has the required bound.
+This proves both theorems. \done
+
+\newpage
+\pdfbookmark[0]{Critical values approaching the circle}{critical}
+\sect{06\quad EXAMPLES OF THE HYPOTHESIS}{A condition allowing many critical values}
+Here is one sufficient condition for (5). Fix \(b<1\).
+Suppose finitely many points \(\Lambda\subset\D\) satisfy
+\[
+   \cv(B)\subset \bigcup_{\lambda\in\Lambda}\ds(\lambda,b),
+   \qquad
+   \sup_{t\in\D}\ \sum_{\lambda\in\Lambda}
+                          (1-\rho(t,\lambda)^2)\le K .             \tag{10}
+\]
+Then the bound of Theorem B depends only on \(\delta,b,K\).
+
+If \(\Lambda\) is empty the critical value condition is void.
+Otherwise use the finite Blaschke product \(p\) with simple
+zeros \(\Lambda\). We show that after any translation by an
+automorphism centering a critical value, this family has no
+constant limit on compact subsets. The translated zeros
+\(\lambda'\) include one in \(|t|\le b\), so any constant
+limit would have to be zero. On the other hand,
+\(\sum_{\lambda'}(1-|\lambda'|^2)\le K\) by (10).
+Writing the translated product as \(P\), the logarithmic mean
+formula gives
+\[
+   \int_\T \log|P(\xi/2)|\,dm(\xi)
+    =\sum_{\lambda'}\log\max(1/2,|\lambda'|)\ \ge -C K .
+\]
+This excludes convergence to zero. Normal families now give
+(5) with \(\epsilon=\epsilon(b,K)>0\), since arbitrarily small
+oscillation on the centered half-disk would yield a constant
+limit there.
+
+For example (10) holds with a fixed bound for any finite
+subset of \(1-2^{-j},\ j\ge1\). Indeed writing \(s=1-|t|\)
+one has
+\[
+         1-\rho(t,1-2^{-j})^2
+                    \le C\min(s\,2^j,2^{-j}/s).
+\]
+Sum the two geometric tails. Hence critical values may occur
+at an arbitrarily large number of distinct distances from the
+circle in this example.
+
+\newpage
+\pdfbookmark[0]{Boundary estimates and curves}{curves}
+\sect{07\quad BOUNDARY ESTIMATES}{Equal weights on every set of roots}
+For a nonconstant inner \(q\) let \(\mu_{q,d}\) be the probability on
+\(\T^2\) obtained from Haar measure in \(z\) and, at each
+\(z\), equal masses on the \(d\) roots \(w^d=q(z)\).
+Use boundary values of \(q\). Let \(H\) be the closure of the
+analytic polynomials in \(L^2(\mu_{q,d})\).
+
+\lbl{Theorem C.}
+For polynomial data with the bidisk bounds and every \(h\in H\)
+there are \(g_j\in H\) satisfying
+\[
+           \sum_j f_j g_j=h,\qquad
+        \sum_j\|g_j\|_H^2\le C(\delta)^2\|h\|_H^2 .                \tag{11}
+\]
+For the proof use the unitary identification
+\[
+      H^2_z(\C^d)\ \longrightarrow H,\qquad
+                 (a_k)_{0\le k<d}\longmapsto\sum_{k<d} w^k a_k(z).
+\]
+Orthogonality on the roots gives the norm. The image contains
+all analytic polynomials by reducing \(w^d\) to \(q(z)\).
+Conversely approximate each coefficient in \(H^2_z\) by
+polynomials. Multiplication by \(w\) corresponds to
+\(S_d(q(z))\). Theorem A proves (11). \done
+
+In particular for every analytic polynomial \(a\) one has
+the adjoint inequality on the vector \(a\) in this space,
+\[
+         \|a\|_H^2\le C(\delta)^2
+                             \sum_j\|M_{f_j}^* a\|_H^2 .
+\]
+All the adjoints refer to \(H\). If \(a\) is cyclic for the
+polynomials, multiplication by \(a\) identifies the polynomial
+closure for \(|a|^2\mu_{q,d}\) unitarily with \(H\), so (11)
+holds there too. Cyclicity matters for this last step.
+
+For finite Blaschke \(q\) the formula also defines the solutions
+on the open curve by evaluating the coefficient functions at
+interior \(z\). The matrix equation gives the scalar equation
+there by \(w^d=q(z)\), including at branch points.
+
+\newpage
+\pdfbookmark[1]{Two branch values}{branch}
+\sect{07\quad THE CURVES USED IN THE REDUCTION}{Two inverses with different commutation properties}
+For \(n,l\ge2\), \(0\le c<1\) and \(t\in\D\) put
+\[
+   X=S_n(t)\otimes I_l,\qquad
+   W=I_n\otimes S_l(\beta_c(t)),\qquad
+   A_j=f_j(X,W).
+\]
+These matrices represent \(z^n=t,\ w^l=\beta_c(t)\).
+For \(c>0\) the curve has two branch values, at \(0,c\).
+For each normalized bidisk row we have two bounded analytic
+matrix columns on the full parameter disk satisfying
+\[
+  \begin{gathered}
+       A Y^{(1)}=A Y^{(2)}=I,\qquad
+       \supnorm{Y^{(1)}},\ \supnorm{Y^{(2)}}\le C(\delta),\\
+              [Y^{(1)}_j,X]=0,\qquad [Y^{(2)}_j,W]=0.            \tag{12}
+  \end{gathered}
+\]
+Here \([L,M]=LM-ML\).
+In particular this estimate is uniform as \(c\downarrow0\).
+
+To obtain the first column apply Theorem A to
+\(q(z)=\beta_c(z^n)\), then evaluate the \(z\) dependence
+of its matrix solution at \(S_n(t)\). This is a completely
+contractive homomorphism on bounded analytic matrix functions
+by (2)--(4). The parameter \(q\) becomes \(\beta_c(t)I\),
+and all entries now commute with \(X\).
+For the second column interchange the variables and use
+\(\beta_c^{-1}(w^l)\), evaluating \(w\) at \(S_l(\beta_c(t))\).
+All substitutions can be checked first on regular fibers by
+(3), then continued analytically. This proves (12).
+
+For comparison, the row \((z,w)\) on the curve can have a
+uniform lower bound there for large \(n,l\), while the cost
+of the matrix equation grows at least as \(1/c\). At \(t=0\)
+the vector \(e_0\otimes e_0\) is killed by \(X^*\) and its
+image under \(W^*\) has norm \(c\), so the adjoint of the
+equation gives that lower bound. The row vanishes at the
+origin of the ambient bidisk. This explains the role of the
+ambient lower bound in (12).
+
+\newpage
+\pdfbookmark[0]{Commutation and the full theorem}{criterion}
+\sect{08\quad AN EXACT CRITERION}{A vanishing commutator on fixed entries}
+Let \(J_d=S_d(0)\) and put \(R_d(z)=F(z,J_d)\).
+The following are equivalent for a fixed bounded analytic
+row \(F\) with positive lower bound.
+\begin{enumerate}\setlength\itemsep{3pt}
+\item There exists a bounded analytic column \(G\) on
+the bidisk with \(FG=1\).
+\item Along some \(d\to\infty\) there are bounded analytic
+matrix columns \(Y^{(d)}\) of uniformly bounded operator norm,
+with
+\[
+ R_d Y^{(d)}=I,\qquad
+     [Y^{(d)}_j(z),J_d]_{ab}\longrightarrow0                     \tag{13}
+\]
+for each fixed \(j,a,b\) and each \(z\in\D\).
+\end{enumerate}
+The infimum bounds in the two assertions agree.
+
+Indeed a scalar column yields \(Y_j^{(d)}=G_j(z,J_d)\)
+with zero commutators and no norm increase. Conversely pass to
+a subsequence on which every fixed entry of the matrices
+converges locally uniformly in \(z\). By the uniform bound,
+the limiting matrices define bounded operators on \(\ell^2\)
+with the same column norm bound. Test first on finitely supported
+vectors with finitely many output coordinates, then increase
+the output range.
+
+For fixed entries the equation \(R_d Y^{(d)}=I\) uses
+only finitely many summands since the \(R_d\) are lower
+triangular in the power basis. It passes to the limit.
+The commutator condition says that each limiting matrix
+commutes with the unilateral shift. Thus it acts by multiplication
+by \(G_j(z,w)\) on \(H^2_w\), the series with coefficients
+given by its first column. Local uniform convergence of
+the series gives joint holomorphy, and kernel evaluation
+bounds the column by the same norm. The limiting equation
+gives \(FG=1\). \done
+
+Theorem A supplies the bounded columns in (13). The unresolved
+condition concerns their entries near the beginning of the
+power basis.
+
+\newpage
+\pdfbookmark[1]{Why averaging loses the equation}{averaging}
+\sect{08\quad THE EDGE OF THE MATRIX}{What averaging the powers preserves}
+For the matrices of (13), let
+\[
+          Z^{(d)}_j=\frac1d\sum_{k=0}^{d-1}
+                        J_d^k Y_j^{(d)} (J_d^*)^k .
+\]
+The norm bound of the column is unchanged as an upper bound.
+Since \(R_d\) commutes entrywise with \(J_d\), we have exactly
+\[
+            R_d Z^{(d)}
+             =\frac1d\sum_{k=0}^{d-1}J_d^k(J_d^*)^k
+             =\operatorname{diag}(1/d,2/d,\ldots,1).             \tag{14}
+\]
+The average loses the identity in every fixed entry at the
+start of the diagonal. In fact the first fixed rows of the
+average tend to zero. Thus a commutation argument must also
+retain the right side in (13).
+
+For \(t\ne0\), averaging conjugations by \(S_d(t)^k\)
+for \(0\le k<d\) preserves the equation and produces commuting
+coefficients. However \(\|S_d(t)^{-k}\|=1/|t|\) for
+\(1\le k<d\). This procedure can have a pole at \(t=0\).
+For example conjugate the matrix taking \(e_{d-1}\) to
+\(e_0\) and killing the other basis vectors, with \(d\ge2\).
+Each \(1\le k<d\) sends its nonzero entry to the position
+\((k,k-1)\) with coefficient \(1/t\). The pole survives
+the average.
+
+\lbl{Connection with Theorem D.}
+For every finite row the first condition of Section 8 would
+give the full bidisk corona theorem. By Theorem D in
+\emph{A singular generator in the bidisk corona problem},
+it is enough to establish that condition for the augmented
+rows in that reduction. The matrix result applies to them,
+but (12) supplies two separate choices and (14) does not
+give the joint commutation required for the limit.
+No resolution of the general problem is asserted here.
+\end{document}

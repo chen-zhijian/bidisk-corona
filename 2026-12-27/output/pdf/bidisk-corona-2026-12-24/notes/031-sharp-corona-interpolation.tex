@@ -1,0 +1,877 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Sharp interpolation tests for the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\aF}{\mathcal F}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\bx}[1]{\mathcal C(#1)}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\lay}{\mathsf L}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cost}{\mathfrak m}
+
+\newcommand{\Aa}{A(\bd^2)}
+\newcommand{\A}{A}
+\newcommand{\Ad}{A(\bd)}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ttest}{\mathcal T}
+\newcommand{\disc}{d_{\rm disk}}
+\newcommand{\Dall}{d_{\rm all}}
+\newcommand{\tr}{\mathsf{tr}}
+\newcommand{\inv}{\mathsf M}
+\newcommand{\Ko}{\iota}
+\newcommand{\DD}{\Delta}
+\newcommand{\wh}{\widehat}
+\newcommand{\ddm}{\dd m}
+\newcommand{\ddnu}{\dd\nu}
+\newcommand{\Sg}{S}
+\newcommand{\grid}{\mathcal G}
+\newcommand{\id}{\operatorname{id}}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{What would be sufficient}{results}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 18 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Sharp interpolation tests for\\[2pt] the bidisk corona problem\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Let \(0<r<1\). At all the vertical slices over the \(N\) roots
+of \(z^N=r\), prescribe scalar data holomorphic in \(w\).
+There are two norms. One asks for a single bounded holomorphic
+extension to the bidisk. The other tests the same problem on
+every analytic disk, allowing different extensions on different
+disks. Section 1 gives the precise conventions.
+
+\lbl{Theorem 1.}
+If the two-generator bidisk corona theorem fails, the supremum
+of the ratio of these norms, over all \(N\) and data, is
+\[
+                              \boxed{\quad 1/r .\quad}            \tag{1}
+\]
+This holds for \emph{each} \(r\), even with polynomial data on
+the slices. The same supremum holds on the levels
+\[
+              S(z)=r,\qquad S(z)=\exp(-(1+z)/(1-z))
+\]
+of the singular function in Theorem D, with bounded analytic data.
+The number \(1/r\) is the elementary upper bound using no disk
+tests beyond point evaluations. So any strict improvement at
+one radius, uniform in \(N\), would settle the pair case.
+
+\lbl{Theorem 2.}
+The ratio in (1) is unconditionally sharp if the disk tests
+are restricted to constant \(w\). A family of homogeneous
+polynomials realizes this loss in the limit. A single moving
+disk detects the full cost in that example.
+
+\lbl{Theorem 3.}
+For any row length, failure of the equation in Theorem D forces
+a nonclosed row ideal and a precise lower bound on the cost
+of expressing relations for shifted rows. Section 8 gives
+an equivalent criterion for the full problem.
+
+None of the results proves the strict improvement or excludes
+the nonclosed ideal.
+
+\newpage
+\pdfbookmark[0]{Definitions}{definitions}
+\sect{01\quad THE TWO NORMS}{What it means to extend along a disk}
+Write \(A=\Aa\) for the bidisk algebra and \(\Ad\) for the disk
+algebra. Use \(\Hi\) on the indicated open domain for bounded
+holomorphic functions. All vector norms are Euclidean.
+Let \(p=z^N\) or \(p=S(z)\), and write \(L=\{p=r\}\) in the
+bidisk. The data are bounded functions \(h\) on \(L\), holomorphic
+on each vertical disk. Put
+\[
+ \begin{split}
+     \Dall(h)&=\inf\{\supnorm H:H\in\Hi(\D^2),\ H|_L=h\},\\
+     \disc(h)&=\sup_{\psi:\D\to\D^2}
+        \inf\{\supnorm v:v\in\Hi(\D),\
+             v=h\circ\psi\ \text{on }\psi^{-1}(L)\}.
+ \end{split}                                                       \tag{2}
+\]
+Here the maps \(\psi=(Z,W)\) are holomorphic. On a disk in \(L\)
+the whole function is prescribed. On a disk disjoint from \(L\)
+the inner infimum is zero. Constant disks are allowed. Thus
+\[
+                   \supnorm h\le\disc(h)\le\Dall(h).
+\]
+Use the ratio for nonzero data only. Our proof also works
+with the following stronger test at tangencies. Given a global
+bounded analytic extension \(H_0\), require
+\[
+           v-H_0\circ\psi\ \in\ (p\circ\psi-r)\Hi(\D).
+                                                                    \tag{3}
+\]
+The answer does not depend on the choice of \(H_0\), by division
+on the bidisk as explained below. All lower-bound constructions
+pass even this stronger test.
+
+\lbl{The singular function.}
+In half-plane coordinates \(q=(1+z)/(1-z)\) its level points
+are \(q_k=a+2\pi i k\) with \(a=\log(1/r)\), \(k\in\mathbb Z\).
+In both settings the zeros of \(p-r\) are simple. Every
+bounded analytic function on the bidisk vanishing on \(L\)
+is divisible in \(\Hi\) by \(p-r\). Indeed
+\((p-r)/(1-rp)\) is a Blaschke product in \(z\). Divide by
+finite subproducts first and use the disk maximum principle
+for each fixed \(w\).
+
+\newpage
+\pdfbookmark[1]{The upper bound}{upper}
+\sect{01\quad THE UPPER BOUND}{The two elementary extensions}
+For clarity, the Blaschke assertion for \(S\) follows from
+\[
+ \frac{e^{-q}-e^{-a}}{1-e^{-q-a}}
+                 =-\frac{\sinh((q-a)/2)}{\sinh((q+a)/2)} .
+\]
+The product for \(\sinh\) gives the half-plane Blaschke
+factors at \(a+2\pi i k\), paired at opposite \(k\).
+Equivalently, a singular inner factor could only be supported
+at \(z=1\) by analytic continuation, and a nontrivial one
+there would force radial limit zero instead of \(-r\).
+
+\lbl{Finite grids.}
+Let \(\rho=r^{1/N}\) and \(D_N(v)=\sum_{k=0}^{N-1}v^k\).
+For \(\xi^N=r\) the polynomials
+\[
+       C_\xi(z)=
+             \frac{D_N(z/\xi)D_N(z\bar\xi)}{N D_N(\rho^2)}
+\]
+interpolate the coordinate vectors at these nodes. By
+Cauchy--Schwarz and root orthogonality,
+\[
+        \sum_\xi |C_\xi(z)|\le
+        \frac{(\sum_{k<N}\rho^{2k}\sum_{k<N}\rho^{-2k})^{1/2}}
+                    {\sum_{k<N}\rho^{2k}}
+                         =\rho^{-(N-1)}\le1/r .
+\]
+The sum of \(C_\xi(z)h(\xi,w)\) is the extension.
+
+\lbl{The infinite level.}
+Use the functions from Section 2 of \emph{A singular generator
+in the bidisk corona problem},
+\[
+ L_k(q)=\frac{(1-e^{-q}/r)(1-r e^{-q})}{1-r^2}
+                          \frac{2a}{(q-q_k)(q+\bar q_k)} .
+\]
+They interpolate the coordinate vectors. On \(q=iy\), summing
+the moduli gives \(1/r\), by the periodic Poisson identity
+\[
+   \sum_{k\in\mathbb Z}\frac{2a}{a^2+(y-2\pi k)^2}
+                         =\frac{1-r^2}{|1-r e^{-iy}|^2}.
+\]
+The identity follows by Fourier coefficients. Test finite sums
+with arbitrary phases and apply the maximum principle on large
+semicircles. This gives \(\sum_k|L_k|\le1/r\) inside. Local
+uniform convergence follows from the quadratic denominators.
+Thus \(\Dall(h)\le\supnorm h/r\) in both cases.
+
+\newpage
+\pdfbookmark[0]{The boundary problem}{boundary}
+\sect{02\quad A LINEAR PROBLEM}{Distance from analytic boundary functions}
+For \(b\in C(\T^2)\) put
+\[
+ \begin{split}
+   D(b)&=\dist_{C(\T^2)}(b,A),\\
+   d(b)&=\sup_{Z,W}\dist_{C(\T)}
+                        \big(b(Z,W),\Ad\big).
+ \end{split}                                                       \tag{4}
+\]
+The tests here use finite Blaschke products \(Z,W\), also
+allowing unimodular constants. All evaluations in (4) are on
+the circles. Clearly \(d(b)\le D(b)\).
+
+\lbl{Theorem 4.}
+The following statements are equivalent.
+\begin{enumerate}\setlength\itemsep{3pt}
+ \item There is a finite \(C\) with \(D(b)\le C d(b)\)
+       for every \(b\in C(\T^2)\).
+ \item For some \(0<r<1\) the supremum of
+       \(\Dall(h)/\disc(h)\) on the finite grids with polynomial
+       data is strictly less than \(1/r\), using the stronger
+       test (3).
+\end{enumerate}
+For the reverse implication it even suffices that the strict
+inequality holds with the ordinary test (2).
+
+\lbl{Precision about the implication.}
+The implication from 1 to 2 will use a sufficiently small
+radius, depending on \(C\). Failure of 1 gives the full
+supremum \(1/r\) at every radius with either test.
+We prove this in Sections 3--5.
+
+The inequality in 1 would settle the two-generator problem.
+We prove this implication next. We make no claim that failure
+of 1 would supply a counterexample to the corona theorem.
+The class of all symbols \(b\) is wider than the special class
+coming from a pair of generators.
+
+\newpage
+\pdfbookmark[1]{Two corona generators}{pair}
+\sect{02\quad FROM A CORONA PAIR}{How a failure would give boundary symbols}
+Suppose \(F=(f_1,f_2)\in A^2\) and \(\delta\le |F|\le1\)
+on the closed bidisk. Take any solution \(FY=1\) in \(A^2\).
+Such a solution exists since characters of \(A\) are evaluations,
+by polynomial density and the coordinate values. Define on
+\(\T^2\)
+\[
+ p_F=F^*/|F|^2,\qquad J_F=(-f_2,f_1)^{\mathsf T},\qquad
+ b_F=\det(p_F,Y).
+\]
+Then \(Y=p_F+J_F b_F\). Subtracting \(J_F a\) for \(a\in A\)
+gives other solutions. Hence by the maximum principle
+\[
+            \inv(F):=\inf_{FG=1,\;G\in A^2}\supnorm G
+                                       \ \le\delta^{-1}+D(b_F).  \tag{5}
+\]
+
+In (4), the row \(F(Z,W)\) has a disk algebra solution \(V\)
+of norm at most \(K(\delta)\), by
+\link{https://doi.org/10.2307/1970375}{Carleson's disk theorem}.
+One can dilate a bounded solution slightly and divide by its
+new pairing, since the row is continuous on the closed disk.
+At each boundary point the difference of the columns \(V\) and
+\(p_{F(Z,W)}\) is a multiple of \(J_{F(Z,W)}\), with coefficient
+bounded by \((K(\delta)+1/\delta)/\delta\).
+Since \(\det(J_F,Y)=-1\), it follows that
+\[
+       \supnorm{b_F(Z,W)-\det(V,Y(Z,W))}
+                        \le (K(\delta)+1/\delta)/\delta .
+\]
+Thus \(d(b_F)\) has a uniform bound.
+
+If a bounded pair with a positive lower bound had no bounded
+analytic inverse on the open bidisk, its dilates with radii
+increasing to one would have \(\inv(F)\to\infty\) by normal
+families. Apply (5). The inequality in Theorem 4 would be
+impossible. This proves the stated corona implication.
+
+\newpage
+\pdfbookmark[0]{Poisson weighting}{poisson}
+\sect{03\quad A DISTANCE ESTIMATE}{Moving a norming functional to a level}
+Let \(p=z^N\). Suppose \(U\in A\), \(\supnorm U\le1\), and
+\[
+               \dist_A(U,pA)\ge 1-\epsilon,\qquad
+                                 0<\epsilon<1 .
+\]
+Then for \(0<r<1\),
+\[
+       \boxed{\quad \dist_A(U,(p-r)A)
+                  \ge 1-\frac{1+r}{1-r}\sqrt{2\epsilon}.\quad}    \tag{6}
+\]
+The estimate is useful uniformly for all \(N\) at fixed \(r\).
+
+By Hahn--Banach and representation by a measure on \(\T^2\),
+take a probability \(\mu\) and unimodular measurable \(v\)
+such that
+\[
+        \int\bar v p H\dd\mu=0\quad(H\in A),\qquad
+                     \re\int\bar v U\dd\mu\ge 1-\epsilon .
+\]
+In particular \(\n{U-v}_{L^2(\mu)}\le\sqrt{2\epsilon}\).
+For \(P_r(\xi)=(1-r^2)/|1-r\xi|^2\), \(\xi\in\T\), the identity
+\[
+          (p-r)P_r(p)=\frac{(1-r^2)p}{1-rp}
+\]
+shows that \(P_r(p)\bar v\dd\mu\) annihilates \((p-r)A\).
+Its norm \(b=\int P_r(p)\dd\mu\) is positive.
+To estimate its value on \(U\) we use
+\[
+  \left|\frac1b\int P_r(p)\bar v U\dd\mu-1\right|
+   \le\left(\frac1b\int P_r(p)|U-v|^2\dd\mu\right)^{1/2}
+   \le \frac{1+r}{1-r}\sqrt{2\epsilon}.
+\]
+This proves (6). The same proof works with any continuous
+inner \(p\) on the closed bidisk.
+
+\lbl{Why the shift costs so little.}
+An almost norming functional changes only by a positive weight
+and normalization. The error estimate is independent of the
+degree. This is the step that retains the full \(1/r\) in (1).
+
+\newpage
+\pdfbookmark[1]{From distance to interpolation}{interpol}
+\sect{03\quad FINITE GRIDS}{Distance and the minimum extension norm}
+For \(U\in A\) the infimum of the norms of bounded holomorphic
+extensions from \(\{z^N=r\}\) of \(U|_L\) equals
+\[
+                        \dist_A(U,(z^N-r)A).                     \tag{7}
+\]
+Every representative in this coset is an extension. Conversely,
+given a bounded analytic extension \(H\), dilate both its
+variables by a factor \(s<1\). At each of the finitely many
+nodes \(\xi\), we have, uniformly for \(|w|\le1\),
+\[
+                H(s\xi,sw)-U(\xi,w)\longrightarrow0 .
+\]
+Indeed compare with \(H(\xi,sw)=U(\xi,sw)\) using Cauchy's
+estimate in the first variable on a compact subdisk, then
+uniform continuity of \(U\). Correct these errors by the
+polynomials on page 3, at a cost tending to zero.
+The difference from \(U\) vanishes on the slices, so division
+by the polynomial gives a member of \(A\). This proves (7).
+
+\lbl{A useful form of the construction.}
+If \(b\) is a trigonometric polynomial in \(z\) and a polynomial
+in \(w\), choose \(N\ge1\) so that
+\[
+                          U=z^N b
+\]
+has no negative powers. This is an identity on the torus.
+The resulting \(U\) is an analytic polynomial on the bidisk.
+Since multiplication by \(z^N\) preserves the norm on \(\T^2\),
+\[
+               \supnorm U=\supnorm b,\qquad
+                 \dist_A(U,z^N A)=D(b).                          \tag{8}
+\]
+Thus a nearly extremal distance for \(b\) becomes a nearly
+extremal interpolation problem at every fixed \(r\), by
+(6)--(7). We next verify that the disk tests on its data
+can have a much smaller cost.
+
+\newpage
+\pdfbookmark[0]{Symbols far from the bidisk algebra}{symbols}
+\sect{04\quad NORMALIZATION}{Preparing a polynomial symbol}
+Assume there is no constant in Theorem 4, assertion 1.
+There are symbols \(b_j\in C(\T^2)\) with
+\[
+                 D(b_j)=1,\qquad d(b_j)\longrightarrow0 .
+\]
+By subtracting a near-best element of \(A\) arrange
+\(\supnorm{b_j}\le1+1/j\), without changing either distance.
+We can then require \(b_j\) to be trigonometric polynomials
+in \(z\), analytic polynomials in \(w\), with
+\[
+                \supnorm{b_j}\le1,\qquad
+                 D(b_j)\to1,\quad d(b_j)\to0 .                   \tag{9}
+\]
+Indeed for each fixed \(z\in\T\), the function of \(w\) is
+within \(d(b_j)+1/j\) of an analytic polynomial by (4).
+Use a finite cover in \(z\) by continuity, increasing the
+error by \(1/j\). A continuous partition of unity and
+uniform trigonometric approximation of the finitely many
+weights give a polynomial of the claimed type differing
+from \(b_j\) by at most \(d(b_j)+3/j\). Divide by the larger
+of one and its norm. Both distances are Lipschitz with
+constant one, proving (9).
+
+Use (8) with \(p_j=z^{N_j}\) and \(U_j=p_j b_j\).
+Fix \(0<r<1\) and prescribe
+\[
+                      h_j=\frac{1}{r}U_j\big|_{\{p_j=r\}} .
+\]
+These are polynomials on the slices. By (6)--(9),
+\[
+                            \Dall(h_j)\longrightarrow1/r.        \tag{10}
+\]
+The opposite inequality in (10) also follows directly from
+the extension \(U_j/r\). Only the norms along the disks
+remain to be checked.
+
+\newpage
+\pdfbookmark[1]{Holding on every analytic disk}{disktest}
+\sect{04\quad THE DISK TESTS}{Exact extension on an arbitrary disk}
+Write \(b,p,U,h\) for one member of this construction.
+Take finite Blaschke products \(Z,W\), put \(\psi=(Z,W)\),
+and take \(a\in\Ad\) with
+\(\supnorm{b(Z,W)-a}\le d(b)+\eta=:\tau\) on \(\T\).
+In particular \(\supnorm a\le1+\tau\).
+The disk algebra function
+\[
+                    e=U\circ\psi-(p\circ\psi)a
+\]
+has norm at most \(\tau\) by its boundary values. Hence
+\[
+       v=a+e/r,\qquad U\circ\psi=r v+(p\circ\psi-r)a,\qquad
+                    \supnorm v\le1+(1+1/r)\tau .                \tag{11}
+\]
+This gives both (2) and (3) for these maps.
+
+Every disk map into the open bidisk is a locally uniform limit
+of such pairs of finite Blaschke products. For a scalar disk
+map \(H\), put \(c=H(0)\) and take the Schur step
+\((H-c)/(z(1-\bar c H))\), a Schur function by Schwarz's
+lemma. Iterate, stopping if a unimodular constant is reached.
+Otherwise replace the function after \(k\) steps by any
+unimodular constant and undo the steps, using
+\(u\mapsto(c+zu)/(1+\bar c zu)\). The resulting finite Blaschke
+product agrees with \(H\) through degree \(k-1\), which gives
+local convergence. Constants at termination are harmless.
+
+Take normal limits for \(a,v\) in (11). This proves (11) with
+bounded analytic functions for any \(\psi\), including disks
+contained in the level. Let \(\eta\) tend to zero. By (9),
+\[
+                       \disc(h_j)\le1+o(1)
+\]
+for either convention. With (10) and page 3 we get (1) for
+finite grids. In particular any strict improvement at any one
+radius implies assertion 1 of Theorem 4.
+
+\newpage
+\pdfbookmark[0]{The converse}{converse}
+\sect{05\quad PROOF OF THEOREM 4}{From a distance bound to a strict gain}
+Suppose \(D(b)\le C d(b)\) for all the symbols in (4).
+Take \(p=z^N\) and polynomial data \(h\) with
+\(\disc(h)\le1\), even under the ordinary test (2).
+By page 3 there is a polynomial \(H\) extending \(h\)
+with \(\supnorm H\le1/r\). Put
+\[
+                  U=rH,\qquad b=\bar p U\quad\text{on }\T^2.
+\]
+We claim
+\[
+              d(b)\le 2r/(1-r),\qquad
+              \Dall(h)\le 1+(1+1/r)D(b).                         \tag{12}
+\]
+
+First take a test \((Z,W)\) in (4). Approximate by
+\((sZ,sW)\) with \(s\uparrow1\), \(s^N>r\), avoiding
+the finitely many \(s\)'s giving a multiple zero of
+\(s^N Z^N-r\) in \(\D\). There are no zeros for constant
+\(Z\). Otherwise use the finite set of critical values
+of the rational function \(Z^N\). By (2) choose \(v\) of
+norm at most \(1+\eta\) interpolating \(h\) along this disk.
+Then
+\[
+                g=\frac{U(sZ,sW)-r v}{s^N Z^N-r}
+\]
+is analytic and bounded by \((1+r(1+\eta))/(s^N-r)\).
+Use simplicity for removability, then the maximum principle
+on circles tending to the boundary. Take normal limits with
+\(s\uparrow1,\ \eta\downarrow0\). Thus
+\(U(Z,W)=r v+(Z^N-r)g\), with \(\supnorm v\le1\)
+and \(\supnorm g\le(1+r)/(1-r)\). On \(\T\) the difference
+of \(b(Z,W)\) and the boundary values of \(g\) is at most
+\(r(1+\supnorm g)\) almost everywhere. Since \(b(Z,W)\) is
+continuous, Poisson averaging and dilation of \(g\) give the
+same bound for distance to \(\Ad\).
+
+\newpage
+\pdfbookmark[1]{The choice of radius}{gain}
+\sect{05\quad THE RADIUS}{What would suffice at one radius}
+For the second inequality in (12), take \(a\in A\) with
+\(\supnorm{b-a}\le D(b)+\epsilon\).
+Then
+\[
+        \supnorm a\le 1+D(b)+\epsilon,\qquad
+              \supnorm{U-pa}\le D(b)+\epsilon .
+\]
+The function \(a+(U-pa)/r\) interpolates \(h\).
+Let \(\epsilon\downarrow0\), proving (12).
+Thus for either test and every \(N\),
+\[
+                    r\Dall(h)\le r+\frac{2Cr(1+r)}{1-r} .
+\]
+Take \(r\) small enough to make the right side less than one.
+Homogeneity proves assertion 2, and shows that Theorem 4
+also holds using (2) in place of (3). \done
+
+\lbl{The exact quantifiers.}
+If the two-entry corona theorem fails, page 5 rules out a
+finite \(C\). Given any fixed \(0<r<1\), the construction in
+Section 4 gives data with extension cost tending to \(1/r\)
+and disk costs tending to one. One may renormalize by the
+disk cost to make it exactly one. At a fixed \(N\) there is
+always a strict improvement by page 3. A strict improvement
+independent of \(N\) at even one radius is the issue.
+
+The disk condition in this claim includes all analytic
+parametrizations and their multiple contacts with the slices.
+In the construction one can read (11) as a stronger statement
+about \(U_j\) itself. Simultaneously for every \(\psi\) one
+has
+\[
+       U_j\circ\psi=(p_j\circ\psi)a_\psi+e_\psi,\qquad
+       \supnorm{a_\psi}\le1+o(1),\qquad
+                        \supnorm{e_\psi}=o(1).
+\]
+Nevertheless the distance to \(p_j A\) tends to one. The
+bounds in the two little-oh terms are uniform in \(\psi\).
+
+\newpage
+\pdfbookmark[0]{The infinite level}{atomic}
+\sect{06\quad THE FUNCTION FROM THEOREM D}{Placing a finite grid on the infinite level}
+Let \(p_N(z)=z^N\) and write
+\[
+        q(z)=\frac{1+z}{1-z},\qquad
+        T_N(z)=\exp(-q(z)/N),\qquad S=(T_N)^N .
+\]
+Given data \(h\) at \(p_N=r\), prescribe
+\[
+                  \widetilde h(z,w)=h(T_N(z),w)
+                                          \qquad(S(z)=r).
+\]
+Their disk cost cannot increase, by composition with
+\((T_N,\id)\), also in (3). Their global cost is unchanged.
+
+One inequality for the global cost follows by the same
+composition. For the reverse, take an extension \(G\) on the
+bidisk and write it in the variables \((q,w)\). Average
+\[
+              \frac{1}{k}\sum_{j=0}^{k-1} G(q+2\pi i Nj,w).
+\]
+Every term gives the prescribed data. The difference of the
+average and its translate by \(2\pi i N\) tends to zero in
+norm by telescoping. A normal limit is periodic and has norm
+at most \(\supnorm G\). It descends to the punctured first
+disk in \(u=\exp(-q/N)\), with the second variable unchanged.
+The function extends across \(u=0\) by boundedness, for
+example by the Cauchy integral on a fixed \(u\)-circle.
+Every root of \(u^N=r\) arises, so this is an extension of
+\(h\). Taking infima proves equality of the global costs.
+
+This transfers (10)--(11) to the singular generator. The upper
+bound on page 3 completes Theorem 1. \done
+
+In particular the singular-level test is meaningful at any
+one radius. There is no requirement to solve a family of
+equations with a bound uniform in the radius.
+
+\newpage
+\pdfbookmark[0]{An explicit example}{example}
+\sect{07\quad PROOF OF THEOREM 2}{Constant second coordinates miss the loss}
+Set \(H_N=\sum_{k=1}^N 1/k\) and
+\[
+              P_N(z,w)=\sum_{k=1}^N\frac{z^{N-k}w^{k-1}}{k}.
+\]
+Use its values on \(z^N=r\) as the data \(h\).
+The polynomial has norm \(H_N\). Its restriction to the
+diagonal is \(H_N z^{N-1}\). Any extension to the bidisk
+restricted to that disk must interpolate these values at
+the \(N\) nodes. Average its rotations by the \(N\)-th roots
+of unity with the character selecting powers congruent to
+\(N-1\). This preserves the data and does not increase the
+norm. Division by \(z^{N-1}\) preserves the norm and leaves
+the constant value \(H_N\) at every node. Therefore
+\[
+                        \Dall(h)=\disc(h)=H_N .                   \tag{13}
+\]
+
+For fixed \(w\in\T\), put
+\[
+       V_w(z)=P_N(z,w)
+                 -\sum_{k=1}^N\frac{z^{N-1+k}\bar w^{k+1}}{k}
+                 +r\sum_{k=1}^N\frac{z^{k-1}\bar w^{k+1}}{k}.
+\]
+This agrees on the nodes. On the unit circle the first two
+terms combine to
+\[
+                 z^{N-1}\bar w
+               \sum_{k=1}^N\frac{(w/z)^k-(z/w)^k}{k}.
+\]
+This has absolute bound \(C\), uniformly in \(N\).
+For \(w/z=e^{i\theta}\), \(|\theta|\le\pi\), bound the
+sines by \(k|\theta|\) through \(1/|\theta|\) and use
+summation by parts with the geometric sum bound
+\(C/|\theta|\) afterwards. At \(\theta=0\) the sum is zero.
+Hence \(\supnorm{V_w}\le C+r H_N\).
+
+For interior \(w\), average these polynomials in the boundary
+parameter against harmonic measure at \(w\). The interpolation
+is preserved because the data are analytic in \(w\). Thus
+constant-\(w\) tests cost at most \(C+rH_N\), and the ratio
+tends to \(1/r\) by (13) and page 3. Section 6 transfers this
+example to the infinite level as well. \done
+
+\newpage
+\pdfbookmark[0]{Arbitrary rows}{arb}
+\sect{08\quad THEOREM 3}{A test for every row length}
+In this part let \(\Alg=\Hi(\D^2)\), with \(F\in\Alg^m\)
+and \(\delta\le |F|\le1\) throughout. Put \(I=F\Alg^m\).
+For a row \(R\) of length \(l\), write
+\[
+ \kappa_2(R)=
+     \sup_{\substack{v\in\Alg^l,\ Rv=0\\ \supnorm v\le1}}
+     \ \inf_{\substack{U\in\Alg\otimes\bigwedge^2\C^l\\
+                                   \Ko_R U=v}}\supnorm U .
+\]
+Use the Euclidean norm in the standard exterior basis.
+Contraction means
+\(\Ko_R(a\wedge b)=(Ra)b-(Rb)a\).
+An empty infimum is \(+\infty\). If \(RY=1\), the choice
+\(Y\wedge v\) gives \(\kappa_2(R)\le\supnorm Y\).
+
+\lbl{Theorem 3.}
+For a fixed \(F\), the ideal \(I\) is norm closed if and only
+if \(1\in I\). For the singular function \(S=S(z)\) of page 1,
+write \(R_\beta=(S-\beta,F)\).
+For sufficiently small \(0<|\beta|<r_0(m,\delta)\), we have
+\[
+                \kappa_2(R_\beta)\le C(m,\delta)/|\beta|.
+                                                                    \tag{14}
+\]
+If \(R_0\) is solvable, the costs \(\kappa_2(R_\beta)\)
+stay bounded as \(\beta\to0\). Otherwise,
+\[
+                          \boxed{\ |\beta|\kappa_2(R_\beta)
+                                           \ge1\ }                \tag{15}
+\]
+for every nonzero \(\beta\). In this last case the lower bound
+comes from relations whose first component tends uniformly to
+zero at each fixed shift.
+
+\lbl{Consequence.}
+The full bidisk problem is equivalent to the assertion that
+for each such \(F\) there is some nonzero \(\beta\) with
+\(|\beta|\kappa_2(R_\beta)<1\).
+No prescribed dependence of the shift on the data is needed.
+Pages 15--19 give the proof, including the rescaling.
+
+\newpage
+\pdfbookmark[1]{Cutoff estimates}{cutoffs}
+\sect{08\quad ONE BARRED VARIABLE}{Two elementary solution operators}
+For the disk coordinate \(z\), put \(d(z)=1-|z|\).
+Choose a bounded column \(b\), smooth in \(z\), analytic in
+\(w\), with
+\[
+                       Fb=1,\qquad
+              |b|+d(z)|\dz b|\le C(m,\delta).                   \tag{16}
+\]
+Indeed solve at each fixed first coordinate by Carleson's
+theorem in the second. The same column has pairing within
+\(1/8\) of one on a first-coordinate disk of radius \(c d(z)\),
+by Cauchy's estimate. Choose the first applicable column from
+a countable subcover by smaller disks. Smooth in the first
+coordinate at radius \(c'(1-|z|^2)\) and divide by the pairing.
+For small \(c'\) the pairing remains within \(1/4\) of one.
+Differentiating the smoothing kernel gives (16).
+In the half-plane coordinate \(q=(1+z)/(1-z)\) the same
+construction gives \(|b|+(\re q)|\partial_{\bar q} b|\le C\).
+
+For a density \(v\), analytic in \(w\), use the kernels
+\[
+ \begin{split}
+    K_{\D}(z,s)&=\frac{1}{\pi(z-s)}
+                  \left(\frac{1-|s|^2}{1-\bar s z}\right)^2,\\
+    K_{\HH}(q,s)&=\frac{1}{\pi(q-s)}
+                  \left(\frac{2\re s}{q+\bar s}\right)^2,
+                         \qquad\HH=\{q:\re q>0\}.
+ \end{split}
+\]
+Integration against \(v(s,w)\dd A(s)\), with planar area,
+solves the barred equation in the first variable. The
+holomorphic factors equal one at \(s\), so this holds
+distributionally by the Cauchy kernel identity.
+On an input layer \(h\le d(s)\le2h\) or
+\(h\le\re s\le2h\), respectively, the integral of the
+absolute kernel is at most \(C h\), uniformly in the output
+point. Indeed at distance \(u\) from that point the absolute
+kernel is bounded by \(C u^{-1}\min(1,h^2/u^2)\). Integrate
+in polar coordinates. The constructions preserve holomorphy
+in \(w\).
+
+\newpage
+\pdfbookmark[1]{Closed range}{closed}
+\sect{08\quad THE ROW IDEAL}{A bounded sequence approaching one}
+Use \(\partial\) in this paragraph for the barred derivative
+in the first variable in either chart. Suppose \(W\) is a
+bounded column holomorphic in \(w\), \(FW\) is holomorphic,
+and the layer estimates give a bounded solution \(B\) of
+\[
+                    \partial B=b\wedge\partial W .
+\]
+Then \(F\partial W=0\), so \(W-\Ko_F B\) is analytic and has
+pairing \(FW\). This uses \(\Ko_F^2=0\) and (16).
+The identities are also valid for distributional derivatives
+in the constructions below, since the barred derivatives
+there are locally bounded functions.
+
+Choose \(\theta_n\) smooth, between zero and one, equal to
+one when \(d(z)\ge2/n\) and zero when \(d(z)\le1/n\),
+with \(|\nabla\theta_n|\le Cn\), \(n\ge4\).
+Use the disk kernel to solve
+\[
+       \dz U_n=b\,\dz\theta_n,\qquad E_n=\theta_n-FU_n .
+\]
+The layer bound gives \(\supnorm{U_n}\le C\).
+On every compact subdisk, \(U_n\to0\) uniformly in \(w\).
+Indeed the kernel there is \(O(n^{-2})\) on the layer for
+large \(n\), and the area of the layer is \(O(1/n)\).
+Thus \(E_n\) is bounded analytic, uniformly bounded in \(n\),
+and tends to one locally uniformly.
+
+In fact \(E_n=F W_n\) for \(W_n=\theta_n b-U_n\) and
+\(\dz W_n=\theta_n\dz b\). This uses only finitely many
+dyadic layers for each \(n\). The correction just proved gives
+\(E_n\in I\), with column cost at most \(C(1+\log n)\).
+
+If \(I\) is norm closed, the open mapping theorem for
+\(F:\Alg^m\to I\) bounds the costs of all \(E_n\) by a single
+constant. Normal limits of the columns solve \(FG=1\).
+The converse follows because \(1\in I\) implies \(I=\Alg\).
+This proves the first part of Theorem 3.
+
+\newpage
+\pdfbookmark[1]{Fractional powers}{fraction}
+\sect{08\quad THE SINGULAR LEVEL}{A direct construction of the multiplier}
+Here we use \(S_t=e^{-tq}\), \(t>0\), so \(S_1=S\).
+The following construction gives the identities from the
+singular-generator argument directly for \(p=z\) and the
+globally bounded-below \(F\) used here. Choose \(\theta\)
+smooth in \(\re q\), zero on \(\re q\le1\) and one on
+\(\re q\ge2\), between zero and one. Use the half-plane
+kernel, writing \(\partial=\partial_{\bar q}\), to solve
+\[
+             \partial U=b\partial\theta,\qquad
+           \partial V=b\partial((1-\theta)/S).
+\]
+Both norms are bounded by \(C(m,\delta)\), since the derivatives
+are supported on a single layer. Put
+\[
+        E=\theta-FU,\quad L=(1-\theta)/S-FV,\quad B=U+SV .
+\]
+The three expressions are analytic and uniformly bounded.
+Direct addition gives \(1-E=S L+F B\).
+
+For each \(0<t\le1\), put \(W=S_t(\theta b-U)\).
+Then \(FW=S_t E\) and \(\partial W=S_t\theta\partial b\).
+On \(2^j\le\re q\le 2^{j+1}\), \(j\ge0\), the integral
+cost of \(b\wedge\partial W\) is bounded by \(C e^{-t2^j}\).
+The sum is at most \(C'(1+\log(1/t))\), by separating the
+indices at \(2^j=1/t\). Correct the column as on page 16.
+We have proved
+\[
+ \begin{split}
+          1-E&=S L+F B,\qquad
+          S_t E=F G_t,\\
+          \supnorm{G_t}&\le C(m,\delta)(1+\log(1/t)) .
+ \end{split}                                                       \tag{17}
+\]
+Only existence of bounded \(G_t\) for individual \(t\) is
+needed for the lower bound. In particular \(S E=F G_1\).
+These identities imply \(E^2-E\in I\) and \(1\in (S,F)\)
+if and only if \(E\in I\), by multiplication by \(E\).
+
+\newpage
+\pdfbookmark[1]{Cost of the shifted relations}{relations}
+\sect{08\quad PROOF OF THE SHIFT ESTIMATES}{A specific sequence of relations}
+For \(\beta\ne0\), (17) gives
+\[
+       (S-\beta)(L-E/\beta)+F(B+G_1/\beta)=1-\beta L .
+\]
+For \(|\beta|\) sufficiently small division by the right
+side proves (14) by the wedge construction on page 14.
+If \(R_0\) itself has a bounded solution, keep that column
+and divide by its pairing with \(R_\beta\), giving a bound
+independent of small \(\beta\).
+
+Now suppose \(R_0\) is unsolvable. Write
+\[
+           d_t=\inf\{\supnorm Y: F Y=S_t E\}.
+\]
+We have \(d_t\to\infty\) as \(t\downarrow0\), or a normal
+limit would solve \(FY=E\). Choose \(Y_t\) of norm at
+most \(d_t+1\). For fixed nonzero \(\beta\) consider
+\[
+                 v_t=\binom{S_t E}{\beta Y_t-S_t G_1}.
+\]
+Then \(R_\beta v_t=0\), with
+\(\supnorm{v_t}\le|\beta|(d_t+1)+C\).
+If \(\Ko_{R_\beta}U=v_t\), inspection of the first
+component shows
+\[
+                S_t E=-\sum_{i=1}^m f_i U_{0i}
+\]
+where the added coordinate is indexed by 0. Thus
+\(\supnorm U\ge d_t\). Taking ratios gives
+\[
+         \kappa_2(R_\beta)\ge
+              \lim_{t\downarrow0}\frac{d_t}{|\beta|(d_t+1)+C}
+                               =\frac1{|\beta|}.
+\]
+After dividing \(v_t\) by the denominator its first component
+tends to zero uniformly. This proves (15) with the asserted
+relations.
+
+In particular the lower bound has no constant loss depending
+on the row length or the initial corona lower bound. It
+concerns the norms in the first paragraph of Theorem 3.
+
+\newpage
+\pdfbookmark[1]{Recovering the original row}{rescale}
+\sect{08\quad RETURN TO THEOREM D}{Why this tests the full problem}
+For completeness we include the rescaling from Theorem D.
+Take \(r_k=2^{-2^k}\) for \(k\ge1\),
+\(a_k=(1-r_k)/(1+r_k)\), and \(\phi_k(u)=(a_k+u)/(1+a_k u)\).
+Set \(d_0=1\), \(d_k=\sqrt{r_k r_{k+1}}\) and \(v=(1-z)/(1+z)\).
+Define
+\[
+    Y_k(z)=\frac{v}{v+d_k}-\frac{v}{v+d_{k-1}},\qquad
+             P(z)=\sum_{k\ge1}Y_k(z)^2\phi_k^{-1}(z).
+\]
+For \(0<a<b\) the reciprocal of the difference with
+\(d_k=a,d_{k-1}=b\) has real part
+\(\re(v+a+b+ab/v)/(b-a)\ge1\).
+Thus \(|Y_k|^2\le\re Y_k\) and \(\sum |Y_k|^2\le1\)
+by telescoping. The tails tend to zero locally uniformly.
+The function \(P\) maps the disk into itself. At \(z=a_k\)
+we have \(v=r_k\) and \(Y_k(a_k)\to1\). Normal families
+and the maximum principle give \(Y_k\circ\phi_k\to1\)
+on compact sets. The other terms are negligible by the
+square sum, giving
+\[
+            P\circ\phi_k\longrightarrow\id,\qquad
+                    S\circ\phi_k\longrightarrow0 .
+\]
+For the second limit use \(q(\phi_k(u))=q(u)/r_k\).
+
+Let \(F_0\) be any normalized row of positive lower bound
+on the bidisk and put \(F(z,w)=F_0(P(z),w)\).
+If the strict inequality following (15) holds for this row,
+\(R_0\) has a solution. Substitute \((\phi_k(z),w)\) and take
+normal limits to solve \(F_0 G=1\). Conversely a solution for
+every row gives the required strict inequality by (14) and
+the bounded-cost conclusion when the shift tends to zero.
+This completes Theorem 3. \done
+
+\lbl{The remaining step.} A uniform strict improvement in
+Theorem 1 would settle the pair case. For the full problem
+the strict inequality after (15) suffices separately for each
+row. Neither strict inequality has been proved here.
+\end{document}

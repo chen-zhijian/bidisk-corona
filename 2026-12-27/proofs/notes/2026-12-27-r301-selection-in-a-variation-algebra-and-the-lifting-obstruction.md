@@ -1,0 +1,233 @@
+# R301. Selection in a variation algebra and the lifting obstruction
+
+27 December 2026, endpoint. Working proof. We use the prefixes, masks and selection procedure of [R296 (BT1)–(BT8)](2026-12-27-r296-selecting-a-frequency-prefix-by-a-binary-subdivision.md) and pointwise variation as in [R298 (TPV1)](2026-12-27-r298-variation-and-binary-trees-on-dyadic-frequency-bands.md). Compare the different sufficient conditions in [R299 (OH1)–(OH9)](2026-12-27-r299-odd-powers-and-counting-supremum-norm-changes.md).
+
+* **Proved below.** Pointwise \(p\)-variation, \(1<p<2\), suffices for selection in a Banach algebra of indexed functions. A linear telescope with a bounded functional replaces the binary subdivision.
+* **Conditional application.** The row argument needs a selection on full copies with only finitely many constraints. We specify which constraints suffice. The usual moving power masks need not be in the variation algebra.
+* **Obstruction.** Even matching just two specified base values during selection can fail on general open subsets of polydisks of growing dimension. The proof uses an obstruction to bounded holomorphic weights on a domain of finite paths.
+* **Open.** The obstruction does not have the bidisk geometry or the frequency windows of R296 §4. We obtain no disproof of selection there or of the corona theorem.
+
+## 1. The indexed algebra
+
+Let \(X\) be a countable disjoint union of open bidisks, \(B=H^\infty(X)\). The scalar argument in this section and §2 also works for a countable union of open subsets of finite-dimensional complex spaces, with the dimensions allowed to vary. On each copy let \(a_1,\ldots,a_n\) be holomorphic, \(A_0=0,\ A_j=\sum_{i\le j}a_i,\ f=A_n\), with lengths allowed to vary without bound.
+
+For a finite sequence of **values** \(u\), write
+\[
+ [u]_s=\sup_{\mathcal I}
+ \left(\sum_{[l,j]\in\mathcal I}|u_j-u_l|^s\right)^{1/s},
+\]
+using pairwise edge-disjoint intervals of its index set and zero for a singleton. For a list of **increments** \(d\), let \(V_s(d)\) be this seminorm of the prefixes, starting at zero. Suppose
+\[
+              1<p<2,\qquad \sup_{x\in X}V_p(a(x))\le M.          \tag{YV1}
+\]
+In particular \(|A_i|\le M\). Consider a character \(\chi\) of \(B\) with \(\beta=\chi(f)\ne0\). We discard copies with empty lists by restricting to the indicator of nonempty lists, whose value under \(\chi\) is one.
+
+Use the full bounded holomorphic algebra \(E\) of the copies indexed by edges \(1\le i\le n\). For
+\[
+                p\le r<\frac p{p-1}
+\]
+use its subalgebra
+\[
+ E_r=\left\{H\in E:\|H\|_r=\|H\|_\infty+
+               \sup_{x\in X}[(H_i(x))_{i=1}^n]_r<\infty\right\}. \tag{YV2}
+\]
+The exponents can include \(r>2\). The usual two-term product difference gives submultiplicativity. For completeness take the uniform limit of a Cauchy sequence and pass to the limit on each fixed finite family of intervals in the bounds on its differences. This gives convergence in \(\|\cdot\|_r\). The diagonal pullback of \(B\) is isometric. The spectral radius here equals the supremum norm, by
+\[
+ [H^k]_r\le k\|H\|_\infty^{k-1}[H]_r
+\]
+pointwise in the base variable, and by evaluation for the reverse inequality. This norm information alone will not imply a lift of a character to \(E\).
+
+The normalized endpoint families \(S_i=A_{i-1}/\beta\), \(T_i=A_i/\beta\) belong to \(E_r\) by (YV1) and \(r\ge p\). Define
+\[
+                    L(H)=\chi\left(\sum_i a_iH_i\right).
+\]
+This is a bounded linear functional on \(E_r\). Indeed let \(\alpha=1/p+1/r>1\). The discrete Young estimate used here is
+\[
+   \left|\sum_i a_i H_i\right|
+   \le V_p(a)\left(\max_i|H_i|+
+                  2^\alpha\sum_{j=1}^\infty j^{-\alpha}
+                           [(H_i)_i]_r\right) .                  \tag{YV3}
+\]
+It is pointwise in \(x\). On the vertices let \(h_j=H_{j+1}\) for \(0\le j<n\), \(h_n=H_n\). Use the left sums of \(h\) against \(A\), initially on the full partition. For \(k\ge2\) remaining intervals, at some interior vertex the sum of the normalized \(p\)-th power of the **following** \(A\) change and the normalized \(r\)-th power of the **preceding** \(h\) change is at most \(2/(k-1)\). The normalizations divide the moduli by \(V_p(a)\) and \([h]_r\) respectively, and the bound follows by averaging. A zero seminorm gives (YV3) directly. Deleting that vertex changes the sum by the product of those two changes up to sign. Its modulus is at most \(V_p(a)[h]_r(2/(k-1))^\alpha\). Repeat and bound the final one-interval sum. This proves (YV3), with a constant independent of the number and distribution of the changes. Each sum is holomorphic since it is finite on each copy.
+
+## 2. Selection without a fixed tree
+
+**Claim.** There exist \(\varphi\in M(E_r)\) restricting to \(\chi\) and a single \(t\in[0,1]\) with
+\[
+   \lambda=\varphi((A_{i-1}+t a_i)_i),\qquad
+                   |\lambda|>|\beta|/2,\qquad \lambda\ne\beta.    \tag{YV4}
+\]
+
+Let \(I_r\) be the closed ideal generated by the diagonal copy of \(\ker\chi\). The functional \(L\) annihilates \(I_r\) by (YV3) and multiplicativity on diagonal factors. Also \(L(1)=\beta\ne0\), so the quotient \(D_r=E_r/I_r\) is nonzero. Its characters give exactly the extensions in \(E_r\). If (YV4) fails, at each character of \(D_r\) the whole segment between the values of \(S,T\) lies in
+\[
+                        K=\{|s|\le1/2\}\cup\{1\}.
+\]
+Thus the two individual spectra are contained in \(K\), and the two character values always belong to the same piece.
+
+Use \(h_N\) the \(N\)-fold iterate of \(s^{10}(11-10s)\) and the polynomial
+\[
+               H_N(s,t)=\frac{h_N(t)-h_N(s)}{t-s}
+\]
+with derivative on the diagonal, as in R296 §1. On a pair of disjoint closed disks enclosing the pieces of \(K\), \(h_N\) tends uniformly to zero on the first and one on the second, and \(h_N'\) tends uniformly to zero on both. Indeed there is contraction in modulus on \(|s|\le0.55\), and \(1\) is a fixed point with derivative zero. Use slightly smaller disks for derivative convergence. Consequently \(H_N\) tends uniformly to zero on pairs in the same disk.
+
+In \(D_r\) the two spectral idempotents for the disk about one agree, since their character values agree. For two such commuting idempotents each product of one with the complement of the other is idempotent with spectrum contained in \(\{0\}\), hence zero. In the two-variable contour formula for \(H_N(S,T)\), the mixed circles give zero by applying the one-variable formula on each monomial, which factors out these products of idempotents. The same-circle terms tend to zero in the quotient norm by uniform convergence and boundedness of the resolvents on the fixed circles. These are exactly the contour arguments of R296 §1, now in \(D_r\).
+
+The bounded quotient functional must therefore give a limit of zero. But the linear telescope gives
+\[
+ L(H_N(S,T))=\beta\chi\big(h_N(f/\beta)-h_N(0)\big)=\beta
+\]
+for every \(N\), proving (YV4). No norm bound on an arbitrary family of resolvents before passage to the quotient was used.
+
+## 3. What suffices for the row argument
+
+Assume the row hypotheses of R296 §§2–3 with (YV1) replacing its first hypothesis and with uniform bounds before the choice of examples. The same \(M\) works on every suffix. For the sum of the moduli of any \(k\) disjoint changes we have \(V_k\le M k^{1-1/p}\), so (BT5) holds. For clarity, with \(A,f\) now relative to the suffix, the mask assumption (BT6) is
+\[
+ f-A_{i-1}-t a_i=\sum_{\ell=1}^b q_\ell U_{\ell,t},\qquad
+    q_\ell,\quad q_\ell A_{i-1},\quad q_\ell A_i
+                   \quad\text{uniformly rigid}.                 \tag{YV5}
+\]
+The numbers of masks and the norms are uniformly bounded. Each mask and the two products are constant as character values on compact connected subsets of the complement of the closure of evaluations on full copies, including arbitrary copying as in [R287 §5](2026-12-27-r287-connected-lifts-detected-by-a-summable-family.md). The functions in (YV5) are in \(E\).
+
+Here is one **sufficient additional lifting hypothesis**. At each selection of R296 §3, after any change of character there, let \(\chi\) be the current character and let the selected remaining series have \(\beta=\chi(f)\) with \(|\beta|\ge\epsilon/(d\sqrt m)\). For some \(\varphi,t\) as in (YV4), require a character \(\psi\) of the full indexed algebra \(E\) with the following properties.
+
+1. It preserves the current row value \(\mu=\chi(F)\) and the values of all previously removed prefixes. Their chosen masks still have nonzero value. Those functions are now diagonal over the new index.
+2. It preserves \(\chi(f)\) and the two values \(\varphi((A_{i-1})_i),\varphi((A_i)_i)\).
+
+Then \(\psi\) gives the fractional tail value \(\beta-\lambda\ne0\), so (YV5) supplies a nonzero mask. At least one endpoint has modulus \(>|\beta|/2\) by convexity. In fact item 2 can be replaced directly by the existence at \(\psi\) of such a large endpoint and a nonzero mask with its rigid product for that endpoint. The row argument needs no numerical lower bound for the mask value. Only finitely many values are involved at a step, even if the list lengths are unbounded.
+
+To check sufficiency, select the large endpoint, restrict to the nonempty chosen prefix by its indicator, and add the prefix to the frozen part \(c\) of \(F=c+B\). A previously removed prefix stays fixed in each subsequent connected change because its chosen mask and the product with that prefix are rigid and its mask is nonzero. Earlier masks can change value at a new selection provided they stay nonzero there. The initial rigid part stays fixed on each connected change. Its value need not be tracked across a selection since \(B\) is recalculated from the remaining sums on the new copies. The orthogonal change (BT8) still applies whenever the remainder is small, since the current row value was retained.
+
+More explicitly, take \(D=md\) and \(k,\epsilon\) as in (BT7). Through \(Dk\) selections the squared norm of the row's character value is at most \(16Dk\epsilon^2=\delta^2/64\). Thus all the connected changes used in R296 §3 remain available inside the gap. At the last step some original list has \(k\) removed prefixes on disjoint intervals with character moduli each \(>\epsilon/(2d\sqrt m)\). Aligning phases contradicts \(V_k<k\epsilon/(2d\sqrt m)\). This proves the uniform inverse conclusion of R296 **under the stated additional hypothesis**. As there, take a sequence of examples on a disjoint union in case of unbounded costs. For algebra parents with the bounds on the closed bidisk, dilate the bounded holomorphic inverse sufficiently close to one for each individual parent, then divide by its pairing with that parent at cost at most twice the holomorphic bound.
+
+**Why (YV4) alone does not implement this proof.** Even for the \(z\)-frequency windows in R296 §4 the masks \(q_i=z^{2^i}\) have unbounded \(r\)-variation over growing lists, for every finite \(r\). At a primitive cube root the values alternate with differences of modulus \(\sqrt3\). Interior suprema give the same lower bounds by continuity. Nor can one simply extend the Young summation estimate to these masks. On copies with even \(n\) take
+\[
+             a_i=n^{-1/p}(z^{2^i}-z^{2^{i+1}}),\qquad 1\le i\le n .
+\]
+Every interval change has modulus at most \(2n^{-1/p}\), hence \(V_p\le2\). These windows admit (YV5) with the displayed \(q_i\) by R296 §4. Yet at a primitive cube root
+\[
+               \sum_i a_iq_i=-\tfrac32 n^{1-1/p},
+\]
+since \(q_i^2=q_{i+1}\) and \(q_iq_{i+1}=1\). This example only tests summation against the mask. The total itself telescopes.
+
+## 4. An obstruction to holomorphic weights on finite paths
+
+We now construct a general-domain counterexample to full selection. Keep \(1<p<2\). For \(n\ge3\) use the relatively open convex set in an affine hyperplane
+\[
+ D_n=\left\{d\in\mathbb C^n:\ \sum_i d_i=1,\quad
+                      V_p(d)<4,\quad \max_i|d_i|<1/2\right\}.
+\]
+Here \(A_i=\sum_{j\le i}d_j,\ P_i=A_i(1-A_i)\), including \(P_0=P_n=0\). The variation is a norm by Minkowski on each disjoint family and detection of individual increments. Inserting zero increments leaves it unchanged, since a repeated vertex can be inserted or contracted in the interval test. We have \(|A_i|<4,\ |P_i|<20\).
+
+**Claim.** There do not exist a common \(C<\infty\) and holomorphic functions \(W_i^n\) on \(D_n\), \(1\le i<n\), for all \(n\ge3\), satisfying
+\[
+                \sum_{i=1}^{n-1}|W_i^n|\le C,\qquad
+                \sum_{i=1}^{n-1} P_i W_i^n=1.                   \tag{YV6}
+\]
+All bounds here are pointwise on the stated domain.
+
+### 4.1. Coherent limits from finite Ramsey selection
+
+Suppose (YV6) holds. For \(3\le k\le n\) and \(J=\{j_1<\cdots<j_k\}\subset\{1,\ldots,n\}\), insert \(d\in D_k\) at the positions \(J\), zeros elsewhere, and denote the resulting point of \(D_n\) by \(\iota_Jd\). On \(D_k\) form the holomorphic gap vectors
+\[
+             Y_l^{n,J}(d)=\sum_{i=j_l}^{j_{l+1}-1}
+                              W_i^n(\iota_Jd),\qquad 1\le l<k .
+\]
+Their absolute sum is at most \(C\), and they satisfy \(\sum_{l=1}^{k-1}P_l(d)Y_l^{n,J}(d)=1\). Indeed the prefixes are constant on each of these gaps, with \(P_i=0\) outside the gaps.
+
+We can take limits \(Y_l^k\) for every \(k\ge3\) that satisfy these two assertions and the following rule.
+
+> If any zero markers outside a designated adjacent pair are deleted, the value of the gap between that pair is unchanged, with indices renumbered. A marker is a position in the \(k\)-term list, including a possible zero increment.
+
+Here are details of the simultaneous choice. For each \(k\) choose an increasing compact exhaustion \(K_{k,h}\) of \(D_k\) containing every compact subset eventually. For each integer \(h\ge3\) and \(3\le k\le h\), the family of possible gap vectors has a finite net of radius \(1/h\) on \(K_{k,h}\) in the uniform maximum norm. This follows from the uniform bound and normal families on \(D_k\), independently of \(n,J\). Color each \(k\)-subset \(J\) by a nearest such net point, breaking ties in a fixed order. For sufficiently large \(n=n_h\), the finite Ramsey theorem gives a subset \(S_h\) of size \(h\) homogeneous separately for all these subset sizes. Only finitely many color counts occur at stage \(h\). One can successively shrink to homogeneous subsets for each size by choosing the required intermediate sizes backwards.
+
+For completeness the finite Ramsey assertion for one size follows from the infinite assertion by a diagonal argument. If colorings avoiding a specified homogeneous size exist for arbitrarily large finite sets, restrict to initial segments and stabilize the finitely many colors there in turn, producing an infinite counterexample. For the infinite assertion use induction on subset size, the singleton case being infinite pigeonhole. Choose the least remaining point, and use the induction hypothesis to thin its infinite tail until all subsets of the given size starting with that point have the same color. Repeat within that tail. Infinitely many chosen points have the same associated color and form the required homogeneous set.
+
+For each fixed \(k\) take one \(k\)-subset of \(S_h\) for \(h\ge k\). Pass to a common subsequence giving locally uniform convergence for all \(k\) by normal families and diagonalization. For fixed \(k\) the vectors from every choice of such subsets have the same limit, since their distances on \(K_{k,h}\) are at most \(2/h\). In particular one may compare a subset with the one obtained by deleting a marker of value zero. Before the limit the inserted \(n_h\)-vectors are identical, and the designated sum has identical lower and upper indices whenever the deleted marker is outside its pair. This proves the rule. The domains after deletion are valid because variation is unchanged and fewer than three nonzero entries cannot sum to one under the strict size bound.
+
+### 4.2. Vanishing and first derivatives at two zero markers
+
+Fix a list in \(D_k\) with \(d_l=d_{l+1}=0\). Then
+\[
+                      Y_l^k(d)=0.                               \tag{YV7}
+\]
+Indeed replace this pair by \(M\) zero markers. Each of the \(M-1\) intervening gaps has the original value by deleting all other newly inserted zeros. Their absolute sum is bounded by \(C\) for all \(M\).
+
+For any other marker \(j\notin\{l,l+1\}\), the derivatives on the affine hyperplane satisfy
+\[
+         D_{e_l-e_j}Y_l^k(d)=D_{e_{l+1}-e_j}Y_l^k(d)=0 .         \tag{YV8}
+\]
+To prove the first equality take even \(M\), put \(b_s=(-1)^s M^{-1/p}\), \(1\le s\le M\), and replace the zero pair by \(M\) pairs
+\[
+                             (t b_s,0).
+\]
+The sum is unchanged. The inserted perturbation has \(V_p\le |t|\) since each interval sum has modulus at most \(|t|M^{-1/p}\) and at most \(M\) disjoint intervals can contribute. Thus a disk \(|t|\le r_0\) with \(r_0>0\) depending on \(d\) and independent of \(M\) lies inside the new domain. For example use \(r_0=\min((4-V_p(d))/2,1/4)\). Denote the new list by \(d(t)\). If \(u_s\) is the first position of the \(s\)-th pair, put \(Z_s(t)=Y_{u_s}^{k+2M-2}(d(t))\). The uniform bound on the absolute sum of gap values and Cauchy's formula give
+\[
+                      \sum_s|Z_s'(0)|\le C/r_0 .
+\]
+
+Write \(j'\) for the old position \(j\) after reindexing. Since \(\sum_s b_s=0\), the perturbation direction is \(\sum_s b_s(e_{u_s}-e_{j'})\). For the derivative of the \(s\)-th designated gap, every term from a different pair vanishes by (YV7), since both markers at the designated gap remain zero in that direction. For the term from its own pair, keep that pair and delete all other inserted pairs, whose values along this direction are zero. By the rule in §4.1 the resulting one-variable function agrees with \(Y_l^k(d+t(e_l-e_j))\) near zero. Consequently
+\[
+             Z_s'(0)=b_s D_{e_l-e_j}Y_l^k(d).
+\]
+But \(\sum_s |b_s|=M^{1-1/p}\to\infty\). This proves the first equality in (YV8). Replacing the pairs by \((0,t b_s)\) proves the second. The use of \(p>1\) is essential in this step.
+
+### 4.3. The uniform ramp
+
+Take \(k\ge32\) and \(d_i=1/k\). For each gap \(l\) choose any other index \(j\notin\{l,l+1\}\). Let \(d^0\) be the ramp with the two adjacent entries set to zero and their mass transferred to \(j\). Then \(V_p(d^0)=1\) since the increments are nonnegative and sum to one. On
+\[
+               d(t)=d^0+t(e_l+e_{l+1}-2e_j),\qquad |t|\le1/16,
+\]
+the largest entry in modulus is at most \(3/k+1/8<1/2\), the total is one, and the variation is at most \(1+4|t|<4\). Equations (YV7)–(YV8) give a zero of order at least two for the gap function at zero. The maximum principle after division by \(t^2\) gives
+\[
+                   |Y_l^k(d)|\le C(16/k)^2
+\]
+at \(t=1/k\). This holds for every gap of the same uniform ramp. Since \(|P_l(d)|\le1/4\), the modulus of \(\sum_l P_l(d)Y_l^k(d)\) tends to zero as \(k\to\infty\), contradicting its value one. This proves the claim.
+
+## 5. A general-domain example with no full selection
+
+Use a row \(g=(g_1,g_2)\) and columns \(R_i\in\mathbb C^2\), \(1\le i<n\), and form
+\[
+ \Omega_n=\{(g,d,R):\ 1/2<|g|<2,\quad d\in D_n,\quad
+         |R_i|<30,\quad gR_i=P_i(d)\ (1\le i<n)\}.               \tag{YV9}
+\]
+Use Euclidean norms. These are complex manifolds since \(g\ne0\) and one coordinate of each column can locally be eliminated. To work entirely with open subsets of polydisks use \(\Omega_n^*=\Omega_n\cap\{g_1\ne0\}\) and the coordinates \(g,d_1,\ldots,d_{n-1},(R_i)_2\), eliminating \(d_n\) and all \((R_i)_1\). The inequalities are open conditions on bounded coordinates, so rescaling gives an open subset of a polydisk in dimension \(2n\). Bounded holomorphic functions extend from \(\Omega_n^*\) to \(\Omega_n\) preserving their norm. Near \(g_1=0\) use the chart \(g_2\ne0\) eliminating all \((R_i)_2\), then one-variable removability in \(g_1\) with the other coordinates as parameters by the Cauchy formula. The local extensions agree by density. These spaces are nonempty, as is also seen from the section below.
+
+**No common inverse bound for \(g\) on \(\Omega_n^*\).** Suppose the inverse columns \(G\) have a common bound \(C\). Extend them to \(\Omega_n\), preserving \(gG=1\) by continuity. The unitary group \(U(2)\) acts on this space by \(U\cdot(g,d,R)=(gU^{-1},d,(UR_i)_i)\). The inequalities and equations in (YV9) are invariant. Replace \(G\) by the integral of \(U^{-1}G(U\cdot x)\) against normalized Haar measure on \(U(2)\). Each integrand solves the equation at \(x\). The integral is holomorphic by local Cauchy integration and has the same bound. Invariance of Haar measure gives
+\[
+                         G(U\cdot x)=U G(x).
+\]
+
+At \(g=(1,0)\) write \(R_i=(P_i(d),Y_i)^{\mathsf t}\). All \(\max_i|Y_i|\le1\) are allowed since \(|P_i|<20\). At \(Y=0\) put
+\[
+                       W_i^n(d)=\partial_{Y_i}G_2 .
+\]
+These functions are holomorphic on \(D_n\). Cauchy's estimate on the lines \(Y_i=t v_i\) with \(|v_i|=1\) gives \(|\sum_i v_iW_i^n|\le C\). Taking the supremum over the phases gives the first assertion of (YV6).
+
+For a skew-Hermitian matrix \(X\), differentiation at the identity along \(\exp(tX)\) for real \(t\) gives
+\[
+             DG(x)[-gX,0,(XR_i)_i]=XG(x).
+\]
+Both sides are complex linear in \(X\) because \(G\) is holomorphic, and the formula therefore holds for \(X=E_{21}\). Explicitly \(E_{21}\) is half the difference of \(\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\) and \(i\left(\begin{smallmatrix}0&i\\i&0\end{smallmatrix}\right)\), the latter matrix before multiplication by \(i\) also being skew-Hermitian. At the indicated section with \(Y=0\), \(-gE_{21}=0\) and \(E_{21}R_i=(0,P_i)^{\mathsf t}\). Taking the second component gives
+\[
+                       \sum_i P_i W_i^n=G_1=1.
+\]
+This contradicts §4. We only needed the differential of the compact group action, with no assertion of invariance of the domain under general complex matrices.
+
+**Failure of full selection.** Now use \(X=\bigsqcup_{n\ge3}\Omega_n^*\) in the open coordinates just described and \(B=H^\infty(X)\). The ideal generated by \(g_1,g_2\) is proper since otherwise its inverse on the union would supply the common bound just excluded. The maximal ideal theorem gives a character \(\chi\) killing both entries. This row is uniformly bounded and has a positive gap. Scaling \(g\) by \(1/2\) gives the normalized bounds \(1/4\le|g/2|\le1\) on these domains.
+
+Use \(a_i=d_i\) and \(f=1\), so (YV1) holds with \(M=4\), and \(\beta=1\). On the full edge copies use \(R_0=R_n=0\) as additional columns. If a character \(\psi\in M(E)\) keeps just the two zero values of \(g_1,g_2\), then
+\[
+ \begin{split}
+       \psi((A_{i-1})_i)\big(1-\psi((A_{i-1})_i)\big)&=0,\\
+       \psi((A_i)_i)\big(1-\psi((A_i)_i)\big)&=0 .
+ \end{split}                                                     \tag{YV10}
+\]
+Indeed \(gR_{i-1}=P_{i-1},\ gR_i=P_i\) and both column families are uniformly bounded on these copies. The two values in (YV10) belong to \(\{0,1\}\) and must coincide, since \(\|(d_i)_i\|_\infty\le1/2\). Thus no segment at any such character has a value of modulus \(>1/2\) different from one. In particular (BT2) fails even when the only required base values are the two zeros. Characters retaining those zeros do exist, for example by restricting functions to the first edge on every copy and applying \(\chi\).
+
+In contrast (YV4) holds above this very \(\chi\). Its character cannot be matched on the two endpoints and the two base functions by any character of \(E\). The obstruction is also visible in (YV10). Both \(P\) families belong to \(E_r\) by the endpoint formulas, and at least one has nonzero value at the selecting character by the segment condition and the increment bound. Yet both are in the ideal generated by the two diagonal functions in \(E\). The columns in (YV9) have only a supremum norm bound.
+
+## 6. Scope and next test
+
+The example rules out deducing the finite matching in §3 solely from pointwise variation, holomorphicity on arbitrary domains and the supremum norm facts in §1. The dimensions grow, the domains are restricted, and we have not supplied the uniformly rigid masks (YV5) for them. In particular the example does not settle selection on full bidisks or matching under (YV5).
+
+For the frequency windows of R296 §4 one concrete remaining test is to find, on full indexed copies, a character retaining the current row and earlier removed prefix values with all their selected masks nonzero, where one new endpoint has modulus \(>|\beta|/2\) and \(z^{n_i}\) has nonzero value. The powers then freeze this endpoint through (YV5). A method using the variation algebra would need extra information about the bidisk or the frequency windows at precisely this step. The pointwise summation in §2 and the obstruction in §5 leave the unrestricted division estimate and the strict endpoint unresolved.

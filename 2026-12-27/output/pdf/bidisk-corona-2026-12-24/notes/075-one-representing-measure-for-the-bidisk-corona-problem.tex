@@ -1,0 +1,1125 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={One representing measure for the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qtr}{\tau_N}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\dA}{\dd A}
+\newcommand{\dW}{\dd W}
+\newcommand{\sps}{S_{p,N}}
+\newcommand{\tps}{S_{p',N}}
+\newcommand{\pstar}{p_{\!*}}
+\newcommand{\bW}{\overline W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ang}{\vartheta}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\ranx}{\operatorname{ran}}
+\newcommand{\sep}{\operatorname{sep}}
+
+\newcommand{\Jt}{\mathfrak J}
+\newcommand{\Xn}{\mathfrak X}
+\newcommand{\Yh}{\mathcal Y}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Mat}{\mathbb M}
+\newcommand{\stp}{\sigma}
+\newcommand{\trN}{\tau}
+\newcommand{\uss}{\mathfrak u}
+\newcommand{\nnu}{\nu^\circ}
+\newcommand{\dualn}{\Jt^\circ}
+\newcommand{\On}{\mathrm{op}}
+\newcommand{\Hinf}{H^\infty}
+\newcommand{\Upp}{\Upsilon}
+
+\newcommand{\qX}{\mathfrak q}
+\newcommand{\Qn}{\mathfrak Q}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Xb}{\mathcal X}
+\newcommand{\PS}{\Psi}
+\newcommand{\psig}{\mathfrak e}
+\newcommand{\wH}{\mathcal H}
+\newcommand{\WT}{\Theta}
+\newcommand{\kkk}{\mathcal I}
+\newcommand{\smx}{\mathsf M}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\Hdisc}{H^2(\D)}
+
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Nh}{\mathcal N}
+\newcommand{\Cmu}{\mathcal C_\mu}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\bQ}{\mathbf Q}
+\newcommand{\cat}{\mathsf c}
+\newcommand{\coM}{\mathcal I}
+\newcommand{\ess}{\operatorname*{ess\,sup}}
+\newcommand{\cTT}{\mathcal T}
+\newcommand{\cpw}{\mathfrak b}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\eu}{\mathrm e}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cg}{\mathrel{\equiv}}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\BO}{\mathsf B}
+\newcommand{\KL}{\mathsf K}
+\newcommand{\Hmu}{\mathcal H_\mu}
+\newcommand{\gess}{\gamma_{\rm ess}}
+\newcommand{\ho}{H^2(\sq)}
+\newcommand{\nmu}[1]{\n{#1}_{\mu}}
+\newcommand{\ntwo}[1]{\n{#1}_{2}}
+\newcommand{\ma}{m_2}
+\newcommand{\Nrm}{\mathfrak b}
+\newcommand{\WE}{\mathcal E}
+\newcommand{\UP}{\mathsf U}
+\newcommand{\Tmu}{\mathcal T_\mu}
+\newcommand{\prj}{\mathsf P}
+\newcommand{\vac}{\mathbf 1}
+\newcommand{\mmu}{\mathsf M}
+\newcommand{\rperp}{\mathsf R}
+\newcommand{\ccj}{\mathfrak c}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{One representing measure}{first}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+One representing measure for\\[2pt] the bidisk corona problem\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Use normalized Haar measure \(m_2\) on \(\TT\).
+For any finite row \(F\) of bounded holomorphic functions on
+\(\sq\), let
+\[
+      \cm(F)=\inf\{\supnorm G: FG=1,\ G\text{ holomorphic}\},
+\]
+using Euclidean norms, with the empty infimum equal to infinity.
+For a probability \(\mu\) on \(\TT\) put
+\(\Hmu=\overline{\C[z,w]}^{L^2(\mu)}\).
+
+\lbl{Theorem 1.}
+There is one probability \(\mu\) representing the origin,
+singular to \(m_2\), and a weakly null sequence of unit vectors
+\(e_j\) in \(\Hmu\), each a normalized difference
+\(b_j(z)-b_j(w)\) of one-variable polynomials, such that
+\[
+ \boxed{\displaystyle
+     \cm(F)=\limsup_{j\to\infty}
+              \inf_{M_FY=e_j}\nmu Y
+              =\frac1{\gamma(M_F^*)}
+              =\frac1{\gess(M_F^*)} .}                           \tag{1}
+\]
+This holds simultaneously for all row lengths and all \(F\),
+including infinite costs. Here \(M_F\) is the multiplication
+operator on the space, defined below for general bounded
+holomorphic entries. The two minimum moduli are defined
+in Section 1.
+
+The measure can be chosen with both coordinate marginals Haar
+and, for any prescribed positive nondecreasing
+\(\omega(n)\to\infty\),
+\[
+    |\ft\mu(k,l)|\le \frac{\omega(n)}n,\qquad
+       n=\max(|k|,|l|)>0,\qquad
+    \ft\mu(k,l)=0\ \text{if also } kl\ge0 .                     \tag{2}
+\]
+Section 13 gives a model for these tests using one inner
+function and a backward shift. A uniform lower bound in
+(1) for corona data remains unproved.
+
+\newpage
+\pdfbookmark[0]{The operator statement}{operator}
+\sect{01\quad THE OPERATORS}{What must be estimated}
+For a bounded operator \(T\) on an infinite-dimensional
+Hilbert space, possibly with a different target, put
+\[
+ \gamma(T)=\inf_{\n x=1}\n{Tx},\qquad
+ \gess(T)=\sup_{\dim E<\infty}
+               \inf_{x\perp E,\ \n x=1}\n{Tx}.
+\]
+Use \(1/0=\infty\).
+On a singular measure an arbitrary \(H^\infty\) symbol
+need not have specified boundary values. For our measure
+the multiplier of \(f\) is the weak operator limit
+of multiplication by \(f(rz,rw)\) as \(r\uparrow1\).
+It is determined by its action on Taylor coefficients.
+The map is a unital homomorphism with
+\(\n{M_F}\le\supnorm F\), also for matrix symbols.
+Section 8 proves these facts.
+
+If \(FG=1\) has a bounded solution, \(M_G\) is a right
+inverse for \(M_F\). This gives the upper bounds by
+\(\cm(F)\) for the three costs on the right of (1),
+by application to \(e_j\) and by taking adjoints.
+
+\lbl{A stronger lower bound.}
+We prove that whenever \(Y_j\in\Hmu^m\) satisfy
+\[
+                \nmu{M_F Y_j-e_j}\longrightarrow0 ,
+\]
+one has
+\[
+                      \cm(F)\le\limsup_j\nmu{Y_j}.               \tag{3}
+\]
+In particular small errors in the right sides are allowed.
+To use (3) for the essential minimum modulus, suppose
+\(0<c<\gess(M_F^*)\). Choose finite-dimensional \(E\)
+on whose orthogonal complement \(M_F^*\) is bounded
+below by \(c\). Then \(P_{E^\perp}M_F\) maps onto
+\(E^\perp\) with right inverse norm at most \(1/c\).
+Solving the projected equations gives \(\nmu{Y_j}\le1/c\).
+These particular solutions can be taken weakly null by
+using one fixed linear right inverse.
+The errors belong to \(E\) and tend weakly to zero,
+hence in norm. This proves (1) from (3).
+
+\newpage
+\pdfbookmark[0]{From positive weights to uniform division}{weights}
+\sect{02\quad ORDINARY HARDY SPACE}{One positive weight at a time}
+For \(W>0\) continuous on \(\TT\), put
+\[
+  C(F,W)=\inf\left\{\left(\frac{\int W|G|^2\dd m_2}{\int W\dd m_2}
+                         \right)^{1/2}:
+                G\in(\ho)^m,\ FG=1\right\}.
+\]
+Then
+\[
+                  \cm(F)=\sup_W C(F,W).                         \tag{4}
+\]
+Here and below only polynomial density, compactness and
+positivity are needed for this passage.
+
+Indeed the upper bound by \(\cm(F)\) follows by using a
+bounded solution. Conversely, take \(L\) strictly larger
+than the supremum, when finite, and normalize the weights
+to have integral one. For every finite list there is
+one solution satisfying all the bounds with constant \(L\).
+Otherwise separate the convex upward set of attainable
+squared norm vectors from the open box with coordinates
+less than \(L^2\). The separating coefficients must be
+nonnegative, and we may normalize their sum to one.
+The corresponding convex combination of the weights
+contradicts the definition of \(L\).
+
+Include the constant one in every list. The solution
+sets are weakly closed in the weakly compact Hardy ball
+of radius \(L\). A common solution follows from the finite
+intersection property. Testing every positive continuous
+weight gives \(|G|\le L\) almost everywhere, and then on
+the bidisk by Poisson extension. \done
+
+\lbl{A list fixed without \(F\).}
+Use a sequence \(W_j\) of strictly positive real
+trigonometric polynomials of integral one, repeating each
+member of a countable dense set infinitely often. This
+suffices in (4) by uniform relative approximation.
+We will prove (3) by using each constant subsequence
+\(W_j=W\) in turn.
+
+The main calculation is first given for a single stage.
+It explains the two powers in the target and why their
+difference has small norm.
+
+\newpage
+\pdfbookmark[0]{Two high powers}{two}
+\sect{03\quad A SINGLE STAGE}{Forcing two weak limits to agree}
+Fix a positive trigonometric polynomial \(W\) of integral one
+and \(0<\epsilon<1/\supnorm W\). Put \(r=1-\epsilon W\),
+\(t=z^N\bar w^N\), and
+\[
+      D_N=\frac{1-r^2}{|1-rt|^2}
+          =1+\sum_{k\ge1} r^k(t^k+\bar t^k),\qquad
+                   Q_N=z^N-w^N.                                 \tag{5}
+\]
+If \(N\) exceeds the degrees of \(W\), measured absolutely
+in each variable, every nonconstant summand has strictly
+opposite signs of the two Fourier indices.
+Thus \(D_N\dd m_2\) is a probability representing zero.
+
+For analytic \(Y\in\ho\) or a column of such functions
+and any fixed trigonometric polynomial test \(X\) of the
+corresponding size, for all sufficiently large \(N\),
+\[
+\begin{aligned}
+  \la Y,(z^N\pm w^N)X\ra_{D_N}
+     &=\la \bar z^N Y\pm\bar w^N Y,(1\pm r)X\ra_2 ,\\
+     \n{(z^N\pm w^N)X}_{D_N}^2
+     &=2\int (1\pm r)|X|^2\dd m_2 . 
+\end{aligned}                                                     \tag{6}
+\]
+Inner products are linear in the first argument.
+Indeed in \(D_N\bar z^N\) only \(\bar z^N\)
+and \(r\bar w^N\) can pair with \(Y\overline X\).
+All other terms have at least one strictly positive
+index beyond the test degree, by (5). Interchange \(z,w\)
+for the second summand. For the norm use
+\(|z^N\pm w^N|^2=2\pm(t+\bar t)\) and the same gaps.
+
+In particular \(\n{Q_N}_{D_N}^2=2\epsilon\) and
+\(D_N\ge\epsilon W/2\). The statements are uniform as
+\(\epsilon\downarrow0\), with the required size of \(N\)
+depending only on the degrees of \(X,W\).
+
+\newpage
+\pdfbookmark[1]{A one stage identity}{one}
+\sect{03\quad THE FIRST IDENTITY}{The exact cost on a sequence of measures}
+Let \(\epsilon=\epsilon_N\downarrow0\) in (5). Then
+\[
+ \boxed{\displaystyle
+   \lim_{N\to\infty}\inf_{Y\in(\ho)^m,\ FY=Q_N}
+        \frac{\n Y_{D_N}}{\sqrt{2\epsilon_N}}
+                          = C(F,W).}                             \tag{7}
+\]
+For the upper bound take \(Y=Q_N G\) and use
+\[
+    \frac{D_N |Q_N|^2}{2\epsilon_N}
+         \le\frac{1+r}{2r}W ,
+\]
+since \(|1-rt|^2=(1-r)^2+r|1-t|^2\).
+The factor tends to one uniformly.
+
+For the lower bound take solutions along a subsequence
+with ratios tending to a finite \(L\). By the lower bound
+on \(D_N\) the columns are bounded in ordinary \(L^2\).
+Take weak limits along a further subsequence,
+\[
+             \bar z^N Y\rightharpoonup U,\qquad
+             \bar w^N Y\rightharpoonup V .
+\]
+The plus identity in (6) and the norm bound give
+\(U+V=0\). The first limit has only nonnegative \(w\)
+indices and the second only nonnegative \(z\) indices.
+Thus \(G=U=-V\) is analytic in both variables.
+Multiplying the equation by \(\bar z^N\) and taking
+weak limits gives \(FG=1\), since \(t\) tends weakly
+to zero.
+
+The minus identity in (6) and Cauchy--Schwarz give
+\[
+     |\la \bar z^N Y-\bar w^N Y,W X\ra_2|
+             \le 2(L+o(1))\n{\sqrt W X}_2 .
+\]
+The limit and density of polynomial tests yield
+\(\n{\sqrt W G}_2\le L\). This proves (7). \done
+
+The lower bound also applies to uniformly bounded rows
+converging to \(F\) almost everywhere, by testing the
+equations against fixed functions in \(L^2\).
+The upper bound above uses a fixed row.
+
+\newpage
+\pdfbookmark[0]{Replacing the monomials}{pulse}
+\sect{04\quad A POLYNOMIAL ON THE CIRCLE}{Spreading the Fourier coefficients}
+For \(0<\tau<1/2\) choose \(L=L(\tau)\) a sufficiently
+large integer. For every \(N\ge1\) there is an analytic
+polynomial \(b=b_{N,L}\) with
+\[
+\begin{gathered}
+     \supp\ft b\subset[N,(2L+1)N],\qquad
+      1-\tau\le |b|\le1\quad\text{on }\T,\\
+     \sup_m|\widehat{b^k}(m)|\le C(k+1)/\sqrt{kN}
+                                        \qquad(k\ge1).           \tag{8}
+\end{gathered}
+\]
+Use the continuous periodic function
+\(u(e^{ix})=\exp(iN x^2)\) for \(-\pi\le x\le\pi\).
+Take its Fej\'er average of order \(LN\), then multiply
+by \(z^{(L+1)N}\). The support and upper bound follow
+at once. Before the shift the uniform error in approximating
+\(u\) is at most \(C L^{-1/2}\). Indeed \(u\) is Lipschitz
+with constant \(2\pi N\). On distances at most
+\(1/(N\sqrt L)\) use this bound, and on the complement
+use twice the mass there of the Fej\'er kernel,
+bounded by \(C L^{-1/2}\) using its inverse square decay.
+
+To estimate a coefficient of a power, expand the
+product of the \(k\) averages using independent shifts.
+For any fixed shifts, the resulting integrand including
+the Fourier character has modulus one, with phase
+\[
+                      k N x^2+a x+c
+\]
+on each of at most \(k+1\) intervals. The breaks occur
+at the period seams. Each integral is at most \(C/\sqrt{kN}\)
+in modulus. Complete the square, rescale, and integrate
+\(e^{iy^2}\) by parts outside \([-1,1]\).
+Averaging this bound proves (8). \done
+
+The positive lower bound for the modulus is used only
+to estimate errors in (6). The upper bound gives positivity
+for the next trigonometric polynomial weight.
+
+\newpage
+\pdfbookmark[0]{One addition to the measure}{build}
+\sect{05\quad THE RECURSION}{A positive density with two specified terms}
+At stage \(j\) let \(A\) be the preceding positive
+trigonometric polynomial density, initially one.
+Put \(W=W_j\). Choose \(\epsilon>0\) so small that
+\[
+      \epsilon\le 2^{-j},\qquad \epsilon W<A/2,\qquad
+                         \sqrt\epsilon/\min A\le 2^{-j}.         \tag{9}
+\]
+Write \(r=1-\epsilon W/A\). It takes values strictly
+between zero and one.
+Choose real-valued trigonometric polynomials
+\(C_1,\ldots,C_K\) with \(C_1=A-\epsilon W\) so that
+\[
+ R(z,w;t)=A+2\re\sum_{k=1}^K C_k t^k
+                   \ \ge\ \epsilon W/4
+             \qquad((z,w)\in\TT,\ |t|\le1).                    \tag{10}
+\]
+Indeed the uniformly convergent series with \(C_k=A r^k\)
+has sum \(A\re((1+rt)/(1-rt))\), at least
+\(A(1-r)/(1+r)\ge\epsilon W/2\). Truncate and approximate
+uniformly, keeping the first coefficient.
+
+The degree of a trigonometric polynomial will be the
+maximum absolute index in either coordinate. Take \(D\)
+bounding the degrees of all these coefficients and \(A,W\).
+Use the polynomials of (8) and put
+\[
+        b=b_{N,L}(z),\qquad c=b_{N,L}(w),\qquad
+              A_j=R(z,w;b\bar c),\qquad Q_j=b-c.                 \tag{11}
+\]
+The choices of \(L\) and then \(N\) are detailed next.
+For \(N>2D\), every coefficient of \(A_j-A\) is at
+indices of strictly opposite signs, both absolute values
+at least \(N-D\). Thus \(A_j\) has integral one and
+represents the origin, by induction. Its upper bound
+\(\supnorm A+2\sum\supnorm{C_k}\) is independent of \(N,L\).
+
+\newpage
+\pdfbookmark[1]{The moment calculation}{pair}
+\sect{05\quad THE TESTS}{The two signs at one stage}
+Write \(H_-=A-C_1=\epsilon W\), \(H_+=A+C_1=2A-\epsilon W\).
+Choose a trigonometric polynomial \(P\) satisfying
+\(\supnorm{1-H_+ P}\le2^{-j}\), and put \(B=j+\deg P\).
+Use \(N>4(D+B+1)\).
+For every trigonometric polynomial column \(X\) of degree
+at most \(B\), and analytic polynomial column \(Y\), we have
+\[
+\begin{aligned}
+  \la Y,(b\pm c)X\ra_{A_j}
+    &=\la \bar b Y\pm\bar c Y,H_\pm X\ra_2+E_1,\\
+  \n{(b\pm c)X}_{A_j}^2
+    &=2\int H_\pm |X|^2\dd m_2+E_2,\\
+    |E_1|&\le\epsilon^2\n X_2\,\n{\prj_s Y}_2,\qquad
+    |E_2|\le\epsilon^2\n X_2^2 . 
+\end{aligned}                                                    \tag{12}
+\]
+Here \(\prj_s\) keeps the ordinary Taylor coefficients
+in the square \(0\le i,l\le s\). Use
+\(s=s_j=(K+2)(2L+1)N+2(D+B+j+1)\).
+
+To check the first identity multiply \(A_j\) by \(\bar b\).
+The terms with \((\bar b c)^k\) have positive \(w\)
+frequencies above the test degree. For \((b\bar c)^k\)
+write \(\bar b b^k=|b|^2 b^{k-1}\).
+Replace \(|b|^2\) by one, leaving an error bounded
+by \(2\tau\sum\supnorm{C_k}\) pointwise in the multiplier.
+Every term for \(k\ge2\) then has positive \(z\) frequencies
+above the test degree. The remaining expression is
+\(A\bar b+C_1\bar c\). The same argument applies to \(\bar c\).
+
+For the norm expand \(|b\pm c|^2\).
+Replace \(|b|^2,|c|^2\) by one there and in the products
+\(t^k\bar t,\bar t^k t\) for \(t=b\bar c\).
+Only constant powers of \(t\) remain after integration.
+The total multiplier error is at most
+\(40\tau(\supnorm A+\sum\supnorm{C_k})\).
+Choose \(\tau\) so this is below \(\epsilon^2\), then \(L\)
+by (8). The square of size \(s\) covers all test products.
+
+\newpage
+\pdfbookmark[0]{Preserving earlier stages}{early}
+\sect{06\quad KEEPING THE EARLIER COEFFICIENTS}{A lower bound on a finite square}
+An estimate on ordinary Taylor coefficients must persist
+all the way to the singular limit. We use the following
+elementary observation.
+
+Let \(A\) be a strictly positive trigonometric polynomial
+density and let \(D_N\) be other densities bounded above
+and away from zero independently of \(N\). Suppose
+\(\ft D_N\) agrees with \(\ft A\) on every fixed finite
+square for all large \(N\). If a fixed \(s\) and \(C\)
+satisfy
+\[
+                 \n{\prj_s Y}_2\le C\n Y_A
+\]
+for all analytic polynomials, then for any \(\eta>0\) and
+all sufficiently large \(N\) we have
+\[
+                \n{\prj_s Y}_2\le(C+\eta)\n Y_{D_N}              \tag{13}
+\]
+provided every nonzero coefficient of \(D_N-A\) has a
+positive index tending uniformly to infinity and a
+negative index tending uniformly to minus infinity.
+
+Otherwise take a violating subsequence with
+\(\n{Y_N}_{D_N}=1\) and a weak limit \(Y\) in ordinary
+Hardy space, possible by the uniform lower bound.
+For any fixed analytic polynomial \(Z\) we have exactly
+\[
+         \la Y_N,Z\ra_{D_N}=\la Y_N,Z\ra_A,\qquad
+                           \n Z_{D_N}=\n Z_A
+\]
+for large \(N\), by the positive index in the gap.
+Thus \(\n Y_A\le1\) by testing the weak limit and using
+polynomial density. But \(\prj_s Y_N\to\prj_s Y\) in
+norm, a contradiction. \done
+
+The estimates also hold on columns with the same
+constant by summing squares. At each stage (10), (11)
+give the required upper and lower bounds for the new
+densities as \(N\) varies, with the earlier data fixed.
+Uniformity across stages is unnecessary for (13).
+
+\newpage
+\pdfbookmark[0]{Fourier estimates}{decay}
+\sect{07\quad CHOICE OF THE FREQUENCIES}{The Fourier bound and the limit}
+After the earlier choices at stage \(j\), take \(N=N_j\)
+large. Require \(N_j-D>10(s_{j-1}+j)\), using \(s_0=0\),
+as well as the gaps of Section 5. In each earlier square
+preserve its current bound from (13) with additive
+loss at most \(2^{-j}\). There are only finitely many.
+On the new square use (10) to obtain the bound
+\(2/\sqrt{\epsilon_j\min W_j}\), writing \(\epsilon_j\)
+for (9).
+
+Write \(n=\max(|k|,|l|)\) for a frequency of \(A_j-A\).
+We have \(N/2\le n\le C_j N\), with \(C_j\) independent
+of \(N\). Each Fourier coefficient of \((b\bar c)^p\)
+is bounded by \(C(p+1)^2/(p N)\) by (8) in each variable.
+Multiplication by \(C_p\) costs at most the sum of the
+absolute values of its coefficients. Thus
+\[
+                |\widehat{A_j-A}(k,l)|\le C_j'/N .
+\]
+Taking \(N\) sufficiently large imposes (2), since
+\(\omega(N/2)\to\infty\), using the integer part if needed.
+The frequency sets of the successive differences are disjoint.
+
+Each Fourier coefficient is eventually constant, so the
+probabilities \(A_j\dd m_2\) converge weakly to a probability
+\(\mu\). This proves (2) and the representation of the
+origin. For every fixed \(j\), passing the earlier square
+estimates to the limit on polynomials gives
+\[
+ \boxed{\displaystyle
+          \n{\prj_{s_j}Y}_2\le
+       \left(\frac{2}{\sqrt{\epsilon_j\min W_j}}+1\right)
+                                            \nmu Y .}            \tag{14}
+\]
+Each ordinary coefficient therefore extends continuously
+to \(\Hmu\). The gaps also ensure that (12) holds with
+\(\mu\) in place of \(A_j\), since later changes are
+invisible against the tests there. Use the positive
+index for the first line and the degree bound for the second.
+
+\newpage
+\pdfbookmark[0]{The multiplier space}{space}
+\sect{08\quad THE LIMIT SPACE}{Taylor coefficients and multipliers}
+Every \(Y\in\Hmu\) is determined by its coefficients
+from (14). Indeed, for an analytic polynomial \(Z\)
+and any sufficiently late fixed \(j\) we have
+\(\la Y,Z\ra_\mu=\la Y,Z\ra_{A_j}\) on analytic
+polynomials \(Y\), by the mixed frequency gaps.
+The latter expression uses only finitely many coefficients
+of \(Y\). By continuity the resulting formula remains
+valid throughout \(\Hmu\). Since polynomials are dense,
+the assertion follows. We use coefficients of \(Y\)
+in this sense even when its ordinary \(H^2\) norm is unknown.
+
+For bounded analytic \(f\), the multipliers of \(f(rz,rw)\)
+are uniformly bounded on \(\Hmu\) by \(\supnorm f\).
+Multiplication by each dilate is well defined by uniform
+polynomial approximation. Every weak operator cluster
+point as \(r\uparrow1\) has the same action on coefficients,
+namely ordinary convolution by the Taylor coefficients
+of \(f\). To see this, each output coefficient uses
+only finitely many input coefficients, continuous by (14).
+Hence the weak operator limit \(M_f\) exists.
+Convolution and uniqueness give \(M_f M_g=M_{fg}\).
+
+The matrix norm bound follows in the same way from the
+pointwise norm bound for dilates, so the homomorphism
+is completely contractive. The coordinate operators are
+commuting pure isometries with the common cyclic vector
+one. Purity follows from coefficient uniqueness since a
+vector in every \(z^k\Hmu\) has all its coefficients zero,
+and similarly for \(w\). The constant one is orthogonal
+to both ranges since \(\mu\) represents the origin.
+
+\lbl{Use of (12).}
+For general \(Y\in\Hmu\), read the inner products on
+the right in its first line using \(\prj_{s_j}Y\).
+The formula with its error estimate extends by continuity
+from analytic polynomials. The tests \((b\pm c)X\)
+need only belong to \(L^2(\mu)\).
+
+\newpage
+\pdfbookmark[0]{Singularity}{sing}
+\sect{09\quad THE TEST VECTORS}{Why the measure is singular}
+Use \(Q_j=b-c\) from (11) and set \(e_j=Q_j/\nmu{Q_j}\).
+The second line of (12) with constant test one gives
+\[
+                  \nmu{Q_j}^2=2\epsilon_j+O(\epsilon_j^2).
+                                                                    \tag{15}
+\]
+Thus the normalization is defined. The vectors \(e_j\)
+converge weakly to zero since their initial coefficients
+vanish to increasing order and pairing with a fixed
+analytic polynomial uses finitely many coefficients,
+as shown in Section 8.
+
+In \(L^\infty(m_2)\) we have
+\[
+        |Q_j|^2=2-2\re(b\bar c)+o(1)
+\]
+with a uniform error tending to zero by (8), (12) and
+the choice of \(\tau\) (take also \(\tau\le2^{-j}\)).
+The product \(b\bar c\) tends weak-star to zero by its
+support and uniform bound, using trigonometric polynomial
+density in \(L^1\). If \(g\dd m_2\) is the absolutely
+continuous part of \(\mu\), we obtain
+\[
+      2\int g\dd m_2=\lim_j\int |Q_j|^2 g\dd m_2
+                           \le\lim_j\nmu{Q_j}^2=0 .
+\]
+This proves singularity.
+
+\lbl{A size comparison.}
+One may impose \(\omega(n)\le\log(2+n)\) in the construction
+by decreasing it if necessary. With this convention (2)
+gives, for every \(\alpha>0\),
+\[
+         \sum_{(k,l)\in\mathbb Z^2}
+           \frac{|\ft\mu(k,l)|^2}{(1+|k|+|l|)^\alpha}<\infty .
+\]
+Indeed there are \(8n\) indices at maximum norm \(n>0\).
+At \(\alpha=0\) the sum diverges by singularity and
+Fourier uniqueness. The measure still has both Haar
+marginals by the zeros in (2).
+
+\newpage
+\pdfbookmark[0]{The limit equation}{lim}
+\sect{10\quad RECOVERING THE WEIGHT}{Two one-variable frequency conditions}
+Suppose the right side of (3) is finite, equal to \(L_0\).
+Fix a subsequence on which \(W_j=W\), and rescale the
+columns in (3) by \(\nmu{Q_j}\), calling the results
+\(Y_j\). With \(\epsilon=\epsilon_j\) we then have
+\[
+ \begin{split}
+        \nmu{Y_j}&\le\sqrt{2\epsilon}(L_0+o(1)),\\
+        \nmu{M_F Y_j-Q_j}&=o(\sqrt\epsilon).
+ \end{split}                                                      \tag{16}
+\]
+From (14) the ordinary Hardy polynomials \(y_j=\prj_{s_j}Y_j\)
+are bounded in \(L^2(m_2)\), with a bound allowed to depend
+on \(W\). The corresponding truncations of the residuals
+tend to zero in this norm.
+
+As before use \(b=b_{N_j,L}(z)\), \(c=b_{N_j,L}(w)\),
+with the chosen parameter \(L\) at each stage. Take weak
+limits in ordinary \(L^2(m_2)\) on a further subsequence,
+\[
+               U_j=\bar b y_j\rightharpoonup U,\qquad
+               V_j=\bar c y_j\rightharpoonup V .                 \tag{17}
+\]
+Then \(U\) is analytic in \(w\) and \(V\) in \(z\). We claim
+\[
+                           FU=1,\qquad FV=-1 .                   \tag{18}
+\]
+For any fixed trigonometric polynomial \(X\), the pairing
+of \(F U_j\) with \(X\) uses only coefficients of
+\(F y_j\) in the square of size \(s_j\) for large \(j\),
+by the degree of \(bX\). They agree there with the
+coefficients of \(M_FY_j\) by nonnegative support.
+Thus by (16), (14) and \(\supnorm b\le1\), this pairing
+differs from that with \(\bar b Q_j\) by \(o(1)\).
+The latter symbol tends weakly to one by (8) and the
+support of \(\bar b c\). The other calculation gives
+minus one. This proves (18).
+
+\newpage
+\pdfbookmark[1]{Joint analyticity}{both}
+\sect{10\quad THE PLUS SIGN}{Removing the previous density}
+We prove \(U+V=0\) in (17). The coefficient \(H_+\)
+in (12) changes with \(j\), so a fixed test alone does
+not suffice. Fix a trigonometric polynomial column \(X_0\).
+For large \(j\) use \(X=P X_0\) in (12), where \(P\)
+is the scalar polynomial chosen before that formula.
+The degree is at most \(B\), and
+\[
+     \supnorm{1-H_+P}\le 2^{-j},\quad
+       \supnorm P\le2/\min A,\quad H_+\ge A .
+\]
+Here \(A=A_{j-1}\), including \(A_0=1\).
+By the norm formula in (12),
+\[
+        \nmu{(b+c)P X_0}^2\le
+                (8/\min A+4\epsilon^2/(\min A)^2)\n{X_0}_2^2 .
+\]
+Cauchy--Schwarz, (16) and (9) then imply
+\[
+                       \la Y_j,(b+c)P X_0\ra_\mu\longrightarrow0 .
+\]
+The first error in (12) is bounded by
+\(2\epsilon^2\n{X_0}_2\n{y_j}_2/\min A=o(1)\).
+Consequently
+\[
+             \la U_j+V_j,H_+P X_0\ra_2\longrightarrow0 .
+\]
+The factor on \(X_0\) tends uniformly to one, while
+the columns in (17) stay bounded. Thus \(U+V=0\)
+by polynomial density.
+
+Set \(G=U=-V\). Its two frequency conditions together
+give \(G\in(\ho)^m\) and (18) gives \(FG=1\).
+
+The use of the small parameter in (9) allows the previous
+density to have a very small minimum. In contrast, the
+difference \(A-C_1\) has a fixed shape when divided by
+\(\epsilon\), exactly the weight at this stage.
+
+\newpage
+\pdfbookmark[1]{The weighted estimate}{minus}
+\sect{10\quad THE MINUS SIGN}{The constant is preserved}
+Take a fixed trigonometric polynomial vector \(X\).
+With the minus sign and \(H_-=\epsilon W\), the second
+line of (12) gives
+\[
+           \nmu{(b-c)X}^2=2\epsilon\n{\sqrt W X}_2^2+
+                                     O(\epsilon^2\n X_2^2).
+\]
+The first line and (16) give
+\[
+ \begin{split}
+  \epsilon|\la U_j-V_j,W X\ra_2|
+      &\le\nmu{Y_j}\,\nmu{(b-c)X}
+                     +\epsilon^2\n X_2\n{y_j}_2\\
+      &\le 2\epsilon L_0\n{\sqrt W X}_2+o(\epsilon).
+ \end{split}
+\]
+Divide by \(2\epsilon\) and take the limit.
+Since \(U-V=2G\),
+\[
+                  |\la G,W X\ra_2|\le L_0\n{\sqrt W X}_2 .
+\]
+The weight is bounded and bounded away from zero.
+Density gives \(\n{\sqrt W G}_2\le L_0\).
+We conclude \(C(F,W)\le L_0\) for each member of
+the original countable list. The limit column may
+depend on \(W\). Section 2 now proves (3), and
+Section 1 proves Theorem 1. \done
+
+\lbl{Why a single measure is enough.}
+At any fixed step the two test vectors \(b+c\) and
+\(b-c\) have distinct roles. The sum detects equality
+up to sign of two limits. The difference tests their
+norm in a desired weight. Later steps keep both
+pairings and the necessary coefficient estimates,
+even though the ordinary lower bounds of the individual
+densities can tend to zero.
+
+The construction did not require that the target rows
+extend past the bidisk or that their row lengths have
+a common upper bound.
+
+\newpage
+\pdfbookmark[0]{The associated inner function}{inner}
+\sect{11\quad REFLECTING ONE CIRCLE}{A scalar inner function}
+The measure gives another formulation of the remaining
+estimate. Use new variables \((z,v)\in\sq\) and set
+\[
+    H(z,v)=1+2\sum_{k,l\ge1}\ft\mu(k,-l) z^k v^l,\qquad
+               \theta=\frac{H-1}{H+1}=v a(z,v).                 \tag{19}
+\]
+By (2), \(\re H\) is the product Poisson integral of
+the image of \(\mu\) under \((z,w)\mapsto(z,\bar w)\).
+Thus \(\re H>0\), \(|\theta|\le1\), and \(\theta\) is
+divisible by \(zv\). Also \(a\) is bounded by one by
+Schwarz's lemma. In the terminology of
+\link{https://arxiv.org/abs/2309.07150}{Clark measures on
+polydiscs}, the reflected measure is the Clark measure
+at one of \(\theta\).
+
+Here \(\theta\) is inner. Indeed the product Poisson
+integrals of a singular probability tend to zero in
+\(m_2\)-measure as both radii increase to one.
+To see this, take a compact null set carrying all but
+\(\eta\) of the mass and a neighborhood of measure
+less than \(\eta\). The integral outside this neighborhood
+of the Poisson extension of the restricted measure
+tends to zero by concentration of the product kernels.
+The remaining mass contributes at most \(\eta\) in
+\(L^1\). Let \(\eta\downarrow0\). Now use
+\[
+            1-|\theta|^2=\frac{4\re H}{|H+1|^2}\le4\re H
+\]
+and \(L^2\) convergence to the boundary values.
+It follows that \(a\) too is inner.
+
+The next construction uses the reversed Fourier
+indices directly. In particular its input space consists
+of analytic polynomials in \(z,w\), before reflection.
+
+\newpage
+\pdfbookmark[0]{A concrete isometry}{concrete}
+\sect{12\quad AN ISOMETRY}{The negative frequencies in the second coordinate}
+Use the ordinary Hardy space in \(z,w\). For \(x\) in
+that space put
+\[
+   Cx=P_{\ge0}^w(\theta(z,\bar w)x),\qquad
+   Dx=P_{<0}^w(\theta(z,\bar w)x).
+\]
+Identify the latter output with the Hardy space in
+\(z,v\), sending \(w^{-k-1}\) to \(v^k\), \(k\ge0\).
+The norm identity \(\n{Cx}_2^2+\n{Dx}_2^2=\n x_2^2\)
+uses the inner property in Section 11.
+
+On polynomials \(q\) define
+\[
+          X(q)=\sum_{i\ge0} C^i q,\qquad
+                    \Gamma q= D X(q).
+\]
+The sum is finite since \(C\) lowers the \(w\)-degree
+by at least one. The resulting functions may have
+infinitely many \(z\) coefficients. For symbols
+analytic in \(z,\bar w\) the corresponding compressions
+multiply exactly. Terms of negative \(w\)-degree cannot
+reenter the nonnegative part.
+
+Consequently the following identities hold, with
+\(x=X(q)\):
+\[
+ \begin{aligned}
+    \nmu q^2
+      &=\re\la (I+C)(I-C)^{-1}q,q\ra_2\\
+      &=\re\la (I+C)x,(I-C)x\ra_2\\
+      &=\n x_2^2-\n{Cx}_2^2=\n{\Gamma q}_2^2 .                   
+ \end{aligned}\tag{20}
+\]
+For the first line, \(1+2\sum_{i\ge1}\theta^i=H\) on the
+open bidisk. Only finitely many Taylor coefficients are
+needed in the pairing, since \(q\) is polynomial.
+Their real-part pairing is precisely \(\int|q|^2\dd\mu\)
+by (19). No bounded inverse for \(I-C\) is being asserted.
+Thus \(\Gamma\) extends isometrically to \(\Hmu\).
+
+\newpage
+\pdfbookmark[0]{The backward shift model}{model}
+\sect{13\quad THE SECOND COORDINATE}{One extra term at index zero}
+On the Hardy space in \(z,v\) put
+\[
+   (Ry)(z,v)=\frac{y(z,v)-y(z,0)}{v},\qquad
+      (Vy)(z,v)= (Ry)(z,v)+a(z,v)y(z,0).
+\]
+Define
+\[
+ \calL_a=\overline{\Span}\{z^j R^k a:j,k\ge0\}.
+\]
+Then \(\Gamma:\Hmu\to\calL_a\) is unitary and the two
+coordinate operators become
+\[
+                   \boxed{\quad S_z|_{\calL_a},\quad V|_{\calL_a}.\quad}
+                                                                    \tag{21}
+\]
+Here \(S_z\) is ordinary multiplication by \(z\).
+In the second operator the correction for each fixed
+\(z\) is of rank at most one.
+
+Indeed \(\Gamma 1=a\) and \(\Gamma\) intertwines \(S_z\)
+directly. Write \(d=\Gamma q\) and use \(d_-\) for its
+negative-frequency realization in \(w\). Then
+\[
+           (1-\theta(z,\bar w))X(q)=q-d_- .
+\]
+Multiply by \(w\) and keep the nonnegative part.
+The constant coefficient of \(w d_-\) is \(d(z,0)\).
+It follows that
+\(X(wq)=w X(q)+d(z,0)\), since \(C\) kills functions
+independent of \(w\). Taking the negative part of
+\(\theta(z,\bar w)X(wq)\) gives
+\[
+                      \Gamma(wq)=R d+a\,d(z,0).
+\]
+The range is therefore the closed span generated by
+\(a\) under \(S_z,V\). It contains \(a H^2(\D_z)\)
+by the inner property, so it is invariant under \(R\)
+as well. Conversely \(\calL_a\) contains that subspace
+and is invariant under \(V\). This proves (21). \done
+
+Both restrictions in (21) are pure isometries.
+No isometry claim is needed for \(V\) on the full ambient
+space. The equality of the range with \(\calL_a\) is
+part of the model.
+
+\newpage
+\pdfbookmark[1]{Relations on the space}{relations}
+\sect{13\quad FURTHER IDENTITIES}{What the correction changes}
+Let \(U:H^2(\D_z)\to\calL_a\) be multiplication by \(a\)
+and let \(E:\calL_a\to H^2(\D_z)\) be evaluation at \(v=0\).
+Use \(R\) now for its restriction to \(\calL_a\).
+The identities
+\[
+       U^*U=I,\qquad U^*R=0,\qquad
+                    R^* R=I-E^* E                              \tag{22}
+\]
+give \(V=R+UE\).
+The first follows from inner multiplication, the third
+by removing one coefficient. For the second, almost
+every \(z\) on the circle gives an inner function
+\(a(z,\cdot)\). Its backward shifts of strictly positive
+order are orthogonal to it, since its modulus is one.
+This proves the assertion on the generators and hence
+on the closed span.
+
+Thus \(R+\lambda U E\) is a contraction for every
+\(|\lambda|\le1\) and an isometry for \(|\lambda|=1\).
+It commutes with \(S_z\). Moreover
+\[
+           \sum_{k\ge0}\n{ER^k y}_2^2=\n y_2^2
+                     \qquad(y\in\calL_a).                      \tag{23}
+\]
+For (23) these are just the coefficient functions in \(v\).
+The formulas keep the observation \(E\) and the input
+\(U\) scalar in the second coordinate.
+
+\lbl{An equivalent estimate.}
+For the fixed \(a\) in (19), the bidisk theorem would follow
+from
+\[
+          \sum_i\n{f_i(S_z,V)^*y}_2^2\ge c_{m,\delta}^2\n y_2^2
+                \qquad(y\in\calL_a)                             \tag{24}
+\]
+for polynomial rows \(\delta\le|F|\le1\).
+Indeed (1) gives bounded solutions for those rows.
+Radial dilation, uniform polynomial approximation on
+the closed bidisk with a smaller fixed lower bound,
+and normal limits give the assertion for arbitrary
+bounded holomorphic data. Conversely uniform corona
+estimates imply (24) by applying a multiplier inverse.
+
+\newpage
+\pdfbookmark[0]{Theorem D}{theoremd}
+\sect{14\quad THE SINGULAR GENERATOR}{What the single measure tests}
+Here is the exact use of Theorem D. Put
+\[
+          h(z,w)=\exp(-(1+zw)/(1-zw)).
+\]
+There is one analytic self-map \(\Phi\) of the bidisk such
+that, for \(A=(h,F\circ\Phi)\),
+\[
+   \boxed{\displaystyle
+    \cm(F)=\limsup_j\inf_{M_A Y=e_j}\nmu Y
+                     =\frac{1}{\gess(A(S_z,V)^*)}.}              \tag{25}
+\]
+All tests in (25) are fixed independently of the original row.
+
+To verify the rescaling, take \(r_j\uparrow1\) with
+\(s_j'=(1-r_j)/(1+r_j)\) satisfying \(s_{j+1}'/s_j'\to0\).
+Use \(U_j\) applying \(x\mapsto(r_j+x)/(1+r_jx)\)
+in each coordinate. On compact subsets,
+\(|1-(U_j)_1(U_j)_2|=O(1-r_j)\) and
+\(1-|(U_j)_1(U_j)_2|^2\gtrsim1-r_j\).
+Thus \(h\circ U_j\to0\) locally uniformly.
+
+Set \(t=(1-z)/(1+z)\), \(d_j=\sqrt{s_j' s_{j+1}'}\),
+\(d_0>d_1\), and
+\[
+          L_j=\frac t{t+d_j}-\frac t{t+d_{j-1}},
+          \qquad \Phi=\sum_j L_j^2 U_j^{-1}.
+\]
+Since \(\re(1/L_j)\ge1\) by expansion,
+\(\sum_j|L_j|^2\le\sum_j\re L_j\le1\), with locally
+uniform control of tails by telescoping. These formulas
+give a self-map. Since \(t\circ U_j=s_j't\),
+\(L_j\circ U_j\to1\) locally uniformly, so
+\(\Phi\circ U_j\to\id\). Pulling back a solution and
+taking a normal limit gives \(\cm(F)\le\cm(A)\).
+Composition gives the reverse inequality. Now (1)
+and (21) prove (25). \done
+
+The measure and the shift formulas give reductions of
+the exact cost. The positivity in (10) is a bound for
+the densities, and does not supply the missing lower
+bound for the adjoints in (24).
+\end{document}

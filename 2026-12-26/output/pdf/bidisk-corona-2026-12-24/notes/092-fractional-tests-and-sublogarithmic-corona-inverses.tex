@@ -1,0 +1,695 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Fractional tests and sublogarithmic corona inverses},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{empty}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\TT}{\T^2}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\dA}{\dd A}
+\newcommand{\dm}{\dd m}
+\newcommand{\HH}{H^\infty(\D^2)}
+
+\newcommand{\Ph}{\Phi}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Car}{\operatorname{Car}}
+\begin{document}
+\pdfbookmark[0]{The two estimates}{front}
+{\sffamily\color{sea}\bfseries SEVERAL COMPLEX VARIABLES\hfill 23 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Fractional tests and sublogarithmic\\[2pt] corona inverses\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{9pt}
+Let \(F\) be a holomorphic row of any finite length on
+the bidisk with \(\delta\le |F|\le1\), \(0<\delta<1\).
+Use Euclidean norms. Throughout, for some \(0<\gamma<1\)
+depending only on \(\delta\), put
+\[
+             \Ph(x)=[x(1+\log x)]^\gamma\qquad(x\ge1).
+\]
+
+\lbl{An exact inverse.}
+There is a single holomorphic column \(G\) with
+\[
+ \boxed{\quad FG=1,\qquad
+     |G(z,w)|\le C_\delta
+       \Ph\left(1+\log\frac1{1-|zw|}\right).\quad}                \tag{1}
+\]
+In particular the growth is little-oh of
+\(\log(1/(1-|zw|))\) as \(|zw|\to1\), uniformly for the
+given gap. Section 4 treats the fixed singular function
+of Theorem D and keeps its own coefficient bounded.
+
+\lbl{Fractional tests.}
+For \(0<\alpha\le1\), every finite commuting strict
+contraction test satisfies a lower bound with inverse cost
+at most \(C_\delta\Ph(1/\alpha)\) in an explicit
+weighted norm. This norm decreases to the original
+Hilbert norm at \(\alpha=0\).
+The estimate holds in either coordinate or their product.
+Sections 7--10 give positive matrix, kernel and
+weighted Bergman formulations.
+
+\lbl{Status.}
+Both conclusions use the shifted division estimates of
+note 087. Neither supplies a uniform inverse bound at
+the endpoint. The full bidisk corona problem remains
+unresolved in these arguments.
+
+\newpage
+\pdfbookmark[0]{Input from shifted equations}{input}
+\sect{01\quad THE INPUT}{Moving a power into the row}
+Write \(p=z,\ w\) or \(zw\). We use the following two
+estimates from note 087, \emph{Right sides for a fixed
+generator in the bidisk corona problem}.
+
+\lbl{Finite powers.}
+For integers \(D\ge1,\ n\ge0\), equation (25) of that
+note gives bounded holomorphic solutions
+\[
+ \begin{split}
+   F X+p^D Y&=p^n,\\
+   \supnorm X&\le C_\delta
+           \Ph\left(1+\log\left(1+\frac{D}{n+1}\right)\right),
+       \qquad \supnorm Y\le C_\delta .                          
+ \end{split}\tag{2}
+\]
+It suffices here even to have the pointwise lower bound
+\(|F|^2+|p|^{2D}\ge\delta^2\). We generally assume the
+stronger \(|F|\ge\delta\) since \(D\) varies. Exchanging
+variables covers \(p=w\).
+
+\lbl{Fractional powers of the singular function.}
+Put \(s=(1+p)/(1-p)\) and \(h=\exp(-s)\).
+If \(|F|\le1,\ |F|^2+|h|^2\ge\delta^2\), the same
+note's Theorem 1 gives, for \(0<a\le1\),
+\[
+    F X_a+hY_a=h^a,\qquad
+       \supnorm{X_a}\le C_\delta\Ph(1+\log(1/a)),\qquad
+       \supnorm{Y_a}\le C_\delta ,                               \tag{3}
+\]
+where \(h^a=\exp(-as)\). No uniform bound for \(X_a\)
+as \(a\to0\) was obtained there.
+
+These inputs use one-variable multiplication operators on
+an exact complex, followed by finite interpolation. In the
+notation of that argument one can use
+\(\gamma=2\arccos(\kappa)/\pi\) for a common complex gap
+\(0<\kappa<1\) supplied by disk division and extension from
+one fiber. The constants in (2)--(3) are independent of
+the length of the row. This note proves consequences of
+those estimates and does not reprove the inputs.
+
+\newpage
+\pdfbookmark[0]{Connecting two scales}{interval}
+\sect{02\quad FINITE POWERS}{Connecting two widely separated scales}
+Use (2) with \(n=N,\ D=2N\), \(N\ge1\). Write
+\[
+      F V_N=p^N E_N,\qquad E_N=1-p^N U_N,\qquad
+          \supnorm{U_N}+\supnorm{V_N}+\supnorm{E_N}\le C_\delta .
+                                                                  \tag{4}
+\]
+For even \(N\ge2,\ M>N\), we will lift \(E_M-E_N\)
+through \(F\) with a column that vanishes to high order
+as a multiple of \(p\). The identity to use is
+\[
+         E_M-E_N=p^N U_N E_M-p^M U_M E_N .
+\]
+Take \(X,Y\) from (2) with \(n=N/2,\ D=M\). Then
+\[
+       p^N E_M=F\, p^{N/2}(X E_M+Y V_M),\qquad
+       p^M E_N=F\,p^{M-N} V_N .
+\]
+Consequently take the column
+\[
+     D_{N,M}=p^{N/2} U_N(X E_M+Y V_M)
+                            -p^{M-N} U_M V_N .
+\]
+For \(M\ge 2N\) it satisfies
+\[
+ \begin{split}
+     F D_{N,M}&=E_M-E_N,\\
+     |D_{N,M}|&\le C_\delta |p|^{N/2}\Ph(1+\log(M/N)).           
+ \end{split}\tag{5}
+\]
+Here and below multiplying the argument of \(\Ph\)
+by a fixed factor at least one costs a fixed constant.
+
+The construction is a variant of the telescoping argument
+of note 006, Section 26. Formula (2) lets one cross a long
+interval in one step. The errors \(U_N,U_M\) come from
+their own equations (4). In particular they have a common
+bound regardless of the number of previous steps.
+
+\newpage
+\pdfbookmark[1]{An exact inverse}{sum}
+\sect{03\quad THE SERIES}{A single column with little-oh growth}
+Take \(N_j=2^{2^j}\), \(j\ge0\).
+For \(E_2\) choose \(F X+p^2Y=1\) by (2) and put
+\(G_0=X E_2+Y V_2\), so \(F G_0=E_2\) and
+\(\supnorm{G_0}\le C_\delta\). Define
+\[
+           G=G_0+\sum_{j\ge0}D_{N_j,N_{j+1}} .
+\]
+This converges locally uniformly by (5). Its pairing with
+\(F\) is one, since \(E_{N_j}\to1\) locally uniformly.
+
+Set \(d=1-|p|\) and \(L=1+\log(1/d)\).
+Each term is bounded by
+\[
+                 C_\delta \exp(-dN_j/2)\Ph(1+2^j).
+\]
+Let \(m\) be the first index with \(N_m\ge1/d\).
+Then \(1+2^m\le C L\), also when \(m=0\).
+The sum through index \(m\) is bounded by
+\(C_\delta\Ph(1+2^m)\), since \(\gamma>0\) and the
+powers \(2^{j\gamma}\) form a geometric sequence.
+For \(l\ge1\), \(dN_{m+l}\ge 2^{2^l-1}\),
+and
+\[
+      \Ph(1+2^{m+l})\le
+          C2^{l\gamma}(1+l)^\gamma\Ph(1+2^m).
+\]
+The remaining series has the same bound. This proves
+(1) on taking \(p=zw\). \done
+
+\lbl{Why the product matters.}
+The estimate holds up to either open face of the bidisk,
+uniformly when the other variable stays in a compact
+subdisk. Indeed \(1-|zw|\ge\max(1-|z|,1-|w|)\).
+The right side can still tend to infinity at the
+distinguished boundary. The column is not required to be
+a normal limit of uniformly bounded columns.
+
+\newpage
+\pdfbookmark[0]{The exponential version}{h}
+\sect{04\quad THEOREM D}{The singular coefficient stays bounded}
+Assume only the hypotheses of (3). There are holomorphic
+\(G,H\) with
+\[
+ \boxed{\begin{gathered}
+      FG+hH=1,\qquad \supnorm H\le C_\delta,\\
+      |G|\le C_\delta\Ph(1+\log(1+|s|)).
+ \end{gathered}}                                               \tag{6}
+\]
+The term \(|s|\) here includes tangential approaches to
+\(p=1\).
+
+\lbl{A partition by analytic functions.}
+Use \(a_j=\exp(-2^j),\ j\ge0\), and put
+\[
+ \begin{aligned}
+     W_0(s)&=(1+a_0s)^{-1},\\
+     W_j(s)&=(1+a_js)^{-1}
+                -\exp(-(a_{j-1}-a_j)s)(1+a_{j-1}s)^{-1}
+                                  &&(j\ge1).
+ \end{aligned}
+\]
+Then \(\sum h^{a_j} W_j=1\) by telescoping to
+\(\lim_j h^{a_j}/(1+a_j s)\).
+For \(\re s>0\) we have
+\[
+  |W_j|\le C\min\{a_{j-1}|s|,\ 1,\ 1/(a_j|s|)\}\qquad (j\ge1).
+\]
+For the first estimate subtract one from each term and
+use \(|1-\e^{-\lambda s}|\le\lambda|s|\) for real
+\(\lambda\ge0\). The others use
+\(|1+\lambda s|\ge\max(1,\lambda|s|)\).
+
+The reciprocal factor in \(W_j\) is useful. Using only
+a difference of two exponentials can give many terms
+of appreciable size when \(|\im s|\) is large and
+\(\re s\) is small. The displayed bound gives a uniformly
+absolutely summable family on the entire half-plane,
+as verified next.
+
+\newpage
+\pdfbookmark[1]{Summing the singular coefficients}{hsum}
+\sect{04\quad THEOREM D}{Uniformity in tangential regions}
+Take the first \(m\ge0\) for which \(a_m |s|\le1\).
+Before that index use the reciprocal estimate,
+also valid for \(W_0\). This gives
+\[
+       \sum_{j<m}|W_j|\le
+       \sum_{j<m}\frac1{a_j |s|}\le C
+\]
+since successive ratios \(a_{j+1}/a_j\le1/\e\).
+The term at \(m\) is bounded absolutely. After it
+\(|W_{m+l}|\le C\exp(-(2^{l-1}-1)2^m)\) for \(l\ge1\).
+Hence
+\[
+ \sum_{j\ge0}|W_j|\le C,\qquad
+ \sum_{j\ge0}|W_j|\Ph(1+2^j)
+      \le C_\delta\Ph(1+2^m)
+      \le C'_\delta\Ph(1+\log(1+|s|)).
+\]
+Use the same comparison of \(\Ph\) as on page 4.
+Multiply \((X_{a_j},Y_{a_j})\) in (3) by \(W_j\)
+and sum. The convergence is locally uniform, and
+the two bounds give (6). \done
+
+\lbl{Why this does not give the endpoint.}
+In (6) replacing \(|s|\) by \(\re s\) throughout
+would give a bounded \(G\). Indeed, for \(\eps>0\)
+consider
+\(G_\eps=G((1-p)/2)^\eps\) using the power equal to
+a positive number at \(p=0\). It tends uniformly to
+zero near \(p=1\) for fixed \(\eps\) by the growth bound.
+On the distinguished torus of \(r\sq\), where
+\(|1-p|\) is bounded below, \(\re s\to0\) uniformly
+as \(r\uparrow1\). Thus the maximum principle would give
+\(\supnorm{G_\eps}\le C_\delta\) independently of
+\(\eps\). Let \(\eps\downarrow0\).
+
+With \(p=zw,\ F=R\circ\Psi\) as in note 087, Section 23,
+the rescaling in Theorem D then gives a bounded inverse
+for every normalized \(R\). The estimate actually obtained
+allows growth along the omitted tangential approaches.
+
+\newpage
+\pdfbookmark[0]{Fractional orbit norms}{orbits}
+\sect{05\quad COMMUTING TESTS}{Giving a small weight to long orbits}
+Let \(S,T\) be commuting strict contractions on a
+finite dimensional Hilbert space \(\mathcal H\).
+Write \(A=F(S,T)\) for the corresponding operator row,
+\(P=p(S,T)\), and \(P_\oplus\) for its direct sum on
+the input space of \(A\). Evaluation uses the Taylor
+series, absolutely convergent here. We use the complete
+two-variable von Neumann inequality. For example it follows
+from the one-disk model in note 085, Section 17, by
+approximating dilates by polynomials and using the matrix
+disk inequality.
+
+For \(0<\alpha\le1\), take the coefficients of
+\((1-t)^{-\alpha}\),
+\[
+  c_0=1,\quad c_n=\frac{\alpha(\alpha+1)\cdots(\alpha+n-1)}{n!},
+  \qquad
+  \n{x}_{P,\alpha}^2=\sum_{n\ge0}c_n\,\n{P^{*n}x}^2 .
+\]
+At zero use \(c_n=0\) for \(n>0\), giving the original
+norm. The weights increase with \(\alpha\). Their sums
+converge in the displayed norm by strictness.
+
+\lbl{Fractional test theorem.}
+For \(p=z,w,zw\) and each \(0<\alpha\le1\),
+\[
+ \boxed{\quad
+     \n{x}_{P,\alpha}\le
+     C_\delta\Ph(1/\alpha)\,\n{A^*x}_{P_\oplus,\alpha}.
+       \quad}                                                    \tag{7}
+\]
+The same conclusion applies after independent disk
+automorphisms in the two coordinates. Use (2) on the
+row composed with the inverses of these automorphisms,
+then return to the original bidisk before evaluation.
+
+A bound independent of \(\alpha\) for even one of the
+three choices of \(p\) would imply \(AA^*\ge c_\delta I\)
+by taking \(\alpha\downarrow0\). Finite interpolation then
+gives the uniform bidisk corona bound. Sections 8--9 give
+two other ways to express the test.
+
+\newpage
+\pdfbookmark[0]{The absorption argument}{absorb}
+\sect{06\quad PROOF OF THE TEST}{Absorbing the last shift}
+Let \(u_n=\n{P^{*n}x}\), \(v_n=\n{P_\oplus^{*n}A^*x}\),
+two nonincreasing sequences. Fix an integer \(L\ge2\).
+For \(n\ge0\) set \(k=\lfloor n/2\rfloor\) and
+\(b=L(n+1)\). Apply (2) with right side \(p^{n-k}\)
+and \(D=b-k\), multiply by \(p^k\), evaluate and take
+adjoints. Commutation and the two-variable inequality give
+\[
+         u_n\le C_\delta\Ph(1+\log(1+2L))\,v_k
+                                +C_\delta u_b .                 \tag{8}
+\]
+Indeed \((b-k)/(n-k+1)\le2L\). In the first term
+the factor \(P^{*k}\) acts before \(A^*\) or, equivalently,
+\(P_\oplus^{*k}\) acts after it.
+
+Since \(c_n\) decrease, \(\sum c_n v_{\lfloor n/2\rfloor}^2
+\le2\sum c_n v_n^2\). For the last term we claim
+\[
+              \sum_{n\ge0}c_n u_{L(n+1)}^2
+                    \le C L^{-\alpha}\sum_{n\ge0}c_n u_n^2 .     \tag{9}
+\]
+It suffices to check \(u_n^2=\ind_{\{n<N\}}\) by positive
+superposition. Use the cumulative weights
+\[
+        B_N=\sum_{0\le n<N}c_n=\prod_{j=1}^{N-1}(1+\alpha/j),
+                \qquad B_N\asymp N^\alpha\quad(N\ge1).
+\]
+The identity follows by induction. For the comparison
+use \(0\le x-\log(1+x)\le x^2/2\) and sum over \(j\).
+There are at most \(N/L\) contributing terms on the
+left. This proves (9) with an absolute constant.
+
+Take the weighted square norm in (8) and use (9).
+For \(L=\lceil\exp(C'_\delta/\alpha)\rceil\) with
+\(C'_\delta\) large the coefficient of the last norm is
+at most \(1/2\). Absorption proves (7). \done
+
+\newpage
+\pdfbookmark[0]{Positive matrix formulation}{positive}
+\sect{07\quad FRACTIONAL SUMS}{Changing the metric on the test space}
+Write \(\Ad_P(Q)=P Q P^*\) and
+\[
+      W_\alpha=(I-\Ad_P)^{-\alpha}(I)
+                   =\sum_{n\ge0} c_n P^n P^{*n}.
+\]
+The notation for the inverse power refers to the convergent
+binomial series of the linear map. We have
+\(I\le W_\alpha\le(1-\n P^2)^{-\alpha}I\).
+In particular (7) is exactly
+\[
+       W_\alpha\le C_\delta^2\Ph(1/\alpha)^2
+                       \sum_i A_i W_\alpha A_i^*.              \tag{10}
+\]
+Use commutation to move \(P^n\) across every \(A_i\).
+The pair in the new metric,
+\[
+     W_\alpha^{-1/2}S W_\alpha^{1/2},\qquad
+     W_\alpha^{-1/2}T W_\alpha^{1/2},
+\]
+is contractive since \(S W_\alpha S^*\le\n S^2 W_\alpha\)
+and similarly for \(T\). The usual output lower bound
+therefore holds for the row at this new pair, with
+inverse cost \(C_\delta\Ph(1/\alpha)\).
+
+\lbl{A relative version.}
+For \(Q\ge0\) with \(SQS^*\le Q,\ TQT^*\le Q\),
+(10) holds with \(W_\alpha\) replaced by
+\[
+            (I-\Ad_P)^{-\alpha}(Q).
+\]
+For \(Q>0\) and strict inequalities, use (10) on the
+pair conjugated by \(Q^{-1/2}\) and undo the similarity.
+For any other \(Q\) use \(Q+\eps I\) and let
+\(\eps\downarrow0\), using the original strict
+contractivity. No commutation of \(Q\) with the pair
+is required.
+
+When \(\alpha=1\) the power is the ordinary geometric
+sum. At \(\alpha=0\) the new metric is the old one
+for \(Q=I\). Quantitative control on the path between
+them is the issue.
+
+\newpage
+\pdfbookmark[0]{Two weights under a trace}{two}
+\sect{08\quad A TRACE VERSION}{Fractional powers in one of the weights}
+For positive semidefinite matrices \(Q,R\) suppose
+\[
+            S^* Q S\le Q,\quad T^* Q T\le Q,\qquad
+     B=(I-\Ad_P)^{-\alpha}(R).
+\]
+Here \(R\) need not satisfy an inequality with either
+coordinate. Then
+\[
+       \Tr(QB)\le C_\delta^2\Ph(1/\alpha)^2
+                     \Tr\left(Q\sum_i A_i B A_i^*\right).        \tag{11}
+\]
+For \(p=z,w,zw\), apply the relative version of (10)
+to \(S^*,T^*\) and the row with conjugated Taylor
+coefficients. Its values at the adjoint pair are the
+\(A_i^*\). Multiply by \(R\) and take the trace. Cyclic
+permutation under the trace and commutation with \(P\)
+give (11). Equivalently the condition on \(B\) is
+\((I-\Ad_P)^\alpha(B)\ge0\).
+
+\lbl{The inverse matrix as a weight.}
+Write \(H=\sum A_i A_i^*\) and \(m\) for the row length.
+Matrix \(H\) is invertible by (10), since \(W_\alpha\)
+is positive definite. We have \(S H S^*\le H\) by
+commutation, and the same for \(T\). Thus \(Q=H^{-1}\)
+is allowed in (11), by the contraction inequality for
+\(H^{-1/2} S H^{1/2}\) and its adjoint. Since \(A^* Q A\)
+is an orthogonal projection, each \(A_i^* Q A_i\le I\).
+Hence
+\[
+                  \Tr(QB)\le m C_\delta^2
+                                 \Ph(1/\alpha)^2\Tr B .          \tag{12}
+\]
+This extends the orbit bound in note 064, Section 7, to
+fractional weights. The factor \(m\) occurs in this
+consequence only. At \(\alpha=1\), note 064 also allows
+a weaker assumption on \(Q\) for coordinate powers.
+
+\newpage
+\pdfbookmark[0]{Interpolation matrices}{kernels}
+\sect{09\quad FINITE INTERPOLATION}{Multiplying a kernel by one disk factor}
+Take points \(\lambda_i=(z_i,w_i)\in\sq\) and a
+positive semidefinite matrix \(K=(K_{ij})\) such that
+\[
+               [(1-z_i\bar z_j)K_{ij}]\ge0,\qquad
+               [(1-w_i\bar w_j)K_{ij}]\ge0.
+\]
+These are the admissible kernel matrices.
+Write \(p_i=p(\lambda_i)\). Then
+\[
+   \boxed{\quad
+    \left[
+      (F(\lambda_i)F(\lambda_j)^*-\eps_\alpha^2)
+             \frac{K_{ij}}{(1-p_i\bar p_j)^\alpha}
+    \right]\ge0,\qquad
+           \eps_\alpha=\frac{1}{C_\delta\Ph(1/\alpha)} .
+            \quad}                                              \tag{13}
+\]
+Apply the relative version of (10) to the diagonal matrices
+with entries \(z_i,w_i\), using \(Q=K\).
+Entrywise summation gives (13) with the binomial branch.
+The new kernel is still admissible by the Schur product
+theorem.
+
+\lbl{Why the limit matters.}
+At \(\alpha=0\) a fixed positive lower bound in (13)
+for all finite sets and admissible \(K\) is equivalent to
+bounded analytic division. This is the finite interpolation
+test in note 085, Section 27, using separation of the two
+positive cones and a contractive realization followed by a
+normal limit. Necessity also follows by applying the
+two-variable inequality to the column solution.
+
+For each finite set with fixed \(K\) the new kernel tends
+to \(K\) as \(\alpha\downarrow0\). The lower bound
+\(\eps_\alpha\) obtained above tends to zero. Thus passage
+to the limit only gives the automatic positive matrix
+with the term \(-\eps_\alpha^2\) removed. Keeping this
+term at a fixed size is precisely the required improvement.
+
+\newpage
+\pdfbookmark[0]{The weighted Bergman version}{bergman}
+\sect{10\quad ANALYTIC COMPLEXES}{Approaching the Hardy norm from the disk}
+Let \(E=\bigoplus_{j=0}^l E_j\) be a finite graded
+Hilbert space. Suppose \(a(z)\) is an analytic matrix on
+the disk lowering degree by one, with
+\[
+      a^2=0,\qquad \kappa^2 I\le aa^*+a^*a\le I
+                              \quad (0<\kappa<1).
+\]
+Use \(A=a|_{E_1}:E_1\to E_0\) in this section,
+and put \(\gamma=2\arccos(\kappa)/\pi\) in \(\Ph\).
+
+Let \(0<\alpha\le1\). Give analytic vectors the norm
+\[
+       \n f_{\alpha}^2=
+          \alpha\int_\D \n{f(t)}^2(1-|t|^2)^{\alpha-1}
+                                      \frac{\dd A_0(t)}\pi
+        =\sum_{j\ge0}\frac{\n{f_j}^2}{B_{j+1}},
+\]
+where \(dA_0\) is ordinary area and \(f_j\) is the
+Taylor coefficient of degree \(j\). Use orthogonality
+and integrate the radial monomials by parts to obtain
+the product from Section 6. The reproducing kernel is
+\((1-t\bar u)^{-1-\alpha}\).
+
+\lbl{Weighted division theorem.}
+For every analytic \(f\) with finite norm as above and
+values in \(E_0\), there is an analytic vector \(g\)
+in \(E_1\) with
+\[
+                  A g=f,\qquad
+       \n g_\alpha\le C_\kappa\Ph(1/\alpha)\n f_\alpha .         \tag{14}
+\]
+The estimate is independent of the dimensions. The
+subscript \(\alpha\) denotes a weighted Bergman norm
+in this section. Section 5 uses two subscripts for
+the orbit norm.
+
+This theorem holds at the level of the general complex.
+A scalar bidisk row gives such complexes as in note 085,
+Sections 17--18. A general complex need not have that
+particular form.
+
+\newpage
+\pdfbookmark[1]{The dual coefficients}{dual}
+\sect{10\quad PROOF OF WEIGHTED DIVISION}{A second use of the same sequence estimate}
+Write \(L=M_t^*\) for the backward shift on disk Hardy
+space, using it at any required multiplicity. For an
+\(E_0\)-valued analytic polynomial \(x\) put
+\(y=M_A^* x\), where the adjoint uses the Hardy norm.
+It is an \(E_1\)-valued polynomial. The disk inequality
+(6) in note 087, with \(b=t^D,\ Q=t^n I\), gives
+\[
+   \n{L^n x}_{H^2}\le C_\kappa\left[
+    \Ph\left(1+\log\left(1+\frac{D}{n+1}\right)\right)
+        \n y_{H^2}+\n{L^D x}_{H^2}\right].                     \tag{15}
+\]
+Indeed the complex gap holds on the entire disk.
+For the two embedding norms in that inequality take
+threshold \(1/2\) and radial majorant \(|t|^n\).
+The transition integral is bounded by
+\(2\int_0^1 D r^D\,dr\). The other radial integral is
+bounded by
+\(\int_0^{2^{-2/D}} v^{n/2}(1-v)^{-1}\,dv\),
+up to the additive one. Splitting at \(1-1/(n+1)\)
+gives the displayed logarithm as in note 087, Section 22.
+
+Use (15) on \(L^k x\), since \(M_A^* L^k=L^k M_A^*\).
+With \(u_j=\n{L^j x}_{H^2}\), \(v_j=\n{L^j y}_{H^2}\)
+this gives (8) for the same choices of integers.
+Section 6 therefore gives
+\[
+  \sum_{j\ge0} B_{j+1}\n{x_j}^2
+     \le C_\kappa^2\Ph(1/\alpha)^2
+                    \sum_{j\ge0} B_{j+1}\n{y_j}^2
+\]
+by summing the coefficient tails.
+
+The two sides use the dual norms under the Hardy
+coefficient pairing. Thus the functional
+\(M_A^*x\mapsto\la f,x\ra\), using this pairing, has
+norm at most \(C_\kappa\Ph(1/\alpha)\n f_\alpha\)
+on these test polynomials in the dual norm. Extend by
+Hahn--Banach and represent by \(g\) in the original
+weighted space. Testing each coefficient gives \(Ag=f\),
+proving (14). \done
+
+\newpage
+\pdfbookmark[0]{The exponent for general complexes}{sharp}
+\sect{11\quad THE POWER OF THE LOSS}{A limitation at the level of complexes}
+For fixed \(0<\kappa<1\), no fixed exponent smaller than
+\(\gamma=2\arccos(\kappa)/\pi\) works as a power of
+\(1/\alpha\) in (14) for all complexes of Section 10.
+
+Here we use the examples of note 084,
+\emph{The critical Schatten exponent for analytic splittings},
+Sections 7--9. For clarity, the facts needed for this
+deduction are as follows. Choose \(d\) with
+\(\kappa<d<1\) and set \(\gamma_d=2\arccos(d)/\pi\).
+There are polynomial exact complexes with gap at least
+\(\kappa\) and right sides \(f\) of Hardy norm one for
+which any solution of the equation modulo \(t^N\)
+requires the first \(N\) output coefficients to have
+Euclidean sum-of-squares norm at least
+\[
+                  c_d n^{\gamma_d},\qquad
+                   \log N\le C_{d,\kappa} n .
+\]
+The construction uses the right side \(D v\) from
+Section 9 of that note and geometric spacing of the
+degrees. A fixed spacing suffices since a smaller gap
+\(\kappa<d\) is used. The coefficient identity reads
+only indices below \(N\).
+
+Take \(\alpha=1/n\). The input has weighted norm at most
+one, while \(B_N\le C N^\alpha\le C'_{d,\kappa}\).
+Any solution in (14) must have weighted norm at least
+\(c_{d,\kappa} n^{\gamma_d}\), by looking at the first
+\(N\) coefficients. Given any proposed power below
+\(\gamma\), choose \(d\) close enough to \(\kappa\) so
+that \(\gamma_d\) exceeds that power. Let \(n\to\infty\).
+
+This does not determine whether the secondary logarithm
+in (14) is necessary. It also gives no lower bound for
+the scalar bidisk inverse cost. The complexes in this
+argument have not been realized as scalar functions of
+the two coordinate contractions required for that purpose.
+
+\newpage
+\pdfbookmark[0]{Consequences and endpoint}{end}
+\sect{12\quad CONSEQUENCES}{How long a difficult orbit must be}
+Use the notation of Sections 5--8 and let \(\eta\)
+be the smallest singular value of the output row, so
+\(H=\sum A_i A_i^*\ge\eta^2 I\) with equality on a
+unit eigenvector \(x\). From (12) with \(R=xx^*\),
+\[
+          \sum_{n\ge0}c_n\n{P^n x}^2
+             \ge\frac{1}{m C_\delta^2\eta^2\Ph(1/\alpha)^2}
+                    \qquad(0<\alpha\le1).                     \tag{16}
+\]
+Indeed the \(n=0\) term on the left of (12) contributes
+\(\eta^{-2}\). This is simultaneous in the exponent and
+the two coordinate choices, their product, and the
+automorphic variants of Section 5.
+
+There is also a bound that has no row length factor.
+By (7),
+\[
+     1\le C_\delta^2\Ph(1/\alpha)^2
+                      \sum_{n\ge0} c_n\n{P_\oplus^{*n}A^*x}^2 .
+\]
+If \(P^N=0\), the sum is at most \(B_N\eta^2\).
+Choosing \(\alpha=1/(1+\log N)\) gives
+\[
+                \eta^{-1}\le C_\delta\Ph(1+\log N).
+\]
+For \(\n P<1\) use the estimate for \(W_\alpha\) in
+Section 7 to obtain the same bound with \(N\) replaced
+by \(1/(1-\n P^2)\).
+
+\lbl{What remains.}
+A sequence of small singular values would require long
+orbits even with very small fractional powers in (16).
+Neither the length nor the size of the finite space is
+bounded in the interpolation test. The scalar question
+is whether the loss in (7) can be removed for that
+specific family, or equivalently whether (13) holds
+with a common positive lower bound. Section 11 explains
+why treating an arbitrary analytic complex leaves room
+for growth. Theorem D supplies an additional scalar
+structure in (6), whose tangential growth is still
+uncontrolled by a constant.
+\end{document}

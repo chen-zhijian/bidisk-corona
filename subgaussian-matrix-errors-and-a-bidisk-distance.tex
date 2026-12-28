@@ -1,0 +1,841 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Subgaussian matrix errors and a bidisk distance},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qtr}{\tau_N}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\dA}{\dd A}
+\newcommand{\dW}{\dd W}
+\newcommand{\sps}{S_{p,N}}
+\newcommand{\tps}{S_{p',N}}
+\newcommand{\pstar}{p_{\!*}}
+\newcommand{\bW}{\overline W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ang}{\vartheta}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\ranx}{\operatorname{ran}}
+\newcommand{\sep}{\operatorname{sep}}
+
+\newcommand{\Jt}{\mathfrak J}
+\newcommand{\Xn}{\mathfrak X}
+\newcommand{\Yh}{\mathcal Y}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Mat}{\mathbb M}
+\newcommand{\stp}{\sigma}
+\newcommand{\trN}{\tau}
+\newcommand{\uss}{\mathfrak u}
+\newcommand{\nnu}{\nu^\circ}
+\newcommand{\dualn}{\Jt^\circ}
+\newcommand{\On}{\mathrm{op}}
+\newcommand{\Hinf}{H^\infty}
+\newcommand{\Upp}{\Upsilon}
+
+\newcommand{\qX}{\mathfrak q}
+\newcommand{\Qn}{\mathfrak Q}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Xb}{\mathcal X}
+\newcommand{\PS}{\Psi}
+\newcommand{\psig}{\mathfrak e}
+\newcommand{\wH}{\mathcal H}
+\newcommand{\WT}{\Theta}
+\newcommand{\kkk}{\mathcal I}
+\newcommand{\smx}{\mathsf M}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\Hdisc}{H^2(\D)}
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{The two sizes}{start}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Subgaussian matrix errors\\[2pt] and a bidisk distance\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{7pt}
+For \(n\ge2\), \(1\le r,i\le n\), define
+\[
+      p_{ri}=16^{(r-1)n+i},\quad q_{ri}=16^{rn+1-i},\qquad
+      V_n(z,w)=\frac1n\sum_{r,i}\bar z^{p_{ri}}w^{q_{ri}} .
+\]
+Write \(Q(V)\) for uniform distance on the distinguished
+boundary from the bidisk algebra.
+The scalar distance satisfies
+\[
+                      c\sqrt n\le Q(V_n)\le 2\sqrt n .            \tag{1}
+\]
+These are the symbols from \emph{Analytic disks and bounded
+Levi control}. We recall the scalar proof and refine the
+estimates for matrix tests.
+
+\lbl{Theorem 1.}
+Let \(X,Y\) be analytic \(N\times N\) contractions on the
+disk with unitary boundary values almost everywhere and
+\(XY=YX=b I\) for a scalar inner function \(b\).
+Define \(V_n(X,Y)\) on the circle by using \(X^*\) for
+\(\bar z\) and \(Y\) for \(w\).
+There is a bounded analytic matrix \(G\) for which the
+same boundary error \(E=V_n(X,Y)-G\) satisfies
+\[
+ \boxed{\quad
+       \n E_{\op}\le C\sqrt n,\qquad
+       N^{-1}\Tr\exp(c|E|^2)\le2\quad\text{a.e.}
+        \quad}                                                    \tag{2}
+\]
+All constants are absolute. In particular the fraction of
+singular values exceeding \(u>0\) is at most \(2e^{-cu^2}\),
+uniformly almost everywhere on the circle.
+
+The operator estimate is sharp in order, even with
+\(b(t)=t\). The simultaneous exponential bound places
+a restriction on which directions can witness it.
+
+\newpage
+\pdfbookmark[0]{Consequences}{consequences}
+\sect{01\quad TWO CONSEQUENCES}{What normalized matrix tests miss}
+Use \(\qtr=N^{-1}\Tr\) and write
+\(\qX_\nu(V;X,Y)\) for the distance of \(V(X,Y)\) from
+bounded analytic matrices in \(L^\infty(\nu)\) on the circle.
+For a finite, convex, increasing Young function \(\Phi\),
+with \(\Phi(0)=0\), \(\Phi(t)\to\infty\), set
+\[
+         \nu_{\Phi,N}(A)
+         =\inf\{\lambda>0:\qtr\Phi(|A|/\lambda)\le1\}.
+\]
+These are unitarily invariant norms, by the symmetric
+Luxemburg gauge on the singular values. One can verify the
+triangle inequality by the partial-sum inequalities for the
+singular values and convexity.
+
+\lbl{Corollary 2.}
+Taking the supremum over all the matrix pairs on the first
+page and all sizes, we have
+\[
+  \sup_{N,X,Y}\qX_{\nu_{\Phi,N}}(V_n;X,Y)
+                             =o_\Phi(\sqrt n)                    \tag{3}
+\]
+for every such fixed \(\Phi\), however fast it grows.
+For \(\Phi(x)=\exp(x^2)-1\) the supremum is even bounded.
+For the normalized Schatten \(p\) norm it is at most
+\(C\sqrt p\), simultaneously for all \(1\le p<\infty\).
+
+\lbl{Theorem 3.}
+In contrast,
+\[
+           \sup_{N,X,Y}\qX_{\op}(V_n;X,Y)=Q(V_n),                \tag{4}
+\]
+even when we use only
+\[
+                X=U(I-P+tP),\qquad Y=(P+t(I-P))U^*
+\]
+with \(U\) unitary and \(P\) an orthogonal projection.
+To achieve distance at least \(c_0\sqrt n\) one needs
+\(N\ge\tfrac12\exp(c\,c_0^2 n)\).
+For some absolute \(c_0>0\), sizes at most \(\exp(C n^2)\)
+suffice.
+
+\newpage
+\pdfbookmark[0]{The scalar lower bound}{lower}
+\sect{02\quad THE SCALAR DISTANCE}{A probability detecting many groups}
+Write \(X_{ri}=\bar z^{p_{ri}}w^{q_{ri}}\), \(B_r=\sum_i X_{ri}\).
+For \(a=\sqrt{1-1/n}\), \(d=1/\sqrt n\), let \(G_r\) be
+the upper right entry of the unitary product
+\[
+          \prod_{i=1}^n
+          \begin{pmatrix}a&dX_{ri}\\-d\overline{X_{ri}}&a\end{pmatrix}
+\]
+in increasing order. Its terms have odd length with signs
+alternating, starting and ending with \(X\). Hence every
+term has strictly negative first frequency and strictly
+positive second frequency. Indeed the last chosen power
+dominates the first coordinate and the first chosen power
+dominates the second.
+
+With \(m_2\) product Haar probability, set
+\[
+                   \dd\mu=\prod_{r=1}^n(1+\re G_r)\dd m_2 .
+\]
+This is nonnegative. Every nonconstant term has opposite
+strict signs since the last nonconstant group dominates
+in both coordinates. Consequently \(\mu\) represents
+evaluation at the origin on the bidisk algebra.
+
+To integrate \(X_{ri}\), the only contributing product term
+is the singleton \(\overline{X_{ri}}\) with coefficient
+\(d a^{n-1}/2\). In the first coordinate alone there is
+no vanishing combination of distinct powers of 16 with
+nonzero integer coefficients of absolute value at most two.
+This proves the assertion after collecting equal powers.
+Therefore
+\[
+            \int V_n\dd\mu
+                    =\frac{\sqrt n}2(1-1/n)^{(n-1)/2}
+                    \ge\frac{\sqrt n}{2\sqrt{\mathrm e}} .
+\]
+The last inequality follows from
+\((1+1/(n-1))^{n-1}\le\mathrm e\).
+The difference \(\mu-m_2\) has total variation at most
+two and annihilates the algebra. This gives the lower
+bound in (1).
+
+\newpage
+\pdfbookmark[1]{The scalar upper bound}{upper}
+\sect{02\quad THE SCALAR DISTANCE, CONTINUED}{An orthogonality estimate in one group}
+In this section suppress \(r\) and write \(X_i=\bar z^{p_i} w^{q_i}\).
+Take any measure \(\sigma\) of variation one annihilating
+the bidisk algebra. Use \(\wH\) for the closure of that
+algebra in \(L^2(|\sigma|)\), and
+\(g=\overline{\dd\sigma/\dd|\sigma|}\perp\wH\).
+Set \(p_0=0\), and let \(P_i\) project onto \(z^{-p_i}\wH\).
+These spaces increase, with \(P_0 g=0\).
+With inner products linear in the first variable,
+\[
+      \int X_i\dd\sigma
+        =\la X_i,(P_i-P_{i-1})g\ra+
+                            \la 1,\bar X_i P_{i-1}g\ra .
+\]
+The first terms have square sum at most one.
+So do the second terms. In fact for \(i<j\),
+\[
+      X_i\bar X_j P_{j-1}g
+          \in z^{p_j-p_i-p_{j-1}} w^{q_i-q_j}\wH
+            \subset\wH
+\]
+because \(p_j\ge 2p_{j-1}\) and the \(q\)'s decrease.
+As \(P_{i-1}g\perp\wH\), the vectors
+\(\bar X_i P_{i-1}g\) are mutually orthogonal with norms
+at most one. Apply Bessel's inequality.
+
+Cauchy--Schwarz gives \(|\int B_r\dd\sigma|\le2\sqrt n\).
+Sum over the groups, divide by \(n\) and use duality to
+finish (1).
+
+\lbl{One consequence for matrices.}
+Every bidisk algebra function gives a bounded analytic matrix
+by substitution, with at most the same norm by simultaneous
+diagonalization on the circle and polynomial approximation.
+Thus there is an analytic approximant to \(V_n(X,Y)\) with
+operator error at most \(3\sqrt n\). We still need the
+exponential estimate on the same error.
+
+
+\newpage
+\pdfbookmark[0]{Levi estimates for partial sums}{levi}
+\sect{03\quad TWO POTENTIALS}{Keeping the dependence on the group size}
+Let \(V\) be any partial sum of \(V_n\), retaining the
+denominator \(n\), and \(u=\re(\omega V)\), \(|\omega|=1\).
+For a real smooth function \(h\) use \(\lv_h(v)\) for its
+Levi form on the tangent vector \(v=(v_1,v_2)\).
+We construct bounded plurisubharmonic \(U,P\) satisfying
+\[
+ \begin{aligned}
+    0\le U&\le2n^2,& 0\le P&\le n,\\
+    |\partial U(v)|^2&\le C\lv_U(v),&
+    |\partial P(v)|^2&\le C\lv_P(v),\\
+    |\partial u(v)|^2&\le C n^{-2}\lv_U(v),&
+           |\lv_u(v)|&\le C n^{-1}\lv_P(v).
+ \end{aligned}                                                    \tag{5}
+\]
+They are smooth inside and continuous on the closed bidisk.
+In particular the gradient bounds on the potentials themselves
+are independent of the number of groups.
+
+For the first potential take
+\[
+          U=\sum_{r,i}\big(|z|^{2p_{ri}}+|w|^{2q_{ri}}\big) .
+\]
+For a finite list of distinct positive powers \(p\) of 16,
+\[
+        \left(\sum_p p t^{p-1}\right)^2
+                  \le C\sum_p p^2 t^{2p-2},\qquad 0\le t\le1 .
+\]
+Indeed for \(0<t<1\) cancel a common \(t^{-1}\) and put
+\(s=-\log t\). For \(sp\le1\) use geometric growth of the
+\(p\)'s and \(e^{-sp}\ge e^{-1}\). For \(sp>1\) the
+\(p e^{-sp}\) decrease geometrically, with ratio at most
+\(16e^{-15}\). Take limits at the endpoints.
+Applying this twice gives both gradient estimates involving
+\(U\) in (5), using that the remaining powers have
+modulus at most one.
+
+\newpage
+\pdfbookmark[1]{A potential for the mixed derivatives}{potential}
+\sect{03\quad TWO POTENTIALS, CONTINUED}{One potential per hyperbola}
+Set \(x=1-|z|^2,\ y=1-|w|^2,\ \gamma=1/4\), and
+\[
+   N_r=16^{(2r-1)n+1},\quad s_r=(N_r x y)^\gamma,
+                        \qquad P=\sum_r P_r,\quad P_r=e^{-s_r}.
+\]
+Here \(p_{ri}q_{ri}=N_r\). In a tangent direction put
+\(A=\bar z v_1/x,\ B=\bar w v_2/y\). For \(s=s_r\)
+we have \(\partial s(v)=-\gamma s(A+B)\) and
+\[
+     -\lv_s(v)=s\left[\gamma
+           \left(\frac{|v_1|^2}x+\frac{|v_2|^2}y+|A|^2+|B|^2\right)
+                                  -\gamma^2|A+B|^2\right].
+\]
+Thus
+\[
+     \lv_{P_r}(v)
+       \ge c s e^{-s} (|A|^2+|B|^2)
+       \ge c' s e^{-s} |zw|\,|v_1v_2|/(xy) .                    \tag{6}
+\]
+As \(s_{r+1}/s_r=16^{n/2}\), the sum of \(s_r e^{-s_r}\)
+is bounded by an absolute constant. Below one sum the geometric
+sequence, and above one use geometric decay. Therefore
+\[
+         |\partial P(v)|^2=
+            \gamma^2\Big(\sum_r s_r e^{-s_r}\Big)^2|A+B|^2
+                                 \le C\lv_P(v).
+\]
+
+The remaining estimate on \(\lv_u\) follows by applying (6)
+to each group before summing. For a single monomial with
+exponents \(p,q\), the absolute Levi form before division by
+\(n\) is bounded by
+\[
+     p q |z|^{p-1}|w|^{q-1}|v_1 v_2|
+        \le N_r |zw|\, |v_1 v_2|\,e^{-(p x+q y)/4}.
+\]
+We finish the numerical comparison on the next page.
+
+\newpage
+\pdfbookmark[1]{The exponential test}{exponential}
+\sect{04\quad A POSITIVE SUPERHARMONIC TEST}{An estimate uniform in the partial sum}
+For \(T=N_r xy\), the numbers \(a_i=p_{ri}x\) increase
+geometrically by factors of 16, with \(q_{ri}y=T/a_i\).
+We claim that
+\[
+         T\sum_i e^{-(a_i+T/a_i)/4}
+                             \le C T^{1/4}e^{-T^{1/4}} .
+\]
+For \(T\le1\) at most \(1+\log(1/T)/\log16\) terms have
+\(T\le a_i\le1\). Both outer tails have bounded sums.
+Use boundedness of \(T^{3/4}(1+\log(1/T))\).
+For \(T>1\), sum separately above and below \(\sqrt T\),
+using \(a_i\) on the upper side and \(T/a_i\) on the lower.
+The sum before multiplication by \(T\) is
+\(O(\exp(-\sqrt T/4))\). This proves the claim and completes
+(5) by (6).
+
+Take a sufficiently large absolute \(A_0\), then a sufficiently
+small \(c_1>0\). For \(0\le\lambda\le c_1 n\) put
+\[
+         \Psi_\lambda=A_0\left(\lambda^2 U/n^2+\lambda P/n\right),
+                \qquad H_\lambda=\exp(\lambda u-\Psi_\lambda).
+\]
+By (5), choosing the constants in this order, we have
+\[
+ \lambda|\lv_u|\le\lv_{\Psi_\lambda}/4,\quad
+ \lambda^2|\partial u|^2\le\lv_{\Psi_\lambda}/8,\quad
+              |\partial\Psi_\lambda|^2\le\lv_{\Psi_\lambda}/8 .
+\]
+In the last inequality use
+\(C A_0\max(\lambda^2/n^2,\lambda/n)\le1/8\).
+The chain rule gives
+\[
+     \lv_{H_\lambda}/H_\lambda
+       =\lambda\lv_u-\lv_{\Psi_\lambda}
+                  +|\lambda\partial u-\partial\Psi_\lambda|^2\le0.
+                                                                    \tag{7}
+\]
+Moreover \(0\le\Psi_\lambda\le C(\lambda^2+\lambda)\).
+All inequalities for forms hold on each tangent vector.
+
+\newpage
+\pdfbookmark[0]{Averaging along the joint spectrum}{averaging}
+\sect{05\quad THE MATRIX CURVE}{The trace of a superharmonic test}
+For a disk point \(t\) let \(\mu_t\) be the uniform measure
+on the joint eigenvalue pairs of \(X(t),Y(t)\), counted
+with multiplicities. This means the diagonal entries in
+a simultaneous triangular form. On the boundary use
+simultaneous unitary diagonalization almost everywhere.
+For any continuous \(H\) on the closed bidisk with
+\(-H\) plurisubharmonic in the interior, one has
+\[
+    \int_\T\int H\dd\mu_\zeta\dd m_a(\zeta)
+                         \le \int H\dd\mu_a,\qquad a\in\D .      \tag{8}
+\]
+
+Here are details to justify possible branching.
+The multiset varies continuously with commuting matrices.
+Indeed along any convergent sequence choose simultaneous
+unitary triangularizations and pass to a convergent subsequence
+of the unitary matrices. The joint multiset of the limit
+is determined by its polynomial moments, which equal
+normalized traces of polynomial evaluations. On a finite
+set polynomial interpolation separates the points, proving
+uniqueness.
+
+Away from the isolated zeros of \(b\), the pairs are
+\((x,b(t)/x)\), with \(x\) an eigenvalue of \(X(t)\).
+The distinct eigenvalues can locally be chosen holomorphically
+outside a discrete set. To verify this, let \(k\) be the
+maximum number of distinct eigenvalues. The determinant of
+\((\Tr X^{i+j})_{0\le i,j<k}\) is nonzero exactly at points
+with \(k\) distinct values, by the Vandermonde formula with
+positive integer multiplicities. There the roots are locally
+separated, and the sum in each cluster is holomorphic by
+the argument principle. Divide by the constant multiplicity.
+
+Consequently \(\int H\dd\mu_t\) is superharmonic there, using
+\(H(rz,rw)\) first and letting \(r\uparrow1\). Continuity
+removes the discrete exceptions. The harmonic comparison on
+circles tending to the boundary and dominated convergence
+give (8).
+
+
+\newpage
+\pdfbookmark[0]{The high frequencies}{high}
+\sect{06\quad ONE HARMONIC MEASURE}{The high terms have small exponential moments}
+Fix \(a\in\D\) and put \(d=1-|b(a)|\).
+If \(d=0\), then \(b\) is a unimodular constant and both
+contractions are unitary throughout. They are constant by
+the maximum principle applied to their columns. Theorem 1
+is immediate. Assume \(d>0\).
+
+Split \(V_n\) into low terms with \(p_{ri}\le1/d\)
+and high terms with \(p_{ri}>1/d\). Denote the high sum by
+\(V\). At any point \((z,w)\) with \(zw=b(a)\) in the
+closed bidisk,
+\[
+                            |V(z,w)|\le C.                       \tag{9}
+\]
+Indeed at least one modulus is at most \(1-d/2\).
+If it is \(|z|\), sum \(e^{-p_{ri}d/2}\) over the high
+terms. If it is \(|w|\), there is at most one group with
+some \(p_{ri}>1/d\) and some \(q_{ri}\le1/d\). The lists
+in each group use the same interval of powers.
+That entire group costs at most one after division by
+\(n\). All others are handled by summing \(e^{-q_{ri}d/2}\)
+where \(q_{ri}>1/d\).
+
+Write \(\nu_a=\int_\T\mu_\zeta\dd m_a(\zeta)\).
+Apply (8) to (7) and use (9) and the bound on \(\Psi_\lambda\).
+For each \(|\omega|=1\),
+\[
+      \int e^{\lambda\re(\omega V)}\dd\nu_a
+                       \le e^{C(\lambda+\lambda^2)}
+                              \qquad(0\le\lambda\le c_1 n).
+\]
+It follows that \(\nu_a(|V|>u)\le C_2 e^{-c_2 u^2}\).
+For \(u\le n\) use the four real and imaginary signed parts,
+taking \(\lambda=c_3 u\) with \(c_3\) small. Absorb bounded
+\(u\) in \(C_2\). For \(u>n\) the set is empty.
+
+\newpage
+\pdfbookmark[1]{Approximating the low terms}{low}
+\sect{06\quad ONE HARMONIC MEASURE, CONTINUED}{An analytic term for the lower frequencies}
+Let \(\psig_N=\nu_{\Phi,N}\) for \(\Phi(t)=e^{t^2}-1\).
+Integrating the tail bound and using joint diagonalization
+on the boundary gives
+\[
+      \int_\T\qtr\exp(c_4 |V(X,Y)|^2)\dd m_a\le2
+\]
+for an absolute \(c_4>0\). Consequently
+\[
+                         \int_\T\psig_N(V(X,Y))\dd m_a\le C .     \tag{10}
+\]
+Indeed for a matrix \(A\) with \(\qtr\Phi(|A|)=h\) we have
+\(\psig_N(A)\le\max(1,h)\) by convexity. Use this for
+\(\sqrt{c_4}\,V(X,Y)\).
+
+For the low terms, on the circle \(X^*=\bar b Y\).
+Define a bounded analytic matrix depending on \(a\) by
+\[
+              L_a(t)=\frac1n\sum_{p_{ri}\le1/d}
+                        \overline{b(a)}^{p_{ri}}Y(t)^{p_{ri}+q_{ri}}.
+\]
+The norm \(\psig_N\) of a unitary is a fixed constant.
+Since \(|b|=1\) almost everywhere,
+\[
+       \int |b^p-b(a)^p|^2\dd m_a=1-|b(a)|^{2p}\le 2p d .
+\]
+By the triangle inequality, the integral of the low error
+in \(\psig_N\) is at most
+\[
+                       \frac Cn\sum_{p_{ri}\le1/d}\sqrt{p_{ri}d}
+                          \le C/n .
+\]
+Adding (10) proves
+\(\int\psig_N(V_n(X,Y)-L_a)\dd m_a\le C\) for every \(a\).
+Use this and the operator estimate from Section 2 in
+Theorem 2 of \emph{Simultaneous bounds for analytic matrix
+solutions}. Its single analytic approximant satisfies both
+bounds (2). This proves Theorem 1. \done
+
+\newpage
+\pdfbookmark[0]{Fixed norms}{fixed}
+\sect{07\quad PROOF OF COROLLARY 2}{Any fixed finite Young function}
+Work at a boundary point where (2) holds. For the normalized
+Schatten norms, apply
+\[
+              x^p\le\left(\frac{p}{2c\,\mathrm e}\right)^{p/2}
+                                 e^{c x^2}\qquad(x\ge0)
+\]
+to the singular values of the error. This gives the
+\(C\sqrt p\) estimate for the same approximant.
+For any fixed \(\varepsilon>0\), split the singular values
+at \(\eta\sqrt n\), with \(\eta>0\). The two bounds in (2)
+give
+\[
+ \qtr\Phi\left(\frac{|E|}{\varepsilon\sqrt n}\right)
+      \le\Phi(\eta/\varepsilon)
+                      +2 e^{-c\eta^2 n}\Phi(C/\varepsilon).
+\]
+Choose \(\eta\) to make the first term less than \(1/2\),
+then take \(n\) large enough that the second is less than
+\(1/2\). Finiteness of \(\Phi\) at every positive argument
+is used here. All choices are independent of the matrix
+size, the pair and the boundary point. This proves (3).
+\done
+
+\lbl{A more general formulation.}
+Suppose \(\nu_N\) is any sequence of unitarily invariant
+norms on \(N\times N\) matrices, normalized by
+\(\nu_N(I)=1\), with
+\[
+      \lim_{s\downarrow0}\ \sup_{N,\ k\le sN}\nu_N(P_k)=0 ,
+\]
+where \(P_k\) is an orthogonal projection of rank \(k\).
+Then (3) also holds with \(\nu_N\).
+In fact \(E/\sqrt n\) is a sum of a matrix of operator
+norm at most \(\eta\) and one of norm at most \(C\)
+of relative rank at most \(2 e^{-c\eta^2 n}\).
+The triangle inequality gives the conclusion directly.
+
+\newpage
+\pdfbookmark[0]{Exact operator distances}{exact}
+\sect{08\quad PROOF OF THEOREM 3}{Testing with an annihilating measure}
+Consider any trigonometric polynomial \(B\) on the torus.
+Choose an integer \(d>0\) so \(P_B=(zw)^d B\) is an
+analytic polynomial. Let \(\sigma\) have total variation
+one and annihilate the bidisk algebra. In \(L^2(|\sigma|)\)
+let \(\wH\) be the closure of that algebra, and
+\(g=\overline{\dd\sigma/\dd|\sigma|}\perp\wH\).
+Write \(S,T\) for the commuting isometries on \(\wH\)
+given by multiplication by \(z,w\), and \(J=ST\). Then
+\[
+ \begin{aligned}
+     \abs{\int B\dd\sigma}
+      &=\left|\la P_B(S,T)1,(zw)^d g\ra\right|\\
+      &\le\n{\operatorname{Proj}_{\wH\ominus J^d\wH}
+                           P_B(S,T)1}.
+ \end{aligned}                                                    \tag{11}
+\]
+Indeed \((zw)^dg\) is orthogonal to \(J^d\wH\).
+
+The intersection \(\bigcap_{k\ge0}J^k\wH\) is invariant
+under \(S,T\). Their product is unitary on it, hence each
+is onto there. It follows that this intersection reduces
+both, and its contribution in (11) is zero. The complement
+is the orthogonal sum of \(J^k E_0\), \(k\ge0\), where
+\(E_0=\wH\ominus J\wH\), by the telescoping decomposition
+of the nested ranges. Identify it with \(H^2(\D;E_0)\),
+with \(J\) multiplication by \(t\).
+
+In this representation \(S,T\) act by analytic matrices,
+possibly with infinite coefficient space. Only the output
+degrees below \(d\) enter (11), so the input can also be
+truncated to those degrees, with norm at most one. We give
+the finite reduction on the next two pages.
+
+
+\newpage
+\pdfbookmark[1]{Finite pencils}{pencils}
+\sect{08\quad THE PENCILS}{Retaining exactly the needed coefficients}
+On the shift part, commutation with multiplication by \(t\)
+determines \(S,T\) by their values on constant vectors,
+with lower triangular Toeplitz matrices on the coefficients.
+The identities \(T=S^*J,\ S=T^*J\) imply that only the
+first two diagonals are present. In fact \(J\) is the
+forward shift, and multiplying the upper triangular adjoint
+by \(J\) leaves at most one subdiagonal. Thus for operators
+\(A,C\) on \(E_0\),
+\[
+           S(t)=A+tC,\qquad T(t)=C^*+tA^* .
+\]
+Isometry of each gives
+\[
+  A^*A+C^*C=AA^*+CC^*=I,\qquad A^*C=CA^*=0 .
+\]
+Consequently \(U=A+C\) is unitary,
+\(P=U^*C=C^*C\) is an orthogonal projection
+since \(P(I-P)=C^*CA^*A=0\), and
+\[
+                 S(t)=U(I-P+tP),\quad T(t)=(P+t(I-P))U^* .
+\]
+
+For each monomial of \(P_B\), multiply the truncated input
+successively by these pencils, discarding coefficients of
+degree at least \(d\) after every step. This does not change
+the final low coefficients. Record the finitely many vectors
+in \(E_0\) used or produced, including those just before and
+after every application of \(P,U,U^*\).
+Take their span and include its image under \(P\), giving
+a finite-dimensional reducing subspace for \(P\).
+
+On this space retain the action of \(U\) on the span of
+the required inputs, including the outputs of the required
+\(U^*\)-steps. Its image is still in the finite space.
+Extend the isometry on that span to a unitary of the finite
+space by matching orthogonal complements. All low coefficients
+and the norm in (11) are preserved. If the shift part
+contributes zero, (11) needs no finite test for that measure.
+
+\newpage
+\pdfbookmark[1]{The size of a witness}{size}
+\sect{08\quad THE OPERATOR DISTANCE}{How many dimensions a witness requires}
+Write \(X,Y\) for the resulting finite pencils and \(h\)
+for the truncated input. For every bounded analytic matrix
+\(G\) on the disk the quantity from (11) is
+\[
+ \begin{aligned}
+    \n{\operatorname{Proj}_{<d} P_B(X,Y)h}_{H^2}
+      &=\n{\operatorname{Proj}_{<d} t^d(B(X,Y)-G)h}_{L^2}\\
+      &\le\n{B(X,Y)-G}_{L^\infty(\op)} .
+ \end{aligned}
+\]
+Here the projection is onto degrees \(0,\ldots,d-1\).
+On the boundary \(P_B(X,Y)=t^d B(X,Y)\), and \(t^dG h\)
+has no terms in those degrees. Infimize over \(G\), then
+take the supremum over annihilating measures. The reverse
+inequality follows from substitution of scalar analytic
+approximants as in Section 2. This proves (4), and in fact
+the identity for every trigonometric polynomial \(B\).
+
+For \(V_n\) take \(d=16^{n^2}\). There are \(n^2\)
+monomials, each requiring at most \(3d\) pencil multiplications.
+At most \(C d\) vectors are recorded for each multiplication,
+since we retain \(d\) coefficients. Including the images
+under \(P\) gives total dimension at most \(C n^2 d^2\).
+Use \(\sigma=(\mu-m_2)/\n{\mu-m_2}\) from Section 2.
+This gives the claimed upper size bound for an absolute
+positive \(c_0\).
+
+Conversely, (2) forces
+\(\n E_{\op}^2\le c^{-1}\log(2N)\) almost everywhere.
+If the distance is at least \(c_0\sqrt n\), then
+\(\log(2N)\ge c c_0^2 n\). This completes Theorem 3. \done
+
+The lower and upper size estimates have different orders
+in the exponent. No assertion of sharpness for the dimension
+as a function of \(n\) is intended.
+
+\newpage
+\pdfbookmark[0]{Implication for multiplication tests}{corona}
+\sect{09\quad THE CORONA QUESTION}{The extra multiplication constraint}
+For two analytic generators \(F=(f,g)\) one approach uses
+mixed polynomials \(B\) and asks whether
+\[
+                  Q(B)\le C_\delta Q(F^{\mathsf T} B)            \tag{12}
+\]
+whenever \(F\) is in the bidisk algebra and
+\(0<\delta\le |F|\le1\). Use the uniform Euclidean column
+norm for the vector distance. Sections 1--2 of
+\emph{Powers of a coordinate and analytic disks in the bidisk
+corona problem} give the equivalence with the pair theorem
+for the class \(B=\bar z^d H\), \(H\) in the bidisk algebra.
+Our symbols have this form.
+
+Theorems 1 and 3 show that estimates in all fixed normalized
+Schatten norms, even simultaneously with the rate \(C\sqrt p\),
+do not control \(Q(B)\) by an absolute constant.
+The example nevertheless respects (12) for large \(n\).
+To verify this, under the probability \(\mu\) in Section 2,
+\[
+      \int |V_n-\lambda_n|^2\dd\mu\le1,\qquad
+                             \lambda_n=\int V_n\dd\mu .
+\]
+Indeed no nonempty combination with multiplicities at most
+three can cancel a sum of distinct powers of 16, so the
+second moments factor across different groups in the product.
+Within a group \(\int |B_r|^2\dd\mu=n\), since the off-diagonal
+terms are nonconstant analytic monomials or their conjugates.
+Under \(m_2\), \(\int|V_n|^2\dd m_2=1\).
+Pairing \(F^{\mathsf T} V_n\) with \(\mu-m_2\) therefore gives
+\[
+             2 Q(F^{\mathsf T} V_n)\ge |F(0)|\lambda_n-2.
+\]
+For fixed \(\delta\) the right side grows like \(\sqrt n\).
+Thus the example separates matrix estimates from the scalar
+distance while leaving the full question in Theorem D open.
+\end{document}

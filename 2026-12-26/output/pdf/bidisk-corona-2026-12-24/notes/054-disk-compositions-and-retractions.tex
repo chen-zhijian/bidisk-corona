@@ -1,0 +1,671 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Disk compositions and a simultaneous bidisk retraction},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\II}{\mathcal I}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\xf}{\mathcal X}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ssamp}{\mathcal S}
+\newcommand{\ba}{\mathcal B}
+\newcommand{\TT}{\T^2}
+\newcommand{\ncr}{\mathcal U}
+\newcommand{\Li}{L^\infty(\TT)}
+\newcommand{\epj}{\epsilon_j}
+\newcommand{\mP}{m_{\T^2}}
+\newcommand{\Cphi}{C_\Phi}
+\newcommand{\AJ}{A_{j,v}}
+\newcommand{\vj}{v}
+\newcommand{\algchar}{\mathfrak M}
+\newcommand{\avv}{\operatorname{av}}
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\nc}{\mathbb C}
+\newcommand{\ds}{\mathbb D}
+\newcommand{\slQ}{\mathcal D}
+\newcommand{\nn}{N_j}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{A simultaneous retraction}{cover}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Disk compositions and a simultaneous\\[2pt] bidisk retraction\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Let \(\mathcal H=\HH\) and prescribe any countable subset
+\(\ssamp\) of this algebra, possibly empty. Start with the
+two coordinates, constants and \(\ssamp\). Form functions by
+any finite succession of the following operations.
+\begin{itemize}\setlength\itemsep{2pt}
+\item Add or multiply two functions.
+\item Divide by a function that is not identically zero, if
+the quotient extends to a bounded holomorphic function.
+\item For any current function \(U:\sq\to\D\), form \(f(U)\)
+with an arbitrary \(f\in\HHd\).
+\end{itemize}
+Call the resulting algebra \(\EE\), and take its final
+supremum norm closure \(\ba\). For example \(\EE\) contains
+\(f(a(z)c(w))\) for all bounded disk functions of the indicated
+ranges. There is no common bound on the number of operations.
+
+\lbl{Theorem 1.}
+There is a holomorphic \(\Phi:\sq\to\sq\) and a zero-free
+\(h\in\mathcal H\) such that for every character \(\chi\) of
+\(\Li\) there is a contractive unital algebra homomorphism
+\(P_\chi:\mathcal H\to\mathcal H\) with
+\[
+  \boxed{\quad P_\chi(G\circ\Phi)=G,\qquad P_\chi(h)=0,\qquad
+                  P_\chi(B)=\chi(B^*)\,1 \quad}                   \tag{1}
+\]
+for all \(G\in\mathcal H\) and \(B\in\ba\), where \(B^*\)
+denotes the a.e. boundary value. Each \(P_\chi\) is a limit
+of compositions with automorphisms.
+
+This strengthens the substitution in \emph{Theorem D with
+a nonzero right side and a multiplicative retraction} for a
+larger algebra of targets. The new \(h\) is constructed on
+the bidisk. It need not be a function of \(zw\).
+
+\newpage
+\pdfbookmark[0]{Corona consequences}{corona}
+\sect{01\quad THE CORONA QUESTION}{A class of admissible right sides}
+A corona row is a bounded holomorphic row on the bidisk
+with \(\inf |F|>0\). For a scalar function \(h\), write
+\(\II(h,F)\) for the norm closure of \(h\mathcal H+F\mathcal H^m\).
+Fix a length \(m\) throughout.
+
+\lbl{Theorem 2.}
+With the above choices the following are equivalent.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Every corona row of length \(m\) has a bounded
+holomorphic inverse.
+\item For every such row \(F\) there is a nonzero
+\(B\in\ba\cap\II(h,F)\).
+\end{enumerate}
+If the first assertion fails there is one corona row \(F\)
+of that length with
+\[
+               \dist(B,\II(h,F))=\supnorm B
+                                     \qquad\text{for all }B\in\ba. \tag{2}
+\]
+One may omit \(h\) from the second assertion.
+One may also replace ideal membership by vanishing on the
+common zero set in the maximal ideal space.
+
+\lbl{Proof using Theorem 1.}
+Given an unsolvable corona row \(F^0\), put \(F=F^0\circ\Phi\).
+It retains the positive lower bound.
+Take a character \(y\) of \(\mathcal H\) vanishing on \(F^0\),
+which exists by the maximal ideal theorem.
+For any \(\chi\) the character \(y\circ P_\chi\) kills \(h,F\)
+and takes the value \(\chi(B^*)\) at \(B\).
+The supremum of the moduli of these values is \(\supnorm B\),
+which proves (2) and the assertion about the zero set.
+The reverse implication uses the constant 1. \done
+
+The countable family on page 1 is fixed before the row
+in the second assertion is specified. Allowing that family
+to contain the entries of the row under test would make
+the condition automatic. This result leaves open the existence
+of the right side for a fixed algebra and every corona row.
+
+\newpage
+\pdfbookmark[0]{Separated arrays}{arrays}
+\sect{02\quad THE GEOMETRY}{Arrays of independent boundary points}
+For large integers \(j\) set
+\[
+              N=N_j=2^{j^2},\quad L=L_j=\lfloor N^{3/2}\rfloor,
+              \quad D=D_j=j^6/N,\quad s_j=1-1/N .
+\]
+For \(\xi=(t,w)\in\TT\) let
+\[
+        A_{j,\xi}(x,y)=\big(t L_{s_j}(x),w L_{s_j}(y)\big),
+                   \qquad L_s(x)=(s+x)/(1+sx).
+\]
+These maps are automorphisms of the bidisk. We will use
+points \(\xi_{j,v}\in\TT\) and write \(\AJ=A_{j,\xi_{j,v}}\).
+Angular distances are normalized and we use their maximum
+in the two coordinates.
+
+Fix a countable dense subset \(\xf\) of the open bidisk.
+We claim that there are arrays of points, separated at each
+scale by \(D_j\), with this property. For any finite list
+\(B_1,\ldots,B_k\in\ba\) and any finite list \(X_1,\ldots,X_l\)
+in \(\xf\), the empirical distribution over \(v\) of
+\[
+                       (B_i(\AJ(X_a)))_{i,a}                      \tag{3}
+\]
+converges weakly to the distribution of
+\((B_i^*(\xi))_{i,a}\) for \(\xi\) Haar on \(\TT\).
+The boundary vector is repeated in each of the \(l\)
+test positions.
+
+For one fixed list this would follow from ordinary random
+sampling. Our need is to choose the arrays before knowing
+which bounded disk functions enter the expressions.
+The number of values \(L_j\) is large enough to test finite
+expressions built from arbitrary disk functions, but small
+enough to permit the separation and the estimates of
+Sections 5--6.
+
+\lbl{The full distribution.}
+For Haar \(\xi\), each \(B(A_{j,\xi}(X))\) converges in
+\(L^2(\TT)\) to \(B^*\) at every fixed \(X\), by convergence
+of the two coordinate factors to 1 and Parseval.
+Thus to prove (3) it suffices to compare empirical averages
+with their Haar expectations at the same \(j\).
+
+\newpage
+\pdfbookmark[0]{Approximating the disk functions}{entropy}
+\sect{03\quad FINITE APPROXIMATION}{How many disk polynomials are needed?}
+Approximate constants of modulus at most \(j\) by a square
+mesh of size \(N^{-j^3}\) on a slightly larger square.
+Given \(f\in\HHd\) of norm at most \(j\), take its Taylor
+sum of degree \(M=\lceil N^{5/4}\rceil\) and round the complex
+coefficients to this same mesh. There are at most
+\[
+                  \exp(C N^{5/4} j^3\log N)                      \tag{4}
+\]
+possible polynomials. On the disk \(|u|\le1-N^{-9/8}\),
+each disk function has one such approximation of error at
+most \(N^{-j^3/2}\), for large \(j\).
+Indeed the coefficient errors contribute at most
+\(2(M+1)N^{-j^3}\), and the tail is bounded by
+\(j N^{9/8}\exp(-N^{1/8})\). Here \(N=2^{j^2}\).
+
+Use the first \(j\) members of an enumeration of \(\ssamp\),
+or all members of a shorter list. Allow expressions of at
+most \(j\) entries in a sequential list of instructions,
+with each new instruction using any previously constructed
+values. Count constants, input functions and coordinates
+among the entries. Replace disk functions by polynomials
+from (4), constants by their mesh versions, and for division
+use the ordinary quotient when the denominator has modulus
+at least \(1/(2N)\), and zero otherwise.
+These replacements are only used to build a finite list of
+measurable tests at the given scale.
+
+The number of possible lists is at most
+\[
+                    \exp(C N^{5/4} j^5\log N).
+\]
+This follows by multiplying (4) over at most \(j\) instructions,
+also allowing the finite choices of operation and input
+indices at each step. Final output choices among the entries
+may be specified as well. Replacing the first \(j\) in the
+count by any smaller initial list does not increase this bound.
+
+\newpage
+\pdfbookmark[0]{Concentration and deletion}{sample}
+\sect{04\quad SAMPLING}{Selecting the arrays once}
+In each finite complex dimension fix a countable family of
+continuous tests with values in \([0,1]\), dense on each
+compact box among functions with this range. One choice is
+rational polynomials in the real coordinates clipped to
+\([0,1]\). Take the first \(j\) tests of the appropriate family
+on at most \(j\) selected entries at at most \(j\) selected
+positions of the first \(j\) points of \(\xf\).
+Evaluate the lists of Section 3 at these positions after
+applying \(A_{j,\xi}\). There are at most
+\(\exp(C N^{5/4} j^6\log N)\) such tests of \(\xi\).
+
+Start with \(L\) independent Haar samples. For each test the
+probability that its empirical mean differs from its expectation
+by more than \(1/j\) is at most
+\[
+                              2\exp(-L/(2j^2)).
+\]
+Indeed the log moment generating function of a centered
+test is at most \(\lambda^2/2\), since its second derivative
+is a variance under the tilted probability and is at most 1.
+Apply the exponential Markov estimate to the sum with
+\(\lambda=\pm 1/j\). The union bound gives simultaneous
+accuracy \(1/j\) with probability tending to one.
+
+The expected proportion of indices with another sample
+within distance \(D\) is at most
+\[
+                         4LD^2=O(j^{12}N^{-1/2})=o(1).
+\]
+By Markov's inequality we may meet the test bounds and
+delete all these indices while losing only \(o(L)\) samples.
+Renormalization to a probability on the retained samples
+changes any test mean by \(o(1)\), uniformly.
+
+Fix the resulting separated arrays. A test from a fixed
+family applied to the chosen approximations of a fixed
+finite list of expressions therefore has the same mean up
+to \(o(1)\) for the retained empirical law and for Haar
+measure. This assertion also applies when the chosen
+polynomials change with \(j\).
+
+\newpage
+\pdfbookmark[0]{Passing to the true expressions}{bad}
+\sect{04\quad SAMPLING, CONTINUED}{Controlling small denominators}
+We prove (3) for finite expressions by induction on the
+maximum depth of the operations. Coordinates, constants
+and prescribed inputs are covered by the sampling argument
+and the full distribution calculation. Suppose (3) holds
+for lists of smaller depth.
+
+Call a point good if every actual denominator at every
+position of the given list has modulus at least \(1/N\).
+Every denominator \(U\) is an earlier nonzero bounded
+analytic function. Its trace is nonzero a.e. To see this,
+take boundary values in the first variable, retaining the
+second as a disk variable. Almost every resulting slice is
+nonzero, by one-variable uniqueness applied to a nonzero
+Taylor coefficient in the second variable. The slice traces
+give \(U^*\) by Fubini and Fourier coefficients, so another
+application of uniqueness suffices.
+
+By the induction hypothesis the empirical fraction of points
+with \(|U(A_{j,\xi}(X_a))|<1/N\) has limsup at most
+\(\mP\{|U^*|\le\eta\}\) for each \(\eta>0\), by weak
+convergence on closed sets. The same holds for Haar sampling.
+Thus the complement of the good points is negligible in
+both laws.
+
+For a fixed \(X_a\), the point \(Z=A_{j,\xi}(X_a)\) satisfies
+\(1-\n Z_\infty\ge c_a/N\). For a true disk input \(U\),
+the disk Schwarz--Pick estimate along the line from 0 to
+\(Z\) gives
+\[
+             1-|U(Z)|\ \ge\
+             \frac{1-|U(0)|}{1+|U(0)|}\,(1-\n Z_\infty).
+\]
+Consequently inputs perturbed by \(o(1/N)\) stay in the
+disk of approximation of Section 3 for large \(j\).
+There the true disk functions have derivative bounded by
+\(C N^2\) at all points of the segment in question, by Cauchy's
+estimate. All constants may depend on the fixed expressions
+and positions.
+
+\newpage
+\pdfbookmark[0]{From the finite lists to the algebra}{complete}
+\sect{04\quad SAMPLING, CONTINUED}{Completing the comparison}
+At good points, if all preceding errors are \(o(1/N)\),
+the rules for division use the ordinary quotient.
+For \(p/q\) the resulting error is at most
+\[
+           2N\,|\widetilde p-p|
+                 +2N^2\,|p|\,|\widetilde q-q|,
+\]
+where tildes indicate approximate values.
+Multiplication and addition amplify errors by fixed factors
+since true intermediate values are bounded. At disk
+compositions use the derivative estimate just obtained
+and add the error of the rounded polynomial.
+
+Starting with the mesh errors, induction through the
+fixed list therefore bounds every error, after \(r\)
+instructions, by
+\[
+                         C_r N^{2r} N^{-j^3/2}.
+\]
+This is \(o(1/N)\) for every fixed \(r\), justifying the
+induction. No estimate uniform in the final list is needed.
+
+On good points the true vectors and their approximations
+lie in a common compact box, so their test values differ
+uniformly by \(o(1)\) for each fixed continuous test.
+On bad points we only use the bound by 1.
+Section 4 now compares empirical and Haar means for the
+true expressions. Density of the countable tests on the box,
+and the full distribution calculation of Section 2, prove
+the inductive claim. Finally the trace map is isometric for
+the supremum norm, so uniform approximation gives (3) for
+all finite lists from \(\ba\). \done
+
+\lbl{Scope.}
+Every disk function in an expression can be chosen after the
+arrays have been fixed. A uniform limit of earlier expressions
+may be taken at the end. Inserting arbitrary uniform limits
+before a further disk composition is a different operation.
+The estimates above do not justify that enlargement.
+
+\newpage
+\pdfbookmark[0]{An analytic peak at one point}{peak}
+\sect{05\quad ANALYTIC WEIGHTS}{A peak for the maximum of two distances}
+We next construct \(\Phi\) and \(h\) for the arrays of Section 2.
+Only their separation at each scale will be used here.
+Fix a center \(\xi_{j,v}=(t,w)\), a variable \(Z=(z,u)\)
+in the bidisk, and put
+\[
+   a=1-\bar t z,\qquad c=1-\bar w u,\qquad
+   \rho=j/N,\qquad R=j^4/N.
+\]
+With principal square roots set
+\[
+         V=\frac{\rho}{\rho+a+c+\sqrt a\sqrt c},\qquad
+         P_{j,v}=V\left(\frac R{R+a}\right)^4
+                        \left(\frac R{R+c}\right)^4 .
+\]
+Since \(\re(\sqrt a\sqrt c)\ge0\), one has
+\(|V|^2\le\re V\). Also, for \(b=\max(|a|,|c|)\),
+\[
+                       |V|\le C\,\rho/(\rho+b).
+\]
+To check this, normalize \(\rho+b=1\) and pass to the compact
+set with nonnegative real parts and \(\rho\ge0\).
+If the denominator vanishes, the real parts force \(\rho=0\)
+and \(a,c\) purely imaginary. For opposite nonzero signs
+the root product has positive real part. With equal signs,
+or one entry zero, the imaginary parts cannot cancel.
+This proves the bound by homogeneity.
+
+Both extra factors have modulus at most 1. Their product
+differs from 1 by at most \(C\min(1,b/R)\). Thus
+\[
+       |P_{j,v}-V|\le C\rho/R=Cj^{-3},\qquad
+       |P_{j,v}|\le C\min(1,(R/b)^4).                            \tag{5}
+\]
+The first estimate keeps the image near the closed disk
+\(|V-1/2|\le1/2\). The second makes the sum away from the
+closest center small.
+
+\newpage
+\pdfbookmark[0]{From one center to every scale}{pack}
+\sect{05\quad ANALYTIC WEIGHTS, CONTINUED}{Summing over separated centers}
+Choose the closest center in angular distance to the pair
+of arguments of \(Z\), assigning an arbitrary argument at a
+zero coordinate. All others are at distance at least \(D/2\).
+For \(0\le r\le1\), \(|1-r e^{i\theta}|\) dominates a constant
+times the normalized angular distance from 1. The number
+of centers within angular radius \(2^l D\) is at most
+\(C 2^{2l}\), by disjoint squares of side \(D\). By (5), the
+sum of all \(|P_{j,v}|\) other than the closest is bounded by
+\[
+                 C\sum_{l\ge0}2^{2l}(R/(2^lD))^4
+                         \le C(R/D)^4=Cj^{-8}.                  \tag{6}
+\]
+Write \(S_j=\sum_v P_{j,v}\). For the closest center use
+\(|V|^2+|1-V|^2\le1\), (5) and (6). Increasing an absolute
+constant \(C_0\) if necessary, set \(\epj=C_0j^{-3}\).
+Then
+\[
+   \re S_j\ge-\epj,\qquad
+        \sum_v |P_{j,v}|^2+|1-S_j|^2\le 1+\epj .
+\]
+Define
+\[
+   b_{j,v}=P_{j,v}/(1+\epj),\qquad d_j=(1-S_j)/(1+\epj).
+\]
+It follows that \(\sum_v |b_{j,v}|^2\le 1-|d_j|^2\).
+
+For each \(r<1\) and \(\n Z_\infty\le r\), (5)--(6)
+give
+\[
+                \sum_v |P_{j,v}(Z)|\le C_r j/N_j+Cj^{-8}.
+\]
+In particular \(\sum_j |1-d_j|\) and
+\(\sum_j j(|S_j|+\epj)\) converge locally uniformly, as
+does \(\sum_{j,v}|b_{j,v}|^2\).
+
+\newpage
+\pdfbookmark[0]{Automorphic limits}{limits}
+\sect{06\quad SUBSTITUTION}{Recovering a copy of the bidisk}
+All scales below begin at a fixed sufficiently large \(j_0\).
+Set
+\[
+        q_{j,v}=b_{j,v}^2\prod_{k>j}d_k^2,\qquad
+        \Phi(Z)=\sum_{j,v} q_{j,v}(Z)\,\AJ^{-1}(Z).
+\]
+The series and products converge locally uniformly.
+Telescoping the inequality from the preceding page yields
+\(\sum_{j,v}|q_{j,v}|\le1\). Thus \(\Phi\) has values in the
+open bidisk, since each summand uses a point of the open
+bidisk and at fixed \(Z\) any nonzero weight gives strict
+inequality in each coordinate.
+
+For \(Z=\AJ(X)\) with \(X\) in a fixed compact \(K\) we have
+\(b\le C_K/N_j\) at the designated center and
+\(1-\n Z_\infty\ge c_K/N_j\). The center is closest for
+large \(j\). Hence \(b_{j,v}(Z)\to1\) and \(S_j(Z)\to1\),
+uniformly in \(v,X\). For later scales the closest term
+has size at most \(C_K N_j k/N_k\) by the estimate on \(V\).
+Consequently
+\[
+          \sum_{k>j}|1-d_k(Z)|
+            \ \le\ C_K N_j\sum_{k>j} k/N_k
+                          + C\sum_{k>j}k^{-3}\ \longrightarrow\ 0.
+\]
+It follows that \(q_{j,v}(\AJ(X))\to1\), and the sum of
+all other absolute weights tends to zero. We have proved
+\[
+         \Phi\circ\AJ\ \longrightarrow\ \id
+                 \qquad\text{locally uniformly, uniformly in }v. \tag{7}
+\]
+
+The zero-free function
+\[
+               h=\exp\left(-\sum_{j\ge j_0}j(S_j+\epj)\right)
+\]
+has norm at most 1. All terms in the sum have nonnegative
+real part, and the \(j\)-th term alone gives
+\(\sup_{X\in K}|h(\AJ(X))|\le e^{-j/2}\) for large \(j\).
+
+\newpage
+\pdfbookmark[0]{Passing to a homomorphism}{hom}
+\sect{07\quad COMPACTNESS}{One homomorphism for each character}
+Fix \(\chi\) on \(\Li\). For any finite list \(B_i\) in
+\(\ba\), the vector \((\chi(B_i^*))_i\) belongs to the support
+of the joint distribution of the traces. Otherwise
+\(\sum_i |B_i^*-\chi(B_i^*)|^2\) is bounded below by a positive
+constant a.e. This would be an invertible element with
+character value zero.
+
+By (3), for any such list, any finite set of \(X_a\in\xf\)
+and any tolerance \(\eta>0\), at every sufficiently large
+scale at least one \(v\) satisfies
+\[
+                   |B_i(\AJ(X_a))-\chi(B_i^*)|<\eta
+                                   \quad\text{for all }i,a.
+\]
+Indeed the corresponding open set has positive limiting
+probability. Direct the choices by enlargement of the finite
+sets, decrease of the tolerance and increase of the minimum
+scale.
+
+Take a convergent subnet of the associated compositions
+\(G\mapsto G\circ\AJ\), in the product over \(G\in\mathcal H\)
+of the balls of radii \(\supnorm G\) in the topology of
+locally uniform convergence. Each ball is compact by Montel,
+so product compactness applies. The limit \(P_\chi\) is
+linear, unital, contractive and multiplicative by pointwise
+convergence. It sends each \(B\in\ba\) to the required
+constant because it does so at the dense set \(\xf\).
+Formula (7) gives \(P_\chi(G\circ\Phi)=G\), and the estimate
+for \(h\) proves \(P_\chi(h)=0\). This proves Theorem 1. \done
+
+\lbl{Properness.}
+In particular \(\ba\) is always a proper closed subalgebra.
+Indeed if \(h\in\ba\), all characters of \(\Li\) would
+annihilate its boundary function, contradicting
+\(\supnorm h>0\). The construction proves properness even
+when the prescribed countable set is dense for locally
+uniform convergence on bounded balls.
+
+\newpage
+\pdfbookmark[0]{Independent analytic functions}{tensor}
+\sect{08\quad CONSEQUENCES}{Independent functions in one quotient}
+For any finite lists \(B_i\in\ba,\ G_i\in\mathcal H\),
+\[
+ \dist\left(\sum_i B_i(G_i\circ\Phi),h\mathcal H\right)
+           =\sup_{Y\in\sq}\left\|\sum_i B_i G_i(Y)\right\|_\infty .
+                                                                    \tag{8}
+\]
+The upper bound already holds before taking the quotient
+by using \(Y=\Phi(Z)\) at each \(Z\). For the lower bound
+apply \(P_\chi\), evaluate at \(Y\), and take the supremum
+over \(\chi\). Thus the ordinary supremum norm with two
+independent bidisk variables occurs in this quotient.
+
+\lbl{A further extension by division.}
+Define \(\mathcal R\) to consist of all bounded holomorphic
+extensions of \(B/C\) for \(B,C\in\ba,\ C\not\equiv0\).
+Both (8) and (2) remain valid with the norm closure of
+\(\mathcal R\) in place of \(\ba\). Indeed for a finite list
+of such quotients one can use those characters \(\chi\)
+for which all the denominators have nonzero value. For such
+a character, applying \(P_\chi\) to \(C(B/C)=B\) recovers
+the desired constant. These characters still norm every
+element of \(\Li\). On any positive-measure set one can
+pass to a positive-measure subset where the product of the
+denominators has modulus bounded below, by trace uniqueness.
+Choose a character taking value 1 on its indicator.
+Taking suprema and then norm limits proves the claim.
+
+\lbl{Fibers.}
+For each \(\chi\), the map \(y\mapsto y\circ P_\chi\) embeds
+the entire character space of \(\mathcal H\) continuously
+in the zero set of \(h\), with prescribed restriction to
+\(\ba\). Its continuous left inverse is composition with
+\(G\mapsto G\circ\Phi\). It preserves membership in the
+closure of evaluations in both directions. The forward
+direction holds on evaluations by the automorphism limits,
+then by continuity. The reverse direction uses \(\Phi\).
+
+\newpage
+\pdfbookmark[0]{An unbounded solution formulation}{unbounded}
+\sect{09\quad GROWTH}{A formulation with unbounded solutions}
+Here is a consequence in which the growth majorants can
+depend on both coordinates. Keep \(h,\EE\) as before.
+For a fixed length \(m\) the full corona assertion is
+equivalent to the following condition.
+
+For every corona row \(F\) of length \(m\), there are
+holomorphic \(Y,V\) solving \(FY+hV=1\) with
+\[
+                \log^+(|Y|+|V|)\le
+                        C+\sum_{\nu=1}^d H_\nu(U_\nu) .           \tag{9}
+\]
+Here \(C,d\) are finite and may depend on the row,
+\(U_\nu\in\EE\) maps the bidisk into the open disk, and
+\(H_\nu\) is any nonnegative harmonic function on the disk.
+Use \(\log^+0=0\). In particular the direction of each
+majorant may itself be a finite expression involving bounded
+disk functions.
+
+Indeed choose analytic \(g_\nu\) on the disk with real
+part \(H_\nu\). Then
+\[
+                         B=\prod_\nu (\exp(-g_\nu))(U_\nu)
+\]
+is a zero-free member of \(\EE\). Both \(BY\) and \(BV\)
+are bounded, so \(B\in\II(h,F)\) and Theorem 2 applies.
+The converse follows using \(V=0\) and bounded \(Y\).
+
+\lbl{Remaining issue.}
+The argument gives no general method to obtain (9).
+A single unrestricted positive pluriharmonic function on
+the bidisk in place of the right side of (9) would make
+the condition immediate, since \(Y=0,\ V=1/h\) already
+satisfy that version. The restriction on the compositions
+is essential to the reduction.
+
+The fixed generator in the original Theorem D was built
+from one-variable functions of a prescribed product. Here
+all such product compositions with disk coordinates are
+already permitted targets. Consequently the auxiliary \(h\)
+in (1) must lie outside that class.
+\end{document}

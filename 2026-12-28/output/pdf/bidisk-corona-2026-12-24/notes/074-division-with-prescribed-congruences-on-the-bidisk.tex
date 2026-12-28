@@ -1,0 +1,1004 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Division with prescribed congruences on the bidisk},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qtr}{\tau_N}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\dA}{\dd A}
+\newcommand{\dW}{\dd W}
+\newcommand{\sps}{S_{p,N}}
+\newcommand{\tps}{S_{p',N}}
+\newcommand{\pstar}{p_{\!*}}
+\newcommand{\bW}{\overline W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ang}{\vartheta}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\ranx}{\operatorname{ran}}
+\newcommand{\sep}{\operatorname{sep}}
+
+\newcommand{\Jt}{\mathfrak J}
+\newcommand{\Xn}{\mathfrak X}
+\newcommand{\Yh}{\mathcal Y}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Mat}{\mathbb M}
+\newcommand{\stp}{\sigma}
+\newcommand{\trN}{\tau}
+\newcommand{\uss}{\mathfrak u}
+\newcommand{\nnu}{\nu^\circ}
+\newcommand{\dualn}{\Jt^\circ}
+\newcommand{\On}{\mathrm{op}}
+\newcommand{\Hinf}{H^\infty}
+\newcommand{\Upp}{\Upsilon}
+
+\newcommand{\qX}{\mathfrak q}
+\newcommand{\Qn}{\mathfrak Q}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Xb}{\mathcal X}
+\newcommand{\PS}{\Psi}
+\newcommand{\psig}{\mathfrak e}
+\newcommand{\wH}{\mathcal H}
+\newcommand{\WT}{\Theta}
+\newcommand{\kkk}{\mathcal I}
+\newcommand{\smx}{\mathsf M}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\Hdisc}{H^2(\D)}
+
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Nh}{\mathcal N}
+\newcommand{\cexp}{\mathfrak d}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\bQ}{\mathbf Q}
+\newcommand{\cat}{\mathsf c}
+\newcommand{\coM}{\mathcal I}
+\newcommand{\ess}{\operatorname*{ess\,sup}}
+\newcommand{\cTT}{\mathcal T}
+\newcommand{\cpw}{\mathfrak b}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\eu}{\mathrm e}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cg}{\mathrel{\equiv}}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\BO}{\mathsf B}
+\newcommand{\KL}{\mathsf K}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Two results}{first}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Division with prescribed\\[2pt] congruences on the bidisk\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Write \(H=H^2(\sq)\) for the Hardy space with normalized
+Haar measure on \(\TT\). Use Euclidean norms. Fix a finite
+row length \(m\) and \(0<\delta\le1\). Consider all bounded
+holomorphic rows \(F\) of length \(m\) with
+\(\delta\le |F|\le1\) on \(\sq\). Put
+\[
+       \cm(F)=\inf\{\supnorm G:FG=1,\ G\text{ holomorphic}\}
+\]
+with the empty infimum equal to infinity.
+
+\lbl{Theorem 1.}
+Fix \emph{any} chain of inner functions ordered by
+divisibility. There is one rule \(S\) on all pairs
+\((F,u)\) as above with \(u\in H\) such that
+\[
+   F S(F,u)=u,\qquad \n{S(F,u)}_2\le C_\delta\n u_2 .
+\]
+For each \(b\) in the chain we have, simultaneously,
+\[
+ \boxed{\quad
+   F\cg F',\quad u\cg u'\pmod{bH}
+       \ \Longrightarrow\
+         S(F,u)\cg S(F',u')\pmod{bH}.
+        \quad}                                                   \tag{1}
+\]
+Congruences are componentwise. No regularity of the rule
+in the input pair is asserted.
+
+For \(b=z^n\), the first \(n\) output coefficients in \(z\)
+can therefore depend only on the first \(n\) coefficients
+of both inputs. We can instead take all divisibility
+levels of the singular inner function from Theorem D.
+
+\lbl{Theorem 2, in brief.}
+For a fixed row we use scalar analytic units \(u\) and
+study the solutions \(G_u=S(F,u)/u\). Agreement of the units
+modulo \(z^n\) gives agreement of the solutions modulo
+\(z^n\). Requiring agreement through any unbounded number
+of additional coefficients, even on the sparse tests below,
+recovers exactly \(\cm(F)\) as the optimal bound.
+
+\newpage
+\pdfbookmark[0]{The delayed congruences}{second}
+\sect{01\quad THE SECOND RESULT}{A binary family of scalar units}
+Let \(d:\mathbb N\to\NN\) be arbitrary. Choose a sequence
+\(0<\rho_J<1\) with \(J\rho_J^2\to\infty\). We allow
+\(\rho_J\to0\) and arbitrarily slow divergence of \(J\rho_J^2\).
+Take an analytic polynomial \(p\) on the bidisk,
+\(\supnorm p\le\rho_J\), and integers
+\(0<n_1<\cdots<n_J\). Use independent signs
+\(\sigma_1,\ldots,\sigma_J\) with probabilities \(1/2\).
+Define
+\[
+       a_\sigma=\prod_{j=1}^J(1+\sigma_j z^{n_j}p),\qquad
+       W=\EE|a_\sigma|^2=(1+|p|^2)^J.                             \tag{2}
+\]
+All the \(a_\sigma\) and their reciprocals are bounded analytic.
+For this test consider columns \(G_\sigma\in H^m\) satisfying
+\[
+ \begin{split}
+       FG_\sigma&=1,\\
+  G_\sigma-G_{\sigma'}&\in z^{n_j+d(n_j)}H^m\quad
+     \text{if the signs before \(j\) agree}.
+ \end{split}                                                     \tag{3}
+\]
+Minimize
+\[
+  \left(\frac{\EE\n{a_\sigma G_\sigma}_2^2}
+                   {\EE\n{a_\sigma}_2^2}\right)^{1/2},            \tag{4}
+\]
+and write \(\cC_d(F)\) for the supremum of these infima
+over the tests.
+
+\lbl{Theorem 2.} There are \(C_\delta<\infty\) and
+\(0<\alpha_\delta<1\) with
+\[
+\boxed{\begin{aligned}
+ \cC_d(F)&\le C_\delta(1+\log(1+D))^{\alpha_\delta}
+                                      &&\text{if }d\le D,\\
+ \cC_d(F)&=\cm(F)                    &&\text{if }\sup d=\infty .
+\end{aligned}}                                                    \tag{5}
+\]
+Both assertions still hold if (4) is replaced by the maximum
+of \(\n{a_\sigma G_\sigma}_2/\n{a_\sigma}_2\) over the leaves.
+One can prescribe any finite lower bound on \(n_j\) in terms of
+\(J,p,j\) and the preceding integers.
+
+\newpage
+\pdfbookmark[0]{Hardy space input}{hardy}
+\sect{02\quad THE UNWEIGHTED INPUT}{Two consecutive exterior degrees}
+Write \(D_F=\iota_F\) for contraction by \(F\) on exterior
+powers of \(\C^m\), with the standard orthonormal exterior
+bases. It satisfies \(D_F^2=0\) and has norm at most one.
+We use the following estimate in degrees \(k=0,1\).
+For any \(u\in H\otimes\bigwedge^k\C^m\) with \(D_F u=0\)
+there is \(v\in H\otimes\bigwedge^{k+1}\C^m\) with
+\[
+                D_F v=u,\qquad \n v_2\le K_\delta\n u_2.         \tag{6}
+\]
+In degree zero the kernel condition is automatic.
+For ordinary Hardy division see also
+\link{https://doi.org/10.1016/S0024-3795(03)00505-6}{Trent}.
+We record why the two degrees follow from the same input.
+
+Use Lemma 3 of \emph{Fourier subspaces and the bidisk corona
+problem}. It gives bounded boundary columns \(H_z,H_w\)
+and a bivector \(B\) with bounds depending only on \(\delta\),
+\[
+    FH_z=FH_w=1,\qquad H_w-H_z=D_F B,\qquad
+                 \ft B(a,b)=0\quad(a,b<0).
+\]
+The first column is analytic in \(z\), the second in \(w\).
+Split \(B\wedge u=L+R\) by taking in \(L\) precisely the
+negative \(z\) frequencies. Then \(L\) is analytic in \(w\)
+and \(R\) in \(z\). The product has no term with both
+indices negative, by approximation of \(u\) by polynomials.
+Now
+\[
+         v=H_w\wedge u-D_F L=H_z\wedge u+D_F R .
+\]
+The equality follows from the exterior product rule and
+\(D_Fu=0\). Thus \(v\) is analytic in both variables,
+\(D_Fv=u\), and projection in \(L^2\) gives (6).
+The norm of wedging by \(B\) on vectors is at most \(|B|\),
+as seen by taking the vector along the first axis.
+\done
+
+\lbl{Convention.} Constants may be increased to be at least one.
+Only (6) and the indicated boundary lemma are used in
+Sections 3--6.
+
+\newpage
+\pdfbookmark[0]{Quotient exactness}{quot}
+\sect{03\quad A SUBSPACE}{Passing a kernel through a quotient}
+A closed submodule \(I\subset H\) is a closed subspace
+invariant under bounded holomorphic multipliers. Write
+\(K_I(F)\) for the least constant in
+\[
+       u\in I\ \Longrightarrow\ FY=u\text{ for some }
+                       Y\in I^m,\quad \n Y_2\le K_I(F)\n u_2 .
+\]
+Use zero for \(I=0\). A finite optimal constant is attained
+by orthogonal projection to the complement of the kernel.
+If \(I=bH\) with \(b\) inner then
+\(K_I(F)=K_H(F)\le K_\delta\) by isometry.
+
+Identify the quotient \(H/I\) with \(I^\perp\) by orthogonal
+projection. Contraction by the row induces a differential
+\(D_{F,I}\) on this quotient, using the same quotient in each
+exterior coordinate. We need exactness at vectors.
+
+\lbl{Lemma.}
+If \(K_I(F)\le L\) and \(x\in(I^\perp)^m\)
+satisfies \(D_{F,I}x=0\), then
+\[
+  D_{F,I}y=x,\qquad
+               \n y_2\le K_\delta(1+L)\n x_2                   \tag{7}
+\]
+for a quotient bivector \(y\).
+
+Indeed \(Fx\in I\), with norm at most \(\n x_2\).
+Choose \(v\in I^m\) with \(Fv=Fx\) and
+\(\n v_2\le L\n x_2\). Apply (6) in degree one to
+\(x-v\), then project the resulting bivector onto the
+quotient. The omitted part stays in \(I\) after contraction,
+which proves (7). \done
+
+\lbl{Tensor factors.}
+For an auxiliary finite-dimensional Hilbert space \(E\)
+we may tensor this quotient complex with \(E\).
+Apply the argument in an orthonormal basis of \(E\)
+and sum the squared norms. The same constant works.
+In particular it is independent of the number of children
+at a node of the tree below.
+
+
+\newpage
+\pdfbookmark[0]{Histories}{tree}
+\sect{04\quad FINITE TREES}{Orthogonality of the differences}
+Take a finite rooted tree with leaf set \(\Omega\).
+Identify a node with its set of descendant leaves.
+Choose a probability \(\mu\) positive on every leaf.
+Give each internal node \(P\) a closed submodule \(I_P\)
+such that \(I_Q\subset I_P\) for all internal descendants
+\(Q\subset P\). There is no ordering hypothesis between
+disjoint nodes.
+
+Call a family \(x_\omega\in H\) compatible if
+\[
+             x_\omega-x_{\omega'}\in I_P
+                         \qquad(\omega,\omega'\in P).           \tag{8}
+\]
+Use this word also for rows and columns, componentwise.
+Let \(\M\) be the compatible subspace of
+\(\HHH=H\otimes L^2(\Omega,\mu)\).
+For each internal \(P\), let \(E_P\) consist of scalar
+functions on the leaves supported in \(P\), constant
+on each child and of integral zero on \(P\).
+Along with the constants these spaces decompose
+\(L^2(\Omega,\mu)\) orthogonally. In fact, subtracting
+the mean on a parent from the means on its children
+telescopes along each path.
+
+The same expansion with values in \(H\) gives
+\[
+ \begin{split}
+   \M &= (H\otimes\C\ind_\Omega)
+             \oplus\bigoplus_P I_P\otimes E_P ,\\
+   \cN:=\HHH\ominus\M&=\bigoplus_P I_P^\perp\otimes E_P .
+ \end{split}                                                      \tag{9}
+\]
+Indeed, in a compatible family all child averages
+on \(P\) agree modulo \(I_P\). Conversely, when two
+leaves belong to \(P\), the terms from strict ancestors
+are identical on them. The terms from \(P\) and its
+descendants take values in \(I_P\), and disjoint
+terms vanish. This gives (8).
+
+The same orthogonal decomposition applies to exterior
+powers. Its independence of the depth of the tree is
+important for the uniform rule.
+
+\newpage
+\pdfbookmark[1]{The differential on the quotient}{difftree}
+\sect{04\quad THE QUOTIENT}{One representative at each node}
+Give each leaf a row \(F_\omega\) with the specified bounds,
+and suppose the family of rows is compatible. Use \(D\)
+for leafwise contraction. It preserves \(\M\) in all
+degrees. To see this, consider a product difference
+\[
+ F_\omega x_\omega-F_{\omega'}x_{\omega'}
+   =F_\omega(x_\omega-x_{\omega'})
+                     +(F_\omega-F_{\omega'})x_{\omega'} .
+\]
+For the last term, the difference is bounded analytic
+with entries in \(I_P\). Multiplication of such an entry
+by any element of \(H\) stays in \(I_P\), by approximating
+that element by polynomials. The first term uses invariance
+directly.
+
+For each \(P\) choose one descendant leaf and denote its
+row by \(f_P\). The induced differential on the quotient
+identified with \(\cN\) in (9) is exactly
+\[
+                D_{\cN}=\bigoplus_P D_{f_P,I_P}\otimes 1_{E_P}.
+                                                                  \tag{10}
+\]
+To check the formula take \(x\in I_P^\perp\) and \(e\in E_P\).
+For an individual row entry, the error on replacing that
+entry by the entry at the chosen leaf is a family
+\[
+          r_\omega=e(\omega)(F_{\omega,i}-f_{P,i})x .
+\]
+It vanishes off \(P\) and takes values in \(I_P\),
+so all congruences on \(P\) and its ancestors hold.
+Within a strict descendant \(Q\), the scalar \(e\) is
+constant. The required differences then use precisely
+the compatibility of \(F\) on \(Q\). Thus \(r\in\M\).
+
+Multiplication by the fixed entry of \(f_P\) leaves the
+factor \(e\) untouched. Projection to \(\cN\) on this
+summand is just projection in \(H\) to \(I_P^\perp\).
+This proves (10) by linearity. Replacing a row by a
+representative in the ambient space would in general
+have a nonzero error.
+
+\newpage
+\pdfbookmark[1]{Simultaneous estimates}{estimate}
+\sect{04\quad THE ESTIMATE}{One norm bound at every leaf}
+Suppose \(K_{I_P}(f_P)\le L\) at all nodes.
+For compatible targets \(u\), solve \(D v=u\) separately
+at each leaf by (6), so that
+\(\n v_{\HHH}\le K_\delta\n u_{\HHH}\).
+The quotient image \(x=P_{\cN}v\) is in the kernel of
+\(D_{\cN}\), since \(u\in\M\). Equations (7), (9) and
+(10) give a bivector \(y\) in \(\cN\) with
+\[
+       D_{\cN}y=x,\qquad
+               \n y_{\HHH}\le K_\delta(1+L)\n v_{\HHH}.
+\]
+It follows that \(g=v-Dy\) is compatible, \(Dg=u\),
+and
+\[
+          \n g_{\HHH}\le C\n u_{\HHH},\qquad
+                 C=K_\delta(1+K_\delta(1+L)).                   \tag{11}
+\]
+No iteration of the constant along a branch occurs.
+
+\lbl{Individual bounds.}
+One compatible solution satisfies simultaneously
+\[
+                      \n{g_\omega}_2\le C\n{u_\omega}_2
+                                  \qquad(\omega\in\Omega).        \tag{12}
+\]
+Indeed the upward closure of the vectors
+\((\n{g_\omega}_2^2)_\omega\) over all compatible solutions
+is convex. It is closed since bounded coordinate norms
+permit a weakly convergent subsequence and the solution
+constraints are weakly closed. If it omitted the vector
+\((C^2\n{u_\omega}_2^2)_\omega\), a strictly separating
+functional would have nonnegative coefficients by upward
+closure. Normalize their sum to one.
+
+For strictly positive coefficients this contradicts (11).
+If some coefficients vanish, apply (11) with probabilities
+converging to these coefficients and bounded below
+coordinatewise by \(1-o(1)\) times the respective limiting
+coefficients. This also contradicts the strict separation.
+The reasoning includes zero targets, which force zero
+output at those leaves. \done
+
+\newpage
+\pdfbookmark[0]{The universal rule}{global}
+\sect{05\quad PROOF OF THEOREM 1}{Imposing all congruences together}
+We give the more general criterion. Fix a chain
+\(\coM\) of closed submodules ordered by inclusion
+and a class of rows as on page 1. A uniformly bounded
+division rule on all these rows and all \(u\in H\)
+respecting congruences modulo every \(I\in\coM\)
+exists precisely when
+\[
+                       \sup_F\sup_{I\in\coM}
+                                K_I(F)<\infty ,                  \tag{13}
+\]
+Here \(F\) runs over the specified row class.
+Necessity follows on comparing \((F,u)\) with \((F,0)\)
+when \(u\in I\).
+
+For sufficiency use the product, over all \((F,u)\),
+of the weakly compact balls in \(H^m\) of radius \(C\n u_2\)
+from (11), taking \(L\) to bound (13) and \(K_\delta\).
+Every equation and every required congruence is closed
+in the product topology. Take any finite set of constraints
+and keep the finitely many pairs and submodules involved.
+
+List the submodules in decreasing order, adjoining \(H\)
+at the start. For each successive submodule partition the
+pairs according to equality modulo that submodule of
+both entries. These partitions refine one another.
+The cells give the nodes, with singletons adjoined at the
+end if needed. Label each nonsingleton by the submodule
+at which the cell occurs, retaining repeated cells on
+successive levels if necessary. Sections 3--4 apply to this
+tree, and (12) fulfills every finite constraint.
+Compactness now supplies the rule.
+
+For \(I=bH\) we have (13) by the inner isometry,
+so this proves Theorem 1. \done
+
+\lbl{An example.} All \(b_s=\exp(-s(1+zw)/(1-zw))\)
+for \(s>0\) can be used together. They are inner by
+their boundary moduli, and \(b_{s+t}=b_s b_t\).
+Theorem 1 does not require the family to be countable.
+
+
+\newpage
+\pdfbookmark[0]{Varying the weights}{units}
+\sect{06\quad SCALAR WEIGHTS}{What the first theorem permits}
+Suppose a family of scalar analytic units \(a_\omega\)
+is compatible on a tree as in Section 4 with inner
+submodules, and so are the rows and targets. Apply (12)
+to \(a_\omega u_\omega\), then divide each output by
+\(a_\omega\). The reciprocal family is compatible since
+\[
+            a_\omega^{-1}-a_{\omega'}^{-1}
+               =\frac{a_{\omega'}-a_\omega}{a_\omega a_{\omega'}}.
+\]
+The resulting compatible \(G_\omega\) solve
+\(F_\omega G_\omega=u_\omega\) and satisfy
+\[
+             \int |G_\omega|^2 |a_\omega|^2
+                       \le C_\delta^2\int |u_\omega|^2 |a_\omega|^2.
+                                                                    \tag{14}
+\]
+There is no dependence on the norms of the units or
+their reciprocals. The weights at different leaves can
+also be multiplied by arbitrary positive constants.
+A single common unit is allowed without any constraint
+on its dependence on the two variables.
+
+\lbl{One variable.}
+Everything through (14) also holds on the disk. In (6)
+wedge with a bounded analytic column solving the disk
+equation by the
+\link{https://doi.org/10.2307/1970375}{corona theorem}.
+For finite row length the constants may then be taken
+to depend on \(m,\delta\).
+
+Here a weight formulation of (14) is particularly direct.
+Take positive weights \(W_\omega\) bounded above and
+away from zero. For a split labelled \(t^n H^2(\D)\)
+require the positive Fourier coefficients of \(\log W_\omega\)
+at indices \(1,\ldots,n-1\) to agree on that node.
+Then (14) holds with weights \(W_\omega\).
+Indeed exponentiate the analytic series formed by the
+strictly positive Fourier coefficients of \(\log W_\omega\).
+Its real part before exponentiation is half the Poisson
+extension of the centered logarithm. This gives a unit,
+the required congruence of the units, and the desired
+squared boundary modulus up to a scalar constant.
+
+\newpage
+\pdfbookmark[0]{Linearity for one row}{linear}
+\sect{07\quad ONE FIXED ROW}{A linear operator for an entire chain}
+Fix a single bounded analytic row \(F\). For a chain of
+closed submodules \(\coM\) containing \(H\), one has
+\[
+ \inf\{\n T: M_F T=1_H,\ T I\subset I^m\ (I\in\coM)\}
+                        =\sup_{I\in\coM}K_I(F),                 \tag{15}
+\]
+where \(T:H\to H^m\) is bounded and linear.
+Necessity is immediate. We prove sufficiency for a finite
+right side \(L\), starting with a finite subchain.
+
+Suppose the operator is already defined on \(J\), takes
+it into \(J^m\), and has norm at most \(L\). Start with
+the zero space. For the next larger space \(I\) put
+\(A=M_F|_{I^m}\), taking values in \(I\).
+Let \(B:I\to I^m\) be the minimum norm right inverse
+with range orthogonal to \(\ker A\). It exists by the
+hypothesis and \(\n B\le L\).
+Write \(D=(L^2 1_I-B^*B)^{1/2}\).
+On \(J\), \(T-B\) maps into \(\ker A\) and
+\[
+         \n{(T-B)x}^2=\n{Tx}^2-\n{Bx}^2\le\n{Dx}^2 .
+\]
+Thus \(Dx\mapsto(T-B)x\) extends to a contraction
+\(V:I\to\ker A\), by continuity on \(\overline{DJ}\)
+and zero on its orthogonal complement.
+The extension \(B+VD\) agrees with the old operator
+and its norm is at most \(L\) by orthogonality.
+This proves the claim by induction.
+
+Apply weak operator compactness of the closed operator
+ball of radius \(L\) and closedness of all the conditions
+to pass to an arbitrary chain. \done
+
+\lbl{Difference from Theorem 1.}
+This gives linearity in the target for a fixed row with
+the optimal norm. The construction makes no choices
+synchronized across different rows.
+
+\newpage
+\pdfbookmark[1]{A single basis}{basis}
+\sect{07\quad THEOREM D}{A single basis for lower triangular division}
+In \emph{One moment sequence for the bidisk corona problem}
+one fixed formal power series
+\[
+     \gamma(x)=\sum_{r\ge1}\left(\sum_{k\ge1}b_k k^{r-1}\right)x^r
+\]
+with all \(b_k>0\) and all moments finite gives the
+following identity for every bounded analytic \(F\).
+Set
+\[
+ \begin{split}
+ L_n&=\{u\in H:u(x,\gamma(x))=0\bmod x^n\},\qquad L_0=H,\\
+       A&=(b_1^{\rm sing},F\circ\Phi),\qquad
+       b_1^{\rm sing}=\exp(-(1+zw)/(1-zw)),
+ \end{split}
+\]
+where \(\Phi\) is the fixed self-map constructed there.
+Then \(\limsup_n K_{L_n}(A)=\cm(F)\).
+Each individual cost is at most \(\cm(F)\) by multiplying
+by a pulled back solution with first entry zero.
+Thus (15) gives the exact identity
+\[
+ \boxed{\quad \cm(F)=\inf\{\n T:M_A T=1_H,\ 
+                   T L_n\subset L_n^{m+1}\ (n\ge0)\} .\quad}     \tag{16}
+\]
+
+Each \(L_n\ominus L_{n+1}\) is one dimensional by testing
+monomials. Also \(\bigcap_n L_n=0\). Indeed if a nonzero
+analytic germ vanished formally on the graph, take its
+successive \(w\) derivatives to find a germ \(q\) vanishing
+there with \(q_w(x,\gamma(x))\) of finite order \(l\).
+Such a derivative exists by the invertible formal
+substitution \(w\mapsto\gamma(x)+w\).
+
+Truncate \(\gamma\) to \(p\) before degree \(N>l\).
+Then \(q(x,p+x^N y)/x^{N+l}\) is holomorphic and at
+\(x=0\) is affine in \(y\) with nonzero slope, by Taylor
+expansion at \(p\) and formal vanishing.
+The implicit function theorem would force convergence
+of \(\gamma\), impossible since the positive masses have
+unbounded support. Unit vectors in the differences
+therefore form a basis. In it the entries of \(T\) in
+(16) must be lower triangular.
+
+\newpage
+\pdfbookmark[0]{Bounded extra delay}{bounded}
+\sect{08\quad A FIXED NUMBER OF COEFFICIENTS}{An operator commuting with one shift}
+We prove the first line of (5). By (15) for the chain
+\(z^k H\), choose a right inverse \(T\) with
+\(\n T\le K_\delta\) preserving all these subspaces.
+We can arrange that it intertwines multiplication by
+\(z\). Indeed let \(U\) denote this shift, on the
+scalar and column spaces as appropriate, and put
+\[
+                T_k=U^{*k} T U^k,\qquad k\ge0.
+\]
+By the support condition \(U^k T_k=T U^k\), so
+\(M_F T_k=1_H\) after cancelling \(U^k\).
+Each \(T_k\) preserves all the same subspaces.
+Moreover \(T_k U=U T_{k+1}\). A weak operator cluster
+point of the averages from \(k=0\) to \(N-1\) gives
+a right inverse \(R\) with
+\[
+                  R U= U R,\qquad \n R\le K_\delta .             \tag{17}
+\]
+The two end terms in the commutator average have sum
+of norms at most \(2K_\delta/N\).
+
+For an integer \(D\ge1\), choose a bounded holomorphic
+column \(V\) with
+\[
+       1-FV=z^D q,\qquad
+        \supnorm V\le C_\delta(1+\log(1+D))^{\alpha_\delta}.
+                                                                    \tag{18}
+\]
+This is Theorem 1 of the note on cyclic covers
+(\texttt{cyclic-cover-interpolation.pdf}), with the
+cover function zero, the shift zero and the variables
+interchanged. It uses a Hardy matrix inverse and a
+Hilbert space separation estimate on consecutive scales.
+Here \(q\) is bounded with \(\supnorm q\le1+\supnorm V\)
+by inner division. For \(D=0\) use \(V=0,\ q=1\).
+
+Only the size of the bound in (5) depends on the refined
+estimate in (18). The next page gives an elementary
+substitute when \(D\) is fixed.
+
+\newpage
+\pdfbookmark[1]{The corrected operator}{correct}
+\sect{08\quad PROOF OF THE UPPER BOUND}{A correction preserving extra coefficients}
+Define a linear operator on \(H\) by
+\[
+               T_D u=Vu+z^D R(q u).
+\]
+By (17), (18) it commutes with the \(z\) shift and
+\[
+         F T_D u=u,\qquad
+         \n{T_D}\le \supnorm V+K_\delta(1+\supnorm V).
+                                                                    \tag{19}
+\]
+For any scalar analytic unit \(a\) put \(G_a=T_D a/a\).
+This solves \(F G_a=1\) and has the required weighted
+norm bound since \(aG_a=T_D a\).
+
+If \(a-a'\in z^n H\), then \(q(a-a')\in z^n H\).
+Also \(1/a-1/a'\in z^n H^\infty\) by inner division.
+Consequently
+\[
+ \begin{split}
+ G_a-G_{a'}=z^D\Big\{
+     a^{-1}R(q(a-a'))+
+         (a^{-1}-(a')^{-1})R(qa')\Big\}\in z^{n+D}H^m .
+ \end{split}
+\]
+This works for every pair of units, without any upper
+bound on either unit or its reciprocal.
+In (2) units sharing their first \(j-1\) signs agree
+modulo \(z^{n_j}\), so this gives (3) for every
+\(d\le D\). Equations (18), (19) prove the first
+line of (5) for both norms. \done
+
+\lbl{An elementary replacement for (18).}
+For \(D\ge1\) solve \(F(0,w)v(w)=1\) on the disk.
+The error \(e=1-Fv\) is divisible by \(z\).
+Taking \(V=v(1+e+\cdots+e^{D-1})\) gives
+\(1-FV=e^D\) and a bound depending only on \(m,\delta,D\).
+This proves the fixed-\(D\) assertion independently of
+the sublogarithmic estimate.
+
+\newpage
+\pdfbookmark[0]{Positive weights}{weights}
+\sect{09\quad RECOVERING THE UNIFORM NORM}{A small change repeated many times}
+Write \(m_2\) for normalized Haar measure on \(\TT\).
+For a strictly positive continuous weight \(W\) put
+\[
+      C(F,W)=\inf_{FG=1,\ G\in H^m}
+       \left(\frac{\int W |G|^2\dd m_2}{\int W\dd m_2}\right)^{1/2}.
+\]
+Then
+\[
+              \cm(F)=\sup_W C(F,W).                            \tag{20}
+\]
+For the nontrivial inequality suppose the right side
+is less than a finite number \(L\). Normalize the weights
+to have integral one. For any finite list of weights,
+one solution satisfies all the squared norm bounds
+with constant \(L^2\). Otherwise separate the convex
+upward set of attainable squared norm vectors from
+the open box with all coordinates less than \(L^2\).
+A separating vector has nonnegative coefficients.
+Normalizing their sum produces a convex combination
+of the weights contradicting the strict upper bound.
+
+Include the constant weight one in each list.
+The resulting constraints are weakly closed in the
+weakly compact Hardy ball of radius \(L\). By the
+finite intersection property there is one solution
+for all the weights. Thus \(|G|\le L\) almost everywhere
+and on the bidisk by Poisson extension. This proves (20).
+
+\lbl{Enough weights.}
+The weights in (2) suffice in (20), with \(J\) arbitrarily
+large. First rescale the desired weight so \(W>1\).
+For large \(J\),
+\[
+           \n{\sqrt{W^{1/J}-1}}_\infty
+             \le C_W/\sqrt J<\rho_J/2 .
+\]
+Approximate this function by a trigonometric polynomial
+as closely as desired. Multiply by a monomial of
+modulus one to obtain an analytic polynomial \(p\)
+with \(\supnorm p\le\rho_J\).
+For fixed \(J\) the weight \((1+|p|^2)^J\) can thus
+be made arbitrarily close in uniform relative error
+to \(W\), which suffices for the two integrals in (20).
+\done
+
+\newpage
+\pdfbookmark[0]{The Fourier calculation}{low}
+\sect{10\quad AN UNBOUNDED NUMBER OF COEFFICIENTS}{Keeping the low frequencies exactly}
+Fix \(J,p\) as in (2). Write \(B=\deg_z p\), using zero
+for the zero polynomial. Fix an integer \(r>0\) and choose
+the increasing \(n_j\) successively so that
+\[
+           d(n_j)\ge r+JB+\sum_{i<j}n_i .                        \tag{21}
+\]
+This is possible for every unbounded \(d\), even with
+the additional lower bounds on the indices in Theorem 2.
+
+Suppose (3) holds. Write \(G_0=\EE G_\sigma\), so
+\(FG_0=1\). We claim that
+\[
+              \EE(|a_\sigma|^2G_\sigma)-W G_0
+                                      \in z^r L_z^2,             \tag{22}
+\]
+where \(L_z^2\subset L^2(\TT)^m\) means nonnegative
+\(z\) frequencies, with no restriction on \(w\).
+
+In (2) write the \(i\)-th squared factor as
+\[
+               A+\sigma_i B_i,\qquad A=1+|p|^2,\qquad
+               B_i=z^{n_i}p+z^{-n_i}\bar p .
+\]
+In the expansion of the product, the constant term
+in the signs contributes \(W G_0\). For each nonempty
+set \(S\subset\{1,\ldots,J\}\), let \(j=\max S\).
+Its contribution to the left side of (22) is
+\[
+      A^{J-|S|}\prod_{i\in S}B_i\,
+                \EE\left(G_\sigma\prod_{i\in S}\sigma_i\right).
+\]
+The expectation is divisible by \(z^{n_j+d(n_j)}\),
+by averaging first in sign \(j\) and using (3).
+The other factors have no \(z\) powers below
+\(-JB-\sum_{i\in S}n_i\). Equation (21) therefore
+puts the entire contribution at powers at least \(r\).
+Summing gives (22). \done
+
+This calculation uses a separate agreement for the
+last sign in each product. It requires no estimates
+for mixed differences of the columns.
+
+\newpage
+\pdfbookmark[1]{Weak limits}{weak}
+\sect{10\quad PROOF OF THEOREM 2}{Taking a limit with the weight fixed}
+Let \(\cC_d(F)<L<\infty\). For each \(r\), choose a test
+as in (21) and columns with (4) bounded by \(L\).
+The constants below may depend on \(J,p\), now fixed.
+We have
+\[
+    |a_\sigma|\ge (1-\rho_J)^J,\qquad
+    \EE\n{a_\sigma G_\sigma}_2^2\le L^2\int W\dd m_2 .
+\]
+In particular \(G_0\) is bounded in \(H^m\) independently
+of \(r\). Pass to a weak limit \(G\) along a subsequence
+as \(r\to\infty\). Then \(FG=1\).
+
+Consider
+\[
+                Z_r=\frac{\EE(|a_\sigma|^2G_\sigma)}{\sqrt W}.
+\]
+By Cauchy--Schwarz in the signs,
+\[
+                 \n{Z_r}_2^2\le L^2\int W\dd m_2 .
+\]
+The left side of (22) is bounded in \(L^2\), independently
+of \(r\), and converges weakly to zero since every
+trigonometric polynomial eventually pairs to zero.
+Division by the fixed \(\sqrt W\) is bounded.
+Thus \(Z_r\) converges weakly along the chosen subsequence
+to \(\sqrt W G\). Lower semicontinuity gives
+\[
+                         C(F,W)\le L .
+\]
+This holds for every weight in (2). Section 9 proves
+\(\cm(F)\le L\). For the opposite inequality use a
+single bounded solution at all leaves, which also proves
+the upper bound for the maximum of the leaf ratios.
+The mean ratio is no larger than the maximum.
+These arguments include infinite costs and finish (5).
+\done
+
+\lbl{Quantifiers.}
+The number of signs and the polynomial are fixed before
+the weak limit. No uniform lower bound for
+\((1-\rho_J)^J\) as \(J\to\infty\) has been assumed.
+
+\newpage
+\pdfbookmark[0]{One prescribed singular generator}{theoremd}
+\sect{11\quad APPLICATION TO THEOREM D}{Where the estimate is still missing}
+Let \(h(z,w)=\exp(-(1+zw)/(1-zw))\) and \(A=(h,F\circ\Phi)\)
+as in Section 7. The rescaling used in Theorem D gives
+\(\cm(A)=\cm(F)\). Indeed a solution for \(F\) pulls back
+with initial coefficient zero. Conversely the self-map
+has a sequence of automorphisms \(U_k\) with
+\(\Phi\circ U_k\to\id\) and \(h\circ U_k\to0\) locally
+uniformly. Pull back a bounded solution for \(A\)
+and take a normal limit of the remaining entries.
+
+For example choose
+\[
+ d(n)=\lfloor\log\log(n+3)\rfloor,\qquad
+       \rho_J=\min\{1/2,\sqrt{\log\log(J+3)/J}\}.
+\]
+All rows \(F\) with a positive lower bound satisfy the exact
+identity
+\[
+                 \boxed{\qquad \cm(F)=\cC_d(A) .\qquad}          \tag{23}
+\]
+One may impose \(n_{j+1}>\exp(n_j)\), or any faster
+prescribed lower bound of the form in Theorem 2.
+A common estimate in (4) along this family for each
+fixed \(A\) would solve the full bidisk corona problem.
+
+\lbl{The gap.}
+For delay zero, the congruence rule in Theorem 1 is
+available even when the rows change between leaves.
+For bounded extra delay, (19) gives the required uniformity
+in the number of signs for fixed rows. In the other
+direction, fixing the number of signs permits arbitrary
+delays by taking a common Hardy solution and using
+\(W\le(1+\rho_J^2)^J\) in (4).
+The constants in these arguments grow with one of
+the two parameters. The simultaneous bound for unbounded
+delays and arbitrarily many signs has not been established.
+
+The linear condition (16) and the family (23) describe
+different forms of the same remaining problem.
+\end{document}

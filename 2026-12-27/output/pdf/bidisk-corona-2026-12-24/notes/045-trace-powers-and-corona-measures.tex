@@ -1,0 +1,869 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Trace powers and a probability measure in the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\disk}{\operatorname{disk}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\me}{\mathfrak m}
+\newcommand{\Ctu}{\mathcal C}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Summary}{summary}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Trace powers and a probability measure\\[2pt] in the bidisk corona problem\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Let \(A=A(\D^2)\) be the bidisk algebra on \(K=\bd^2\).
+For a row \(F=(f_1,f_2)\in A^2\) with \(\delta\le |F|\le2\)
+on \(K\), set
+\[
+   \inv_F(g)=\inf_{Y\in A^2,\ FY=g}\supnorm Y,\qquad M=\inv_F(1).
+\]
+Use Euclidean norms. Suppose the uniform corona estimate for
+pairs fails. For a suitable fixed \(\delta>0\) there is a
+sequence with \(M\to\infty\), analytic functions \(T\in A\),
+continuous \(h\) on \(K\), and probabilities \(\mu\) on
+\(\T^2\) with the following properties.
+\[
+\begin{split}
+   &\supnorm T\le C_\delta(1+\log M)(1+\log(1+\log M))^2,\qquad
+       \n h_{C(\T^2)}\le1,\\
+   &\boxed{\quad\inv_F(T^j)\le \frac{C_\delta M}{j+1},\qquad
+      \int aT^j\dd\mu=\frac{1}{j+1}\int ah^j\dd\mu+
+                  O(M^{-1+b+o(1)})\supnorm a .\quad}
+\end{split}
+\]
+These estimates hold for every \(a\in A\) and every integer
+\(0\le j\le b\log M/\log\log M\) with fixed \(0<b<1\).
+The function \(h\) has distance \(1-o(1)\) from the algebra
+on the torus. The function \(T\) comes from the first derivatives
+of solutions for constant shifts of \(F\).
+
+\lbl{A consequence.}
+If \(T\) misses a disk of fixed radius with bounded center,
+one obtains a bounded function remaining a fixed distance
+from \(A\) whose square and cube approach \(A\).
+This persists under large controlled changes of \(T\) in the
+ideal of \(F\). Sections 5--7 give a dichotomy and the precise
+bounds.
+
+\lbl{Scope.}
+These necessary conditions concern pairs. Theorem D in
+\emph{Corona estimates} allows a fixed additional generator
+in testing the full problem, with arbitrary finite lengths.
+The argument here uses a two by two determinant. It leaves both
+the pair problem and the full theorem open.
+
+\newpage
+\pdfbookmark[0]{Selecting the rows}{select}
+\sect{01\quad REDUCTION}{Rows with controlled constant perturbations}
+Put \(L=L(M)=(1+\log M)(1+\log(1+\log M))^2\) for \(M\ge1\).
+All constants denoted by \(C\) can depend on \(\delta\).
+The characters of \(A\) are evaluations on \(K\), by
+polynomial density and the bounds on both coordinates. Thus
+\(M\) is finite. An upper bound on \(M\) can also be obtained
+from any bounded analytic solution in the open bidisk, up to
+arbitrarily small loss. Dilate that solution and divide by
+its pairing with \(F\), which tends uniformly to one.
+
+Suppose there is no uniform bound in the open bidisk for
+normalized data with a fixed positive lower bound. There
+are starting rows \(F_0\in A^2\) with
+\(2\delta\le |F_0|\le1\) for some \(0<\delta\le1/2\)
+and with arbitrarily large cost. Indeed otherwise one could
+solve for all dilations of the open-bidisk data and use
+normal families.
+
+\lbl{Selection.}
+We can arrange that
+\[
+   \sup_{|\lambda|_\infty\le r}M(F+\lambda)\le 2M(F),\qquad
+   M(F)=M,\qquad r=1/L(M)\le\delta/8 .                         \tag{1}
+\]
+Here \(\lambda\in\C^2\) is a constant row and
+\(|\lambda|_\infty\) is its largest coordinate modulus.
+If the bound fails, translate by such a row to more than
+double the current cost. The total Euclidean displacement is
+at most
+\[
+      \sqrt2\sum_{j\ge0} L(2^j M(F_0))^{-1}=o(1)
+                                      \quad(M(F_0)\to\infty),
+\]
+by the integral test. In particular all translates remain
+in \(\delta\le |F|\le 2\). For each fixed starting row the
+cost is bounded on this compact ball of constant shifts.
+In fact a solution \(Y\) at one shift gives the solution
+\(Y/(1+\Delta\lambda\,Y)\) at a nearby shift.
+The process therefore terminates, giving (1).
+
+We recall the needed construction from \emph{Approximate
+squares and cubes in the bidisk corona problem} so that the
+normalizations in this note can be checked directly.
+
+\newpage
+\pdfbookmark[1]{Analytic dependence}{lift}
+\sect{01\quad JOINT SOLUTIONS}{Lifting the dependence on the shifts}
+There is a holomorphic map \(\lambda\mapsto Y(\lambda)\in A^2\)
+on \(|\lambda|_\infty<r\), with
+\[
+ (F+\lambda)Y(\lambda)=1,\qquad
+     \sup_{|\lambda|_\infty\le r/2}\supnorm{Y(\lambda)}\le C M,
+                \qquad \supnorm{Y(0)}\le2M .                     \tag{2}
+\]
+For its construction let
+\[
+  p=F^*/|F|^2,\quad p_\lambda=p/(1+\lambda p),\quad
+  J_\lambda=(-f_2-\lambda_2,f_1+\lambda_1)^{\mathsf T}.
+\]
+Here \(p_\lambda\) is a continuous column of norm at most
+\(2/\delta\) with \((F+\lambda)p_\lambda=1\).
+Given any algebra solution \(Z\) at \(\lambda\), write
+\[
+    Z=p_\lambda+J_\lambda b,\qquad b=\det(p_\lambda,Z).
+\]
+Changing the solution changes \(b\) by an element of \(A\),
+the determinant of the two solutions in the appropriate
+order. Hence \([b]\in C(K)/A\) is well defined.
+It is holomorphic by the local formula for nearby shifts
+on the preceding page. By (1) its norm is at most \(4M/\delta\).
+
+Take a representative of each Taylor coefficient at zero
+with norm at most \(8Mr^{-|\nu|}/\delta\) for the multi-index
+\(\nu\). At zero use the determinant with a prescribed
+solution of norm at most \(2M\). The resulting power series
+gives a continuous-function-valued holomorphic map
+\(b(\lambda)\) representing the class on the whole polydisk
+of shifts, with norm \(O(M)\) on the smaller one.
+Then
+\[
+                  Y(\lambda)=p_\lambda+J_\lambda b(\lambda)
+\]
+takes values in the closed subspace \(A^2\), since it differs
+from any algebra solution by \(J_\lambda\) times an algebra
+function. This proves (2). \done
+
+Write \(\eps=1/M\), let \(U(\lambda)=
+(-Y_2(\lambda),Y_1(\lambda))/M\) and use the row determinant
+\(x\wedge y=x_1y_2-x_2y_1\). We have
+\((F+\lambda)\wedge U(\lambda)=\eps\).
+
+\newpage
+\pdfbookmark[0]{The norming measure}{norming}
+\sect{02\quad NORMALIZATION}{A probability from a best approximation problem}
+Write \(\Delta(g)=\dist_{C(K)}(g,A)\) and
+\(\Delta_\partial(g)=\dist_{C(\T^2)}(g|_{\T^2},A|_{\T^2})\).
+With \(U=U(0)\), put
+\[
+          h_0=Up,\quad R_0=U-h_0F,\quad D=\Delta_\partial(h_0).
+\]
+Then \(\supnorm{R_0}\le\eps/\delta\) by orthogonal projection,
+since \(F\wedge U=\eps\). For any \(a\in A\), rotating
+\(U-aF\) back and multiplying by \(M\) gives an algebra
+solution. By the maximum principle,
+\[
+             1\le\n{U-aF}_{C(\T^2)}
+                   \le2\n{h_0-a}_{C(\T^2)}+\eps/\delta .
+\]
+Thus \(1/4\le D\le2/\delta\) for large \(M\).
+Choose \(a_0\in A\) with
+\(\n{h_0-a_0}_{C(\T^2)}\le d=D+\eps^4\). Then
+\(\supnorm{a_0}\le C\). Set
+\[
+        h=(h_0-a_0)/d,\quad R=R_0/d,\quad
+        V=(U-a_0 F)/d=h F+R .
+                                                                    \tag{3}
+\]
+In particular \(V\in A^2\), \(\supnorm R\le C\eps\) and
+\(\n h_{C(\T^2)}\le1\).
+
+By Hahn--Banach and the measure representation theorem choose
+a complex measure \(\sigma\) on the torus with
+\(\n\sigma=1,\ \int A\dd\sigma=0,\ \int h_0\dd\sigma=D\).
+Write \(\sigma=\omega\mu\), where \(\mu=|\sigma|\) is a
+probability and \(|\omega|=1\) almost everywhere. Then
+\[
+ \int h\omega\dd\mu=D/d,\qquad
+ \int(1-|h|^2)\dd\mu+\int|\omega-\bar h|^2\dd\mu
+               =2(1-D/d)\le C\eps^4 .                            \tag{4}
+\]
+In particular, for bounded measurable \(g\) on the torus,
+\[
+   \ell(g)=\int g\dd\mu,\qquad
+   \left|\ell(g)-\int gh\dd\sigma\right|
+                    \le C\eps^2\n g_{C(\T^2)} .                 \tag{5}
+\]
+In (5) one can use the essential supremum for measurable \(g\).
+
+\newpage
+\pdfbookmark[1]{Disk estimates and derivatives}{matrix}
+\sect{02\quad THE TRACE}{How the centered analytic function arises}
+For \(g\in C(K)\), define \(\disk(g)\) by taking the supremum
+of the distances of \(g\circ\psi\) from the disk algebra in
+\(C(\bd)\) over all disk algebra maps \(\psi:\bd\to K\).
+By \link{https://doi.org/10.2307/1970375}{Carleson's theorem}
+there is a disk algebra solution \(Z\) of
+\((F\circ\psi)Z=1\) of norm at most \(C_\delta\), using
+dilation and division as above. The function \((V\circ\psi)Z\)
+approximates \(h\circ\psi\) on the whole disk with error
+\(C\eps\). Through every point in the open bidisk there is
+such a disk carrying \(\T\) into \(\T^2\), using two disk
+automorphisms. By the maximum principle and continuity,
+\[
+              \disk(h)\le C\eps,\qquad \supnorm h\le1+C\eps .
+                                                                    \tag{6}
+\]
+For \(U_i=\partial_{\lambda_i}U(0)\),
+\(U_{ij}=\partial_{\lambda_i}\partial_{\lambda_j}U(0)\),
+differentiate \((F+\lambda)\wedge U(\lambda)=\eps\) to get
+\[
+ e_i\wedge U+F\wedge U_i=0,\qquad
+ e_i\wedge U_j+e_j\wedge U_i+F\wedge U_{ij}=0 .                  \tag{7}
+\]
+If \(N\) is the matrix with rows \(U_i\), put
+\[
+      T_*=\tfrac12\tr N,\qquad T=(T_*-a_0)/d,\qquad
+       B=(T_* I-N)/d,\qquad u=h-T .
+\]
+The first equations give \(U=F\adj N\). Hence
+\[
+          V=F(TI+B),\quad FB=uF+R,\quad \tr B=0,\quad
+          \supnorm B+\supnorm T+\supnorm u\le C L .              \tag{8}
+\]
+The bounds use Cauchy's estimate in (2).
+The second equations express \(2N_{12},-2N_{21},N_{22}-N_{11}\)
+as \(-F\wedge U_{ij}\) for \((i,j)=(1,1),(2,2),(1,2)\).
+In particular every entry of \(B\) is \(F\) times an analytic
+column of norm at most \(C L^2\).
+
+\newpage
+\pdfbookmark[0]{All powers above one}{powers}
+\sect{03\quad CONTROLLED DIVISION}{Powers with no linear term}
+Since \(B\) has trace zero,
+\[
+       B^2=P I,\qquad P=B_{11}^2+B_{12}B_{21}=F C_1,\qquad
+                         \supnorm{C_1}\le C L^3 .
+\]
+Use one controlled factor per product from the preceding page.
+By (8), \((P-u^2)F=uR+RB\), so that
+\[
+     \supnorm{P-u^2}\le C\eps L,\qquad
+     \supnorm{F B C_1-u^3}\le C\eps L^3 .                        \tag{9}
+\]
+The second estimate follows by writing the difference as
+\(R C_1+u(P-u^2)\).
+
+Take a constant \(C_0=C_0(\delta)\) sufficiently large, and
+write \(\Lambda=C_0 L\). For every integer \(k\ge2\),
+\[
+ \begin{split}
+       &\supnorm{u^k-F B^{k-2} C_1}\le\eps\Lambda^{k+1},
+                \qquad \supnorm{B^{k-2} C_1}\le\Lambda^{k+1},\\
+       &\supnorm{h^j F-F(TI+B)^j}\le\eps\Lambda^j
+                         \qquad(j\ge1).
+ \end{split}\tag{10}
+\]
+Indeed the first difference is
+\(u^{k-2}(u^2-P)+(u^{k-2}F-FB^{k-2})C_1\). For \(m\ge1\)
+the telescoping identity gives
+\[
+      FB^m-u^m F=\sum_{\ell=0}^{m-1}u^{m-1-\ell} R B^\ell .
+\]
+The same identity holds with \(TI+B,h\) in place of \(B,u\).
+The factor \(m\) can be absorbed in the choice of \(C_0\).
+
+\lbl{Polynomial consequence.}
+On expanding \(h^j=(T+u)^j\), the constant and linear terms
+add up to \(jT^{j-1}h-(j-1)T^j\). Consequently, after enlarging
+\(C_0\), for \(j\ge1\),
+\[
+ \boxed{\quad h^j-jT^{j-1}h+(j-1)T^j=F X_j+E_j,\qquad
+   \supnorm{X_j}\le\Lambda^{j+1},\quad
+   \supnorm{E_j}\le\eps\Lambda^{j+1} .\quad}                    \tag{11}
+\]
+All coefficient columns \(X_j\) are in \(A^2\). The errors
+\(E_j\) are in \(C(K)\). We may use \(X_1=E_1=0\).
+
+\newpage
+\pdfbookmark[1]{Taking a primitive}{primitive}
+\sect{03\quad THE PRIMITIVE}{A better cost for powers of the trace}
+Let \(q\) be a polynomial of degree at most \(m\), and
+\(p(\zeta)=\int_0^\zeta q(s)\dd s\).
+By summing (11) and using Cauchy's coefficient estimates,
+\[
+ \Delta_\partial\big(p(h)-q(T)h\big)
+            \le\eps\Lambda^{m+4}\n q_{\bd} .
+\]
+Here \(\n q_{\bd}=\max_{\bd}|q|\) and \(C_0\) can be increased
+once for all. In particular
+\[
+         \Delta_\partial(q(T)h)\le\n p_{\bd}
+                                 +\eps\Lambda^{m+4}\n q_{\bd}.  \tag{12}
+\]
+The estimate also has a direct meaning for division.
+For any \(g,a\in A\) the row \(gV-aF\) satisfies
+\(F\wedge(gV-aF)=g\eps/d\) by (3). Rotate back and use
+the maximum principle for this analytic row to obtain
+\[
+        \inv_F(g)\le C M\big(\Delta_\partial(gh)
+                                       +\eps\supnorm g\big).
+\]
+Thus, enlarging \(C_0\) if necessary,
+\[
+  \boxed{\quad
+     \inv_F(q(T))\le C M\big(\n p_{\bd}+
+                       \eps\Lambda^{m+5}\n q_{\bd}\big) .\quad} \tag{13}
+\]
+For \(q(\zeta)=\zeta^j\), the primitive has norm \(1/(j+1)\).
+Since \(\log\Lambda=(1+o(1))\log\log M\), for any fixed
+\(0<b<1\) and \(0\le j\le b\log M/\log\log M\), one has
+\[
+          \eps\Lambda^{j+5}\le M^{-1+b+o(1)}
+                              =o(1/(j+1)).
+\]
+This proves the cost bound stated on the first page.
+
+\lbl{Approximation at lower coefficient cost.}
+Expanding \(T^j=(h-u)^j\) instead shows that, for \(j\ge2\),
+\[
+   \supnorm{T^j-jh^{j-1}T+(j-1)h^j-F Z_j}
+            \le\eps\Lambda^{j+3},\qquad \supnorm{Z_j}\le\Lambda^{j+3}.
+                                                                    \tag{14}
+\]
+Indeed use both lines of (10) on each product \(h^{j-k}u^k\)
+with \(k\ge2\), absorbing all binomial factors as before.
+This gives \(Z_j\in A^2\) by an explicit polynomial formula.
+
+\newpage
+\pdfbookmark[0]{Trace moments}{moments}
+\sect{04\quad THE PROBABILITY}{An integral formula with analytic tests}
+With \(\ell(g)=\int g\dd\mu\), the following estimates are
+uniform over \(a\in A\). First, (3) and (5) give
+\[
+           |\ell(a f_i)|\le C\eps\supnorm a,\qquad i=1,2.       \tag{15}
+\]
+Indeed \(\int aV_i\dd\sigma=0\).
+Next, for \(j\ge0\), integrate (11) with exponent \(j+1\)
+against \(a\sigma\). All the analytic terms vanish. Using
+(5) twice gives
+\[
+ \boxed{\quad
+ \left|\ell(a T^j)-\frac{\ell(a h^j)}{j+1}\right|
+                   \le\eps\Lambda^{j+4}\supnorm a .\quad}       \tag{16}
+\]
+For example the term from replacing \(\int ahT^j\dd\sigma\)
+is at most \(C\eps^2\supnorm a (CL)^j\), which is absorbed.
+Consequently, for \(\deg q\le m\),
+\[
+ \left|\ell(a q(T))-
+      \ell\left(a\int_0^1q(th)\dd t\right)\right|
+                   \le\eps\Lambda^{m+5}\supnorm a\n q_{\bd}.    \tag{17}
+\]
+The comparison concerns analytic moments. It does not assert
+equality of probability distributions. Testing (16) with
+\(aT^k\) and applying (16) again gives
+\[
+   \left|\ell(a h^j T^k)-
+     \frac{j+1}{j+k+1}\ell(a h^{j+k})\right|
+                   \le\eps\Lambda^{j+k+6}\supnorm a
+                                    \qquad(j,k\ge0).             \tag{18}
+\]
+For \(j=1\) in (16) we have
+\(\ell(a u)=\ell(a T)+O(\eps\Lambda^5)\supnorm a\).
+By (9) and (15), \(|\ell(a u^2)|\le C\eps L^3\supnorm a\).
+
+\lbl{Example.}
+If \(T\) is invertible and \(\supnorm{1/T}\) stays bounded,
+(16) tested at \(a=1/T\) gives \(\ell(h/T)=2+o(1)\).
+Hence \(\supnorm{1/T}\ge2-o(1)\).
+
+\newpage
+\pdfbookmark[0]{Bounded analytic pairs}{bounded}
+\sect{05\quad A BOUNDED PAIR}{Removing the loss from the trace norm}
+Fix \(K_0\ge1\), \(0<\alpha<1\).
+Suppose that \(s,t,c,e\in A\) all have norm at most \(K_0\)
+and \(D_0\in A^2\) satisfies
+\[
+              t=sT+FD_0,\qquad \supnorm{D_0}\le M^\alpha,
+                        \qquad cs+et=1 .                        \tag{19}
+\]
+Define \(v=sh-t=su-FD_0\). The constants in this section
+may also depend on \(K_0\).
+We claim that, for sufficiently large \(M\),
+\[
+\begin{split}
+       &\supnorm v\le3K_0,\qquad \boxed{\ \Delta_\partial(v)\ge c_*>0\ },\\
+       &\disk(v)+\max_i\Delta(f_i v)\le C\eps,\\
+       &\Delta(v^2)+\Delta(v^3)
+                       \le C \eps(1+M^\alpha)L^3 .
+\end{split}\tag{20}
+\]
+In particular the distance bound is independent of \(L\).
+
+\lbl{Approximation estimates.}
+The first upper bound and the second line follow directly
+from (3), (6) and analyticity of \(s,t\).
+Write \(g=FD_0=t-sT\), so \(\supnorm g\le C L\).
+The square and cube may be approximated, respectively, by
+\[
+       s^2 P-2s FB D_0+g^2,\qquad
+       s^3 FB C_1-3s^2 P g+3s g FB D_0-g^3 .
+\]
+Indeed the term \(ug\) is \(FB D_0-RD_0\) by (8), and
+\(u^2,u^3\) satisfy (9). In particular the error in \(ug^2\)
+is at most \(C\eps L\supnorm{D_0}\), involving only one
+large coefficient. This proves the last line of (20).
+The analytic approximation to \(v^2\) is \(F\) times a
+column of norm at most \(C(L^3+LM^\alpha)\).
+By (15) we therefore have, for \(y\in A\),
+\[
+             |\ell(yv^2)|\le C\rho\supnorm y,\qquad
+                     \rho=\eps(1+M^\alpha)L^3.                 \tag{21}
+\]
+The quantity \(\rho\) tends to zero for every fixed
+\(\alpha<1\).
+
+\newpage
+\pdfbookmark[1]{The lower bound}{distance}
+\sect{05\quad THE LOWER BOUND}{Why division by a large trace can work}
+For \(y\in A\), (16) with \(j=1\) gives
+\[
+                  |\ell(yv)-\ell(yt)|\le C\rho\supnorm y.      \tag{22}
+\]
+In detail, \(\ell(ysh)=2\ell(ysT)+O(\eps L^5)\supnorm y\)
+and \(|\ell(yg)|\le C\eps M^\alpha\supnorm y\) by (15).
+The term \(L^5\) is absorbed for large \(M\).
+Likewise (5) and annihilation of analytic functions give
+\[
+         |\ell(ys)|\le
+       \left|\int y v\dd\sigma\right|+C\eps^2\supnorm y
+       \le(\eta+C\eps^2)\supnorm y,\qquad
+                           \eta=\Delta_\partial(v).              \tag{23}
+\]
+Choose \(w\in A\) within \(\eta+\rho\) of \(v\) on the
+torus. Then \(\supnorm w\le 6K_0+1\).
+Applying (22) to \(yt\) and to \(yw\), with the uniform
+bounds on the torus, we obtain
+\[
+\begin{split}
+        \ell(yt^2)&=\ell(ytv)+O(\rho)\supnorm y\\
+                  &=\ell(ytw)+O(\eta+\rho)\supnorm y\\
+                  &=\ell(yvw)+O(\eta+\rho)\supnorm y\\
+                  &=\ell(yv^2)+O(\eta+\rho)\supnorm y .
+\end{split}
+\]
+By (21) it follows that
+\(|\ell(yt^2)|\le C(\eta+\rho)\supnorm y\).
+Use \(1=(cs+et)^2=s(c^2s+2cet)+e^2t^2\) in (23)
+and this last bound to get
+\[
+                         1\le C(\eta+\rho).
+\]
+This proves the lower bound in (20). \done
+
+\lbl{An explicit instance.}
+If \(\supnorm{1/T}\le K_0\), take \(s=1/T,\ t=e=1,\ c=0\).
+Then \(v=h/T-1\), \(\ell(v)=1+o(1)\) and
+\(\ell(v^2)=o(1)\). Equation (22) makes these two moments
+incompatible with a small uniform error of analytic approximation
+to \(v\).
+
+\newpage
+\pdfbookmark[0]{A consequence for ranges}{range}
+\sect{06\quad THE RANGE OF THE TRACE}{An alternative involving squares and cubes}
+For each \(\delta>0\), consider the following assertion about
+sequences of functions on \(K\).
+\[
+ \begin{gathered}
+  \supnorm v\le1,\quad F\in A^2,\quad\delta\le |F|\le2,\\
+  \disk(v)+\max_i\Delta(f_i v)+\Delta(v^2)+\Delta(v^3)\to0\\
+                \Longrightarrow\qquad\Delta_\partial(v)\to0 .
+ \end{gathered}                                                   \tag{24}
+\]
+Here \(v\in C(K)\). A uniform corona estimate for pairs implies
+(24) immediately by solving for \(1\). Conversely (24) has
+no quantitative rate built in. The disk seminorm may equally
+be taken just on the circle for the present implication.
+
+Assume the uniform pair estimate fails. Use the rows and trace
+constructed above. If (24) holds at their lower bound, then for
+each \(0<\alpha<1\) and each \(A_0<\infty\),
+\[
+  \boxed{\quad
+    \sup_{\substack{D_1\in A^2,\ \supnorm{D_1}\le M^\alpha\\
+                    |\lambda|\le A_0}}
+            \dist\big(\lambda,(T+FD_1)(K)\big)\longrightarrow0 .
+       \quad}                                                     \tag{25}
+\]
+Indeed suppose the distance is bounded below on a subsequence
+by \(d_0>0\). Put
+\[
+ s=(T+FD_1-\lambda)^{-1},\qquad t=1+\lambda s,\qquad
+               e=1,\qquad c=-\lambda .
+\]
+Then \(t=sT+F(sD_1)\) and \(cs+et=1\).
+All the scalar functions are bounded uniformly, and the
+coefficient \(sD_1\) is bounded by \(M^{\alpha'}\) for any
+fixed \(\alpha<\alpha'<1\) eventually.
+After rescaling \(v\) by \(3K_0\), (20) contradicts (24).
+This proves (25). \done
+
+In particular
+\[
+       R(\alpha)=\inf_{\supnorm{D_1}\le M^\alpha}
+                                  \supnorm{T+F D_1}\to\infty .  \tag{26}
+\]
+If a bounded subsequence existed one could take \(\lambda\)
+outside a fixed disk containing all those ranges.
+
+\newpage
+\pdfbookmark[0]{A square-zero element}{nilpotent}
+\sect{07\quad SEQUENCES}{An obstruction in a quotient of bounded sequences}
+Assume (26) for every fixed \(0<\alpha<1\), along the chosen
+sequence of rows. Use the index \(n\) only when needed.
+For each \(n\) choose exponents
+\(1/8\le\alpha_n<\beta_n\le1/4\) such that
+\[
+       R(\alpha_n)/R(\beta_n)\to1,\qquad
+              M^{(\beta_n-\alpha_n)/2}/L^p\to\infty
+                           \quad\text{for every fixed }p>0 .    \tag{27}
+\]
+Indeed divide \([1/8,1/4]\) into
+\(k=\lceil\sqrt{\log M}\rceil\) equal intervals.
+The product of consecutive ratios is bounded by \(CL\) since
+\(R(1/4)\to\infty\) and \(R(1/8)\le\supnorm T\le CL\).
+Take an interval with ratio at most \((CL)^{1/k}\).
+Discarding finitely many rows ensures all denominators are
+positive.
+
+Write \(\alpha=\alpha_n,\ \beta=\beta_n\) and
+\(b_n=M_n^{(\alpha_n+\beta_n)/2}\).
+Let \(\mathcal A=\ell^\infty(A)\) with pointwise operations.
+Use the closed ideal
+\[
+   \mathcal J=\overline{
+     \big\{(F_n X_n)\in\mathcal A:\ X_n\in A^2,\ 
+                  \sup_n\supnorm{X_n}/b_n<\infty\big\}
+                             }^{\,\mathcal A} .                \tag{28}
+\]
+The set inside the closure is an ideal, by linearity and
+multiplication by bounded sequences. It contains all finitely
+supported sequences since each \(F_n\) has an algebra inverse
+column. In particular \(c_0(A)\subset\mathcal J\).
+
+Choose \(D_n\) of norm at most \(M_n^{\alpha_n}\) and put
+\[
+         T'=T+FD_n,\qquad r'=\supnorm{T'}\le R(\alpha)+1,\qquad
+                                   W_n=T'/r'.
+\]
+Thus \(r'\to\infty\) and \(R(\beta)/r'\to1\).
+We claim
+\[
+          \boxed{\qquad \n{W+\mathcal J}=1,\qquad
+                         W^2\in\mathcal J .\qquad}              \tag{29}
+\]
+
+\newpage
+\pdfbookmark[1]{Bounds on the coefficients}{quotient}
+\sect{07\quad PROOF OF (29)}{What is allowed to grow in the ideal}
+Take any sequence inside the closure sign in (28), with
+\(\supnorm{X_n}\le C_X b_n\). By (27),
+\(\supnorm{D_n-r'X_n}\le M^\beta\) eventually since
+\(r'=O(L)\). Therefore
+\[
+       \supnorm{W_n-F_n X_n}
+          =\frac{\supnorm{T+F(D_n-r'X_n)}}{r'}
+          \ge R(\beta)/r'\to1
+\]
+in the sense of a lower bound tending to one.
+This proves the norm assertion by closure and \(\n W=1\).
+
+For the second assertion put \(g=FD_n\).
+Then \(\supnorm g\le CL\) and \(h-T'=u-g\).
+By (8) and (9),
+\[
+    (h-T')^2=F Z+E,\qquad Z=C_1-2B D_n+g D_n,\quad
+     \supnorm E\le C\eps(L+M^\alpha).
+\]
+We have \(\supnorm Z\le C(L^3+L M^\alpha)\).
+It follows that
+\[
+   \supnorm{W_n^2-F Z/(r')^2}
+       \le \frac{2\supnorm h}{r'}+
+          \frac{\supnorm h^2+\supnorm E}{(r')^2}\longrightarrow0 .
+\]
+By (27), \(Z/(r')^2\) has norm \(O(b_n)\), and its product
+with \(F\) is bounded. This proves \(W^2\in\mathcal J\). \done
+
+\lbl{Two differences in scale.}
+Using (13) and the formula for \(W_n\) gives
+\[
+  \inv_F(W_n)\le (CM+M^\alpha)/r'=o(M),\qquad
+     \sup_{\substack{a\in A\\\supnorm a\le1}}|\ell(aW_n)|
+                      \le C/r'=o(1)
+\]
+by (15)--(16). Yet \(W\) has quotient norm one in (29).
+The coefficient allowance \(b_n\) is essential to the proof.
+These statements do not establish the same square-zero
+relation in the quotient by the closed ideal generated by
+\(F\) with uniformly bounded coefficients.
+
+\newpage
+\pdfbookmark[0]{A second probability}{second}
+\sect{08\quad A SECOND MEASURE}{A norming measure for the trace itself}
+Continue under (26). We can detect (29) on the torus.
+For the same choices as in Section 7 let
+\(d_n=M_n^{(\alpha_n+3\beta_n)/4}\), so \(d_n/b_n\to\infty\).
+Separation of the open ball of radius
+\(R(\beta)/r'-o(1)\) from
+\[
+      \{W_n-F_n X:\ \supnorm X\le d_n,\ X\in A^2\}
+                       \subset C(\T^2)
+\]
+is possible by the argument on page 13, since
+\(d_n r'+M^\alpha\le M^\beta\) eventually.
+Use real separation and the real part of a complex functional.
+We obtain complex measures \(\tau_n\) of total variation one,
+and write \(\nu_n=|\tau_n|\). In detail,
+\[
+  1\ge\re\int W_n\dd\tau_n
+       \ge R(\beta)/r'-o(1)
+              +d_n\sup_{\supnorm X\le1}
+                            \left|\int F_n X\dd\tau_n\right| .
+                                                                    \tag{30}
+\]
+Here the last supremum uses \(X\in A^2\).
+Thus \(\int W_n\dd\tau_n\to1\) and
+\(\n{\tau_n-\overline{W_n}\nu_n}_{\rm TV}\to0\) by the same
+calculation as in (4). For any \(Z\in\mathcal J\),
+\[
+               \sup_{a\in A,\ \supnorm a\le1}
+                       \left|\int aZ_n\dd\tau_n\right|\to0 .    \tag{31}
+\]
+This follows first for the defining sequences by (30), then
+by uniform closure. In particular (31) holds for \(Z=W^2\).
+Since \(\int(1-|W_n|^2)\dd\nu_n\to0\), this yields
+\[
+       \sup_{a\in A,\ \supnorm a\le1}
+                   \left|\int aW_n\dd\nu_n\right|\to0 .        \tag{32}
+\]
+The measures \(\mu_n\) in (16) were obtained from \(h_n\).
+The argument makes no identification of the two measures.
+On the remaining pages we use \(\nu_n\) and \(\tau_n\)
+exclusively.
+
+\newpage
+\pdfbookmark[1]{One-variable factors}{onevar}
+\sect{08\quad ONE-VARIABLE CUTOFFS}{An estimate with uniform coefficient bounds}
+The following consequence of Sections 2--5 of
+\emph{Bounded approximate identities in bidisk corona quotients}
+will be useful. For every \(0<\eta<1\) there is \(C_\eta\)
+depending only on \(\delta,\eta\) such that, for every
+one-coordinate \(a\in A\) with \(\supnorm a\le1\),
+\[
+        a=a^2 U_a+F X_a+E_a,\qquad
+        \supnorm{U_a}+\supnorm{X_a}\le C_\eta,\qquad
+        \supnorm{E_a}\le\eta .                                  \tag{33}
+\]
+All entries are in \(A\).
+
+\lbl{Uniformity in the earlier cutoff proof.}
+We give the details of the deduction since qualitative ideal
+membership alone would be insufficient. First work in the
+open bidisk with \(a=a(z)\). Scale \(F\) by \(1/2\) in
+the cited estimates. Their map \(\Lambda_{\rm cut}\) sends
+a smooth scalar cutoff \(k(z)\) to the class of a bounded
+analytic representative \(H_k\) modulo \(F(\Hi)^2\).
+The bound is controlled by \(\supnorm k\) and the admissible
+density bound of \(|\db k|\), meaning the sum of
+\(\sup(1-|z|)|\db k|\) and the Carleson box bound of
+\(|\db k|\dd A\). For analytic \(a\), one can take
+\(H_{ak}=aH_k\) by using \(a\) times the same correction.
+If another correction is used, the difference is \(F\)
+times a bounded analytic column with bounds from the two
+corrections, by the column argument of that note.
+
+Use \(\theta_N\) for \(-\log |a|\). Equation (19) in that note
+gives a representative with
+\(\supnorm{H_{a\theta_N}}\le C e^{-N}\).
+Equation (18) there gives \(1-H_{\theta_N}=a U+F X\),
+where \(U,X\) have bounds in terms of \(\delta,N\) alone.
+For
+\(t=\exp(-A_0N)/2\) use the cutoff \(\sigma\) in its (17).
+The function \((1-\theta_N)\sigma/a\) has supremum and
+admissible derivative bounds controlled by \(N\), since
+\(\sigma=0\) on \(|a|\le t/2\) and the barred derivative
+does not act on \(1/a\).
+
+\newpage
+\pdfbookmark[1]{Products and lower bounds}{product}
+\sect{08\quad PROOF AND APPLICATION}{Products cannot approximate the trace}
+The remaining function \((1-\theta_N)(1-\sigma)\) is supported
+where \(|a|\le t\) and \(\sup_{D(z,R)}|a|>2t\).
+The negligible-set estimate (16) of the cited note bounds
+the Carleson box norm of the indicator divided by \(1-|z|\)
+in terms of \(t,R\). Thus its (11) gives \(F\) times a column
+with bound depending only on \(\delta,N\).
+Linearity modulo the ideal follows by the same column
+argument with these bounds. Multiplying the resulting formula
+for \(1-H_{\theta_N}\) by \(a\) proves (33) in \(\Hi\)
+with error at most \(C e^{-N}\), after changing the
+coefficient of \(F\) to use \(H_{a\theta_N}\).
+Take \(C e^{-N}<\eta/2\). Dilate the entire identity.
+Since \(a,F\) are continuous on \(K\), the undilated
+\(a,F\) can be restored with error at most \(\eta/2\)
+for a sufficiently large dilation parameter below one.
+This proves (33). The other coordinate works identically.
+Constant zero gives the trivial identity.
+
+For \(p=a(z)b(w)\), with both factors of norm at most one,
+apply (33) to the two factors with error \(\eta/2\) first for
+\(a\), then \(\eta/(2(1+\supnorm{U_a}))\) for \(b\).
+Substituting in \(p=a^2 U_a b+F X_a b+E_a b\) yields
+\[
+           p=p^2 U+F X+E,\qquad
+           \supnorm U+\supnorm X\le C'_\eta,\quad
+                                    \supnorm E\le\eta .         \tag{34}
+\]
+The bounds are uniform in both factors.
+
+For each \(n\) substitute this identity into
+\(\int W_n\dd\tau_n\), replacing \(W_n\) by \(p\) and
+\(p^2\) by \(W_n^2\). By (30)--(31), uniformly in \(p\),
+\[
+       1-o(1)\le
+           (1+2C'_\eta)\int|W_n-p|\dd\nu_n+\eta+o(1).
+\]
+Taking \(\eta=1/4\) proves
+\[
+       \boxed{\quad\liminf_n
+             \inf_{\n a,\n b\le1}\int |W_n-a(z)b(w)|\dd\nu_n>0 .\quad}
+\]
+Here \(a,b\) are disk algebra functions. This conclusion
+only uses (26) in addition to the selected rows.
+
+\newpage
+\pdfbookmark[1]{Averages and denominators}{ratios}
+\sect{08\quad TWO EXTENSIONS}{Averages and analytic denominators}
+Let \(\mathcal P\) denote the products \(a(z)b(w)\) of two
+disk algebra contractions. The last bound also holds with
+\(\mathcal P\) replaced by its closed absolutely convex hull.
+Indeed if \(p\in\mathcal P\) then, for all large \(n\),
+\[
+     c^2\le\int|W_n-p|^2\dd\nu_n
+         \le 2-2\re\int p\overline{W_n}\dd\nu_n
+\]
+for a fixed \(c>0\). The upper bound on the real part
+passes to all convex combinations and rotations, hence to
+all uniform limits of sums of elements of \(\mathcal P\)
+with total absolute coefficient at most one. Since
+\(\int|W_n|^2\dd\nu_n\to1\), this gives the asserted gap.
+In particular arbitrary numbers of summands are allowed.
+
+\lbl{Denominators.}
+Suppose \(p_n\in\mathcal P\), \(q_n\in A\),
+\(\supnorm{q_n}\le1\), and
+\(\int|W_n q_n-p_n|\dd\nu_n\to0\).
+Then
+\[
+       \boxed{\quad\sup_{a\in A,\ \supnorm a\le1}
+                     \left|\int a q_n\dd\nu_n\right|\to0 .\quad} \tag{35}
+\]
+Indeed (30) gives
+\[
+      \int a q_n\dd\nu_n=\int a W_n q_n\dd\tau_n+o(1)
+                         =\int a p_n\dd\tau_n+o(1)
+\]
+uniformly for the indicated tests. In (34) at \(p_n\),
+replace \(p_n^2\) by \(W_n^2 q_n^2\) under the integral.
+For fixed \(\eta\) this costs \(o(1)\) since
+\(\supnorm U\le C'_\eta\).
+Equation (31) applies to the term with \(W_n^2\) and to
+the term with \(F\). Thus the limsup is at most \(\eta\),
+which proves (35).
+
+This rules out approximating \(W_n\) in this way whenever
+the denominators have an analytic test of uniformly positive
+size. A pointwise lower bound on \(|q_n|\) on the torus alone
+does not justify taking \(a=1/q_n\) in (35).
+
+\end{document}

@@ -1,0 +1,656 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Powers and measures in the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cost}{\mathfrak m}
+\newcommand{\Logt}{\mathcal T}
+\newcommand{\mcH}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{A test with powers}{intro}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 17 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Powers and measures in the\\[1pt] bidisk corona problem\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Suppose the two-generator bidisk estimate fails. In the constrained
+disk formulation one can then find finite Blaschke products \(B\) at
+distance one from the algebra, with each \(f_iB\) arbitrarily close to
+the algebra. We show that the \emph{same} examples can be chosen with
+\(f_iB^j\) close for a growing range of \(j\). The proof differentiates
+a family of solutions in a quotient space. No differentiability of
+optimal solutions is required.
+
+\lbl{Setting.}
+For \(N\ge2\) put \(Z=t^N,\ W=t^{N+1},\ d=N^2-N-1\) and
+\[
+  \La=N\mathbb Z_{\ge0}+(N+1)\mathbb Z_{\ge0},\qquad
+  \Ar=\{h\in H^\infty(\D):\supp\ft h\subset\La\},\qquad
+  \Delta(h)=\operatorname{dist}_{H^\infty}(h,\Ar).
+\]
+The row \(f=(f_1,\ldots,f_m)\in{\Ar}^m\) has entrywise norm at most
+one. We use the two families of inequalities
+\[
+ \max_i\left|
+ \frac{\sum_{\xi^l=1}|1-b\xi|^{-2} f_i(\xi t)}
+      {\sum_{\xi^l=1}|1-b\xi|^{-2}}\right|\ge\delta
+\quad(l=N,N+1,\ 0\le b<1,\ t\in\D).                         \tag{1}
+\]
+Here \(0<\delta\le1\). The usual lower bound follows as \(b\uparrow1\).
+Write \(\eps_f(h)=\max_i\Delta(f_i h)\).
+
+By Sections 31--37 of \emph{A singular generator in the bidisk
+corona problem}, uniform solvability in \(\Ar\) under (1) for
+all \(m,\delta\) is equivalent to the full bidisk theorem. The
+equivalence of the \emph{uniform estimates} holds for each fixed
+length. This note gives further necessary conditions for failure,
+and does not settle existence or nonexistence of a counterexample.
+
+\newpage
+\pdfbookmark[0]{Growing numbers of powers}{powers}
+\sect{01\quad THE TWO-ENTRY CASE}{A necessary condition for failure}
+Write \(\cost(f)\) for the infimum of the entrywise uniform norms
+of \(\Ar\) columns \(G\) with \(fG=1\).
+For two entries consider the assertion that \(\cost(f)\le C_\delta\)
+for all \(N\) under (1), for each \(\delta>0\).
+
+\lbl{Theorem 1.}
+If this assertion fails, then for some fixed \(\delta_*>0\)
+there are two-entry rows satisfying (1) with \(\delta_*\),
+integers \(N\to\infty\), numbers \(D\to\infty\) comparable to
+\(\cost(f)\), and finite Blaschke products \(B\) such that
+\[
+ \begin{split}
+    &\supnorm B=\Delta(B)=1,\qquad \deg B\le d,\\
+    &\boxed{\displaystyle
+     \eps_f(B^j)\le
+       \frac{C}{D}\big[C\Logt(D)\big]^{j-1}
+                   \qquad(j=1,2,\ldots).}                        
+ \end{split}\tag{2}
+\]
+Here \(\Logt(D)=(1+\log D)(1+\log(1+\log D))^2\).
+The constants are fixed along the sequence. For each \(0<c<1\),
+\[
+      \max_{1\le j\le c\log D/\log\log D}
+         \eps_f(B^j)\le D^{-1+c+o(1)} .                         \tag{3}
+\]
+
+\lbl{An equivalent test.}
+For each \(\delta>0\) it suffices to find any fixed positive integer
+\(k=k(\delta)\) and \(\eta(\delta)>0\) such that
+\[
+     \max_{1\le j\le k}\eps_f(B^j)\ \ge\ \eta(\delta)             \tag{4}
+\]
+for every row in this two-entry problem and every finite Blaschke
+product as in the first line of (2). Indeed (3) would contradict
+(4). Conversely a uniform bound for \(\cost(f)\) gives (4) with
+\(k=1\) by multiplying the equation \(fG=1\) by \(B\).
+
+The difference from the one-power criterion is the quantifier in
+(4). It is enough for \emph{one} of the powers in a finite list to
+have an appreciable error. We have not proved (4).
+
+\newpage
+\pdfbookmark[0]{Choosing a row with a controlled neighborhood}{choose}
+\sect{02\quad PROOF OF THEOREM 1}{A neighborhood where the cost stays controlled}
+Start from rows of norm at most one satisfying (1) with the same
+\(\delta_0>0\), with \(\cost\) tending to infinity. All the rows
+within entrywise distance \(\delta_0/4\) of each starting row have
+norm at most 2 and satisfy (1) with \(\delta_0/2\) in place of
+\(\delta\), since the averages are contractions. At fixed \(N\)
+their costs are bounded by a finite constant depending only on
+\(N,\delta_0\), by the constrained disk construction of Section 37
+after scaling.
+
+Allow temporarily a norm bound of 2. Write
+\[
+             r(x)=1/\Logt(x)\qquad(x\ge1).
+\]
+Begin with a sufficiently large starting cost \(M_0\).
+If the current row has cost \(M\) and some row at distance at
+most \(r(M)\) has cost greater than \(2M\), move to such a row.
+Throughout this procedure the total possible displacement,
+including the next trial, is bounded by
+\[
+           \sum_{n\ge0}\frac1{\Logt(2^n M_0)}
+                           <\delta_0/4
+\]
+for large \(M_0\), by integral comparison. Since \(N\) stays fixed
+during this procedure, the finite bound just recalled forces the
+procedure to end. We have obtained a row \(f\) of cost \(M\ge M_0\)
+such that
+\[
+   \cost(f')\le2M
+    \qquad\text{if } f'\in{\Ar}^2,\quad
+                           \supnorm{f'-f}\le r(M).               \tag{5}
+\]
+Here and below rows and columns use the maximum of the entry norms.
+Every row in this neighborhood admits an ordinary disk solution
+of norm at most \(K=K(\delta_0)\) by
+\link{https://doi.org/10.2307/1970375}{Carleson's theorem}.
+The finite bound at fixed \(N\) also shows that \(N\to\infty\)
+when the starting costs tend to infinity.
+
+This step explains the function \(\Logt\) in (2). Other decreasing radii
+work when the corresponding sum over doublings has a tail tending
+to zero.
+
+\newpage
+\pdfbookmark[0]{The scalar quotient}{scalar}
+\sect{02\quad THE SCALAR QUOTIENT}{Two solutions and their determinant}
+Let \(h\) be an ordinary disk solution for \(f\) of norm at most \(K\).
+Set \(J_f=(-f_2,f_1)^{\mathsf T}\). For any solution \(G\) in
+\(\Ar\) there is a scalar \(u\in H^\infty(\D)\) with
+\[
+          G=h+J_f u,\qquad u=\det(h,G).
+\]
+Indeed the difference belongs to the kernel of \(f\), and
+\(\det(h,J_f)=1\). Replacing \(G\) by any other algebra solution
+changes \(u\) by an element of \(\Ar\), as is seen by taking the
+determinant of the two algebra solutions. Conversely any such
+change in \(u\) is possible.
+
+In the quotient \(X=H^\infty(\D)/\Ar\) use brackets for classes.
+Choose \(G\) so that \(u\) has least norm \(D=\n{[u]}_X\).
+A minimizing sequence has a locally convergent subsequence preserving
+the prescribed Taylor coefficients. Thus
+\[
+        M\le K+2D,\qquad D\le 2KM,\qquad \supnorm G\le K+2D .
+                                                                    \tag{6}
+\]
+For the middle inequality compare with solutions of cost tending
+to \(M\). In particular \(D\to\infty\).
+
+The extremal calculation on page 9 of \emph{Rotation bounds for the
+bidisk corona problem} gives
+\[
+               u=D B,\qquad \supnorm B=\Delta(B)=1,
+               \qquad \deg B\le d                              \tag{7}
+\]
+with \(B\) a finite Blaschke product. We recall the main reason.
+A norming functional for this class can be written as the coefficient
+of order \(d\) in the product with a unit vector \(a\in H^1_{\La}\).
+This uses \(j\notin\La\) exactly when \(d-j\in\La\), and normal
+families give attainment. Equality forces
+\(aB=t^d|a|\) on the circle and \(|B|=1\) there almost everywhere.
+The real function \(|a|\) has degree at most \(d\).
+Factoring it as \(|q|^2\) with \(q\) outer of degree at most \(d\)
+gives \(a=I q^2\) with \(I\) inner, and \(IBq=t^d\bar q\)
+on the circle. The latter is a polynomial trace, proving (7).
+
+\newpage
+\pdfbookmark[0]{A two-parameter identity}{identity}
+\sect{02\quad THE PERTURBATION}{Differentiating a bounded quotient class}
+Use the row \(L=(G_2,-G_1)/D\). It satisfies
+\[
+                 L G=0,\qquad L h=B,\qquad \supnorm L\le3
+\]
+for large \(D\). For \(i=1,2\) let \(e_i\) be the coordinate row and put
+\[
+      f_{s,v}=f+s L+v e_i,\qquad
+      h_{s,v}=\frac{h}{1+sB+v h_i}.
+\]
+On \(|s|,|v|\le 2\rho\), where \(\rho=r(M)/16\), (5) applies,
+and \(h_{s,v}\) solves the ordinary disk equation with norm at most
+\(2K\), for large \(M\).
+
+Choose any algebra solution \(Y\) at \((s,v)\) and set
+\[
+       U(s,v)=[\det(h_{s,v},Y)]\ \in X .
+\]
+The class is independent of \(Y\) as above. Using (5) we obtain
+\(\n{U(s,v)}_X\le8KM\). The class is holomorphic on the open
+parameter bidisk. Indeed a fixed solution \(Y_0\) at one point can
+be continued locally by \(Y_0/(f_{s,v}Y_0)\), using a geometric
+series in the algebra. This construction also works where \(G\)
+itself cannot be continued by the same formula.
+
+Near \(v=0\), \(G/(1+v G_i)\) is an algebra solution since \(LG=0\).
+There one has the exact identity
+\[
+     U(s,v)=\left[\frac{D B}{(1+s B+v h_i)(1+v G_i)}\right].
+\]
+In particular
+\[
+    \partial_v U(s,0)=
+       -D\left[\frac{B G_i}{1+sB}+\frac{B h_i}{(1+sB)^2}\right].
+                                                                    \tag{8}
+\]
+We only use the displayed representative to differentiate at zero.
+The bound on the \emph{class} is available on the larger bidisk
+of radii \(2\rho\), even if the displayed representative has poles
+there. This is what permits the next estimate.
+
+\newpage
+\pdfbookmark[0]{Extracting every power}{extraction}
+\sect{02\quad THE COEFFICIENT ESTIMATE}{Where the factor \(D^{-1}\) comes from}
+For \(j\ge2\) the coefficient of \(s^{j-2}\) in (8), up to sign, is
+\[
+       D[B^{j-1}(G_i+(j-1)h_i)]
+          =D^2[(J_f)_i B^j]+jD[h_i B^{j-1}].
+\]
+Cauchy's estimate on the two circles of radius \(\rho\) gives
+\[
+         D^2\Delta((J_f)_i B^j)
+                       \le8KM\,\rho^{-(j-1)}+jKD .              \tag{9}
+\]
+Use (6) and \(\rho^{-1}=16\Logt(M)\).
+For \(j=1\) use \(D(J_f)_i B=G_i-h_i\) directly.
+Together the two entries give (2), with constants depending only
+on the initial lower bound. Finally replace \(f\) by \(f/2\).
+This restores the unit bound, gives \(\delta_*=\delta_0/4\)
+in (1), and only doubles the cost. The selected \(D,B\) are
+unchanged. This proves Theorem 1. \done
+
+\lbl{Testing disk algebra functions of \(B\).}
+For any fixed complex polynomial \(P\), (2) gives
+\[
+                        \eps_f(P(B))\longrightarrow0
+\]
+along the same sequence. By uniform approximation the conclusion
+holds for every function \(P\) continuous on \(\bd\) and holomorphic
+inside. Convergence is uniform for \(P\) in each norm-compact subset
+of that algebra, by a finite net and contractivity of evaluation at \(B\).
+It is also uniform over the unit ball of functions holomorphic on
+a fixed larger disk and bounded there by one, by normal families.
+
+\lbl{Quantitative interpretation.}
+A test involving powers up to a fixed \(k\) can be used in place
+of the first power alone since the maximum in
+(4) can only increase. Estimate (9) supplies a mechanism for
+controlling higher powers without multiplying by a large algebra
+solution repeatedly. The estimate is useful for the range (3).
+It does not bound all powers uniformly as \(j\to\infty\).
+
+\newpage
+\pdfbookmark[0]{A joint moment estimate}{moments}
+\sect{03\quad ARBITRARY FINITE ROWS}{High powers of any disk map}
+For the rest of this note keep (1) with arbitrary fixed \(m\).
+Let \(B\) be any finite Blaschke product with \(\Delta(B)=1\).
+Use a probability \(d\mu=|q|^2dm\), where \(dm\) is normalized arc
+length and \(q\) is a polynomial of degree at most \(d\), such that
+\[
+                     \int\bar B\,a\,d\mu=0\qquad(a\in\Ar).        \tag{10}
+\]
+Such a probability always exists by the argument on page 4.
+Write \(\eps=\eps_f(B)\). The constants in what follows depend
+only on \(m,\delta\), unless specified. Use \(0<\alpha<1\) from the
+power saving in Section 60 of the long note, and put
+\[
+          \eta_l=C\eps (1+\log(N/l))^\alpha,\qquad 1\le l\le N .
+\]
+
+\lbl{Theorem 2.}
+For \(p\in\Ar,\ \supnorm p\le1,\ \operatorname{ord}_0 p\ge Nl\),
+\[
+ \boxed{\quad\left|\int p\,a\,d\mu\right|\le
+                   \eta_l\int |a|\,d\mu\qquad(a\in\Ar).\quad}      \tag{11}
+\]
+This applies to \(p=\phi^l\) for every \(\phi\in\Ar\) bounded
+by one with \(\phi(0)=0\).
+
+For the proof use (11) of \emph{Rotation bounds for the bidisk
+corona problem}. With \(S_R\) a smooth cutoff equal to one through
+degree \(R\) and zero from degree \(2R\) onwards, it gives
+\[
+   \Delta((I-S_R)h)\le C\eps_f(h)
+       (1+\log(1+N(N+1)/R))^\alpha\qquad(R\ge1).
+\]
+At \(R=Nl/2\) the cutoff kills \(pB\), and
+\(\eps_f(pB)\le\eps\) by multiplication. Thus \(\Delta(pB)\le\eta_l\).
+In \(\int \bar B\,(pB)a\,d\mu\) subtract any algebra approximant
+to \(pB\), using (10). Taking the infimum gives (11). \done
+
+The right side of (11) uses a weighted integral of the test
+function. This makes a positive change of measure possible.
+
+\newpage
+\pdfbookmark[0]{Replacing the measure by a positive one}{replacement}
+\sect{04\quad AN EXACT CANCELLATION}{Changing the probability on the circle}
+Let \(\mcH\) be the closure of \(\Ar\) in \(L^2(\mu)\).
+Take \(p\) as in Theorem 2 with the additional assumption that \(p\)
+is inner. Then \(p\mcH\) is closed, and (11) gives
+\(\n{P_{p\mcH}1}_2\le\eta_l\), since multiplication by \(p\) is an
+isometry. Suppose \(\eta_l<1\). Set
+\[
+       h=1-P_{p\mcH}1,\qquad
+                       d\nu=\frac{|h|^2}{\n h_2^2}\,d\mu .
+\]
+The probability \(\nu\) satisfies
+\[
+ \begin{split}
+      &\int p\,a\,d\nu=0\qquad(a\in\Ar),\\
+      &\n{\nu-\mu}_{\rm TV}\le2\eta_l .                          
+ \end{split}\tag{12}
+\]
+Here total variation means the full mass of the variation measure.
+Indeed \(pah\in p\mcH\) whereas \(h\perp p\mcH\). For the distance
+put \(g=h/\n h_2\), so that \(\langle g,1\rangle=\n h_2\). Then
+\[
+   \int\big||g|^2-1\big|\,d\mu\le\n{g-1}_2\n{g+1}_2
+          =2\sqrt{1-\n h_2^2}\le2\eta_l .
+\]
+
+\lbl{A joint constraint.}
+For \(p=Z^l\) this gives
+\[
+              \int Z^i W^j\,d\nu=0\qquad(i\ge l,\ j\ge0).
+                                                                    \tag{13}
+\]
+Thus the \(Z\) marginal has a nonnegative trigonometric polynomial
+density of degree at most \(l-1\).
+The law of \((Z^l,Z^l W)\) under \(\nu\) represents the origin on
+the bidisk algebra, since every nonconstant analytic monomial
+integrates to zero. In this assertion there is a single probability
+for all the moments. Interchanging \(Z,W\) can give a different
+probability. When \(\eta_l\ge1\), Haar measure on the original
+circle also gives (12)--(13) in the case \(p=Z^l\).
+
+\newpage
+\pdfbookmark[0]{One-variable densities}{tail}
+\sect{05\quad MARGINALS}{Bounds for the outer factor at every scale}
+Let \(\phi\in\Ar\) be bounded by one and satisfy \(\phi(0)=0\).
+Take the distribution of its boundary values under \(\mu\), replacing
+each value inside the disk by its harmonic measure on \(\T\).
+Call the resulting probability \(\lambda\). If \(\phi\) is inner
+this is the ordinary image measure. Then
+\[
+       d\lambda=|r|^2 dm,\qquad r(\zeta)=\sum_{j\ge0}r_j\zeta^j
+\]
+for an outer polynomial \(r\) of degree at most \(\lfloor d/N\rfloor\)
+with \(r_0>0\). Moreover the \emph{same} polynomial satisfies
+\[
+                 \boxed{\quad \sum_{j\ge l}|r_j|^2
+                           \le\eta_l^2\qquad(1\le l\le N).\quad}    \tag{14}
+\]
+
+Indeed \(\int\zeta^j\,d\lambda=\int\phi^j\,d\mu=0\) for \(Nj>d\),
+since \(\mu\) has density of degree at most \(d\).
+The density of \(\lambda\) and its factor follow by Fourier
+uniqueness and Fej\'er--Riesz. For every polynomial \(a\), (11) gives
+\[
+   \left|\int \zeta^l a(\zeta)\,d\lambda\right|
+      \le\eta_l\int |a(\phi)|\,d\mu
+      \le\eta_l\n{a}_{L^2(\lambda)} .
+\]
+The last inequality follows from subharmonicity of \(|a|^2\)
+and Cauchy--Schwarz. Multiplication by \(r\) turns the left side
+into \(|\langle ar,P_+(\bar\zeta^l r)\rangle_{H^2}|\).
+Since polynomial multiples of \(r\) are dense in \(H^2\) by
+outerness, this proves (14). \done
+
+In particular if \(Q_l=\sum_{0\le j<l}r_j\zeta^j\), one has
+\[
+   \n{\lambda-|Q_l|^2 dm}_{\rm TV}\le2\eta_l,\qquad
+   \lambda(E)\le\left(\sqrt{l\,m(E)}+\eta_l\right)^2              \tag{15}
+\]
+for all Borel sets \(E\subset\T\), by Cauchy--Schwarz and
+\(\supnorm{Q_l}\le\sqrt{l}\).
+
+\newpage
+\pdfbookmark[0]{Consequences at the angular scale}{unions}
+\sect{05\quad CONSEQUENCES}{Many short arcs at once}
+A useful consequence is a bound uniform over \emph{sets} of a
+given length. For \(1\le R\le N,\ 1\le D_0\le N/R\), if
+\(m(E)\le R/N\), then (15) gives
+\[
+      \lambda(E)\le
+       C\big[D_0^{-1}+\eps^2(1+\log(D_0 R))^{2\alpha}\big].      \tag{16}
+\]
+Take \(l=\lfloor N/(D_0 R)\rfloor\), which is at least
+\(N/(2D_0 R)\). No bound on the number of components of \(E\)
+is needed. Thus along any sequence with \(\eps\to0\), if
+\(\eps(1+\log R)^\alpha\to0\), the masses in (16) tend uniformly
+to zero. In fact \(N/R\) must then tend to infinity by (7)
+of the rotation note, and \(D_0\) can tend to infinity slowly.
+
+For instance (16) applies to each of the two coordinate marginals,
+and to the image of the joint probability by
+\[
+                \phi(t)=W(t)^k\,\theta(Z(t)),\qquad k\ge1,
+\]
+for any disk inner function \(\theta\). The bound is independent of
+\(k,\theta\). Thus it controls neighborhoods of sets on the torus
+of the form \(W^k=\overline{\theta(Z)}\) in boundary values.
+
+\lbl{An additional calculation.}
+If \(\phi\in\Ar\) has order at least \(Nl\) then the same proof
+as for (14), now testing \(p=\phi\), gives
+\(\sum_{j\ge1}|r_j|^2\le\eta_l^2\). Consequently
+\[
+  \n{\lambda-dm}_{\rm TV}\le2\eta_l,\qquad
+   \int_\T -\log|r|^2\,dm
+               \le-\log(1-\eta_l^2)\quad(\eta_l<1).
+\]
+For the first inequality use \(\n{r-1}_2\n{r+1}_2\), as on page 8.
+For the second use the outer mean formula at zero.
+These estimates do not impose absolute continuity of the joint
+law on the two-dimensional torus. Indeed the original law
+is always carried by \(W^N=Z^{N+1}\).
+
+\newpage
+\pdfbookmark[0]{A tube about a holomorphic graph}{graph}
+\sect{06\quad A DIFFERENT ORIENTATION}{A tube around \(W^k=\theta(Z)\)}
+Here we treat the graph with \(\theta(Z)\) in place of its
+complex conjugate. The estimate in this direction excludes
+concentration of almost the whole probability in one tube.
+
+\lbl{Theorem 3.}
+Fix \(k\ge1\). For some \(c_k>0,\ C_k<\infty\) depending only
+on \(m,\delta,k\), every holomorphic disk function \(\theta\)
+of norm at most one satisfies
+\[
+  \boxed{\quad
+  \mu\{|W^k-\theta(Z)|\le R/N\}
+       \le1-c_k+C_k\eps(1+\log R)^\alpha
+                  \qquad(1\le R\le N).\quad}                     \tag{17}
+\]
+The same holds with \(Z,W\) interchanged. All functions here
+are taken in their radial boundary values. The boundary
+exceptional sets are null for \(\mu\).
+
+\lbl{First step.}
+Fix a large constant \(a\), to be chosen in terms of \(m,\delta,k\).
+Use \(r=\exp(-a R/(N(N+1)))\). By (2) of the rotation note,
+\[
+        \Delta(B(r\,\cdot)-B)\le C\eps(1+\log(1+aR))^\alpha .
+\]
+Also \(\Delta(f_i(r\,\cdot)B(r\,\cdot))\le\eps\) by dilation.
+Since \(f_i(r\,\cdot)\in\Ar\), we obtain from (10)
+\[
+    \left|\int f_i(rt)g(t)\,d\mu(t)\right|
+      \le C\eps(1+\log(1+aR))^\alpha\int |g|\,d\mu
+                                            \quad(g\in\Ar).      \tag{18}
+\]
+Indeed subtract algebra approximants to \(f_i(r\,\cdot)B\)
+after inserting \(B\bar B\).
+
+We will construct a column \(g\in{\Ar}^m\), bounded by a constant
+depending only on \(m,\delta,k\), such that
+\[
+        |1-f(rt)g(t)|\le1/2 \quad\text{on the tube in (17)}.       \tag{19}
+\]
+All subsequent bounds on columns will be independent of \(a\)
+once \(a\) is sufficiently large.
+
+\newpage
+\pdfbookmark[1]{A polynomial on a larger bidisk}{poly}
+\sect{06\quad LIFTING THE ROW}{A polynomial on a larger bidisk}
+We may assume \(N\) sufficiently large in terms of \(m,\delta,k\).
+For bounded \(N\), (7) of the rotation note applied to \(B\)
+bounds \(\eps\) from below, so a larger \(C_k\) suffices.
+
+Choose a small \(\gamma>0\) in terms of \(\delta\), and
+\(J=\lfloor\gamma N^2\rfloor\). Apply a de la Vall\'ee Poussin
+cutoff in \(t\), equal to one through \(J\) and zero from \(2J\)
+onwards, of norm at most three. The result has the form
+\(P(Z,W)\) with \(P\) a polynomial row of total degree at most
+\(2\gamma N\), since every retained index comes from \(\La\).
+The sampling bound (70) of Section 32 of the long note gives
+\(\supnorm P\le6\) on the bidisk if \(\gamma\) is small enough.
+For \(|t|\le r\) the error is bounded by
+\[
+       |f_i(t)-P_i(t^N,t^{N+1})|\le 4r^J
+                            \le 4\exp(-a\gamma R/4)=:\tau .
+\]
+The first bound uses the vanishing order of the difference.
+The same error holds in the two averages (1) on \(|t|\le r\).
+
+Define \(u=r^N,\ v=r^{N+1}\) and
+\(P_0(z,w)=P(uz,vw)\). Inequality (71) in Section 32 now gives
+\[
+       \max_i |P_{0,i}(z,w)|\ge\delta-\tau-C\gamma
+                                    \ge\delta/2\quad(z,w\in\D),
+                                                                    \tag{20}
+\]
+on first choosing \(\gamma\) small, then \(a\) large.
+By continuity this holds on the closed bidisk. The point of the
+construction is that \(P_0\) is bounded by 6 even for
+\(|z|\le1,\ |w|\le1/v\), where
+\[
+                         1/v=\exp(aR/N).
+\]
+Also \(\supnorm{P_0(Z,W)-f(r\,\cdot)}\le\tau\).
+
+\newpage
+\pdfbookmark[1]{Division on a finite cover}{cover}
+\sect{06\quad SOLVING ON THE GRAPH}{A disk equation with \(k\) rows}
+Put \(S(z)e_j=e_{j+1}\) for \(0\le j<k-1\), and
+\(S(z)e_{k-1}=\theta(z)e_0\) on \(\C^k\).
+The matrix represents multiplication by \(w\) modulo
+\(w^k-\theta(z)\) on the coefficient vectors in degrees \(0,\ldots,k-1\).
+
+For a disk polynomial \(b\), write
+\(b(w)=\sum_{j=0}^{k-1}w^j b_j(w^k)\).
+Averaging rotations by \(k\)-th roots with the corresponding
+characters gives \(\supnorm{b_j}\le\supnorm b\), by division by
+\(w^j\). Hence \(\n{b(S(z))}\le k\supnorm b\) by contraction of
+\(S(z)\). This calculation also applies by uniform approximation
+to disk algebra functions.
+
+The analytic matrix row \(T(z)=(P_{0,i}(z,S(z)))_{1\le i\le m}\)
+has norm bounded in terms of \(m,k\) and admits at every \(z\) a
+right inverse bounded in terms of \(m,\delta,k\).
+Indeed use (20) and the disk theorem in \(w\) for this fixed \(z\).
+The solution can be taken in the disk algebra with twice the bound,
+by dilating slightly and dividing by the resulting pairing with the
+polynomial row. Substitute \(S(z)\).
+
+Consequently \(T T^*\ge c I_k\) pointwise for a fixed \(c>0\).
+Cauchy--Binet bounds the sum of squares of the absolute values of
+the maximal minors below by \(c^k\). Apply the scalar disk corona
+theorem to this finite row of minors, and use the corresponding
+adjugates with zero rows inserted in the unused positions. The sum
+weighted by the scalar corona solution gives a bounded analytic
+right inverse. Apply it to \(e_0\) and read each successive block of
+length \(k\) as coefficients in \(w\). This gives a column \(Y(z,w)\)
+of degree at most \(k-1\) in \(w\), with coefficients bounded by
+\(C(m,\delta,k)\) on the \(z\) disk, such that
+\[
+              1-P_0Y=(w^k-\theta(z))\,Q(z,w).                   \tag{21}
+\]
+Here \(Q\) is a polynomial in \(w\) with analytic coefficients in
+\(z\), by division by the monic polynomial. This includes multiple
+roots.
+
+\newpage
+\pdfbookmark[1]{The width of the tube}{width}
+\sect{06\quad FINISHING THE ESTIMATE}{The width of the tube}
+For fixed \(z\in\D\) take \(|w|=s=1/v=\exp(aR/N)>1\) in (21).
+The left side has magnitude at most \(C s^{k-1}\), and the divisor
+has magnitude at least \(s^k-1\). The maximum principle therefore
+gives, on the unit bidisk,
+\[
+        |Q|\le \frac{C s^{k-1}}{s^k-1}
+                 \le\frac{C}{s-1}\le \frac{C N}{aR}.
+\]
+All these constants can depend on \(m,\delta,k\).
+Put \(g(t)=Y(Z,W)\), which belongs to \({\Ar}^m\).
+On the tube in (17) the radial limit of (21) gives
+\[
+               |1-f(rt)g(t)|\le C/a+C\tau .
+\]
+Choose \(a\) so large that this is at most \(1/2\), proving (19).
+For the reversed coordinates the proof uses \(1/u\) in place of
+\(1/v\), with the exponent \(aR/(N+1)\) in place of \(aR/N\).
+
+\lbl{Using positivity.}
+On the whole circle \(|1-f(rt)g(t)|\le K\) for some fixed
+\(K\ge1\). If the mass of the tube is \(b\), then (18)--(19) give
+\[
+          1\le C_k\eps(1+\log R)^\alpha+b/2+K(1-b) .
+\]
+Solving for \(b\) gives (17). \done
+
+\lbl{What remains.}
+If the two-entry estimate fails then (2), (11), (14) and (17)
+all hold along one sequence. The bounds on the measures concern
+the angular scales where \(\eps(1+\log R)^\alpha\) is small.
+There is no conclusion that those measures must be concentrated
+on one of the graphs tested above. The higher powers in (2)
+give additional tests, yet their number still depends on the
+unknown size of \(\cost(f)\). Proving (4), or producing an actual
+sequence violating it, remains an open step in this argument.
+\end{document}

@@ -1,0 +1,694 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Transport of corona solutions through representing measures},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Summary}{summary}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Transport of corona solutions\\[2pt] through representing measures\par}
+\vspace{7pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Let \(A\) be the bidisk algebra. Let \(F\in A^m\) be a row with
+\(\delta\le |F|\le1\) on the closed bidisk. A probability
+\(\mu\) represents \(x\) if \(\int a\dd\mu=a(x)\)
+for all \(a\in A\).
+
+\lbl{The estimate.}
+For a class of representing probabilities constructed by
+successive transitions we prove that a measurable column
+\(Z\) exists with
+\[
+ \begin{gathered}
+    FZ=1\quad\mu\text{-almost everywhere},\qquad p_x=F(x)^*/|F(x)|^2,\\
+    \int aZ\dd\mu=a(x)p_x \quad(a\in A),\\
+    \boxed{\quad\int|Z-p_x|^2\dd\mu
+         \le C_\delta\int|F-F(x)|^2\dd\mu .\quad}                 \tag{1}
+ \end{gathered}
+\]
+The constant is independent of the number of transitions.
+They may use analytic images of product Haar probability
+with a density between \(1/2\) and \(2\) that preserves the
+analytic means. The precise condition is on page 2.
+
+\lbl{Application.}
+We construct such transitions for products of positive
+densities with widely separated mixed frequencies.
+For explicit examples, division is uniformly bounded even
+though every decomposition using the two tests in
+\emph{Combining analytic disks with Hankel form tests on
+the bidisk} costs at least \(c\sqrt n\).
+
+\lbl{Scope.}
+The moment condition in (1) is weaker than analyticity of
+\(Z\). The application obtains division for a larger family
+of boundary measures. A uniform result for all annihilating
+measures remains open.
+
+\newpage
+\pdfbookmark[0]{The transitions}{trans}
+\sect{01\quad THE SETTING}{A sequence of random points}
+On a filtered probability space with information
+\(\FF_0,\ldots,\FF_N\) let \(X_j\in\Bds\) be adapted,
+with \(X_0=x\) fixed. Put \(F_j=F(X_j)\),
+\(a_j=a(X_j)\) and \(p_j=F_j^*/|F_j|^2\). Use
+\(\EE_{j-1}\) for conditional expectation given
+\(\FF_{j-1}\). Assume
+\[
+              \EE_{j-1}a_j=a_{j-1}
+                         \quad(a\in A,\quad 1\le j\le N).         \tag{2}
+\]
+Then the law \(\mu\) of \(X_N\) represents \(x\).
+Write
+\[
+         v_j=\EE_{j-1}|F_j-F_{j-1}|^2,\qquad
+                   V=\EE|F_N-F_0|^2=\sum_j\EE v_j .
+\]
+
+\lbl{Theorem 1.}
+Suppose at each step there is an \(\FF_j\)-measurable
+column \(U_j\) such that, for one common constant \(K\),
+\[
+   F_j U_j=1,\qquad
+   \EE_{j-1}(a_j U_j)=a_{j-1}p_{j-1},\qquad
+   \EE_{j-1}|U_j-p_{j-1}|^2\le K^2 v_j .                         \tag{3}
+\]
+Then (1) holds with constant \(C(\delta,K)\).
+
+\lbl{Theorem 2.}
+A sufficient condition for (2)--(3) with \(K=K(\delta)\)
+is the following transition rule. Given the past, take a
+map \(\phi\in A^2\) with values in \(\Bds\),
+\(\phi(0)=X_{j-1}\), and take \(X_j=\phi(\xi)\).
+The conditional law of \(\xi\in\TT\) has density \(W\) relative
+to Haar probability \(dm\) with
+\[
+         1/2\le W\le2,\qquad
+                     \int bW\dd m=b(0)\quad(b\in A).             \tag{4}
+\]
+The map and density may be chosen measurably from the past.
+The step information includes \(\xi\). More generally any fixed
+bounds \(0<c\le W\le C\) suffice, with dependence on \(c,C\).
+
+\newpage
+\pdfbookmark[0]{Transport}{transport}
+\sect{02\quad PROOF OF THEOREM 1}{The correction as an exterior product}
+Write \(\iota_f\) for contraction by a row \(f\). Thus
+\(\iota_f(u\wedge v)=(fu)v-(fv)u\) and
+\(f\iota_f(u\wedge v)=0\). Use the Hilbert norm on
+second exterior powers, with orthonormal basis
+\(e_r\wedge e_s\) for \(r<s\). Contraction has norm at
+most \(|f|\) by unitary coordinates.
+
+Define
+\[
+       d_j=p_j\wedge U_j,\qquad
+       S_j=\sum_{l=1}^j d_l,\qquad
+       Y_j=p_j+\iota_{F_j} S_j ,
+\]
+with \(S_0=0\). Since \(\iota_{F_j} d_j=U_j-p_j\),
+\[
+       F_jY_j=1,\qquad
+                   Y_j=U_j+\iota_{F_j}S_{j-1}.                   \tag{5}
+\]
+Taking the conditional mean after multiplication by \(a_j\)
+gives \(\EE_{j-1}(a_jY_j)=a_{j-1}Y_{j-1}\).
+Indeed (3) gives the first term, and (2) applies to every
+entry of \(aF\) in the second. In particular
+\(\EE(a_N Y_N)=a_0 p_0\).
+
+\lbl{Two estimates for \(d_j\).}
+With constants depending only on \(\delta,K\), we have
+\[
+      \EE_{j-1}|d_j|^2\le C v_j,\qquad
+                    |\EE_{j-1}d_j|\le C v_j .                   \tag{6}
+\]
+The first follows from \(d_j=p_j\wedge(U_j-p_j)\),
+(3) and Lipschitz continuity of \(p(f)=f^*/|f|^2\) on
+\(\delta\le|f|\le1\). For the second expand
+\[
+ \begin{aligned}
+       d_j={}&p_{j-1}\wedge(U_j-p_{j-1})
+          +(p_j-p_{j-1})\wedge p_{j-1}\\
+          &+(p_j-p_{j-1})\wedge(U_j-p_{j-1}).
+ \end{aligned}
+\]
+The first term has zero conditional mean. For the third
+use conditional Cauchy--Schwarz. The middle term is
+estimated on the next page.
+
+\newpage
+\pdfbookmark[1]{The accumulated drift}{drift}
+\sect{02\quad PROOF OF THEOREM 1, CONTINUED}{A square bound for the accumulated means}
+The real Taylor expansion of \(p(f)\) at \(F_{j-1}\)
+has remainder bounded by \(C_\delta|F_j-F_{j-1}|^2\).
+For distances below \(\delta/2\) this follows by bounded
+second derivatives, and for larger distances it follows
+directly by boundedness of \(p\) and its first derivative
+at the starting point. The real-linear term has conditional
+mean zero by (2). Hence
+\(\abs{\EE_{j-1}(p_j-p_{j-1})}\le C_\delta v_j\), completing (6).
+
+The martingale of rows satisfies, for every \(i\),
+\[
+       \EE_i\sum_{j>i}v_j
+         =\EE_i|F_N-F_i|^2
+         =\EE_i|F_N|^2-|F_i|^2\le1 .                            \tag{7}
+\]
+In particular \(v_i\le1\), and since \(v_i\) is known at
+time \(i-1\),
+\[
+     \EE\left(\sum_j v_j\right)^2
+       =\sum_i\EE\left(v_i^2+2v_i\EE_i\sum_{j>i}v_j\right)
+       \le3V .                                                   \tag{8}
+\]
+The centered differences \(d_j-\EE_{j-1}d_j\) are orthogonal
+in \(L^2\), so (6) bounds the squared norm of their sum by
+\(CV\). The sum of conditional means has the same bound by
+(6) and (8). Thus \(\EE|S_N|^2\le C V\).
+
+Since \(|F_N|\le1\),
+\[
+       \EE|Y_N-p_0|^2\le2\EE|p_N-p_0|^2+2\EE|S_N|^2\le C V .
+\]
+Now set \(Z(X_N)=\EE(Y_N\mid X_N)\), using a measurable
+version on the closed bidisk. Conditioning (5) at \(N\)
+preserves the equation. It also preserves all the tested
+moments and decreases the squared error. This proves (1).
+\done
+
+\newpage
+\pdfbookmark[0]{The local input}{input}
+\sect{03\quad PROOF OF THEOREM 2}{A prescribed value at the center}
+Write \(H=\hh\). We use the ordinary Hardy space corona
+estimate on the bidisk. For a row \(f\in A^m\) with
+\(\delta\le|f|\le1\) and \(h\in H\), there is \(g\in H^m\)
+with
+\[
+                     fg=h,\qquad
+                      \n g_2\le C_\delta\n h_2 .                 \tag{9}
+\]
+For a direct proof in these norms, see Sections 2--4 of
+\emph{Fourier subspaces and the bidisk corona problem}
+with a constant scalar subspace. See also
+\link{https://doi.org/10.1016/S0024-3795(03)00505-6}
+{Trent on Hardy space corona estimates}.
+
+In the setting of (4), take \(f=F\circ\phi\),
+\(p=p(f(0))\) and \(h=1-fp\). Then \(h(0)=0\).
+In (9), \(f(0)g(0)=0\), so replace \(g\) by
+\[
+               g_1=g-\iota_f(p\wedge g(0)).
+\]
+It has the same pairing with \(f\), it vanishes at zero
+and \(\n{g_1}_2\le(1+1/\delta)\n g_2\).
+Take \(U_j=p+g_1(\xi)\) with boundary values on \(\TT\).
+Equation (4) extends to \(H\) by polynomial density and
+boundedness of \(W\). Thus it gives (2) and the moments
+of (3) using \((a\circ\phi)(p+g_1)\). Also
+\[
+       \int |g_1|^2 W\dd m
+          \le C_\delta \n{1-fp}_2^2
+          \le C'_\delta \int|f-f(0)|^2 W\dd m ,
+\]
+using both bounds on the density. This proves (3).
+
+For measurability choose \(g=M_f^*(M_f M_f^*)^{-1}h\),
+where \(M_f:H^m\to H\) is multiplication by the row.
+It depends continuously on \(f\) in the uniform norm
+by (9). A measurable \(L^2\)-valued map has jointly
+measurable representatives, for instance by approximation
+with simple functions with summable errors. \done
+
+\newpage
+\pdfbookmark[0]{Products of mixed densities}{products}
+\sect{04\quad A FAMILY OF TRANSITIONS}{A prescribed terminal distribution}
+Take integers \(4\le a_j\le b_j\), \(4\mid a_j\),
+\(a_{j+1}\ge16 b_j\), for \(1\le j\le N\) with the gap
+condition used up to \(N-1\). Let \(G_j\) be Laurent
+polynomials of norm at most 1 on \(\TT\), with support
+\[
+             a_j/2\le -k\le2 b_j,\qquad
+                    a_j/2\le l\le2 b_j .                         \tag{10}
+\]
+Take real \(|\beta_j|\le1/4096\). Set
+\[
+        D_0=1,\qquad D_j=\prod_{i=1}^j (1+\beta_i\re G_i),
+                 \qquad \dd\mu=D_N\dd m .
+\]
+Any nonconstant term in the expansion has opposite frequency
+signs, determined by the last active factor. Indeed the earlier
+frequencies have absolute values at most
+\(2\sum_{i<j}b_i\le 2a_j/15<a_j/4\).
+Thus \(\mu\) represents zero.
+
+\lbl{Theorem 3.}
+The probability \(\mu\) satisfies (1) with \(x=0\)
+and a constant independent of the polynomials, the gaps
+and \(N\).
+
+\lbl{Intermediate radii.}
+Put \(r_0=0,\ r_N=1\), and \(r_j=\exp(-1/b_j)\)
+for \(0<j<N\). For a Laurent polynomial \(D\) and \(t>0\)
+let \(\dtrans_t D\) multiply the coefficient at \((k,l)\)
+by \(t^{|k|+|l|}\).
+We will realize a process \(X_j=r_j(\zeta_j,\eta_j)\)
+whose angles have density
+\[
+                      W_j=\dtrans_{1/r_j}D_j\qquad(j\ge1).      \tag{11}
+\]
+In particular \(W_N=D_N\). The operation in (11) need not
+preserve positivity on arbitrary inputs. Positivity here
+will follow from positive transition probabilities, beginning
+at \(X_0=0\).
+
+\newpage
+\pdfbookmark[1]{A finite kernel}{kernel}
+\sect{04\quad BUILDING THE TRANSITIONS}{Exact low frequencies in a finite kernel}
+Fix a step \(j\). Write \(\rho=r_{j-1}\), \(r=r_j\),
+\(s=\rho/r\) and \(h=a_j/4\). Use the Poisson kernel
+\[
+             \pois_u(x)=\frac{1-u^2}{(1-ux)(1-u/x)}
+\]
+also on the annulus \(u<|x|<1/u\), where its Laurent
+coefficients are \(u^{|k|}\). For \(u=0\) it is 1.
+For \(t=r\) or \(1/r\) put \(A_1=\rho t,\ A_2=\rho/t\)
+and form
+\[
+ \begin{aligned}
+ L_b^t(x)&=\pois_\rho(tx)
+             (1-(A_1 x)^b)(1-(A_2/x)^b),\\
+ L^t(x)&=\frac{L_{2h}^t(x)-\rho^{2h} L_h^t(x)}{1-\rho^{2h}} .
+ \end{aligned}
+\]
+Geometric sums give degree \(<2h\) in absolute value.
+For \(|k|<b\), the coefficient of \(L_b^t\) is
+\(\rho^{|k|}t^k(1-\rho^{2(b-|k|)})\). Consequently
+\[
+            \ft{L^t}(k)=\rho^{|k|}t^k\qquad (|k|<h).            \tag{12}
+\]
+Use the coefficient 1 at zero when \(\rho=0\).
+
+\lbl{A pointwise estimate.}
+For \(|x|=1\),
+\[
+                       |L^t(x)|\le4\,\pois_s(x).                \tag{13}
+\]
+Indeed \(s^h\le e^{-15/4}\) when \(\rho>0\), by
+\(s\le\exp(-1/b_{j-1}+1/b_j)\) and the gap.
+Also \((1-\rho^2)/(1-s^2)\le16/15\) by concavity of
+\(1-e^{-u}\). One denominator parameter in \(\pois_\rho(tx)\)
+is \(s\), the other is \(v=\rho r\le s\).
+The quotient \(|1-sx|/|1-vx|\le2\) by the triangle inequality.
+Bounding the remaining factors gives (13), since
+\((32/15)(1+e^{-15/4})^2(1+e^{-15/2})/(1-e^{-15/2})<4\).
+For \(\rho=0\) the result holds directly.
+
+\newpage
+\pdfbookmark[1]{A positive transition}{positive}
+\sect{04\quad THE TRANSITION FORMULA}{Preserving every analytic moment}
+Given the previous angles \((u,v)\) use \((z,w)\) for
+the new angles and write
+\[
+ \begin{aligned}
+    P&=\pois_s(z/u)\pois_s(w/v),\\
+    Q&=L^{\,r}(z/u)L^{\,1/r}(w/v),\\
+    K_j(u,v;z,w)&=P+\beta_j \re\big[Q\,G_j(rz,w/r)\big].
+ \end{aligned}                                                   \tag{14}
+\]
+At the initial step take \((u,v)=(1,1)\).
+All these formulas concern functions on circles. Evaluation
+of Laurent polynomials away from circles uses the Laurent
+variables, so a negative power of \(rz\) means its reciprocal
+power.
+
+The mixed support of \(G_j\) gives
+\[
+                     |G_j(rz,w/r)|\le r^{-4b_j}\le e^4 .
+\]
+Indeed it is an ordinary polynomial of degree at most
+\(2b_j\) in each of \(1/z,w\), evaluated after enlarging
+both radii by \(1/r\). The bound follows by reversing
+the polynomial in each variable and applying the maximum
+principle. By (13),
+\[
+              \tfrac12 P\le K_j\le 2P ,
+                 \qquad 16e^4/4096<1/2.                         \tag{15}
+\]
+Since the absolute degrees of the two kernels in \(Q\)
+are strictly below \(a_j/2\), the added part of (14) has
+strictly mixed signs in the new variables. In particular
+\(K_j\dd m\) is a probability and
+\[
+      \int a(rz,rw) K_j(u,v;z,w)\dd m(z,w)
+                           =a(\rho u,\rho v)\qquad(a\in A).      \tag{16}
+\]
+This is the Poisson identity for the first part.
+For the second part no nonnegative pair of frequencies
+can give a constant term after multiplication.
+
+\newpage
+\pdfbookmark[1]{Computing the marginal}{marginal}
+\sect{04\quad PROOF OF THEOREM 3}{Why the intermediate densities telescope}
+At the first step \(P=Q=1\), so (14) gives exactly (11),
+by the frequency signs of \(G_1\).
+At a later step suppose the previous density is
+\(W_{j-1}=\dtrans_{1/\rho}D_{j-1}\).
+Integrating \(P\) in (14) against this density yields
+\(\dtrans_{1/r}D_{j-1}\), since \(s/\rho=1/r\).
+
+Every frequency of \(D_{j-1}\) is below \(a_j/4=h\) in
+absolute value in both coordinates. Consequently (12)
+gives the exact identity
+\[
+   \int Q\,W_{j-1}(u,v)\dd m(u,v)=D_{j-1}(rz,w/r).
+\]
+Indeed the factors \(\rho^{|k|+|l|}\) cancel those of
+\(\dtrans_{1/\rho}\), leaving \(r^{k-l}\).
+All monomials of \(D_{j-1}G_j\) have negative first and
+positive second frequency by (10) and the gaps.
+On these frequencies \(r^{k-l}=r^{-|k|-|l|}\).
+It follows that the integral of the second part of (14) is
+\[
+                    \beta_j\dtrans_{1/r}(D_{j-1}\re G_j),
+\]
+where \(\dtrans_{1/r}\) commutes with conjugation.
+Adding the two parts proves (11) by induction.
+
+\lbl{Using Theorem 2.}
+For a fixed parent take a product \(\psi\) of disk
+automorphisms sending zero to \((su,sv)\).
+Then \(\psi\) takes Haar probability to \(P\dd m\).
+Use the map \(\phi=r\psi\) and density
+\(W=(K_j/P)\circ\psi\) in (4). The bounds follow from (15).
+For the means, \(K_j\dd m\) represents \((su,sv)\)
+on the unit bidisk by the same mixed frequency argument
+as (16). Test it against \(b\circ\psi^{-1}\), \(b\in A\).
+This proves (4). These choices depend measurably on the
+parent. Theorems 1 and 2 now prove Theorem 3. \done
+
+\newpage
+\pdfbookmark[0]{Boundary division}{division}
+\sect{05\quad BOUNDARY DIVISION}{A family of annihilating measures}
+For a complex measure \(\sigma\) on \(\TT\), write
+\(\sigma\perp A\) if \(\int a\dd\sigma=0\) for all
+\(a\in A\). Use this notation componentwise for vector
+measures, with total variation computed in Euclidean norm.
+
+\lbl{Corollary 4.}
+Suppose \(\mu_1,\mu_2\) are terminal laws on \(\TT\)
+from Theorem 2 with the same initial point \(x\).
+For each \(a\in A\) the measure
+\(\sigma=a(\mu_1-\mu_2)\) admits a vector measure \(Y\)
+satisfying
+\[
+       FY=\sigma,\quad Y\perp A,\quad
+       \n Y_{\rm TV}\le C_\delta\left(
+                 \n a_{L^2(\mu_1)}+\n a_{L^2(\mu_2)}\right).
+                                                                    \tag{17}
+\]
+For absolutely continuous laws the column has a density.
+For a single law, the corresponding statement holds with
+\(\sigma=a\mu_1\) if \(a(x)=0\).
+
+Take the columns \(Z_1,Z_2\) of (1) and set
+\(Y=a Z_1\mu_1-a Z_2\mu_2\).
+The equation and the vanishing moments follow from (1),
+since the right sides at \(x\) agree for every product
+of \(a\) and a test. The norm estimate follows by
+Cauchy--Schwarz and \(\n{Z_i}_{L^2(\mu_i)}\le C_\delta\).
+The one-law version follows in the same way. \done
+
+In particular take \(x=0\), \(a=1\), \(\mu_2=m\) and
+\(\mu_1=\mu\) of Theorem 3. For every \(B\in C(\TT)\)
+we obtain
+\[
+        \abs{\int B\dd(\mu-m)}\le C_\delta\,
+                   \dist_{C(\TT;\C^m)}(F^{\mathsf T} B,A^m).
+                                                                    \tag{18}
+\]
+Indeed integrate against \(Y\) after subtracting an
+arbitrary analytic column. This estimate tests all
+continuous symbols, without any small-variance requirement
+on the symbol.
+
+\newpage
+\pdfbookmark[1]{Beyond the two tests}{separation}
+\sect{05\quad COMPARISON}{A lower bound for the earlier costs}
+Use \(N=n\ge2\), \(a_j=16^{2+(j-1)n}\) and
+\(b_j=16^{1+jn}\). For \(1\le i\le n\) put
+\[
+       X_{ji}=\bar z^{a_j16^{i-1}}w^{b_j16^{1-i}},\qquad
+       B=\frac1n\sum_{j,i}X_{ji}.
+\]
+Here \(X_{ji}\) denotes a monomial, separate from the
+process \(X_j\). With \(v=n^{-1/2},\ u=\sqrt{1-v^2}\),
+let
+\[
+       G_j=\left[\prod_{i=1}^n
+               \begin{pmatrix}u&vX_{ji}\\-v\bar X_{ji}&u\end{pmatrix}
+                    \right]_{12}.
+\]
+Unitarity gives \(\supnorm{G_j}\le1\). The odd alternating
+words have first frequency dominated by the last index and
+second frequency dominated by the first index. As the smaller
+powers sum to less than \(1/15\) of the largest, (10) holds.
+Take all \(\beta_j=\beta=1/4096\) in Theorem 3.
+The coefficient of \(X_{ji}\) in \(G_j\) is \(vu^{n-1}\).
+There are no other contributions to its pairing with the
+density, by uniqueness of sums of the powers with these
+small signed digits. Thus
+\[
+       \int B\dd(\mu-m)=\frac{\beta\sqrt n}{2}(1-1/n)^{(n-1)/2}
+                               \ge\frac{\beta\sqrt n}{2\sqrt e}.  \tag{19}
+\]
+This \(B\) is precisely \(V_n\) from Section 5 of
+\emph{Combining analytic disks with Hankel form tests
+on the bidisk}. By (1) there, all unit disk tests and all
+unit tests of the Hankel factorization have bounded pairing
+with \(B\), uniformly in \(n\). Thus (19) requires cost at
+least \(c\sqrt n\) for decomposing \(\mu-m\) by those
+tests, even allowing weak-star limits. Yet (17) gives
+division at bounded cost for the whole measure.
+
+\newpage
+\pdfbookmark[0]{The remaining estimate}{last}
+\sect{06\quad THE SCOPE OF THE ESTIMATE}{An implication for the two-entry problem}
+For a polynomial pair \(F\) satisfying the hypotheses on
+page 1, suppose every \(\sigma\perp A\) of variation one
+has \(FY=\sigma,\ Y\perp A,\ \n Y_{\rm TV}\le C_\delta\).
+Then the uniform bidisk corona estimate for pairs follows.
+
+Indeed take an arbitrary solution \(G\in A^2\) of \(FG=1\),
+available since every character of \(A\) is evaluation on
+the closed bidisk. On \(\TT\), write
+\[
+          p=F^*/|F|^2,\qquad J=(-f_2,f_1)^{\mathsf T},
+                  \qquad G=p+J b ,
+\]
+where \(b\) is continuous. By the tested equation and
+annihilation,
+\[
+      0=\int\det(G,\dd Y)
+         =\int\det(p,\dd Y)-\int b\dd\sigma .
+\]
+Hence \(\dist_{C(\TT)}(b,A)\le C_\delta/\delta\) by duality.
+Subtracting \(J\) times an approximant from \(G\) gives a
+solution of uniformly bounded norm on \(\TT\), hence on
+the bidisk. Dilation, polynomial approximation and normal
+limits give the same assertion for general bounded analytic
+data, after a fixed relaxation of the bounds.
+
+\lbl{The gap.}
+Equation (17) controls certain annihilating measures through
+the costs of their representations. Those costs may exceed
+total variation. No uniform decomposition of arbitrary
+\(\sigma\) into such measures has been established here.
+The difference matters even if the class of transitions is
+enlarged. For instance (1) alone for all representing
+probabilities would still require an argument handling the
+phase and norm of a general annihilating measure in this
+approach.
+
+The construction in Sections 2--4 uses conditional analytic
+moments and square summability of the changes of \(F\).
+It leaves the full problem, including its form with the
+fixed singular generator of Theorem D, open.
+\end{document}

@@ -1,0 +1,5 @@
+* -text
+*.pdf binary
+*.zip binary
+*.woff2 binary
+**/assets/texts/*.js linguist-generated=true

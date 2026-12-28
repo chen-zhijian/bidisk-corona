@@ -1,0 +1,747 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Shifted division and local costs on the bidisk},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\cost}{\mathfrak c}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\mycap}{\mathcal C}
+\newcommand{\ang}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\capnorm}[1]{\n{#1}_{\rm cap}}
+\newcommand{\pole}{\mathrm{pole}}
+\newcommand{\repart}{\operatorname{Re}}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Results}{first}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Shifted division and local costs\\[2pt] on the bidisk\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Let \(F\) be a finite holomorphic row with
+\(0<\delta\le |F|\le 1\) on \(\sq\), in Euclidean norm.
+On an open set \(U\subset\sq\) write \(\cost_U(h)\)
+for the infimum of the uniform norms of holomorphic columns
+satisfying \(FG=h\) on \(U\), with value \(+\infty\) allowed.
+Omit the subscript for the entire bidisk.
+Write \(M_{n,l}=\cost(z^n w^l)\) and
+\[
+   \mycap_\xi(d)=\{z\in\D:|z-\xi|<d\},\qquad
+   U_x(d,e)=\mycap_\xi(d)\times\mycap_\eta(e)
+                     \quad(x=(\xi,\eta)\in\T^2).
+\]
+
+\lbl{Theorem 1.}
+For each such row,
+\[
+ \boxed{\quad
+     \lim_{\min(n,l)\to\infty} M_{n,l}
+       =\max_{x\in\T^2}\ \inf_{d,e>0}\cost_{U_x(d,e)}(1).
+      \quad}                                                      \tag{1}
+\]
+If either side is finite, \(F\) has a bounded inverse column.
+There is a version with only one coordinate localized.
+
+\lbl{A quantitative bound.}
+For \(0<d,e\le1\) and \(R=\min(nd,le)\ge C_\delta\),
+\[
+        M_{n,l}\le (1+C_\delta\exp(-cR))
+                  \sup_{x\in\T^2}\cost_{U_x(d,e)}(1).             \tag{2}
+\]
+Here \(c>0\) is absolute and the constants are independent of
+the length of the row. The proof of (2) starts with rows
+continuous on the closed bidisk and removes that restriction.
+
+For the special rows obtained by rescaling in Theorem D, the
+corner \((1,1)\) can retain the entire cost of the original
+problem, including an infinite cost. Thus (1) leaves a genuine
+local question. Sections 1--2 give a spectral identity for
+costs that stay nearly equal. The local version for norming
+measures appears in Section 5.
+
+\newpage
+\pdfbookmark[0]{An identity for two right sides}{polar}
+\sect{01\quad THE NORMING MEASURE}{Two right sides differing by an inner factor}
+In Sections 1--6 take \(F\) in the bidisk algebra
+\(A=A(\sq)\). Characters of this algebra are point evaluations
+on \(\Bds\) by polynomial density. Thus a solution for \(1\)
+in \(A^m\) exists by the maximal ideal theorem. For \(h\in A\)
+the cost is unchanged by requiring \(G\in A^m\).
+Dilate a bounded solution and correct the uniformly small
+residual with the fixed solution for 1.
+
+Take \(r,s\in A\) with \(|s|=1\) on \(\T^2\) and \(r\ne0\).
+Use the notation
+\[
+        p=rs,\qquad M=\cost(p),\qquad L=\cost(r),
+                         \qquad 0<M\le L .
+\]
+Choose a functional of norm one on \(A^m\) annihilating
+\(\ker F\) and taking the value \(M\) at each solution for
+\(p\). Use Hahn--Banach on the quotient and extend it to
+continuous columns on \(\T^2\). Its polar decomposition gives
+a probability \(\mu\) there and a column \(g\) such that
+\[
+        |g|=1\quad\mu\text{-a.e.},\qquad
+                        \Lambda(U)=\int g^*U\,d\mu .
+\]
+The choice depends on \(p\) and can be kept for all factorizations.
+
+Let \(H=\overline A^{L^2(\mu)}\),
+\(T:H^m\to H\) be multiplication by \(F\),
+and \(K=\ker T\). The fixed inverse gives surjectivity of \(T\).
+Its kernel is the closure of the algebra kernel.
+Indeed apply \(I-G_0F\) to approximations by algebra columns,
+where \(FG_0=1\). If \(FG_j=p\) and \(\supnorm{G_j}\to M\),
+then \(G_j/M\to g\) in \(L^2(\mu)^m\), by expanding the squared
+difference. It follows that
+\[
+                   g\in H^m\ominus K,\qquad Tg=p/M .             \tag{3}
+\]
+
+Take \(FU_j=r\) with \(\supnorm{U_j}\to L\).
+Pass to a weak-star limit \(\gamma\) of \(s g^*U_j\)
+in \(L^\infty(\mu)\). Then
+\[
+                |\gamma|\le L,\qquad \int\gamma\,d\mu=M .        \tag{4}
+\]
+
+\newpage
+\pdfbookmark[1]{The spectral identity}{spec}
+\sect{01\quad THEOREM 2}{An exact sum of two nonnegative terms}
+Define the least norm right inverse
+\(T^\dagger=T^*(TT^*)^{-1}\), and let \(R\) denote multiplication
+by \(r\) on \(H\). Put
+\[
+ V=L^{-1}T^\dagger R,\qquad
+ \mathcal D_s=\{t\in H:s\bar t\in H\},\qquad
+                    Qt=\bar s g t\quad(t\in H).
+\]
+The map \(Q\) is an isometry into \(L^2(\mu)^m\). Multiplication
+by \(U_j\) followed by projection off \(K\) is \(T^\dagger R\),
+so \(V\) is a contraction.
+For \(t\in\mathcal D_s\) one has
+\[
+ \boxed{\quad
+    \n{(I-V^*V)^{1/2}t}^2+\n{Vt-Qt}_2^2
+       =2\int |t|^2(1-\repart\gamma/L)\,d\mu .
+     \quad}                                                       \tag{5}
+\]
+In particular, for any finite family \(t_j\in\mathcal D_s\)
+with \(\sum|t_j|^2\le1\), the sum of both terms over the
+whole family is at most \(2(1-M/L)\).
+
+\lbl{Proof.}
+The vector \(Qt\) is orthogonal to \(K\). For \(k\in A^m\)
+with \(Fk=0\), the product \(k s\bar t\) belongs to \(K\),
+so this follows from (3) and then density.
+Using inner products linear in the first variable, for \(u\in H\)
+we now have
+\[
+     \ang{Vu}{Qt}=L^{-1}\ang{U_j u}{Qt}
+               =L^{-1}\int u\bar t\,s g^* U_j\,d\mu
+               =L^{-1}\int u\bar t\,\gamma\,d\mu .
+\]
+The last equality uses the limit and \(u\bar t\in L^1(\mu)\).
+Expand the left side of (5) and use \(u=t\).
+The assertion for a family follows from positivity and (4). \done
+
+If \(s=z^n w^l\), all polynomials supported on
+\([0,n]\times[0,l]\) are in \(\mathcal D_s\).
+The identity also holds for nonpolynomial test vectors satisfying
+the indicated membership, without boundedness assumptions.
+
+\newpage
+\pdfbookmark[1]{Where the spectrum lies}{spectrum}
+\sect{02\quad CONSEQUENCES}{A subspace near the bottom of the spectrum}
+Suppose \(r\) too is unimodular on \(\T^2\). Define
+\[
+        A_r=\big(R^*(TT^*)^{-1}R\big)^{-1}.
+\]
+This is well defined. As \(TT^*\le I\) and \(R\) is isometric,
+the operator in parentheses is at least \(I\). It is bounded
+above by \(L^2 I\) since it is \(L^2 V^*V\). In particular
+\[
+         L^{-2}I\le A_r\le I,\qquad
+                        V^*V=L^{-2}A_r^{-1}.
+\]
+For \(\tau>1\), let \(E_\tau\) be the spectral projection of
+\(A_r\) on \([\tau^2/L^2,\infty)\).
+For the family in Theorem 2,
+\[
+                \sum_j\n{E_\tau t_j}^2
+                \le\frac{2(1-M/L)}{1-\tau^{-2}} .                \tag{6}
+\]
+Indeed \(I-L^{-2}A_r^{-1}\ge(1-\tau^{-2})E_\tau\).
+If \(M=L\), then \(A_r t=L^{-2}t\) and \(Vt=Qt\) for
+every \(t\in\mathcal D_s\) by (4)--(5).
+
+For \(r=1\) one has \(A_1=TT^*\). In the equality case the
+two identities become
+\[
+          TT^* t=L^{-2} t,\qquad
+                        T^*t=L^{-1}\bar s g t .                  \tag{7}
+\]
+In particular \(\bar s g t\) is then in \(H^m\).
+
+\lbl{A scalar version.}
+For nonzero \(t\in\mathcal D_s\), let \(\mu_t=|t|^2\mu/\n t^2\).
+For any algebra column \(U\) with \(FU=r\),
+\[
+           \int |t|^2\gamma\,d\mu=\int |t|^2 s g^*U\,d\mu .
+\]
+This follows from the same orthogonality proof with \(u=t\).
+Thus the infimum of \(\n U_{L^2(\mu_t)}\) over such columns
+is at least \(\repart\int\gamma\,d\mu_t\).
+The integral need not equal \(L\) if the two costs differ.
+
+\newpage
+\pdfbookmark[0]{Exponential localization}{peak}
+\sect{03\quad THE POLYNOMIAL WEIGHTS}{A positive partition using the spare powers}
+Fix an integer \(k>0\), \(0<d\le1\), and \(kd\ge100\).
+Use
+\[
+       b=\lceil16/d\rceil,\qquad h=\lfloor k/(b-1)\rfloor,
+       \qquad D(t)=b^{-1}\sum_{j=0}^{b-1}t^j .
+\]
+Then \(h\ge kd/32\) and \(h\ge2\).
+Let \(\xi\) run over the \(N=k+1\) roots of unity of order
+dividing \(N\). On the circle define
+\[
+       W_\xi(z)=\frac{|D(\bar\xi z)|^{2h}}{N I_h},\qquad
+       I_h=\int_\T |D|^{2h}\,dm,\qquad
+       V_\xi(z)=\frac{b}{N}|D(\bar\xi z)|^2
+\]
+with \(m\) here normalized arc length.
+Each family sums to one, by the degree bound \(h(b-1)\le k\)
+and Fourier orthogonality. One has \(I_h\ge c/(bh)\).
+Indeed on the arc \(|\arg t|\le 1/(2bh)\) we have
+\(|D(t)-1|\le 1/(2h)\).
+
+The function \(\sigma_\xi=z^k W_\xi\) extends to an analytic
+polynomial \(P_\xi Q_\xi\), where
+\[
+ \begin{split}
+  P_\xi&=(b/N)D(\bar\xi z)^2,\\
+  Q_\xi&=(bI_h)^{-1}\xi^{h(b-1)}z^{k-h(b-1)}
+                                      D(\bar\xi z)^{2h-2}.
+ \end{split}                                                       \tag{8}
+\]
+This uses \(\overline{D(t)}=t^{1-b}D(t)\) on the circle.
+We have \(|P_\xi|=V_\xi\) there, and on the closed disk
+\[
+            |Q_\xi(z)|\le C\exp(-c k d)
+                         \quad\text{if }|z-\xi|\ge d/2 .          \tag{9}
+\]
+Indeed \(|D(\bar\xi z)|\le 2/(b|z-\xi|)\le1/4\) there.
+The prefactor is at most \(C h\), which can be absorbed by
+decreasing the absolute \(c>0\).
+Keeping \(P_\xi\) separate avoids any factor counting the centers.
+
+\newpage
+\pdfbookmark[1]{Lifting a difference}{lift}
+\sect{04\quad THE CORRECTION}{Extending an analytic relation from one cap}
+Let \(\Omega\) be \(\D\) or another cap in the other coordinate.
+Suppose \(D_0\) is a column continuous on the closure of
+\(\mycap_\xi(d)\times\Omega\), holomorphic inside, and
+\(F D_0=0\). Write
+\(b_0(w)=\sup_{z\in\mycap_\xi(d)}|D_0(z,w)|\).
+Choose a smooth cutoff \(0\le\chi_\xi\le1\) equal to 1 on
+\(|z-\xi|\le d/2\), zero on \(|z-\xi|\ge 3d/4\),
+with gradient bounded by \(C/d\).
+
+There is a column \(E_\xi D_0\) in the kernel of \(F\),
+holomorphic on \(\D\times\Omega\), continuous on the closure,
+with
+\[
+  |E_\xi D_0-\sigma_\xi\chi_\xi D_0|
+        \le C_\delta \exp(-c k d)\,|P_\xi(z)|\,b_0(w).           \tag{10}
+\]
+Products with the cutoff are extended by zero.
+
+\lbl{Slice inverses.}
+For each \(\zeta\in\bd\), take a disk algebra column
+\(Y_\zeta(w)\) solving \(F(\zeta,w)Y_\zeta(w)=1\), of norm
+at most \(C_\delta\) independent of length. One may use
+\link{https://arxiv.org/pdf/math/0409494\#page=4}{Treil--Wick, Theorem 0.1}
+for the scalar target on the disk, followed by dilation and
+division by the pairing with \(F(\zeta,\cdot)\).
+To make the choices continuous in \(\zeta\), use a column
+at one point in a neighborhood, divide by its new pairing
+and use a continuous partition of unity on \(\bd\).
+There is no requirement of holomorphy in this parameter.
+
+Use contraction \(D_F=\iota_F\) on bivectors,
+\(D_F(a\wedge b)=(Fa)b-(Fb)a\), of norm at most \(|F|\).
+The Cauchy transform
+\[
+ A(z,w)=\int_{\mycap_\xi(d)}
+ \frac{Q_\xi(\zeta)\,\partial_{\bar\zeta}\chi_\xi(\zeta)}
+      {z-\zeta}\ (Y_\zeta(w)\wedge D_0(\zeta,w))\,dA(\zeta)
+\]
+uses area divided by \(\pi\).
+
+\newpage
+\pdfbookmark[1]{Two coordinates}{both}
+\sect{04\quad PROOF OF (10)}{Why the cost is linear in the local bound}
+By (9), the bound for the gradient, and
+\(\int_{|\zeta-\xi|\le d}|z-\zeta|^{-1}dA(\zeta)\le C d\),
+\[
+                  |A(z,w)|\le C_\delta e^{-c k d} b_0(w).
+\]
+The transform is continuous through the boundary, by integrability
+of the kernel uniformly on small disks, and holomorphic in \(w\).
+Set
+\[
+          E_\xi D_0=P_\xi\big(Q_\xi\chi_\xi D_0-D_F A\big).
+\]
+It is a relation since \(FD_F=0\). In distributions,
+\(\dz A=Q_\xi(\dz\chi_\xi)Y_z\wedge D_0\).
+The identity \(D_F(Y_z\wedge D_0)=D_0\) cancels the
+barred derivative of the first term. Thus \(E_\xi D_0\)
+is holomorphic in both variables, and the last bound proves (10).
+No derivative of a slice inverse has been used. \done
+
+\lbl{Two caps.}
+Use \(s=z^k w^j\) and \(R_0=\min(kd,je)\ge100\).
+Use the preceding construction with \(j,e\) in the other
+coordinate, indexing its weights by \(\eta\).
+For \(x=(\xi,\eta)\) set
+\[
+      W_x=W_\xi W_\eta,\quad
+      Z_x=(W_\xi+V_\xi)(W_\eta+V_\eta),\quad
+      \sigma_x=\sigma_\xi\sigma_\eta,\quad
+      \chi_x=\chi_\xi\chi_\eta .
+\]
+Then \(\sum W_x=1,\ \sum Z_x=4\) on \(\T^2\).
+Given a relation \(D_0\) on \(U_x(d,e)\), extend first in
+\(z\) by (10), keeping the cap in \(w\), then in \(w\).
+The resulting relation \(E_xD_0\) on the full bidisk satisfies
+on the torus
+\[
+     |E_xD_0-\sigma_x\chi_x D_0|
+        \le C_\delta e^{-cR_0} Z_x \supnorm{D_0}.                 \tag{11}
+\]
+For fixed \(z\in\T\) the first extension has the uniform bound
+\[
+         (W_\xi+C_\delta e^{-c k d}V_\xi)\supnorm{D_0}
+\]
+in the other cap. Use this as the slice bound in the second
+application and multiply the first error by at most \(W_\eta\).
+
+\newpage
+\pdfbookmark[0]{Costs on the small regions}{small}
+\sect{05\quad THEOREM 3}{The localized costs must carry the global cost}
+Keep \(p=rs,\ M=\cost(p),\ L=\cost(r)\), with
+\(s=z^k w^j\) as on page 7. Define
+\[
+             B_x=\cost_{U_x(d,e)}(r),\quad
+           \alpha_x=\int W_x\,d\mu,\quad \beta_x=\int Z_x\,d\mu .
+\]
+In particular \(B_x\le L\), and the \(\alpha_x\) are probabilities.
+With \(\gamma\) as in (4) one has
+\[
+  0\le\alpha_x(L-B_x)
+    \le \int W_x(L-\repart\gamma)\,d\mu+
+                             C_\delta L e^{-cR_0}\beta_x .        \tag{12}
+\]
+In particular
+\[
+ \boxed{\quad M\le\sum_x\alpha_x B_x+C_\delta L e^{-c R_0}.\quad} \tag{13}
+\]
+If just the first coordinate is localized, the same statements
+hold with \(s=z^k,\ R_0=kd\), \(U_\xi=\mycap_\xi(d)\times\D\),
+and \(Z_\xi=W_\xi+V_\xi\). The reversed version holds as well.
+
+\lbl{Proof.}
+Take \(H\in A^m\) solving \(FH=r\) of norm \(\le L+\eps\),
+and a local solution \(G_x\) of the same equation with norm
+at most \(B_x+\eps\) and continuous up to the boundary of the patch.
+For this last choice start with a near minimizer. Contract both
+convex domains about interior points, so the contracted closures
+are compactly contained in the original domains.
+The residual tends uniformly to zero by uniform continuity of
+\(r,F\) and boundedness of the chosen column. Repair it by a
+fixed algebra solution for 1. This proves the assertion for
+arbitrarily small \(\eps>0\).
+
+The difference \(G_x-H\) is a relation on the patch. Hence
+\[
+                 Y_x=\sigma_x H+E_x(G_x-H)
+\]
+is an algebra column solving \(F Y_x=r\sigma_x\).
+The estimate for its pairing with the norming functional
+is given on the next page.
+
+\newpage
+\pdfbookmark[1]{The error for a whole family}{sum}
+\sect{05\quad PROOF OF THEOREM 3}{Comparing the analytic column with the cutoff}
+On the torus, (11) gives
+\[
+ \left|Y_x-\sigma_x\big((1-\chi_x)H+\chi_x G_x\big)\right|
+         \le C_\delta (L+\eps)e^{-cR_0} Z_x .
+\]
+On the set where \(1-\chi_x\ne0\), at least one coordinate
+satisfies the hypothesis of (9). Thus \(W_x\le C e^{-cR_0} Z_x\)
+there. We obtain
+\[
+        |Y_x|\le W_x(B_x+\eps)
+                         +C_\delta (L+\eps)e^{-cR_0}Z_x .        \tag{14}
+\]
+By construction \(\Lambda(Y_x)=\Lambda(\sigma_x H)\).
+The latter is independent of the solution chosen for \(r\),
+since \(\sigma_x\) is analytic.
+Using \(U_j\) from (4) instead of \(H\), and
+\(\sigma_x=s W_x\) on the torus, gives
+\[
+                 \Lambda(Y_x)=\int W_x\gamma\,d\mu .
+\]
+Take real parts, integrate (14) against \(\mu\), and let
+\(\eps\) decrease to zero. This gives (12).
+Sum, using (4) and \(\sum\beta_x=4\), to get (13).
+In one coordinate use (10) in place of (11). \done
+
+\lbl{Consequences for a probability.}
+With law \(\alpha\) on the centers, for \(0<t<1\),
+\[
+       \Pr\{B_x\le(1-t)L\}
+            \le \frac{1-M/L+C_\delta e^{-cR_0}}{t}.               \tag{15}
+\]
+This follows by averaging \(1-B_x/L\).
+Taking the local cost for 1 in place of \(B_x\) only makes
+this event smaller when \(\supnorm r\le1\).
+
+The first error in (12) is nonnegative. Its sum over any
+subfamily is at most \(L-M\), even if the subfamily was
+chosen by inspecting all the costs. The two errors have
+different sources. Changing the right side accounts for
+\(L-M\), while the exponential term is the error in extending
+a relation from a cap.
+
+\newpage
+\pdfbookmark[0]{Changing the exponents}{half}
+\sect{06\quad A UNIFORM COMPARISON}{Removing half the powers}
+For any \(a=\lfloor n/2\rfloor\) we have
+\[
+                 M_{a,l}\le C_\delta M_{n,l}.                    \tag{16}
+\]
+The same estimate holds for the second exponent.
+Here is a direct proof using the slice correction again.
+
+Suppose \(n\ge1\) and choose \(FG=z^n w^l\)
+with \(\supnorm G\le 2M_{n,l}\).
+Let \(\chi(z)\) be a smooth radial cutoff equal to one for
+\(1-|z|\ge 1/(2n)\), zero for \(1-|z|\le1/(4n)\), with
+gradient at most \(C n\). On a neighborhood of its support
+in \(\D\) take a column \(Y(z,w)\) such that
+\[
+      FY=1,\quad |Y|\le C_\delta,\quad |\dz Y|\le C_\delta n ,
+\]
+smooth in \(z\) and holomorphic in \(w\).
+
+To obtain \(Y\), take a net of separation \(c_\delta/n\)
+on \(1-|z|\ge 1/(4n)\), maximal for inclusion.
+At each center take a disk inverse in \(w\).
+The row derivative in \(z\) is \(O(n)\) on
+\(1-|z|\ge1/(8n)\), by Cauchy's estimate.
+Thus on disks of twice the net radius the original slice column
+has pairing within \(1/2\) of 1 for small enough \(c_\delta\).
+Divide by the new pairing and join by a smooth partition.
+One may normalize scaled smooth bumps equal to one on the net
+disks and zero outside the doubled disks. Bounded overlap
+gives the required derivative bound.
+
+Define
+\[
+                 B=\chi z^a w^l Y+(1-\chi)z^{a-n}G .
+\]
+The second term is set to zero near zero. It is bounded
+by \(C M_{n,l}\), since \(|z|^{-n}\le(1-1/(2n))^{-n}\le2\)
+where it occurs. Thus \(FB=z^a w^l\), and
+\[
+       |B|\le C_\delta M_{n,l},\qquad
+       |\dz B|\le C_\delta M_{n,l}\,n e^{-n(1-|z|)/3}.            \tag{17}
+\]
+Use \(M_{n,l}\ge1\), and \(a\ge n/3\) for \(n\ge2\).
+The case \(n=1\) costs only a constant.
+
+\newpage
+\pdfbookmark[1]{The kernel bound}{cauchy}
+\sect{06\quad PROOF OF (16)}{The boundary layer has bounded cost}
+With \(Y_\zeta\) a slice inverse as on page 6, put
+\[
+ A_0(z,w)=\int_\D
+     \frac{1-|\zeta|^2}{(z-\zeta)(1-\bar\zeta z)}
+       \big(Y_\zeta(w)\wedge\partial_{\bar\zeta}B(\zeta,w)\big)
+                                                       \,dA(\zeta).
+\]
+The multiplier of \(1/(z-\zeta)\) is analytic in \(z\)
+and equals 1 at \(\zeta\).
+Since \(F\dz B=0\), the same calculation as in (10) gives a
+holomorphic solution \(B-D_F A_0\) for \(z^a w^l\).
+
+\lbl{The estimate.}
+The absolute kernel integrated against
+\(n e^{-n(1-|\zeta|)/3}\,dA(\zeta)\) is uniformly bounded.
+Indeed write \(u=|\zeta|,\ v=|z|\).
+For \(u\le3/4\) the density is bounded and the kernel is
+at most \(2/|z-\zeta|\). For \(u>3/4,\ v<1/2\) the kernel
+is bounded and the density has bounded integral.
+
+For \(u,v\ge1/2\), put \(a_0=|u-v|\), \(d_0=1-u\).
+The two denominator factors are bounded below by absolute
+multiples of \(a_0+|\theta|\) and \(d_0+|\theta|\), respectively,
+where \(\theta\in[-\pi,\pi]\) is the angle difference.
+The angular integral for \(a_0>0\) is bounded by
+\[
+       C\int_0^\pi\frac{d_0\,dy}{(a_0+y)(d_0+y)}
+                \le C\big(1+\log(1+d_0/a_0)\big)
+\]
+by splitting at \(d_0\). Set \(t=n(1-u)\) and \(x=n(1-v)\).
+It remains to bound
+\[
+      C\int_0^\infty e^{-t/3}
+                       \big(1+\log(1+t/|t-x|)\big)\,dt .
+\]
+Use the upper bound
+\(\log(1+t)+\max(0,-\log|t-x|)\) for the logarithm.
+The positive part of the negative logarithm has integral
+at most two. This proves the estimate and (16) by (17). \done
+
+\newpage
+\pdfbookmark[0]{The local formula}{proof}
+\sect{07\quad PROOF OF (2)}{A coefficient tending to one}
+Let \(a=\lfloor n/2\rfloor\), \(b=\lfloor l/2\rfloor\).
+In (13) use \(r=z^a w^b,\ k=n-a,\ j=l-b\).
+Then \(R_0\ge R/2\), and (16) gives
+\(L=M_{a,b}\le C_\delta M_{n,l}\).
+As \(B_x\le\cost_{U_x(d,e)}(1)\), we have
+\[
+       (1-C_\delta e^{-c R})M_{n,l}
+                    \le\sum_x\alpha_x\cost_{U_x(d,e)}(1).       \tag{18}
+\]
+Adjust the absolute exponent and the constants as necessary.
+For large enough \(R\) this proves (2) for rows in \(A\).
+The same argument works with \(l=0\) if only \(z\) is localized,
+using \(R=nd\) and the corresponding one-coordinate patches.
+
+\lbl{Bounded holomorphic data.}
+For \(0<\rho<1\) use \(F_\rho=F(\rho z,\rho w)\)
+and radii \(d/2,e/2\).
+If \(1-\rho<\min(d,e)/2\), every such patch dilates into
+the original patch of the same center and radii \(d,e\).
+A bounded local solution for 1 therefore gives one for
+\(F_\rho\) with no increase of norm.
+Use (2) for \(F_\rho\) and a normal limit as \(\rho\uparrow1\)
+to get (2) for \(F\), changing \(c\) and \(C_\delta\).
+When the supremum is infinite the inequality is automatic.
+The one-coordinate proof has the same form.
+
+This argument requires no preexisting global solution for
+the original row. The reference column in the proof of (14)
+is used for the dilated data only. The absorption in (18)
+precedes the normal limit.
+
+\lbl{An implication in the reverse direction.}
+For \(0<d,e<1\), division by \(z^nw^l\) inside a patch gives
+\[
+        \sup_x\cost_{U_x(d,e)}(1)
+                 \le(1-d)^{-n}(1-e)^{-l}M_{n,l}.                \tag{19}
+\]
+In particular even a single finite shifted cost gives a
+finite uniform local bound on every fixed family with these radii.
+
+\newpage
+\pdfbookmark[1]{The limiting cost}{limit}
+\sect{07\quad PROOF OF (1)}{An exact limit, including the infinite case}
+Write \(b(x)=\inf_{d,e>0}\cost_{U_x(d,e)}(1)\).
+For any real \(D>b(x)\), a patch at \(x\) has cost below
+\(D\). Patches of half its radii at nearby centers are
+contained in it. Hence \(b\) is upper semicontinuous and
+attains its maximum on the torus, allowing \(+\infty\).
+
+By (19), \(\max b\le M_{n,l}\) for each \(n,l\), letting
+both radii decrease to zero for these fixed exponents.
+If \(\max b\) is finite and \(D>\max b\), compactness and
+the half-radius observation give fixed positive radii
+\(d,e\le1\) such that every patch has cost at most \(D\).
+Use (2) and take \(\min(n,l)\to\infty\), then let
+\(D\downarrow\max b\). This proves (1).
+The infinite case follows from the lower bound alone.
+The one-coordinate version is
+\[
+       \lim_{n\to\infty}M_{n,0}=
+          \max_{\xi\in\T}\inf_{d>0}
+                     \cost_{\mycap_\xi(d)\times\D}(1).           \tag{20}
+\]
+
+\lbl{Removing a fixed finite shift.}
+Suppose \(FG=z^n w^l\) has a bounded solution.
+If \(n>0\), take a disk inverse \(Y(w)\) of \(F(0,w)\)
+and write \(1-FY=z a\) with \(a\) bounded holomorphic,
+by Schwarz's lemma in the first coordinate.
+Then
+\[
+             F\left(w^l Y\sum_{i=0}^{n-1}(z a)^i+a^n G\right)=w^l .
+\]
+Do the same in \(w\) when \(l>0\).
+This proves finiteness of the cost for 1. It does not give a
+uniform bound as the exponents vary. This finishes Theorem 1. \done
+
+\lbl{Boundary continuity as a check.}
+If \(F\in A^m\), then \(b(x)=1/|F(x)|\).
+At \(x\) use the constant column \(F(x)^*/|F(x)|^2\)
+divided by its varying pairing with \(F\), and take small patches.
+Pointwise Cauchy--Schwarz gives the opposite bound.
+
+\newpage
+\pdfbookmark[0]{A single corner}{theoremd}
+\sect{08\quad THEOREM D}{One corner retains every shifted cost}
+Here write \(\cost^F\) when several rows are involved.
+Set
+\[
+     S(z,w)=\exp\left(-\frac{1+zw}{1-zw}\right).
+\]
+We use the rescaling from Theorem D for this fixed generator.
+There is a holomorphic self-map \(P\) of the disk such that,
+for every row \(F\) as on page 1, the row
+\[
+                    \widetilde F=(S,F(P(z),P(w)))
+\]
+satisfies, for every \(d,e>0\) and all \(n,l\ge0\),
+\[
+ \boxed{\quad
+  \cost^{\widetilde F}_{U_{(1,1)}(d,e)}(z^n w^l)
+     =\cost^{\widetilde F}(z^n w^l)=\cost^F(1) .
+       \quad}                                                     \tag{21}
+\]
+The equalities also hold when the monomial is replaced by any
+\(a\in A\) with \(\supnorm a=|a(1,1)|=1\).
+The upper bound on the norm of \(\widetilde F\) is \(\sqrt2\)
+in this formula. One can divide the row by \(\sqrt2\) to
+apply the normalized results, multiplying its costs by \(\sqrt2\).
+
+\lbl{Construction.}
+Take \(r_i=2^{-2^i},\ b_i=(1-r_i)/(1+r_i)\),
+\(d_0=1,\ d_i=\sqrt{r_i r_{i+1}}\), for \(i\ge1\).
+Put \(\phi_i(u)=(b_i+u)/(1+b_i u)\).
+With \(v=(1-z)/(1+z)\) define
+\[
+       X_i(z)=\frac{v}{v+d_i}-\frac{v}{v+d_{i-1}},\qquad
+                 P(z)=\sum_{i\ge1} X_i(z)^2\phi_i^{-1}(z).
+\]
+For \(a=d_i<b=d_{i-1}\), the reciprocal of \(X_i\) is
+\((v+a+b+ab/v)/(b-a)\), whose real part is at least one.
+Hence \(|X_i|^2\le\repart X_i\).
+Telescoping gives \(\sum |X_i|^2\le1\), with the tails tending
+to zero locally uniformly. This proves holomorphy and
+\(|P(z)|<1\), since each term uses a point of the open disk.
+
+\newpage
+\pdfbookmark[1]{Proof of the equality}{equal}
+\sect{08\quad PROOF OF (21)}{Taking the limit inside an arbitrary patch}
+At \(b_i\) we have \(v=r_i\), and
+\(d_i/r_i\to0,\ r_i/d_{i-1}\to0\). Thus \(X_i(b_i)\to1\).
+The maximum principle and normal families give
+\(X_i\circ\phi_i\to1\) locally uniformly.
+The bound on the sum of squares gives
+\[
+                 P\circ\phi_i\longrightarrow\id
+                       \quad\text{locally uniformly}.
+\]
+The positive harmonic function
+\(\repart((1+\phi_i(u)\phi_i(v))/(1-\phi_i(u)\phi_i(v)))\)
+in each variable tends to infinity at the origin, since
+\((1+b_i^2)/(1-b_i^2)\to\infty\).
+Apply Harnack's inequality successively in the two disks.
+Consequently \(S(\phi_i(u),\phi_i(v))\to0\) locally uniformly.
+
+A bounded column for \(F\) and 1 gives a column for
+\(\widetilde F\) and \(a\) by composition, multiplication by
+\(a\), and inserting zero in the first position.
+Conversely let a bounded column solve the latter equation
+on the stated patch. Pull back by \((\phi_i,\phi_i)\).
+The domains eventually contain each compact subbidisk,
+as \(\phi_i\to1\) locally uniformly. Take a normal limit
+on an exhaustion. The first term vanishes, and the other
+terms give a solution for \(F\) with right side \(a(1,1)\).
+Division by that constant preserves the norm. This proves (21),
+also when no bounded solution exists. \done
+
+\lbl{The remaining local problem.}
+The full qualitative bidisk theorem would follow if, for
+every such \(\widetilde F\), a bounded solution for 1 existed
+on \emph{some} product of caps at \((1,1)\).
+This statement does not prescribe either cap radius or a
+solution bound. Even solvability for just one of the monomials
+on one such product suffices, by (21).
+The upper estimate (2) converts local solutions into a global
+shifted solution with small relative loss. It supplies no
+local solution at this corner when \(\cost^F(1)\) is unknown.
+\end{document}

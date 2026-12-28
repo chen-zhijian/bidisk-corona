@@ -1,0 +1,806 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Two directional estimates on a family of rectangles},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cost}{\mathfrak m}
+\newcommand{\Logt}{\mathcal T}
+\newcommand{\mcH}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Psiop}{\mathcal C_F}
+\newcommand{\Al}{\mathcal A}
+\newcommand{\nuN}{\mathcal N}
+\newcommand{\Logc}{\mathcal L}
+\newcommand{\Ko}{\iota_P}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\MC}{\mathfrak C}
+\newcommand{\Hp}{\{q\in\C:\re q>0\}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\Laq}{\lambda\cdot q}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\pol}{\operatorname{pole}}
+\newcommand{\MCL}{\mathcal M}
+\newcommand{\Tv}{\mathcal T}
+\newcommand{\xj}{\mathbf x}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\defe}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\Tail}{\mathcal M}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\ilim}{\mathop{\rm ess\,sup}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\suppchi}{\mathcal K}
+\newcommand{\Tgt}{\mathcal C}
+\newcommand{\rr}{\mathsf r}
+\newcommand{\ssm}{\mathsf s}
+
+\newcommand{\LX}{\mathcal L}
+\newcommand{\alfa}{\alpha}
+\newcommand{\ck}{\vphantom{\bigg|}}
+\newcommand{\phit}{\varphi}
+
+\newcommand{\Eab}{\mathcal E}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\YY}{\mathsf Y}
+\newcommand{\QQ}{\mathcal Q}
+
+\newcommand{\rad}{\mathsf P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\wtc}{\widetilde\chi}
+\newcommand{\Aa}{\mathfrak A}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\yy}{\mathsf y}
+\newcommand{\slo}{\mathsf L}
+\newcommand{\sqk}{\mathsf J}
+
+\newcommand{\cut}{\mathsf V}
+\newcommand{\opp}{\emph{Oppositely ordered frequency blocks}}
+
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\mm}{\mathsf M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\phii}{\mathsf D}
+\newcommand{\Top}{\mathsf K}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\diagpr}{\operatorname{diag}}
+\newcommand{\ggap}{\mathfrak g}
+
+\newcommand{\gri}{\mathcal G}
+\newcommand{\PX}{P^x}
+\newcommand{\PY}{P^y}
+\newcommand{\lt}{\mathrm l}
+\newcommand{\rt}{\mathrm r}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{The question}{question}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 18 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Two directional estimates\\[1pt] on a family of rectangles\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+A question in the bidisk corona problem is how to assign
+the cost of each mixed increment of a function to one or both
+of the two variables. On a sequence of rectangular grids with
+the first sides decreasing and the second sides increasing,
+one natural choice is to make each assignment constant on
+every rectangle of its own grid.
+
+\lbl{A lower bound.}
+We exhibit a sequence of \(n=2^d-1\) grids of equal-area
+rectangles, with indicator weights satisfying a product
+Carleson packing inequality with constant 32. Every such
+assignment incurs a cost of at least \(d/4\), even when
+fractions of a weight can go in each direction.
+The weights can be realized as squared mixed increments
+of a uniformly bounded analytic function in the two-list
+model.
+
+\lbl{An upper bound.}
+For arbitrary weights with packing constant one on
+\(n\) grids, an assignment constant on grid cells can be
+made at cost \(C(1+\log n)^2\).
+The optimal growth between the two bounds is left open here.
+
+\lbl{More information at the time of assignment.}
+If the assignments may depend on both complete histories,
+a constant bound suffices. We prove this by an interval
+estimate and give a version for costs that are predictable
+in just one variable. The order in which variables can
+be used matters when the assignments have to preserve
+analyticity.
+
+These are results about an intermediate estimate.
+They do not decide solvability for arbitrary corona rows,
+either on the bidisk or in the formulation with one fixed
+singular generator in Theorem~D.
+
+\newpage
+\pdfbookmark[0]{Notation and statements}{definition}
+\sect{01\quad THE TWO ORDERS}{What information is available}
+Take two independent lists of independent random variables
+\[
+            X_1,\ldots,X_n,\qquad Y_n,\ldots,Y_1 .
+\]
+Start with finite probability spaces with positive atom masses.
+At index \(i\), the information used for the assignment is
+\[
+ \gri_i=\sigma(X_{<i},Y_{>i}),\quad
+ P_i=\EE(\,\cdot\mid\gri_i),\quad
+ \PX_i=\EE(\,\cdot\mid X_{<i},Y),\quad
+ \PY_i=\EE(\,\cdot\mid X,Y_{>i}).
+\]
+Thus \(P_i=\PX_i\PY_i\). In the geometric example the
+variables are the successive base-eight digits of two
+independent uniform points of the unit interval, in the
+displayed orders. Then \(\gri_i\) is the grid with side
+lengths \(8^{1-i}\) and \(8^{i-n}\).
+
+Let \(m_i\ge0\) be \(\gri_i\)-measurable. We require
+\[
+    \sum_i\int_{E_i}m_i\le K\,\PP\left(\bigcup_i E_i\right)
+                  \quad (E_i\in\gri_i).                         \tag{1}
+\]
+The integral is with respect to product probability throughout.
+The cost of a split \(m_i=a_i+b_i\), \(a_i,b_i\ge0\), is the
+least \(L\) such that
+\[
+       \PX_s\sum_{i\ge s} a_i\le L,\qquad
+                 \PY_t\sum_{i\le t} b_i\le L
+                                \qquad(1\le s,t\le n).          \tag{2}
+\]
+A split is called predictable here if \(a_i,b_i\) are
+\(\gri_i\)-measurable for every \(i\).
+
+\lbl{Theorem 1.}
+For every \(d\ge1\), there are indicator weights on the
+base-eight grids above satisfying (1) with \(K=32\), for
+which every predictable split has cost at least \(d/4\).
+Sections 2--4 prove this and the analytic realization.
+
+\lbl{Theorem 2.}
+For all finite lists and all weights satisfying (1)
+there is a predictable split of cost \(CK(1+\log n)^2\).
+This is proved in Section 5.
+
+\newpage
+\pdfbookmark[0]{The example}{tree}
+\sect{02\quad A BINARY TREE}{The rectangles of weight one}
+Take the full binary tree with \(d\) generations of internal
+vertices. Number the internal vertices from 1 to \(n\)
+by putting the left subtree before each vertex and the
+right subtree after it. The root thus has index \(2^{d-1}\).
+There is one leaf in each of the \(n+1\) gaps, including
+the two exterior gaps. The gap \(s\) is after \(s-1\) vertices.
+
+Let the variables \(X_i,Y_i\) be uniform on eight symbols,
+with 0 one of the symbols. Write
+\[
+   u_i=\ind_{\{X_i=0\}},\qquad v_i=\ind_{\{Y_i=0\}},
+                         \qquad p=1/8 .
+\]
+For an internal vertex \(j\), start at the root with value
+one and take the path to \(j\). At a vertex \(k\) along
+the path, multiply by \(u_k\) for a turn to the right and
+by \(v_k\) for a turn to the left. The product is \(m_j\).
+There is no factor from \(j\) itself. In particular the
+root has weight one. Every right turn uses a smaller
+index and every left turn a larger index, as required
+for \(\gri_j\).
+
+\lbl{Example.} For three generations the seven weights in
+order are
+\[
+ v_4v_2,\quad v_4,\quad v_4 u_2,\quad 1,\quad
+                  u_4v_6,\quad u_4,\quad u_4 u_6.
+\]
+For the cost lower bound we will use different probabilities
+to test (2). Those probabilities will favor histories
+following a chosen path, with further weights on the
+subtrees left behind.
+
+\lbl{Packing claim.}
+If \(f_j\) are any \(\gri_j\)-measurable functions
+vanishing off \(\{m_j=1\}\), then
+\[
+                 \n{\sum_j f_j}_2^2\le32\sum_j\n{f_j}_2^2.     \tag{3}
+\]
+Taking \(f_j=m_j\ind_{E_j}\) and using Cauchy--Schwarz
+on the union gives (1) with the stated constant.
+We prove (3) on the next two pages.
+
+\newpage
+\pdfbookmark[1]{Compressing a subtree}{compress}
+\sect{02\quad THE PACKING ESTIMATE}{A sum from one side of a vertex}
+Fix an internal vertex \(i\) and let \(L_i\) be the sum of
+the \(f_j\) over its left subtree. For such \(j\) let
+\(\ell(i,j)\) be the number of left turns from \(i\) to \(j\),
+including the first. Write \(U_{ij}\) for the product of
+the \(u_k\)'s for the right turns on the same path.
+For \(\theta=1/2,\ q=p/\theta=1/4\), we claim
+\[
+  \n{P_i L_i}_2^2
+       \le 4D\sum_{j\text{ left of }i\text{ in its subtree}}
+                  \theta^{\ell(i,j)}\n{f_j}_2^2,\qquad
+                            D=(1-p-q)^{-1}.                       \tag{4}
+\]
+
+Here \(P_i f_j\) uses only \(X_{<j},Y_{>i}\).
+All \(\ell(i,j)\) required \(Y\) successes on the path are
+averaged out, so conditional Cauchy--Schwarz gives
+\[
+             \n{P_i f_j}_2^2\le p^{\ell(i,j)}\n{f_j}_2^2 .
+\]
+It is still supported on \(U_{ij}=1\). For a test function
+\(g\) measurable in \(\gri_i\), Cauchy--Schwarz thus bounds
+\(\abs{\int L_i\bar g}^2\) by
+\[
+ \left(\sum_j\theta^{\ell(i,j)}\n{f_j}_2^2\right)
+ \sum_j\int q^{\ell(i,j)} U_{ij}\abs{\PX_j g}^2,                  \tag{5}
+\]
+with both sums over the left subtree.
+
+\lbl{The one-variable bound.}
+For every \(s\) one has
+\[
+             \PX_s\sum_{j\ge s} q^{\ell(i,j)}U_{ij}\le D
+\]
+on this subtree. To see it, sum down the tree starting
+with a factor one, charging \(q\) on left turns and \(u_k\)
+on right turns. At a vertex \(k<s\) only the right subtree
+can contribute, and its factor is at most one.
+At \(k\ge s\) the conditional bound is
+\(1+(p+q)D=D\) by induction, since \(u_k\) is independent
+of the subtree below it. The initial left factor only
+reduces the bound.
+
+\newpage
+\pdfbookmark[1]{The full square estimate}{square}
+\sect{02\quad CONTINUED}{Summing over the tree}
+For each level \(\lambda>0\), stop at the first \(s\)
+with \(\abs{\PX_s g}>\lambda\). This decision uses only
+\(X_{<s},Y\). The last bound on page 4 shows that the sum
+of the integrals of the weights in (5) over the corresponding
+level sets is bounded by
+\[
+                 D\,\PP\{\max_s\abs{\PX_s g}>\lambda\}.
+\]
+Integrate with \(2\lambda\,d\lambda\) and use the martingale
+maximal inequality to bound the second sum in (5) by
+\(4D\n g_2^2\). This proves (4).
+
+For a fixed descendant \(j\), as \(i\) ranges over its
+ancestors where the path turns left, the positive integers
+\(\ell(i,j)\) are distinct. Since
+\(\sum_{r\ge1}\theta^r=1\),
+\[
+       \sum_i\n{P_i L_i}_2^2 \le 4D\sum_j\n{f_j}_2^2 .
+\]
+The same bound holds with \(L_i\) replaced by \(R_i\),
+the sum from the right subtree, by reversing the order and interchanging the lists.
+
+\lbl{Cross terms.}
+Given \(\gri_i\), \(L_i\) needs only the remaining \(Y\)'s
+and \(R_i\) only the remaining \(X\)'s. They are conditionally
+independent, so \(\int L_i\bar R_i=\int P_i L_i\,\overline{P_i R_i}\).
+The two pairings with \(f_i\) also use only the projections.
+Every pair of distinct vertices is counted once at its
+lowest common ancestor. Hence
+\[
+ \begin{split}
+  \n{\sum_j f_j}_2^2
+   &\le \sum_i\left(\n{f_i}_2^2+2\n{f_i}_2^2
+                 +2\n{P_iL_i}_2^2+2\n{P_iR_i}_2^2\right)\\
+   &\le (3+16D)\sum_j\n{f_j}_2^2 .
+ \end{split}
+\]
+Since \(D=8/5\), this is less than 32 times the sum of
+squares. This proves (3). \done
+
+\newpage
+\pdfbookmark[0]{Testing a split}{testing}
+\sect{03\quad THE LOWER BOUND}{Probabilities indexed by the gaps}
+Put \(U_i=u_i/p,\ V_i=v_i/p\), so both factors have
+mean one. Let \(J\) be a subtree with children \(J_l,J_r\)
+at its root \(k\). Take both densities to be one at a leaf.
+At internal vertices use the recursion
+\[
+ H_J=H_{J_l}\,\frac{1+U_k H_{J_r}}{2},\qquad
+ K_J=K_{J_r}\,\frac{1+V_k K_{J_l}}{2}.
+\]
+The first uses only \(X\)'s in \(J\), the second only
+\(Y\)'s there. Both have integral one by independence.
+
+For any vertex or leaf \(a\), take the product \(D_a\)
+over the path from the root to \(a\), again stopping just
+before \(a\). At \(k\), with the notation above, the factors
+are
+\[
+\begin{array}{c|c}
+ \text{turn} & \text{factor}\\ \hline
+ \text{left}& V_k K_{J_r}\\
+ \text{right}& U_k H_{J_l}.
+\end{array}                                                       \tag{6}
+\]
+All factors use disjoint variables. In particular
+\(\int D_a=1\). For an internal vertex \(i\) this density
+is \(\gri_i\)-measurable and supported where \(m_i=1\).
+For the leaf in gap \(s\) the density uses only
+\(X_{<s},Y_{\ge s}\).
+
+\lbl{Averaging within a subtree.}
+Take a uniform leaf in \(J\), and use only the portion
+of its product from the root of \(J\) onwards. The average
+density after integrating out all \(Y\)'s is \(H_J\).
+Indeed in the left half of \(J\) the factor from its root
+integrates to one. In the right half this factor is
+\(U_k H_{J_l}\). Induction gives exactly the formula for
+\(H_J\). Integrating out all \(X\)'s gives \(K_J\).
+
+This construction ensures that two groups of leaves
+give exactly the same distribution of the information
+used at the vertex between them.
+
+\newpage
+\pdfbookmark[1]{Comparing the two averages}{averages}
+\sect{03\quad THE TEST}{Each generation costs a fixed amount}
+Let \(i\) be the root of a subtree \(J\). Average the leaf
+densities \(D_a\) first over the leaves of \(J_l\) and apply
+\(P_i\) to the result. Doing the same for \(J_r\) gives
+the identical density
+\[
+                          D_i H_{J_l} K_{J_r}.                    \tag{7}
+\]
+Indeed in the left case the factor \(V_i\) integrates to
+one and the remaining left factors give \(H_{J_l}\).
+In the right case \(U_i\) integrates to one and the right
+factors give \(K_{J_r}\). Both leave the ancestral factors
+unchanged. The density in (7) has integral one, and
+\(m_i=1\) on its support.
+
+Test a predictable split of cost \(L\) at every leaf in
+gap \(s\). The information restriction for the leaf in (6)
+and the conditional inequalities (2) give
+\[
+    \int D_a\left(\sum_{i\ge s}a_i+\sum_{i<s} b_i\right)
+                                                            \le 2L .
+\]
+Use the second inequality at \(t=s-1\) when the second
+sum is nonempty. The empty sums at exterior gaps are zero.
+
+Now take the uniform average over all leaves. Retain in
+each sum only contributions from ancestors of its leaf.
+A left turn at \(i\) uses \(a_i\), as then \(s\le i\).
+A right turn uses \(b_i\). Given that the leaf descends
+from \(i\), the two turns are equally probable. By (7)
+the mean contribution from this ancestor is
+\[
+      \frac12\int (a_i+b_i)D_i H_{J_l}K_{J_r}=\frac12 .
+\]
+Each leaf has \(d\) ancestors. Therefore \(2L\ge d/2\).
+This completes the proof of Theorem 1. \done
+
+\lbl{Role of predictability.}
+The leaf densities need agree only after projecting onto
+\(\gri_i\). They need not agree on the variables that were
+integrated out. This is where the proof uses measurability
+of the split on its own grid.
+
+\newpage
+\pdfbookmark[0]{Analytic realization}{analytic}
+\sect{04\quad TWO LISTS OF CIRCLES}{A bounded analytic function}
+Take independent Haar circles \(\xi_j,\eta_j\) in the
+orders used on page 2. Make \(X_j,Y_j\) the labels of
+the eight equal arcs containing the corresponding variables.
+In the analytic argument \(\gri_i\) will include the
+\emph{full circles} \(\xi_{<i},\eta_{>i}\), with the other
+expectations enlarged accordingly. The proofs of (3)
+and the lower bound apply verbatim to this information.
+Use analyticity in the two-list sense. In each list the
+frequency is zero or its last nonzero entry in reading
+order is positive.
+
+Write \(Q_i\) for expectation given \(\xi_{\le i},\eta_{\ge i}\)
+and \(\Delta_i\) for the mixed difference retaining
+frequencies with last entry at \(i\) in both lists.
+We will construct an analytic \(h\) of uniformly bounded
+norm such that
+\[
+              Q_i h=\Delta_i h=m_i\xi_i\eta_i .                 \tag{8}
+\]
+In particular the squared moduli in (8) give precisely
+the weights just used.
+
+\lbl{Positive majorant.}
+First work on the finite label spaces. Put \(Tg=\sum_i m_i P_i g\).
+By (3), \(\n T_{2\to2}\le32\). Indeed (3) bounds the norm
+squared of the summation operator on the direct sum of
+the indicated subspaces. Its product with its adjoint
+is \(T\). Define
+\[
+    H=\sum_{k\ge0}(T/64)^k1,\qquad w_i=P_i H,\qquad
+                         W=\sum_i m_i w_i\le64H .
+\]
+The series converges in \(L^2\), all terms are nonnegative,
+and \(w_i\ge1\). Lift these functions to the circle space.
+Since each input is constant on label cells, the formulas
+are unchanged with the enlarged expectations.
+
+Put \(W_i^x=\sum_{j>i}m_j w_j\) and
+\(W_i^y=\sum_{j<i}m_j w_j\).
+The first uses only \(X,Y_{>i}\) and the second only
+\(X_{<i},Y\).
+
+\newpage
+\pdfbookmark[1]{The analytic factors}{outer}
+\sect{04\quad ANALYTICITY}{Two factors of mean one}
+Let \(R_i^x\) be expectation given \(\xi_{\le i},\eta_{>i}\)
+and \(R_i^y\) expectation given \(\xi_{<i},\eta_{\ge i}\).
+Since \(P_i W\le64 w_i\), the eight equal probabilities
+give \(R_i^x W_i^x\le512 w_i\) and \(R_i^y W_i^y\le512 w_i\).
+For \(u=x,y\) put \(v_i^u=\log(1+W_i^u/w_i)\).
+By Jensen, \(R_i^u v_i^u\le\log 513\).
+
+There is a factor \(A_i^x\), analytic in the remaining
+\(\xi\)'s after \(i\), using only \(\eta_{>i}\) in the
+other list, such that
+\[
+   R_i^x A_i^x=1,\qquad
+         |A_i^x|=\exp(R_i^x v_i^x-v_i^x)
+                             \le \frac{513}{1+W_i^x/w_i}.
+\]
+Indeed decompose \(R_i^x v_i^x-v_i^x\) into successive real
+martingale differences in the remaining circles.
+To each add \(\mathrm i\) times its mean-zero harmonic
+conjugate in the new circle and exponentiate. The product
+works by successive means. The real parts are bounded
+for each finite example, so all the scalar outer factors
+are bounded. Construct \(A_i^y\) with lists interchanged.
+
+Set \(h=\sum_i m_i\xi_i\eta_i A_i^x A_i^y\).
+In a summand the last \(\xi\) frequency is positive at \(i\)
+or later. This follows by expanding \(A_i^x=1+(A_i^x-1)\),
+since \(A_i^y\) uses only earlier \(\xi\)'s.
+The same holds for \(\eta\) in its own order.
+Thus at \(Q_i\) only summand \(i\) survives, with both
+factors of mean one. This proves (8). Moreover,
+\[
+  \sum_i m_i |A_i^x A_i^y|
+          \le 513^2 \sum_i \frac{m_i w_i}{W}=513^2
+\]
+because \(W_i^x+W_i^y=W-m_iw_i\), and \(W>0\).
+
+This is a special case of the interpolation method of
+\emph{Interpolation at incomparable rectangles}.
+The summands have an absolute sum bound even though
+the predictable split bound fails. The extra factors can
+depend on later variables.
+
+\newpage
+\pdfbookmark[0]{The upper bound}{upper}
+\sect{05\quad THEOREM 2}{A dual estimate for the split}
+Work on the original finite spaces. Test the first
+inequality of (2) by weights \(\alpha_s\ge0\) measurable
+in \(X_{<s},Y\), and the second by weights \(\beta_t\ge0\)
+measurable in \(X,Y_{>t}\). Put
+\[
+  A_i=\PY_i\sum_{s\le i}\alpha_s,\qquad
+  B_i=\PX_i\sum_{t\ge i}\beta_t,\qquad
+       D=\sum_s\int\alpha_s+\sum_t\int\beta_t .
+\]
+Both \(A_i,B_i\) are \(\gri_i\)-measurable. We claim that
+a predictable split of cost at most \(L\) exists exactly when
+\[
+                 \sum_i\int m_i\min(A_i,B_i)\le LD               \tag{9}
+\]
+for all these tests. Indeed the left side is the minimum
+of the pairing with the two lists in (2), over all
+predictable splits. Each \(i\) can put its entire weight
+in the cheaper direction. If no feasible split exists,
+the compact convex set of lists given by the splits is
+disjoint from the closed convex set of lists bounded above
+by \(L\). A strict separating functional is nonnegative
+because of the unbounded negative directions of the latter
+set. This gives a violating test and proves the claim.
+
+By (1) applied to the level sets of the minimum,
+\[
+             \sum_i\int m_i\min(A_i,B_i)
+               \le K\int\max_i\min(A_i,B_i).                      \tag{10}
+\]
+We will bound the last integral by \(C(1+\log n)^2D\).
+
+\lbl{Subintervals.}
+For a consecutive interval \(I\) use \(A_i^I,B_i^I,D_I\)
+when retaining only source indices \(s,t\) in \(I\).
+For \(i\in I\) the same expectation operators are used,
+so no information is removed from the underlying lists.
+Write \(M_I=\max_{i\in I}\min(A_i^I,B_i^I)\).
+
+\newpage
+\pdfbookmark[1]{A cut}{compare}
+\sect{05\quad ONE CUT}{The contribution across a cut}
+Divide \(I\) into consecutive left and right parts \(J,L\),
+with the last index of \(J\) denoted by \(k\). Then
+\[
+ M_I\le M_J+M_L+
+     \max_{i\in J}\min(A_i^J,B_i^L)
+      +\max_{i\in L}\min(A_i^J,B_i^L).
+\]
+This follows by splitting only the second argument of
+the minimum on \(J\) and only the first on \(L\).
+We show that each of the last two terms has integral
+at most \((1+\log(1+|I|))D_I\).
+
+For the first term put \(a=\sum_{s\in J}\alpha_s\) and
+\(b=\sum_{t\in L}\beta_t\). With \(X,Y_{>k}\) fixed,
+\(b_*=\max_{i\in J}\PX_i b\) is fixed as well.
+The first maximum is bounded by
+\(\min(\max_{i\in J}\PY_i a,b_*)\).
+By the weak maximal inequality on the remaining \(Y\)'s
+the conditional integral of this last expression is at most
+\[
+       \int_0^{b_*}\min(1,a_0/u)\dd u
+            \le a_0\left(1+\log(1+b_*/a_0)\right),
+                    \qquad a_0=\PY_k a .
+\]
+Take zero for the bound when \(a_0=0\).
+Use Jensen with the density \(a_0/\int a\) if \(\int a>0\).
+Since \(\int b_*\le |J|\int b\), the integral is at most
+\[
+   \int a+\left(\int a\right)
+          \log\left(1+\frac{|J|\int b}{\int a}\right)
+                       \le (1+\log(1+|I|))D_I .
+\]
+The last inequality uses that \(x\log(1+c/x)\) increases
+with \(x>0\) for \(c\ge0\). The other maximum has the
+same estimate by reversing the lists.
+
+Bisect the index interval recursively, rounding lengths
+to the nearest two integers. At each depth the \(D_I\)'s
+sum to at most \(D\). At a singleton \(\int M_I\le D_I\).
+There are at most \(\lceil\log_2 n\rceil\) divisions along
+any path. This proves the asserted bound in (10), hence
+Theorem 2. \done
+
+\newpage
+\pdfbookmark[0]{An unrestricted split}{unrestricted}
+\sect{06\quad AN INTERVAL ESTIMATE}{Allowing the full histories}
+For comparison we give the uniform estimate when a split
+may use both complete lists. We also treat more general
+costs on the next pages.
+
+\lbl{Theorem 3.}
+Assume (1) with \(K=1\). There exist nonnegative \(B_s^x\)
+measurable in \(X,Y_{>s}\) and \(B_t^y\) measurable in
+\(X_{<t},Y\) such that
+\[
+ \begin{split}
+         \PX_s\exp(cB_s^x),\ \PY_t\exp(cB_t^y)&\le C,\\
+         \Lambda_{s,t}=\sum_{j=s}^t m_j&\le B_s^x+B_t^y
+                                                 \quad(s\le t).
+ \end{split}                                                       \tag{11}
+\]
+In particular there is a split, possibly using both full
+histories, with \(\sum_{i\ge s}a_i\le B_s^x\) and
+\(\sum_{i\le t}b_i\le B_t^y\), so with bounded cost in (2).
+
+\lbl{Obtaining the split.}
+This step works with arbitrary nonnegative \(m_i\) obeying
+the second line of (11). Set
+\(r=\max_s(\Lambda_{s,n}-B_s^x)_+\).
+Lay out the \(m_i\)'s as adjacent intervals and put the
+final length \(r\) into the \(b_i\)'s. The first desired
+sum is \((\Lambda_{s,n}-r)_+\). The second is
+\((r-\Lambda_{t+1,n})_+\le B_t^y\), with empty sums zero.
+
+\lbl{Proof of (11).}
+We include the argument from Section 7 of \emph{Analytic
+interpolation on a hyperbolic strip} for the present grids.
+By (1) and the twice iterated martingale maximal inequality,
+\[
+       \sum_i\int m_i |P_i g|^2\le
+                    \n{\max_i|P_i g|}_2^2\le16\n g_2^2.
+\]
+The positive self-adjoint operator \(Tg=\sum_i m_i P_i g\)
+has norm at most 16. With \(H=\sum_{j\ge0}(T/32)^j1\)
+and \(w_i=P_i H\) we have \(w_i\ge1\) and
+\(P_i\sum_j m_jw_j\le32w_i\).
+
+\newpage
+\pdfbookmark[1]{Exponential moments}{exp}
+\sect{06\quad THE PROOF}{First and last portions of the sum}
+For a small absolute \(\gamma>0\) set
+\[
+ Z_i^x=\sum_{j\ge i}m_j\frac{w_j}{w_i}
+                    \exp(\gamma\Lambda_{i,j}).
+\]
+Then \(\PX_i Z_i^x\le C\). Indeed \(m_j\le1\) by (1).
+Bound the exponential by
+\(\e^\gamma\prod_{i\le k<j}(1+2\gamma m_k)\).
+For a chain of \(l\) intermediate indices in the expansion,
+average the sum over the final \(j\) given the past at
+the last intermediate index \(k\), keeping all of \(Y\).
+For terms from \(k\) onwards this has the same effect as
+\(P_k\), because none of them uses \(Y_{\le k}\).
+The bound on the last page gives \(32w_k\). Repeating
+the argument bounds the contribution with \(l\) indices
+by \(32\e^\gamma(64\gamma)^l\). In reverse order we have
+\(\PY_j Z_j^y\le C\) for the corresponding sum to the left.
+
+Use \(a_{s,i}\) for the portion of \(m_i\) in the first
+unit starting at \(s\), and \(b_{t,j}\) for the portion
+of \(m_j\) in the last unit ending at \(t\). Set
+\[
+   L_s^x=\sum_{i\ge s}a_{s,i}Z_i^x,\qquad
+                     L_t^y=\sum_{j\le t} b_{t,j}Z_j^y .
+\]
+Since \(a_{s,i}\) is known given \(X_{<i},Y\), we get
+\(\PX_s L_s^x\le C\), and similarly \(\PY_t L_t^y\le C\).
+When \(M=\Lambda_{s,t}\ge2\), both sets of portions
+sum to one. Each pair of positive portions satisfies
+\(i\le j,\ \Lambda_{i,j}\ge M-2\). Thus
+\[
+ L_s^x\ge \e^{\gamma(M-2)}\sum_{i,j} a_{s,i} b_{t,j} w_j/w_i ,
+\]
+and \(L_t^y\) has the same bound with the ratio reversed.
+The product of the sums is at least one by Cauchy--Schwarz.
+Use \(B_s^x=1+(2\gamma)^{-1}\log(1+L_s^x)\) and the
+corresponding \(B_t^y\). This proves (11). \done
+
+\newpage
+\pdfbookmark[0]{One-sided costs}{comp}
+\sect{07\quad ONE HISTORY AT A TIME}{Estimating an unobserved part}
+Allow \(d_i\ge0\) to depend on \(X_{<i},Y\), including all
+the \(Y\)'s that are absent from \(\gri_i\). Assume
+\[
+                      \PX_s\sum_{i\ge s}d_i\le1
+                                  \qquad(1\le s\le n).           \tag{12}
+\]
+Thus the cost itself already has a bound in the first
+direction. The point is to find a first bound that
+\emph{uses only \(Y_{>s}\)} and a second that uses only
+\(X_{<t}\), simultaneously for all intervals.
+
+\lbl{Theorem 4.}
+With \(m_i=P_i d_i=\PY_i d_i\), use \(B_s^x,B_t^y\)
+as in Theorem 3. There exist \(R_t\ge0\) measurable in
+\(X_{<t},Y\) with \(\PY_t R_t\le1\) such that
+\[
+    \boxed{\quad\sum_{i=s}^t d_i\le
+          R_t(1+\Lambda_{s,t})^2
+          \le R_t(1+B_s^x+B_t^y)^2 .\quad}                     \tag{13}
+\]
+Consequently there are \(C_s^x,C_t^y\) with the same
+information and exponential bounds as the \(B\)'s in
+(11) for which
+\[
+             \log\left(1+\sum_{i=s}^t d_i\right)
+                             \le C_s^x+C_t^y .                  \tag{14}
+\]
+
+\lbl{Proof.}
+First \(m_i\) satisfies (1) with \(K=1\).
+For events \(E_i\in\gri_i\) the sum in (1) is
+\(\sum_i\int_{E_i}d_i\). With all \(Y\)'s given,
+stop at the first occurrence \(s\) of an event.
+The event specifying this first occurrence is known at
+\(X_{<s},Y\). Estimate the sum from there by (12)
+and integrate. This proves (1) and justifies the use
+of Theorem 3.
+
+\newpage
+\pdfbookmark[1]{The second averaging step}{last}
+\sect{07\quad THE PROOF}{A denominator known before the average}
+Define
+\[
+                  R_t=\sum_{i\le t}
+                           \frac{d_i}{(1+\Lambda_{i,t})^2}.
+\]
+Each denominator is known given \(X,Y_{>i}\). The entire
+sum uses only \(X_{<t},Y\). Since \(i\le t\), averaging
+first over \(Y_{\le i}\) gives
+\[
+             \PY_t R_t=
+                 \PY_t\sum_{i\le t}\frac{m_i}{(1+\Lambda_{i,t})^2}
+                                      \le1 .
+\]
+Indeed each summand inside the last expectation is bounded
+by the integral of \((1+u)^{-2}\) from
+\(\Lambda_{i+1,t}\) to \(\Lambda_{i,t}\).
+For \(s\le i\le t\), replace each denominator in \(R_t\)
+by the larger \((1+\Lambda_{s,t})^2\) and retain just these
+terms. This proves (13).
+Use
+\[
+        C_s^x=2\log(1+B_s^x),\qquad
+        C_t^y=\log(1+R_t)+2\log(1+B_t^y).
+\]
+Then (13) gives (14), and the exponential bounds follow
+by conditional Cauchy--Schwarz with a small exponent. \done
+
+\lbl{Martingale example.}
+If \(p_i\) is a martingale in the first list with all
+\(Y\)'s given, bounded in modulus by one, let
+\(d_i=\PX_i |p_i-p_{i-1}|^2\), indexing \(p_i\) by
+the number of \(X\)'s read. Conditional orthogonality
+gives (12). For changes affine in the new circle,
+with zero mean there, \(d_i=|p_i-p_{i-1}|^2\).
+The argument extends to finite lists of circles by
+the same conditional averages and \(L^2\) majorant.
+
+\lbl{Scope.}
+Formula (14) is a real estimate at the two ends of an
+interval. It supplies no analytic partition of the sum.
+Theorem 1 shows why replacing the information at the
+two ends by a predictable choice at each index loses
+uniformity even for (8). The existence of bounded
+analytic corona solutions for general data remains open
+in this argument.
+\end{document}

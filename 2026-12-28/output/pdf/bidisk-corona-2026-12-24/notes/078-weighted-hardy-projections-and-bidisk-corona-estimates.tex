@@ -1,0 +1,721 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Weighted Hardy projections and bidisk corona estimates},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qtr}{\tau_N}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\dA}{\dd A}
+\newcommand{\dW}{\dd W}
+\newcommand{\sps}{S_{p,N}}
+\newcommand{\tps}{S_{p',N}}
+\newcommand{\pstar}{p_{\!*}}
+\newcommand{\bW}{\overline W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ang}{\vartheta}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\ranx}{\operatorname{ran}}
+\newcommand{\sep}{\operatorname{sep}}
+
+\newcommand{\Jt}{\mathfrak J}
+\newcommand{\Xn}{\mathfrak X}
+\newcommand{\Yh}{\mathcal Y}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Mat}{\mathbb M}
+\newcommand{\stp}{\sigma}
+\newcommand{\trN}{\tau}
+\newcommand{\uss}{\mathfrak u}
+\newcommand{\nnu}{\nu^\circ}
+\newcommand{\dualn}{\Jt^\circ}
+\newcommand{\On}{\mathrm{op}}
+\newcommand{\Hinf}{H^\infty}
+\newcommand{\Upp}{\Upsilon}
+
+\newcommand{\qX}{\mathfrak q}
+\newcommand{\Qn}{\mathfrak Q}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Xb}{\mathcal X}
+\newcommand{\PS}{\Psi}
+\newcommand{\psig}{\mathfrak e}
+\newcommand{\wH}{\mathcal H}
+\newcommand{\WT}{\Theta}
+\newcommand{\kkk}{\mathcal I}
+\newcommand{\smx}{\mathsf M}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\Hdisc}{H^2(\D)}
+
+\newcommand{\ol}{\overline}
+\newcommand{\pph}{\varphi}
+\newcommand{\skd}{\mathfrak S}
+\newcommand{\UUw}{U_W}
+\newcommand{\mw}{m_W}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\Kco}{K_W}
+\newcommand{\Ew}{E(W)}
+\newcommand{\ttwo}{\mathbb T^2}
+\newcommand{\olr}{\overline r}
+\newcommand{\diff}{\Delta}
+\newcommand{\calD}{\mathcal D}
+\begin{document}
+\pdfbookmark[0]{Weighted Hardy projections}{start}
+{\color{sea}\sffamily\bfseries RESEARCH NOTE\quad / \quad HARDY SPACES ON THE TORUS\par}
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Weighted Hardy projections\\[2pt] and bidisk corona estimates\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Use normalized Haar measure on \(\TT\).
+Let \(W,W^{-1}\in L^\infty\), \(W>0\), and write \(A,B\)
+for the subspaces of \(L^2(W)\) with nonnegative Fourier
+indices in \(z,w\), respectively. Write \(H=A\cap B\).
+All three projections below are orthogonal in the weighted metric.
+Set
+\[
+     \UUw=P_A P_B-P_H,\qquad
+     \Ew=\sum_{k,l\ge1}kl\,|\ft{\log W}(k,-l)|^2.
+\]
+
+\lbl{Theorem 1.}
+If \(\Ew<\infty\), then
+\[
+                \boxed{\quad\n{\UUw}_{\skd_2}^2=\Ew.\quad}         \tag{1}
+\]
+Thus the mixed Fourier energy of \(\log W\) is exactly
+the sum of the squared singular values measuring the
+overlap of \(A\ominus H\) and \(B\ominus H\).
+Section 5 also gives an integral for their fourth powers.
+
+\lbl{Theorem 2.}
+Let \(F\) be a holomorphic row of length \(m\) with
+\(0<\delta\le |F|\le1\) in \(\sq\). Put
+\[
+     \Kco(F)=
+       \sup_{0\ne h\in H}\ \inf_{\substack{Y\in H^m\\ FY=h}}
+                         \frac{\n Y_W}{\n h_W}.
+\]
+There exist \(C=C(m,\delta)\) and \(0<\alpha=\alpha(m,\delta)<1\)
+such that
+\[
+  \boxed{\quad\Kco(F)\le C\big(1+\log(1+\Ew)\big)^\alpha.\quad}    \tag{2}
+\]
+The estimate is independent of \(\n W_\infty\n{1/W}_\infty\).
+For powers \(W^n\) of a fixed weight of finite energy it grows
+at most as \((1+\log n)^\alpha\). Uniformity over all smooth
+positive weights would solve the full bidisk problem.
+
+\newpage
+\pdfbookmark[0]{Changing one coordinate}{coordinate}
+\sect{01\quad THE TRACE IDENTITY}{Changing one coordinate}
+First let \(W\) be smooth and strictly positive. Splitting
+the Fourier series of its real logarithm gives
+\[
+       W(z,w)=|a(z,w)p(z,\bar w)|^2,\qquad
+       p(x,y)=\exp L(x,y),\quad
+       L=\sum_{k,l\ge1}\ft{\log W}(k,-l)x^ky^l .
+\]
+Here \(a\) is the exponential of the part with both indices
+nonnegative, using half the constant term. Both \(a,p\)
+are holomorphic and smooth on the closed bidisk, as are their
+reciprocals. Multiplication by \(a\) removes its factor from
+the weight while preserving both subspaces.
+
+Write \(x=z,\ y=\bar w\) on the torus. Send \(f\) in the
+remaining weighted space to \(y^{-1}p(x,y)f(x,\bar y)\)
+in ordinary \(L^2\). Denote by \(P,R\) the commuting unweighted
+Hardy projections in \(x,y\). Put
+\[
+     S=PR,\quad \calX=S L^2,\qquad q=1/p,\qquad r=p/\bar p .
+\]
+We use scalar symbols also for multiplication operators.
+The images of \(A,B\) are respectively
+\[
+                     P L^2,\qquad r(I-R)L^2 .
+\]
+Indeed the monomial \(y^{-1}\) changes nonpositive to
+strictly negative indices in the reflected variable.
+Multiplication by \(p\) preserves \(P L^2\) onto itself,
+and \(\bar p\) does the same for \((I-R)L^2\).
+
+The map
+\[
+          T=R\bar r P\colon P L^2\longrightarrow R L^2
+\]
+has kernel equal to the image of \(H\). On the complement
+of this kernel the operator \(I-T^*T\) represents
+\(\UUw\UUw^*\) on \(A\ominus H\). This follows because
+\(rR\bar r\) is the projection onto the orthogonal
+complement of the image of \(B\).
+
+\newpage
+\pdfbookmark[0]{A trace on the ordinary Hardy space}{normal}
+\sect{02\quad REMOVING THE KERNEL}{A trace on the ordinary Hardy space}
+Factor \(T=D J\), with
+\[
+  J=S q P\colon P L^2\to\calX,\qquad
+  D=R\bar p S\colon\calX\to R L^2 .
+\]
+Indeed \(qP=PqP\) and \(R\bar p=R\bar pR\).
+The map \(J\) is onto, with right inverse multiplication by \(p\)
+on \(\calX\). The map \(D\) is bounded below since
+\(R\bar p R\) is invertible on \(R L^2\) with inverse
+\(R\bar q R\). Hence \(\ker J=\ker T\). On \(\calX\) put
+\[
+           G=JJ^*=S q P\bar q S,\qquad
+           C=D^*D=S p R\bar p S .
+\]
+The map \(G^{-1/2}J\) takes \((\ker T)^\perp\) unitarily onto
+\(\calX\). In this representation \(I-T^*T\) becomes
+\(I-G^{1/2}CG^{1/2}\), similar to \(I-GC\). It suffices
+to show that the latter is trace class and compute its trace.
+
+\lbl{The cancellation.}
+Since \(P\bar qP=P\bar q\) and \(RpR=pR\), we have
+\[
+              GC=S q P\bar q S p R\bar p S
+                 =S q P r R\bar p S .
+\]
+Also \(S q P r\bar p S=S q P p S=S\), while
+\(S q r(I-R)=S\bar q(I-R)=0\). Consequently on \(\calX\)
+\[
+ \begin{aligned}
+            I-GC&=S q P r(I-R)\bar p S\\
+                &=-S q(I-P)r(I-R)\bar p S .
+ \end{aligned}                                                     \tag{3}
+\]
+The two negative projections in (3) impose finite restrictions
+in different coordinates on every term of the Fourier expansion.
+That is what makes the full trace computable.
+
+\newpage
+\pdfbookmark[0]{Computing the trace}{count}
+\sect{03\quad FOURIER SERIES}{Counting the diagonal entries}
+For \(u\in\mathbb Z^2\) let \(M_u\) multiply by \(x^{u_1}y^{u_2}\).
+Expand \(q,r,\bar p\) in (3). For \(u,v\in\NN^2\)
+and \(j\in\mathbb Z^2\) the term with coefficient
+\(-q_u r_j\ol{p_v}\) is
+\[
+             S M_u (I-P) M_j (I-R) M_{-v} S .
+\]
+It has norm at most one and rank at most \(u_1 v_2\).
+An input monomial with index \((a,b)\) must have
+\(0\le b<v_2\), and the first output index lies between
+\(0\) and \(u_1-1\). For these fixed shifts the latter
+condition permits at most \(u_1\) values of \(a\).
+The series converges in trace norm by smoothness.
+
+A diagonal term requires \(j=v-u\). In that case precisely
+the monomials with \(0\le a<u_1,\ 0\le b<v_2\) survive
+and each contributes one. With \(D_x=x\partial_x\) and
+\(D_y=y\partial_y\), it follows that
+\[
+ \begin{aligned}
+    \Tr(I-GC)
+     &=-\sum_{u,v\in\NN^2} u_1v_2 q_u r_{v-u}\ol{p_v}\\
+     &=-\int_{\TT}(D_xq)r\,\ol{D_yp}\\
+     &=\int_{\TT}D_xL\,\ol{D_yL}\\
+     &=\sum_{k,l\ge1}kl\,|\ft{\log W}(k,-l)|^2 .
+ \end{aligned}                                                     \tag{4}
+\]
+The third equality uses \(q=e^{-L},\ p=e^L,\ qr=1/\bar p\).
+Trace invariance under bounded invertible similarity and
+Section 2 prove (1) for smooth weights. \done
+
+\lbl{Example.}
+For \(W=|1-\lambda z\bar w|^2,\ |\lambda|<1\), the answer
+is \(\sum_{j\ge1}|\lambda|^{2j}=|\lambda|^2/(1-|\lambda|^2)\).
+Replacing \(z,w\) by \(z^a,w^b\) multiplies this trace by \(ab\).
+
+\newpage
+\pdfbookmark[0]{A commutator kernel}{comm}
+\sect{04\quad A SECOND FORMULA}{Four points on a rectangle}
+In the original coordinates put
+\[
+ \psi(z,w)=2\im L(z,\bar w),\qquad \rho=e^{i\psi}.
+\]
+For a function \(g\) set
+\[
+ \begin{split}
+  \Delta g &=g(z',w)-g(z',w')-g(z,w)+g(z,w'),\\
+  d\nu&=\frac{dm(z)\,dm(z')\,dm(w)\,dm(w')}
+                   {|z-z'|^2\,|w-w'|^2}.
+ \end{split}
+\]
+For \(g\in L^2\), translation invariance and Parseval give
+\[
+       \int|\Delta g|^2\,d\nu
+            =\sum_{k,l\in\mathbb Z}|kl|\,|\ft g(k,l)|^2 .         \tag{5}
+\]
+Indeed, fix \(z'/z,w'/w\), use Parseval in \(z,w\), then
+integrate the two squared geometric sums. In particular
+\(\int|\Delta\psi|^2 d\nu=2\Ew\).
+
+For smooth \(W\), multiply by \(a(z,w)p(z,\bar w)\) to move
+to unweighted \(L^2\). Now \(P_A,P_B\) become
+\(P_z,\rho P_w\bar\rho\) since \(\ol{p(z,\bar w)}\) and its
+inverse preserve \(B\). Their commutator \(J_W\) has kernel
+\[
+ \frac{\rho(z',w)\ol{\rho(z',w')}-\rho(z,w)\ol{\rho(z,w')}}
+      {(1-z\bar z')(1-w\bar w')}.                                \tag{6}
+\]
+To verify this, first replace both one-variable projections
+by the multipliers \(t^k{\bf1}_{k\ge0}\), \(1/2<t<1\).
+The resulting commutator has (6) with \(t\) in each denominator
+before the product of coordinates. These operators converge
+strongly. Their kernels converge in \(L^2\) by (5),
+\(|1-ts|^2\ge t|1-s|^2\) for \(|s|=1\), and the bound
+\(|e^{i\Delta\psi}-1|\le|\Delta\psi|\) for the numerator.
+
+\newpage
+\pdfbookmark[0]{A fourth-power identity}{fourth}
+\sect{05\quad THE FOURTH POWERS}{The effect of large phase differences}
+For two projections \(P_A,P_B\) and their intersection projection,
+the identity
+\[
+      \n{[P_A,P_B]}_{\skd_2}^2
+          =2\big(\n{\UUw}_{\skd_2}^2-\n{\UUw}_{\skd_4}^4\big)
+\]
+follows by writing the commutator in the two blocks for
+\(P_A\) and \(I-P_A\). Its upper off-diagonal block is
+\(P_A P_B(I-P_A)\), whose product with its adjoint is
+\(\UUw\UUw^*-(\UUw\UUw^*)^2\). Thus (1), (5), (6) give
+\[
+  \boxed{\displaystyle
+     \n{\UUw}_{\skd_4}^4
+       =\frac12\int\big((\Delta\psi)^2
+                   -4\sin^2(\Delta\psi/2)\big)\,d\nu .}            \tag{7}
+\]
+Both sides are comparable with absolute constants to
+\(\int\min\{|\Delta\psi|^4,|\Delta\psi|^2\}\,d\nu\).
+This follows from Taylor expansion at zero, strict positivity
+off zero, and quadratic growth at infinity.
+
+\lbl{Consequence for counting.}
+Writing \(s_j\) for the singular values of \(\UUw\) and
+\(0<t<1\), the multiplicity of \(s_j>t\) is at most
+\[
+        \min\{t^{-2}\Ew,\ t^{-4}\n{\UUw}_{\skd_4}^4\}.            \tag{8}
+\]
+The second bound can be smaller if the phase differences
+are uniformly small. For example, with \(W=\exp(\epsilon g)\)
+for a fixed smooth real \(g\), the fourth-power sum
+is \(O_g(\epsilon^4)\), while the second-power sum is
+\(\epsilon^2 E(e^g)\).
+
+The next two pages justify these identities without smoothness
+when \(\Ew<\infty\) and \(W\) is bounded above and away from zero.
+The point is to retain the entire trace through the passage to
+the limit.
+
+\newpage
+\pdfbookmark[0]{Bounded weights}{bounded}
+\sect{06\quad APPROXIMATION}{Convergence of the commutators}
+Suppose \(0<c\le W\le C\) almost everywhere and
+\(\Ew<\infty\). Smooth \(\log W\) by the product Poisson kernels
+with both radii \(t\uparrow1\), then exponentiate to obtain
+\(W_t\). These weights satisfy the same bounds. Use subscripts
+\(t\) for the corresponding factors and phases from Sections 1
+and 4. The logarithms of \(a_t,p_t\) converge in \(L^2\)
+by the Fourier projections. Hence \(u_t=a_t(z,w)p_t(z,\bar w)\)
+and \(1/u_t\) converge in measure and are uniformly bounded.
+Write \(u\) for the limit, so \(|u|^2=W\). Their multiplication
+operators and adjoints converge strongly on \(L^2\).
+
+For each of the three fixed unweighted spaces \(V=A,B,H\)
+the projection on \(u_t V\) is
+\[
+       u_t P_V^0 (P_V^0 W_t|_V)^{-1}P_V^0\bar u_t ,
+\]
+where \(P_V^0\) is the unweighted projection. The inverses are
+uniformly bounded and converge strongly by the resolvent identity.
+Thus all three projections converge strongly to the transported
+weighted projections under \(f\mapsto uf\). In particular
+the limits for the first two are \(P_z,\rho P_w\bar\rho\).
+
+By (5), \(\Delta\psi_t\to\Delta\psi\) in \(L^2(d\nu)\).
+The numerators in (6) factor as
+\[
+     \rho_t(z,w)\ol{\rho_t(z,w')}\big(e^{i\Delta\psi_t}-1\big).
+\]
+The second factors converge in \(L^2(d\nu)\) by the Lipschitz
+bound. For the first factors use convergence in measure for
+Haar measure, their uniform bound and the finite measure
+\(|e^{i\Delta\psi}-1|^2d\nu\) absolutely continuous with
+respect to Haar measure. It follows that \(J_{W_t}\to J_W\)
+in Hilbert--Schmidt norm, with (6) as limit kernel.
+
+\newpage
+\pdfbookmark[1]{Recovering the products}{recover}
+\sect{06\quad APPROXIMATION}{Recovering the products from commutators}
+On \(A\), the two weighted distances satisfy
+\[
+      \dist_W(f,B)\ge\sqrt c\,\dist_2(f,B)
+       =\sqrt c\,\dist_2(f,H)\ge\sqrt{c/C}\,\dist_W(f,H).
+\]
+The equality is unweighted Fourier orthogonality. In particular
+\(\n{\UUw}^2\le1-c/C\), with the same bound for \(W_t\).
+
+Use the transported projections on the fixed \(L^2\) space,
+denoting them again by \(P_A,P_B,P_H\). Direct multiplication
+gives
+\[
+         P_A J_W P_B=(I-\UUw\UUw^*)\UUw .
+\]
+The first factor on the right is invertible with inverse norm
+at most \(C/c\). The same holds for each approximant and
+the inverses converge strongly. We therefore have
+\[
+            U_{W_t}\longrightarrow\UUw
+                        \quad\text{in }\skd_2 .
+\]
+Indeed left and right multiplication of a fixed Hilbert--Schmidt
+operator by bounded strongly convergent families is continuous
+in that norm if the adjoints on the right also converge strongly.
+This follows first on finite ranks and then by approximation.
+
+As \(E(W_t)\to \Ew\) by monotone convergence, this proves (1)
+for the stated class. It also proves (7), either by passage to
+the limit or directly by the block identity of Section 5. \done
+
+\lbl{Why use the commutator?}
+Strong convergence of projections on its own gives only an upper
+bound for the limiting Hilbert--Schmidt norm. Formula (6) supplies
+convergence of the commutators in that norm. The uniform angle
+bound is used here only to recover the products. The constants
+\(c,C\) disappear from both exact identities.
+
+\newpage
+\pdfbookmark[0]{Boundary data and splitting}{splitting}
+\sect{07\quad CORONA DIVISION}{A large subspace with bounded division cost}
+We use Lemma 3 of \emph{Fourier subspaces and the bidisk
+corona problem} (\texttt{fourier-subspaces.pdf}, Sections 2--3).
+For the row in Theorem 2 that lemma gives
+bounded fields \(H_z\in A^m,\ H_w\in B^m\) and \(d\) valued
+in \(\bigwedge^2\C^m\), satisfying
+\[
+ \begin{gathered}
+    FH_z=FH_w=1,\qquad H_w-H_z=D_F d,\qquad
+    \ft d(k,l)=0\quad(k<0,\ l<0),\\
+    \supnorm{H_z}+\supnorm{H_w}+\supnorm d\le C_\delta .
+ \end{gathered}                                                   \tag{9}
+\]
+Here \(D_F\) is contraction by \(F\), with
+\(D_F(e_i\wedge e_j)=f_i e_j-f_j e_i\), \(F D_F=0\)
+and pointwise operator norm at most one.
+The support condition on the bivector is essential here.
+A pointwise decomposition of the difference by itself
+would give no such Fourier information.
+
+For \(h\in H\), decompose
+\[
+                 d h=u+v,\qquad
+        u\in(A\ominus H)^{b},\quad v\in B^{b},\quad
+        b=\binom m2.                                              \tag{10}
+\]
+Indeed \(dh\) has the same Fourier exclusion as \(d\) by
+polynomial approximation of \(h\). The sum \(A+B\) is closed,
+being the ordinary Fourier support space with that exclusion
+in an equivalent norm. An initial splitting by frequencies can
+be adjusted by moving the weighted \(P_H\) part of the first
+term to the second. This gives the unique decomposition (10),
+linear and bounded for fixed \(W\).
+
+\newpage
+\pdfbookmark[1]{Counting exceptional directions}{counting}
+\sect{07\quad CORONA DIVISION}{Counting exceptional directions}
+Let \(N_W(t)=\#\{j:s_j>t\}\) for \(0<t<1\).
+Require each component of \(u\) in (10) to be orthogonal to
+the spectral subspace of \(\UUw\UUw^*\) above \(t^2\).
+This defines a closed subspace \(L_t\subset H\) of codimension
+at most \(b N_W(t)\). For \(h\in L_t\),
+\[
+ \begin{split}
+    (1-t^2)\n u_W^2
+       &\le \n u_W^2-\n{P_Bu}_W^2
+        =\n{(I-P_B)d h}_W^2\\
+       &\le C_\delta^2\n h_W^2 .
+ \end{split}
+\]
+Indeed \(\UUw^*u=P_Bu\) on \(A\ominus H\) componentwise.
+The two expressions
+\[
+       Y= H_z h+D_F u=H_w h-D_F v
+\]
+show membership in \(A^m\) and \(B^m\), respectively. Thus
+\(Y\in H^m\), \(FY=h\) and
+\[
+     \n Y_W\le C_\delta\big(1+(1-t^2)^{-1/2}\big)\n h_W
+                    =:L_\delta(t)\n h_W .
+\]
+Write \(T_F=M_F\colon H^m\to H\).
+Pairing \(T_FY=h\) against \(h\) gives
+\[
+          \n h_W\le L_\delta(t)\n{T_F^*h}_W\quad(h\in L_t).       \tag{11}
+\]
+In particular the spectral subspace of
+\((T_FT_F^*)^{1/2}\) below \(1/L_\delta(t)\)
+has dimension at most \(b N_W(t)\), by its trivial intersection
+with \(L_t\).
+
+It remains to cover the exceptional directions. The next step
+uses one finite Blaschke product depending on the vector being
+tested. It requires no invariance of \(L_t\).
+
+\newpage
+\pdfbookmark[0]{Removing the exceptions}{blaschke}
+\sect{08\quad ONE FINITE BLASCHKE PRODUCT}{Removing the exceptions}
+Let \(d_0=\operatorname{codim} L_t\), \(x\in H\). There exists
+a finite Blaschke product \(B_0(z)\) of degree at most \(d_0\)
+with \(v=M_{B_0}^*x\in L_t\). To see this, for a polynomial
+\(p\) on the coefficient unit sphere in degree at most \(d_0\),
+write \(p=B_p O_p\) by reflecting the interior zeros, with
+\(O_p(0)>0\) and \(O_p\) zero-free in \(\D\).
+The factor \(B_p\) is odd in \(p\) and continuous for local
+uniform convergence. In fact \(|O_p|=|p|\) on the circle
+bounds its coefficients, and every subsequential limit has
+the required modulus and normalization by Hurwitz and uniqueness.
+Boundary zeros cancel with their multiplicities for uniqueness.
+
+For bounded disk functions, local uniform convergence implies
+weak-star convergence of boundary values by testing Fourier
+coefficients, then \(L^1\) functions. Thus
+\(p\mapsto P_{L_t^\perp} M_{B_p}^*x\) is continuous into
+\(\C^{d_0}\). It is odd on \(S^{2d_0+1}\), so the
+Borsuk--Ulam theorem supplies a zero.
+
+The second estimate we use is Theorem 2 of
+\emph{The dimension of a nearly singular bidisk corona test}
+(\texttt{corona-test-dimension.pdf}). It gives
+\[
+       B_0 a+F G=1,\qquad
+       \supnorm{(a,G)}\le C_{m,\delta}
+                 (1+\log(1+d_0))^\alpha=:\Lambda ,
+\]
+where \(0<\alpha<1\) depends only on \(m,\delta\).
+The lower bound hypothesis there holds because \(|F|\ge\delta\).
+By (11) and commutation of the adjoints,
+\(\n v_W\le L_\delta(t)\n{T_F^*x}_W\).
+The adjoint of the displayed identity now gives
+\[
+      \n x_W\le\Lambda(\n v_W+\n{T_F^*x}_W)
+              \le\Lambda (1+L_\delta(t))\n{T_F^*x}_W .
+\]
+
+\newpage
+\pdfbookmark[0]{Consequences and scope}{scope}
+\sect{09\quad THE WEIGHTED ESTIMATE}{Consequences and scope}
+The minimum modulus of \(T_F^*\) is \(1/\Kco(F)\).
+This follows from the right inverse \(T_F^*(T_FT_F^*)^{-1}\)
+when \(T_F^*\) is bounded below, and from pairing a solution
+with its right side in the converse direction. We have proved
+\[
+    \Kco(F)\le C_{m,\delta}
+       \frac{\big(1+\log(1+b N_W(t))\big)^\alpha}{\sqrt{1-t^2}} .
+                                                                    \tag{12}
+\]
+Taking \(t=1/\sqrt2\) and using (8) proves Theorem 2.
+It also permits replacing \(\Ew\) in (2) by the fourth-power
+integral on the right of (7), up to a change of the constant.
+For \(W^n\) use \(E(W^n)=n^2\Ew\). \done
+
+\lbl{The remaining uniformity.}
+For any bounded analytic row \(F\), the infimum \(\cm(F)\)
+of the uniform norms of bounded holomorphic inverses equals
+\(\sup_W K_W(F)\) over smooth positive weights. One inequality
+follows by multiplication. For the other suppose the supremum
+is \(M<\infty\), and use \(h=1\).
+On any finite list of smooth positive probability weights,
+including Haar measure, one can simultaneously achieve costs
+at most \(M\). Indeed the upward closure of the vectors of
+squared costs is convex and closed by weak compactness in
+ordinary \(H^2\). Separation from the constant vector \(M^2\)
+would give a nonnegative combination, after normalization a
+single allowed weight, contradicting its bound.
+
+Weak compactness in the fixed Haar ball now gives one solution
+for all such weights. Testing smooth probability densities shows
+its boundary norm is at most \(M\) almost everywhere, hence so
+is its interior norm. This proves the claim.
+By Theorem D one may work with a prescribed singular generator
+\(\exp(-(1+zw)/(1-zw))\) in the full problem. The trace argument
+still leaves the dependence on \(N_W(t)\) for those rows.
+\end{document}

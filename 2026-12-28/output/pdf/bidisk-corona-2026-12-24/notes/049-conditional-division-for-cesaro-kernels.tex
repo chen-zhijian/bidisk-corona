@@ -1,0 +1,676 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Exact conditional division for Cesaro kernels on the bidisk},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\Tav}{\mathcal T}
+\newcommand{\Nav}{\mathcal N}
+\newcommand{\avK}{\mathsf K}
+\newcommand{\Rav}{\mathcal R}
+\newcommand{\bin}{\mathsf B}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Main result}{start}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Exact conditional division for\\[2pt] Ces\`aro kernels on the bidisk\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Let \(F\) be a bounded holomorphic row of length \(m\)
+on \(\D^2\) with \(\delta\le |F|\le1\).
+For a positive integer \(p\) put
+\(\bin_l=\binom{l+p}{p}\) for \(l\ge0\), and
+\[
+     \avK_{N,p}(\xi)=
+           \sum_{j=-N}^N \frac{\bin_{N-|j|}}{\bin_N}\,\xi^j
+                          \qquad(\xi\in\T,\ N\ge0).
+\]
+For \(p=1\) these are the Fej\'er kernels. For every \(p\)
+the kernels are nonnegative with mean one.
+
+\lbl{Theorem 1.}
+For any positive integers \(a,b\), any \(\lambda\in\T\)
+and \(N\ge0\), there is a bounded holomorphic column \(G\)
+on the bidisk such that
+\[
+  \boxed{\quad
+       \int_\T F(t,w)G(t,w)\,
+         \avK_{N,p}(\lambda t^a w^b)\dm(w)=1
+                          \quad\text{for a.e. }t\in\T,\quad}     \tag{1}
+\]
+and \(\supnorm G\le C(\delta,p)\). The constant is uniform
+in \(N,a,b,\lambda\) and in the finite row length.
+Here \(m_{\T}\) denotes normalized arc length.
+For bidisk algebra data the column can be taken in that
+algebra and the identity holds at every \(t\).
+
+A column may depend on the kernel. The opposite order of
+averaging, fixing the level \(\lambda t^a w^b\) and averaging
+over \(t\), was treated in Section 7 of \emph{Monomial curves
+and the inverse radius in the bidisk corona problem}.
+
+\lbl{Why this family matters.}
+For \(p=a=b=1\) the family of conditional functionals cannot
+be approximated uniformly by a fixed number of constant
+functionals, by (26) of \emph{Removing zeros from the scalar
+bidisk corona tests}. The proof below allows its full span.
+
+\newpage
+\pdfbookmark[0]{The averaging operator}{operator}
+\sect{01\quad THE FREQUENCIES}{Only a finite list of coefficients enters}
+Write \(u=\lambda z^a w^b\). For \(H\in\Hi(\D^2)\) use
+\(H_j(z)=[w^j]H(z,w)\), and set
+\[
+   \Tav_N H(t)=\sum_{j=0}^N
+       \frac{\bin_{N-j}}{\bin_N}
+            (\lambda t^a)^{-j}H_{bj}(t) .                        \tag{2}
+\]
+This is the average in (1) with integrand \(H\).
+It belongs to \(t^{-aN}\Hi(\T)\), where \(\Hi(\T)\)
+denotes boundary values of bounded analytic disk functions.
+
+For almost every \(t\) the boundary coefficients \(H_j(t)\)
+define a bounded analytic disk function of the second
+coordinate of norm at most \(\supnorm H\).
+Indeed take the radial limit in \(z\) simultaneously for
+the countable list of coefficients, and use normal families
+in \(w\). The circle boundary function has the specified
+coefficients, in agreement with the product boundary
+trace by Fourier uniqueness.
+Averaging over \(b\)-th roots gives the disk function
+\[
+           h_t(v)=\frac1b\sum_{w^b=v/(\lambda t^a)}H(t,w)
+                =\sum_{j\ge0}(\lambda t^a)^{-j} H_{bj}(t)v^j,
+                                                                    \tag{3}
+\]
+of norm at most \(\supnorm H\), with roots counted with
+multiplicity. In particular (2) applies the weights
+\(\bin_{N-j}/\bin_N\) to the initial coefficients of \(h_t\)
+and adds the results.
+
+For positivity of the kernel, set
+\(c_j=\bin_{N-j}/\bin_N\) for \(0\le j\le N\) and zero
+afterwards. The sequence is convex, by the binomial
+difference identities including the last difference.
+Summation twice expresses the kernel as the sum over
+\(0\le j\le N\) of the degree-\(j\) Fej\'er kernel
+multiplied by
+\((j+1)(c_j-2c_{j+1}+c_{j+2})\).
+All coefficients are nonnegative and sum to \(c_0=1\).
+Thus \(\n{\Tav_N H}_\infty\le\supnorm H\).
+
+\newpage
+\pdfbookmark[1]{A curve solution}{curve}
+\sect{01\quad A SINGLE INTERIOR LEVEL}{The value to be recovered}
+We first show that, given any \(0<\eta<1\), there is
+an analytic column \(G_L\) with
+\[
+      \supnorm{G_L}\le C(\eta,\delta,p),\qquad
+                  \supnorm{1-\Tav_L(FG_L)}\le\eta               \tag{4}
+\]
+for every \(L\ge0\), uniformly in \(a,b,\lambda\).
+We will use this estimate several times with different
+orders \(L\). For \(L=0\), solve \(F(z,0)G_0(z)=1\)
+by the Hilbert space disk corona theorem. This is exact.
+
+For \(L\ge1\) and \(0<r<1\), Theorems 1--2 of
+\emph{Monomial curves and the inverse radius in the bidisk
+corona problem} give a bounded analytic column \(Y\)
+with
+\[
+                   FY=1\quad\text{on }u=r,\qquad
+                                   \supnorm Y\le C_\delta/r .
+\]
+The constant is uniform in the two exponents, by the
+extension on the compact group of all components of
+the curve. By (9) there, applied after rotation,
+\[
+                  FY-1=\frac{u-r}{1-ru}\,W,\qquad
+                          \supnorm W\le1+C_\delta/r .            \tag{5}
+\]
+Consequently for \(H=FY\) in (3),
+\[
+                       h_t(r)=1,\qquad
+                        \supnorm{h_t}\le C_\delta/r             \tag{6}
+\]
+for almost every \(t\). This follows also at \(z=t\) by
+taking the simultaneous radial limits in (5) for the
+coefficients of \(Y,W,F\). The extension in (3) then
+preserves (5), since the Blaschke factor depends only
+on \(u\).
+
+We will multiply \(Y\) by a polynomial \(A(u)\) chosen
+to make \(\Tav_L(A(u)H)\) approximate \(h_t(r)\).
+The multiplier is scalar, analytic, and independent of
+\(F,a,b,\lambda\). Its norm need only be bounded in
+terms of \(\eta,\delta,p\).
+
+\newpage
+\pdfbookmark[0]{A scalar multiplier}{mult}
+\sect{02\quad THE MULTIPLIER}{Reversing the Ces\`aro weights}
+For prescribed multipliers \(\psi_0,\ldots,\psi_L\),
+set \(\psi_j=0\) for \(j>L\). There is a polynomial
+\(A(v)=\sum_{k=0}^L A_k v^k\) with
+\[
+ \begin{split}
+     \Tav_L(A(u)H)(t)&=\sum_{j=0}^L \psi_j [v^j]h_t(v),\\
+     A_k&=\bin_L \sum_{\ell=0}^{p+1}(-1)^\ell
+                          \binom{p+1}\ell\,\psi_{L-k+\ell}.
+ \end{split}                                                      \tag{7}
+\]
+Indeed the multiplier on the \(j\)-th coefficient is
+\(\bin_L^{-1}\sum_{k=0}^{L-j}\bin_{L-j-k} A_k\).
+The generating series for the sequence \(\bin_l\) is
+\((1-v)^{-p-1}\). Multiplication by the inverse series
+\((1-v)^{p+1}\) gives the formula.
+
+Choose one fixed smooth function \(\chi\) on \(\mathbb R\)
+equal to one on \((-\infty,1/2]\), zero on \([3/4,\infty)\),
+with \(0\le\chi\le1\).
+For the large orders use, with \(D>0\) fixed later,
+\[
+          r=e^{-D/(L+1)},\qquad
+          \psi_j=e^{-D j/(L+1)}\chi(j/(L+1))\quad(j\ge0).
+\]
+These vanish for \(j>L\), including at \(L+1\).
+By the integral formula for finite differences,
+\[
+      |A_k|\le\bin_L (L+1)^{-p-1}
+         \sup_{x\ge0}|(\dd/\dd x)^{p+1}(e^{-Dx}\chi(x))|.
+\]
+It follows that
+\[
+                    \sum_{k=0}^L |A_k|\le C(D,p).              \tag{8}
+\]
+Here \(\bin_L\le C_p (L+1)^p\). The sum starts at
+\(k=0\), so in particular the choice near the far
+endpoint of the multiplier matters. A sharp truncation
+of \(r^j\) there would not give this argument.
+
+\newpage
+\pdfbookmark[1]{The approximation error}{error}
+\sect{02\quad PROOF OF (4)}{Controlling the long and the short sums}
+The operator \(S_L\) multiplying nonnegative Taylor
+frequencies by \(\chi(j/(L+1))\) has norm at most
+an absolute constant \(C_\chi\) on \(\Hi(\D)\).
+Indeed extend the cutoff smoothly and compactly to
+negative real inputs, keeping it unchanged on the
+nonnegative half-line. Use the integrable inverse Fourier
+kernel to average rotations through angles \(t/(L+1)\).
+This proves the uniform bound.
+
+Now \(h_t-S_L h_t\) vanishes to order at least
+\((L+1)/2\) at zero. For \(L\ge3\), (6)--(8)
+and Schwarz's lemma give
+\[
+ \begin{split}
+       |\Tav_L(A(u)FY)(t)-1|
+          &= |(S_L h_t)(r)-h_t(r)|\\
+          &\le (1+C_\chi) C_\delta r^{(L+1)/2-1}
+                 \le (1+C_\chi) C_\delta e^{-D/4}.
+ \end{split}
+\]
+Choose \(D\) large enough to make this at most \(\eta\).
+Since \(r\ge e^{-D/4}\) for \(L\ge3\), (8) and the norm
+of \(Y\) give the desired bound for \(G_L=A(u)Y\).
+
+For \(L=1,2\) use instead \(\psi_j=r^j\) for \(j\le L\)
+and zero afterwards in (7).
+The finite sum of absolute coefficients is bounded in
+terms of \(p\). The tail at \(r\) has size at most
+\[
+             (C_\delta/r)\sum_{j>L} r^j
+                       =C_\delta r^L/(1-r).
+\]
+Choose \(r>0\) small enough in terms of \(\eta,\delta\).
+This proves (4), including the short sums. \done
+
+If \(F\) is in the bidisk algebra, the columns in (4)
+can be taken in that algebra. Start with accuracy \(\eta/2\).
+Dilate \(Y\) slightly in both variables. On \(u=r\),
+(5) shows that the error of the dilated product tends
+uniformly to zero, and uniform continuity restores \(F\).
+Thus \(h_t(r)\) is within \(\eta/2\) of one, and the
+other estimates apply unchanged. For \(L=0\) use an
+exact disk algebra solution by dilation and division.
+
+\newpage
+\pdfbookmark[0]{Correcting the error}{residual}
+\sect{03\quad THE CORRECTION}{A remaining set of negative frequencies}
+The following identity allows a geometric correction.
+Take \(K,L\ge0\) with \(K+L\le N\), and let
+\(E\in(\lambda t^a)^{-K}\Hi(\T)\). Then
+\(e(t)=(\lambda t^a)^K E(t)\) is the boundary trace
+of an analytic function \(e\) with \(\supnorm e=\supnorm E\).
+For any \(H\in\Hi(\D^2)\) we have
+\[
+  \boxed{\quad
+    \Tav_N\left(
+     \frac{\bin_N}{\bin_L}\,u^{N-K-L} w^{bK} e(z)H
+                    \right)= E\,\Tav_L H .\quad}                \tag{9}
+\]
+Indeed \(w^{bK}=(\lambda t^a)^{-K} u^K\) at \(z=t\),
+so the power of \(u\) inside (3) is \(N-L\).
+In (2) the coefficient attached to the original index
+\(j\) therefore becomes
+\(\bin_{N-(N-L+j)}/\bin_L=\bin_{L-j}/\bin_L\)
+for \(0\le j\le L\), and zero thereafter.
+
+Start at \(E=1,\ K=0\). If \(E\) is the desired residual
+and \(K\) bounds its negative frequencies as above, add
+the column
+\[
+             Z=\frac{\bin_N}{\bin_L}\,
+                       u^{N-K-L}w^{bK}e(z)G_L .
+\]
+Then the new residual is
+\[
+       E-\Tav_N(FZ)=E(1-\Tav_L(FG_L)),\qquad
+                      \supnorm{E_{\rm new}}\le\eta\supnorm E .
+\]
+It lies in \((\lambda t^a)^{-(K+L)}\Hi(\T)\), by (2).
+The norm cost is at most
+\(C(\eta,\delta,p)(\bin_N/\bin_L)\supnorm E\).
+For \(L=0\) the last correction is exact, but its ratio
+can be large. It will be used only after the residual
+has decayed sufficiently.
+
+\newpage
+\pdfbookmark[1]{Quantitative right sides}{exact}
+\sect{03\quad EXACT DIVISION}{A target with a prescribed number of negative modes}
+In fact for \(0\le K_0\le N\) and
+\(E_0\in(\lambda t^a)^{-K_0}\Hi(\T)\)
+there is a column \(G\) satisfying
+\[
+ \boxed{\quad
+      \Tav_N(FG)=E_0,\qquad
+       \supnorm G\le C(\delta,p)
+                      \frac{\bin_N}{\bin_{N-K_0}}\supnorm{E_0} .\quad}
+                                                                    \tag{10}
+\]
+To prove this let \(n=N-K\) at each step.
+If \(n\ge2\), use \(L=\lfloor n/2\rfloor\) and replace
+\(K\) by \(K+L\). For \(n=1\) or \(0\) use \(L=0\)
+and the exact correction from (9).
+Before the \(j\)-th correction, indexing from zero,
+\(n\ge2^{-j}(N-K_0)\) and
+\(\supnorm E\le\eta^j\supnorm{E_0}\).
+In all cases \(L+1\ge(n+1)/2\).
+Since \(\bin_l\) is comparable to \((l+1)^p\) with
+constants depending only on \(p\), the norm of the
+\(j\)-th correction is at most
+\[
+        C(\eta,\delta,p)\,
+          (\eta\,2^p)^j\,\frac{\bin_N}{\bin_{N-K_0}}\supnorm{E_0}.
+\]
+Fix \(\eta<2^{-p-1}\) and sum. This proves (10)
+and Theorem 1 on taking \(E_0=1,\ K_0=0\).
+Algebra data with \(e_0=(\lambda t^a)^{K_0}E_0\)
+in the disk algebra give algebra columns, since all
+subsequent residuals retain that regularity after the
+indicated shifts. \done
+
+\lbl{A stronger conclusion.}
+A target \(E_0=\Tav_N H\) need not have a short negative
+spectrum. We will show that a uniform bound \(C(\delta,p)
+\supnorm H\) holds even then. This requires combining
+the corrections in a different way. The crude use of
+(10) at \(K_0=N\) would cost a factor of order \((N+1)^p\).
+
+\newpage
+\pdfbookmark[1]{Sharpness on a monomial}{lower}
+\sect{03\quad THE LOWER BOUND}{The ratio in (10) is necessary}
+Take \(E_0(t)=(\lambda t^a)^{-K}\), \(0\le K\le N\).
+We claim
+\[
+       \inf_{\Tav_N H=E_0}\supnorm H=
+                                  \frac{\bin_N}{\bin_{N-K}} .   \tag{11}
+\]
+For the upper bound use \(H=(\bin_N/\bin_{N-K})w^{bK}\).
+For the lower bound, take the coefficient of \(t^{-aK}\)
+in (2). Writing \(h_{i,j}\) for the Taylor coefficients
+of \(H\), this gives
+\[
+            1=\frac{\bin_{N-K}}{\bin_N}\sum_{l=0}^{N-K}
+                         \frac{\bin_{N-K-l}}{\bin_{N-K}}\,
+                              \lambda^{-l} h_{al,b(K+l)} .
+\]
+The function
+\[
+                     B(v)=\sum_{l\ge0} h_{al,b(K+l)}v^l
+\]
+has norm at most \(\supnorm H\). To check this first
+average \(H(\zeta z,\omega w)\omega^{-bK}\)
+over the compact group \(\zeta^a\omega^b=1\).
+The averaging leaves exactly the monomials with indices
+\((al,bK+bl)\), \(l\ge0\), because the annihilator of
+the group consists of multiples of \((a,b)\).
+The result is \(w^{bK}B(z^a w^b)\).
+Approach the circle in \(w\) with \(z^a w^b=v\) fixed
+to get the asserted bound.
+
+The sum in the display for \(1\) is a Ces\`aro average
+of \(B\) at \(\bar\lambda\), of norm at most
+\(\supnorm H\) by positivity. This proves (11). \done
+
+Since \(\supnorm{FG}\le\supnorm G\), the same ratio
+gives a lower bound for every row in (10) at that
+particular target. Thus the cost there cannot be
+made uniform just by measuring \(\supnorm{E_0}\)
+when \(K\) is allowed to approach \(N\).
+
+\newpage
+\pdfbookmark[0]{All targets from bounded analytic functions}{lifting}
+\sect{04\quad A BOUNDED LINEAR MAP}{Uniform division for the entire range}
+\lbl{Theorem 2.}
+There is a bounded linear operator
+\(\mathcal L:\Hi(\D^2)\to\Hi(\D^2)^m\) satisfying
+\[
+             \boxed{\quad
+       \Tav_N(F\mathcal L H)=\Tav_N H,\qquad
+                 \supnorm{\mathcal L H}\le C(\delta,p)\supnorm H
+                                    \quad(H\in\Hi(\D^2)).\quad}   \tag{12}
+\]
+The constant is independent of \(a,b,N,\lambda,m\).
+For bidisk algebra data one may arrange that the operator
+preserves the corresponding boundary continuity.
+We first improve the form of the column used in (4).
+
+\lbl{A vanishing factor.}
+For \(L\ge1\) multiply \(A(v)\) in (7) by \(1-v^{L+1}\).
+The first \(L+1\) coefficients of \(A(v)h_t(v)\)
+do not change. For the same reason when \(L=0\) we may
+multiply the exact column for the slice by \(1-u\).
+We can therefore impose, in addition to (4),
+\[
+      |G_L(z,w)|\le C(\eta,\delta,p)
+                  \min\left\{(L+1)|1-u|,
+                           \frac1{(L+1)|1-u|}\right\}
+                         \qquad((z,w)\in\D^2).                 \tag{13}
+\]
+For the first term use (8) and
+\(|1-u^{L+1}|\le(L+1)|1-u|\).
+For the second term when \(L\ge3\), the differences of
+successive coefficients \(A_k\) in (7) have order
+at most \(C(D,p)/(L+1)^2\). This follows from the same
+derivative bound with order \(p+2\).
+The two endpoint coefficients have size at most
+\(C(D,p)/(L+1)\). Hence
+\[
+                  |(1-u)A(u)|\le C(D,p)/(L+1).
+\]
+Now use \(|1-u^{L+1}|\le2\) and the uniform bound
+on \(Y\). For the three smaller orders the same estimates
+follow by enlarging the constant, since \(|1-u|\le2\).
+
+\newpage
+\pdfbookmark[1]{Pieces of the target}{pieces}
+\sect{04\quad SPLITTING THE TARGET}{Grouping the coefficients near the far end}
+Set \(n_j=\lfloor (N+1)/2^j\rfloor\), \(0\le j\le J\),
+ending with \(n_J=1\). Set \(n_{J+1}=n_{J+2}=0\).
+Use a smooth cutoff \(\omega(x)\) equal to one for
+\(x\le1\) and zero for \(x\ge2\).
+For \(0\le l\le N\) define
+\[
+       \theta_j(l)=
+         \omega((l+1)/n_j)-\omega((l+1)/n_{j+1}),
+\]
+where the second term means zero if \(n_{j+1}=0\).
+Their sum is one. With \(h_t\) from (3), put
+\[
+      E_j(t)=\sum_{l=0}^N \theta_j(l)
+                    \frac{\bin_l}{\bin_N}[v^{N-l}]h_t(v).
+\]
+Then
+\[
+ \begin{split}
+     &\Tav_N H=\sum_{j=0}^J E_j,\quad
+        E_j\in(\lambda t^a)^{-K_j}\Hi(\T),\qquad K_j=N-n_{j+1},\\
+     &\supnorm{E_j}\le C_p
+                        \left(\frac{n_j}{N+1}\right)^p\supnorm H .
+ \end{split}                                                       \tag{14}
+\]
+The frequency statement uses \(l\ge n_{j+1}\) on the
+support and (2). For the bound, for \(j<J\) set
+\(x=(l+1)/n_j\). The weight divided by
+\((n_j/(N+1))^p\) is a smooth multiplier of \(x\)
+with uniformly bounded first two derivatives and
+support in \([1/3,2]\). Indeed \(2\le n_j/n_{j+1}\le3\),
+and \(\bin_l=(l+1)\cdots(l+p)/p!\) is a polynomial.
+The multiplier vanishes also for \(l<0\).
+The rotation argument on page 5 applies to this translated
+and reflected scale of the index \(N-l\), with the translation
+changing only a phase in the integral kernel.
+Evaluate the resulting polynomial at \(v=1\).
+For \(j=J\) the single index \(l=0\) gives the bound directly.
+
+\newpage
+\pdfbookmark[1]{Combining the pieces}{combine}
+\sect{04\quad PROOF OF THEOREM 2}{Keeping the sum of the norms bounded pointwise}
+At step \(j\), add the target \(E_j\) to the residual left
+by the previous step. Call this sum \(R_j\), so \(R_0=E_0\).
+Use (9) with \(E=R_j\), \(K=K_j\), and
+\(L=L_j=n_{j+1}-n_{j+2}\).
+For \(j<J\), the new residual belongs to
+\((\lambda t^a)^{-K_{j+1}}\Hi(\T)\) and has norm at most
+\(\eta\supnorm{R_j}\). Thus the next step is legal.
+For \(j=J\), \(L_J=0\), so the last correction is exact.
+
+Fix \(\eta<3^{-p}/2\). By (14) and the recursion,
+\[
+      \supnorm{R_j}\le C_p\supnorm H
+                     \left(\frac{n_j}{N+1}\right)^p
+                                  \sum_{l=0}^j(3^p\eta)^l .
+\]
+Here \(n_{j-l}/n_j\le3^l\).
+Moreover \(L_j+1\) is comparable to \(n_j\) by absolute
+constants, including the last two terms. Hence
+\((\bin_N/\bin_{L_j})\supnorm{R_j}\le C_p\supnorm H\).
+Every correction \(Z_j\) has the form on page 6,
+with an analytic factor of norm bounded by \(C_p\supnorm H\)
+multiplying the column from (13). Thus
+\[
+   \sum_{j=0}^J |Z_j(z,w)|
+      \le C(\delta,p)\supnorm H
+         \sum_{j=0}^J \min\{n_j x,(n_j x)^{-1}\},
+                            \qquad x=|1-u|>0.
+\]
+The last sum is absolutely bounded, by two geometric
+sums since \(n_{j+1}\le n_j/2\).
+Taking \(\mathcal L H=\sum_j Z_j\) proves (12).
+
+The columns \(G_L\) can all be fixed before \(H\) is
+given. Every operation on \(H\) in (14), the update
+of \(R_j\), and the recovery of the analytic function
+\(e\) in (9) is linear. These operations preserve algebra
+data as on page 7. This proves all assertions. \done
+
+\newpage
+\pdfbookmark[0]{A module property}{module}
+\sect{05\quad EXTRA STRUCTURE}{The linear map acts at each first coordinate}
+The operator in (12) can be taken to satisfy
+\[
+      \mathcal L(a(z)H)=a(z)\mathcal L H
+                        \qquad(a\in\Hi(\D)).                    \tag{15}
+\]
+Indeed the decomposition (14), the multipliers producing
+\(e\) in (9), and all the updates of the residual commute
+with multiplication by an analytic scalar in \(z\).
+Only the coefficients of \(H\) in degrees \(0,b,\ldots,bN\)
+of \(w\) enter the construction. In particular, with
+\(U_k=\mathcal L(w^{bk})\),
+\[
+              (\mathcal L H)(z,w)=
+                      \sum_{k=0}^N H_{bk}(z) U_k(z,w).
+\]
+For every fixed \(z\), the linear operator on
+\(\Hi(\D_w)\) in this formula has norm at most
+\(C(\delta,p)\) by applying (12) to functions independent
+of \(z\). The coefficients \(U_k\) are jointly holomorphic.
+
+For \(z\in\D\) use the polynomial family of functionals
+\[
+   q(z)h=\sum_{j=0}^N \frac{\bin_{N-j}}{\bin_N}
+                       (\lambda z^a)^{N-j} [w^{bj}]h(w).
+\]
+Multiplying the equality in (12) by \((\lambda t^a)^N\)
+and using analytic uniqueness now gives
+\[
+       q(z)\left(F_z\sum_{k=0}^N ([w^{bk}]h) U_k(z,\cdot)\right)
+                             =q(z)h\qquad(h\in\Hi(\D_w)).       \tag{16}
+\]
+This is a simultaneous linear choice for every right side
+of this form. It imposes a single functional at each \(z\).
+
+\lbl{Where commutation stops.}
+The operator in (12) annihilates \(w^{b(N+1)}\) and sends
+\(1\) to a column with nonzero averaged product.
+It cannot commute with multiplication by \(w\). An operator
+on polynomials commuting with both coordinates would be
+multiplication by its value at \(1\). The construction does
+not provide such a multiplier.
+
+\newpage
+\pdfbookmark[1]{Signed tests}{signed}
+\sect{05\quad A DUAL CONSEQUENCE}{Any signed weight in the first coordinate}
+For \(h\in L^1(\T)\) let
+\[
+          \ell(H)=\int_{\T^2} h(t)H(t,w)
+                    \avK_{N,p}(\lambda t^a w^b)\dm(w)\dm(t).
+\]
+By (12),
+\[
+        \boxed{\quad \sup_{\supnorm H\le1}|\ell(H)|
+                   \le C(\delta,p)\sup_{\supnorm G\le1}
+                                             |\ell(FG)| .\quad} \tag{17}
+\]
+Here the suprema use bounded analytic functions and
+columns. The right side controls the norm of the test
+on the full algebra, including when \(h\) has mean zero.
+For algebra data and algebra suprema one can replace
+\(h(t)\dm(t)\) by any finite complex measure, using the
+continuity assertion of Theorem 2.
+
+To see the restriction in this result, write
+\(h_l=\int t^l h(t)\dm(t)\) for all integers \(l\).
+Then for nonnegative \(i,j\),
+\[
+  \ell(z^i w^j)=
+   \begin{cases}
+       \lambda^{-k}\dfrac{\bin_{N-k}}{\bin_N}\,h_{i-ak},
+                                      &j=bk,\ 0\le k\le N,\\[5pt]
+       0,                             &\text{otherwise}.
+   \end{cases}
+\]
+Thus for \(k<N\) the moments at \((i,bk)\) and
+\((i+a,b(k+1))\) are constrained by a fixed ratio.
+An arbitrary linear test on the bidisk algebra need not
+have this relation. Varying the parameters permits many
+different tests, but bounds on individual tests need not
+give the same bound on sums because the norm on the
+right side of (17) can decrease by cancellation.
+
+For the full corona estimate it would suffice that
+\(\sup_{\supnorm G\le1}|\int FG\dd\mu|\) be bounded below
+for every probability on \(\T^2\) and every algebra row
+as here, by (13) of \emph{Scalar corona equations for
+Banach space data and bidisk averages}.
+The present family covers arbitrary first marginals with
+the particular conditional kernels in (1).
+
+\end{document}

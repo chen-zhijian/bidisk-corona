@@ -1,0 +1,588 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Polynomial relations in the matrix test for the bidisk},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cost}{\mathfrak m}
+\newcommand{\Logt}{\mathcal T}
+\newcommand{\mcH}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Psiop}{\mathcal C_F}
+\newcommand{\Al}{\mathcal A}
+\newcommand{\nuN}{\mathcal N}
+\newcommand{\Logc}{\mathcal L}
+\newcommand{\Ko}{\iota_P}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\MC}{\mathfrak C}
+\newcommand{\Hp}{\{q\in\C:\re q>0\}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\Laq}{\lambda\cdot q}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\pol}{\operatorname{pole}}
+\newcommand{\MCL}{\mathcal M}
+\newcommand{\Tv}{\mathcal T}
+\newcommand{\xj}{\mathbf x}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\defe}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\op}{\mathcal B}
+\newcommand{\HHs}{\mathcal H}
+\newcommand{\laa}{\lambda}
+\newcommand{\ee}[1]{\mathrm e^{#1}}
+\newcommand{\alg}{\mathcal A}
+\newcommand{\ma}{\mathfrak a}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\sq}{\mathcal Q}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\disc}{\mathbb D}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ip}{\mathrm i}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Results}{first}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 18 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Polynomial relations in the\\[1pt] matrix test for the bidisk\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Consider a bounded analytic row \(A_1(t),\ldots,A_m(t)\) of
+commuting operators, with one complex disk parameter \(t\).
+At each \(t\) assume the equation
+\[
+                   \sum_i A_i(t)D_i=I
+\]
+has bounded solutions commuting with the row. The bound is uniform
+in \(t\). Can we choose bounded \emph{analytic} solutions, with
+a norm bound independent of the size of the matrices?
+
+\lbl{A sufficient condition.}
+For two operators \(A,B\) this is possible if they satisfy a
+polynomial relation of bounded degree with bounded scalar analytic
+coefficients whose vector of values stays away from zero. The
+relation can have a sufficiently small error in operator norm.
+For example, the conclusion holds if the minimal polynomial of
+\(A(t)B(t)\) has uniformly bounded degree. A relative version for
+arbitrarily many generators is Theorem 1.
+
+\lbl{Powers with no bound on their ratio.}
+Suppose \(X,Y\) are commuting analytic contractions with \(XY=tI\).
+For the row \(X^N,Y^M\) the pointwise commuting assumption
+suffices for \emph{all} positive integers \(N,M\), with an analytic
+bound depending only on the pointwise one. Section 6 proves this
+by working on a smaller disk set by \(\min(N,M)\).
+
+\lbl{Scope.}
+Section 55 of \emph{A singular generator in the bidisk corona
+problem} gives a matrix test equivalent to uniform bidisk estimates.
+Its rows have the pointwise commuting solutions above. The results
+here give extra hypotheses under which that test succeeds.
+No such extra hypothesis has been established for general data.
+The last section gives a necessary condition on any sequence
+violating the two-entry bidisk estimate.
+
+\newpage
+\pdfbookmark[0]{Relative relations}{relative}
+\sect{01\quad THE GENERAL STATEMENT}{A polynomial modulo the last entry}
+Let \(E\) be a complex Hilbert space, and \(\op(E)\) the algebra
+of bounded operators. All analytic maps into this algebra use
+the operator norm. We use the same notation for scalar functions
+and their multiples of \(I\). Take \(m\ge2\) and
+\[
+      A_1,\ldots,A_{m-1},A_m=B\ \in H^\infty(\D,\op(E)),
+                  \qquad \supnorm{A_i}\le1 .
+\]
+Assume that the entries commute at each point and that for each
+\(t\in\D\) there are operators \(D_i\) of norm at most \(K\ge1\)
+with
+\[
+       \sum_{i=1}^m A_i(t)D_i=I,\qquad D_i A_j(t)=A_j(t)D_i
+                              \quad(1\le i,j\le m).              \tag{1}
+\]
+No continuity in the choice of \(D_i\) is needed.
+
+\lbl{Theorem 1.}
+Fix an integer \(d\ge1\) and \(L\ge1\).
+For \(1\le i<m\) assume there are polynomials
+\[
+ p_i(t,s)=\sum_{k=0}^d c_{ik}(t)s^k,\qquad
+              L^{-1}\le |c_i(t)|\le L                            \tag{2}
+\]
+with scalar analytic coefficient vectors (Euclidean norm)
+and analytic \(Q_i:\D\to\op(E)\) bounded by \(L\).
+Require the \(Q_i\) to commute pointwise with one another and
+with all \(A_j\). If
+\[
+      \supnorm{p_i(t,A_i(t))-B(t)Q_i(t)}\le\epsilon
+                                  \qquad(1\le i<m),              \tag{3}
+\]
+where \(\epsilon>0\) is sufficiently small in terms of
+\(m,d,K,L\), then there are holomorphic \(G_i\) with
+\[
+          \sum_{i=1}^m A_iG_i=I,\qquad
+                       \max_i\supnorm{G_i}\le C(m,d,K,L).       \tag{4}
+\]
+The proof will arrange that the \(G_i(t)\) commute with the
+\(A_j(t)\) on the local sets used before the final gluing.
+No commutation of the global solution is required or asserted.
+
+\newpage
+\pdfbookmark[0]{A uniqueness argument}{uniq}
+\sect{02\quad A LINEAR LEMMA}{Solving all the equations at once}
+Suppose at a point \(t\) the tuple \(C_i^0\) is given by
+\(C_i^0=A_i^{k_i}\) for \(i<m\), \(C_m^0=B\), where
+\(0\le k_i\le d\). There exist \(U_i\), commuting with every
+\(C_j^0\), such that
+\[
+                 \sum_i U_i C_i^0=I,\qquad \n{U_i}\le K_1        \tag{5}
+\]
+with \(K_1\) depending only on \(K,m,d\).
+If any power is zero use the identity entry. Otherwise expand
+\((\sum_i A_i D_i)^{md}\), retaining the order of all \(D_i\).
+Every word includes one of the desired powers of the \(A_i\)'s
+or a factor \(B\). Move that factor to the right and sum the
+remaining products. This proves (5).
+
+Let \(C_i\) be any commuting tuple satisfying
+\[
+                          \n{C_i-C_i^0}\le\tau ,
+\]
+where \(3mK_1\tau\le1/2\). If operators \(W_i\) satisfy
+\(C_j W_i=C_i W_j\) for every \(i,j\), there is a unique \(R\)
+such that
+\[
+               C_iR=W_i\quad(1\le i\le m),\qquad
+                      \n R\le 2mK_1\max_i\n{W_i}.               \tag{6}
+\]
+Indeed \(\sum_i U_i C_i\) is within \(1/2\) of \(I\), proving
+uniqueness. Try \(R_0=\sum_i U_i W_i\).
+For each \(j\),
+\[
+ C_j R_0-W_j
+    =\sum_i(C_j U_i-U_i C_j)W_i
+                        +\left(\sum_i U_i C_i-I\right)W_j .
+\]
+The error is at most \(3mK_1\tau\max_i\n{W_i}\), and the residual
+tuple still satisfies the compatibility equations. Iteration
+proves existence and the bound in (6).
+
+If \(C_i,W_i\) are analytic on a region and the hypotheses hold
+pointwise, \(R\) is analytic there. Freeze \(U_i\) at any point.
+Nearby use \((\sum U_i C_i)^{-1}\sum U_i W_i\).
+Also \(R\) commutes with each operator commuting with the
+\(C_i,W_i\), by applying uniqueness to the commutator.
+
+\newpage
+\pdfbookmark[0]{Factoring the error}{prep}
+\sect{03\quad LOCAL FACTORIZATION}{Including an operator error in a polynomial}
+Fix one nonzero coefficient vector \(c^*\) as in (2) and write
+\(p_c(s)=\sum_{k=0}^d c_k s^k\).
+Let \(k\) be the order of \(p_{c^*}\) at zero.
+For \(c\) close enough to \(c^*\) and \(|e|<r\) with \(r>0\)
+small there is a factorization
+\[
+        p_c(s)-e=D_{c,e}(s) H_{c,e}(s),\qquad
+                 D_{c^*,0}(s)=s^k,\quad H_{c^*,0}(0)\ne0.       \tag{7}
+\]
+The coefficients are holomorphic in \(c,e\).
+Choose a small circle centered at zero enclosing just the \(k\)
+zeros counted with multiplicity. It still encloses \(k\) zeros
+after perturbation. Take \(D\) to be the monic product over
+these zeros, using 1 if \(k=0\). Their power sums are given by
+contour integrals of the logarithmic derivative times powers of
+\(s\), so the assertion follows from Newton's identities and
+monic division. The top degree of \(p_c\) may drop.
+
+\lbl{Substitution.}
+Use the norm-convergent Taylor series in \(e\) for an operator
+\(E_0\) of norm at most \(r/2\). All coefficients so obtained
+commute with \(E_0\) and with operators commuting with it.
+The product identity still holds in their commutative algebra.
+For every contraction \(T\) commuting with \(E_0\), we can ensure
+\[
+ \begin{split}
+       &\n{D_{c,E_0}(T)-T^k}\le\tau,\qquad
+              H_{c,E_0}(0)\text{ invertible},\\
+       &\n{H_{c,E_0}(0)^{-1}}+
+          \sum_{\ell=0}^d\n{[s^\ell]H_{c,E_0}(s)}\le C_{c^*}.
+ \end{split}                                                     \tag{8}
+\]
+Here \(\tau\) is from page 3. First shrink the coefficient
+neighborhood to control the finitely many coefficients at \(e=0\).
+Then take \(\n{E_0}\) sufficiently small using the Cauchy bounds
+for the Taylor series on a fixed smaller circle in \(e\).
+Use a geometric series for the inverse at zero.
+These choices do not depend on the operator space.
+
+\newpage
+\pdfbookmark[1]{A local inverse}{local}
+\sect{03\quad USING THE FACTORIZATION}{A common operator replaces all the quotients}
+Fix reference vectors \(c_i^*\) for \(i<m\), and work where the
+\(c_i(t)\) are in the neighborhoods just obtained.
+Put \(E_i=p_i(t,A_i)-BQ_i\). For small enough \(\epsilon\)
+we may use (7)--(8) for \(c_i(t)\) and \(E_i(t)\).
+Suppress the parameters in writing \(D_i^{\rm pol}, H_i^{\rm pol}\)
+for these polynomials, and set
+\[
+   C_i=D_i^{\rm pol}(A_i),\qquad H_i=H_i^{\rm pol}(A_i)
+                     \quad(i<m),\qquad C_m=B .
+\]
+All operators in these definitions commute and are analytic.
+The factorization gives
+\[
+                         C_i H_i=B Q_i.                          \tag{9}
+\]
+Take
+\[
+             W_m=\prod_{j<m}H_j,\qquad
+             W_i=Q_i\prod_{\substack{j<m\\j\ne i}}H_j
+                                                       \quad(i<m).
+\]
+For every \(i,j\) the equality \(C_j W_i=C_i W_j\) follows from (9).
+For two indices below \(m\), both expressions have the factor
+\(B Q_i Q_j\) times the remaining \(H\)'s.
+Page 3 gives a bounded analytic \(R\) satisfying \(BR=W_m\),
+and commuting with the original tuple.
+
+Write \(H_i=H_i^{\rm pol}(0)+A_i V_i\) by polynomial division
+at zero. Subtracting the constant product one factor at a time gives
+\[
+          BR=W_m=H_*+\sum_{i<m} A_i T_i,\qquad
+                       H_*=\prod_{i<m} H_i^{\rm pol}(0).
+\]
+All \(T_i\) are bounded analytic and (8) bounds \(H_*^{-1}\).
+Thus \(G_m=R H_*^{-1}\), \(G_i=-T_i H_*^{-1}\) give (4)
+locally, commuting with the row.
+
+The coefficient vectors lie in a fixed compact set.
+Take a finite cover by these neighborhoods and decrease
+\(\epsilon\) to the minimum of the finitely many positive thresholds.
+We have obtained uniformly bounded analytic solutions on every
+inverse image of a member of this cover.
+
+\newpage
+\pdfbookmark[0]{Gluing on the disk}{glue}
+\sect{04\quad A SINGLE DISK PARAMETER}{From local choices to an analytic column}
+We detail why the gluing has a bound independent of \(E\).
+The argument works whenever the local sets are obtained by a
+fixed finite open cover of the compact range closure of a bounded
+analytic vector \(c(t)\) of fixed finite length. In our application
+this vector collects all the coefficients in (2).
+
+Use the disk partition lemma in Sections 9--10 of \emph{A singular
+generator in the bidisk corona problem} for \(c\), after a fixed
+rescaling. Take the allowed oscillation smaller than a Lebesgue
+number of the cover. It supplies a smooth locally finite
+partition \(1=\sum_\lambda\omega_\lambda\), with each support in
+a local set, and a density \(\sigma\) satisfying
+\[
+ \sum_\lambda|\dt\omega_\lambda|\le \sigma,\quad
+      \sigma(t)\le C/(1-|t|),\qquad
+             \int_{S(I)}\sigma\dd A\le C |I| .                  \tag{10}
+\]
+Here \(S(I)\) lies above an arc \(I\) up to depth \(|I|\)
+in the disk, and \(dA\) is ordinary area.
+The constants use just the cover, the bound and the length of \(c\).
+The lemma uses stopping boxes where a bounded analytic vector
+changes by a fixed amount. Their packing estimate follows by the
+disk square integral estimate. The derivative bound is obtained
+by smoothing the partition on the scale of the boxes.
+
+For this density use the
+\link{https://doi.org/10.1007/BF02392970}{Jones kernel} in
+Section 9 of that paper. It has
+\[
+  \dt K(t,v)=\delta_v,\qquad
+            \sup_t\int_\D |K(t,v)|\sigma(v)\dd A(v)\le C'.       \tag{11}
+\]
+Consequently the integral solves \(\dt V=b\) with a uniform
+bound for any norm-continuous operator function with
+\(\n{b(v)}\le C_0\sigma(v)\). This follows by the norm bound
+and testing the distribution identity against linear functionals.
+The integral is strongly measurable, since the input has separable
+range and the kernel is scalar.
+
+\newpage
+\pdfbookmark[1]{The algebraic correction}{correct}
+\sect{04\quad THE OPERATOR ORDER}{A correction that respects multiplication}
+Let \(G^\lambda\) be the local solution associated with a label.
+Write
+\[
+     a_i=\sum_\lambda\omega_\lambda G_i^\lambda,\qquad
+                   b_i=\dt a_i .
+\]
+These functions are smooth and bounded in norm by \(C\)
+and \(C\sigma\), respectively. We have
+\(\sum A_i a_i=I\), \(\sum A_i b_i=0\).
+Every \(a_i\) commutes with each \(A_j\) at that point.
+
+Apply (11) to obtain skew-symmetric entries \(V_{ij}\)
+with uniform bounds satisfying
+\[
+                      \dt V_{ij}=a_i b_j-a_j b_i.
+\]
+Products here are in the displayed order. Set
+\[
+                       G_j=a_j-\sum_i A_i V_{ij}.
+\]
+Then \(\sum_j A_j G_j=I\) by commutation of the \(A_i\)'s
+and skew symmetry. Also
+\[
+     \dt G_j=b_j-\left(\sum_i A_i a_i\right)b_j
+                                  +a_j\sum_i A_i b_i=0 .
+\]
+Thus the entries have bounded holomorphic representatives.
+One can convolve on compact subdisks and use the disk mean
+formula for the convolutions to pass from the distribution identity
+to a norm-holomorphic function. This proves Theorem 1. \done
+
+\lbl{Why commutation was used only locally.}
+The bounded solution of the scalar differential equation in (11)
+integrates values at different parameters. It need not commute
+with the row at the evaluation point. Both calculations on this
+page put the new operators \(V_{ij}\) on the right throughout.
+In particular no commutativity across parameters, or across
+the different local columns, was used.
+
+The proof also gives the same result with a collection of local
+coefficient choices on a fixed finite cover in the space of scalar
+parameters, provided the local solutions come with the indicated
+commutation. We use precisely that observation below.
+
+\newpage
+\pdfbookmark[0]{Two commuting operators}{pair}
+\sect{05\quad TWO GENERATORS}{A relation in both entries}
+Let \(A,B\) be analytic contractions satisfying (1) for \(m=2\).
+Write
+\[
+     P_t(x,y)=\sum_{a+b\le d}c_{ab}(t)x^a y^b,\qquad
+         L^{-1}\le |c(t)|\le L                                  \tag{12}
+\]
+with \(c\) holomorphic on the disk.
+
+\lbl{Theorem 2.}
+If \(\supnorm{P_t(A(t),B(t))}\le\epsilon(d,K,L)\) for a
+sufficiently small positive threshold, then there is a bounded
+analytic solution of \(AG_1+BG_2=I\) of norm at most \(C(d,K,L)\).
+
+\lbl{Proof.}
+At a reference coefficient vector choose \(\alpha\) of modulus one
+so that \(P(s,\alpha s)\) is not the zero polynomial.
+Such a choice exists since the homogeneous terms on the line
+give ordinary polynomials in \(\alpha\). In a neighborhood of
+this vector the restricted coefficient vector is bounded away
+from zero. Use the new tuple
+\[
+                         A,\quad B'=(B-\alpha A)/2 .
+\]
+It still consists of commuting contractions. If (1) used \(D_1,D_2\),
+use \(D_1+\alpha D_2, 2D_2\) for the new row. Now
+\[
+                P_t(A,B)=P_t(A,\alpha A)-B'Q(t)
+\]
+for an operator polynomial \(Q\) in \(A,B\) with bounded
+holomorphic coefficients. This follows by subtracting powers
+of \(B\) and \(\alpha A\).
+The proof on pages 4--5 gives a bounded analytic local column
+for \(A,B'\), commuting with the row. Substitution of \(B'\)
+gives the same conclusion for \(A,B\).
+A finite cover of the coefficient range and pages 6--7 complete
+the proof. \done
+
+For a \emph{fixed} scalar polynomial \(P\ne0\) one may work on
+any open subset of the disk where the error is small. A single
+reference vector suffices, so there is a local analytic column
+commuting with \(A,B\) on the entire subset.
+
+\newpage
+\pdfbookmark[1]{A minimal polynomial condition}{min}
+\sect{05\quad A CONSEQUENCE}{An algebraic product}
+Suppose \(A(t),B(t)\) are finite matrices as on page 8 and at
+each \(t\) the minimal polynomial of
+\[
+                              T(t)=A(t)B(t)
+\]
+has degree at most \(d\). Then the uniform analytic conclusion of
+Theorem 2 holds with a bound depending only on \(K,d\).
+
+\lbl{Proof.}
+Let \(q\) be the maximum of these degrees. Where the columns
+obtained by listing the entries of \(I,T,\ldots,T^{q-1}\)
+are linearly independent, there is a unique relation
+\[
+                  T^q+\sum_{j=0}^{q-1} a_j(t)T^j=0 .            \tag{13}
+\]
+This set is nonempty, and its complement is discrete by using
+any one minor nonzero at some point.
+Solving by nonvanishing minors gives holomorphic coefficients
+on the set. The polynomial in (13) is the monic minimal
+polynomial there. Its roots are eigenvalues of \(T\) and
+therefore have modulus at most one.
+Hence \(|a_j|\le\binom qj\) and all the singularities are removable.
+Equation (13) holds throughout by continuity.
+Apply (12) with \(P_t(x,y)=(xy)^q+\sum a_j(t)(xy)^j\).
+The top coefficient 1 gives the lower bound in (12). \done
+
+This also works for any fixed scalar polynomial of \(A,B\) in
+place of \(T\), provided it is nonconstant as a polynomial.
+In that case scale it by its coefficient sum to bound its
+operator norm. In the relation obtained by substitution a top
+homogeneous term stays nonzero, independently of the lower
+coefficients in (13). The bound may depend on that polynomial.
+
+\lbl{Distinction.}
+The degree in this consequence counts repeated roots in the
+minimal polynomial. Bounding just the number of distinct
+eigenvalues would not justify (13) with this \(d\).
+The sizes of the matrices themselves were unrestricted.
+
+\newpage
+\pdfbookmark[0]{Different powers}{powers}
+\sect{06\quad A SUBLEVEL SET}{Two powers with arbitrary positive exponents}
+Suppose \(X(t),Y(t)\) are analytic contractions on \(E\) with
+\(XY=YX=tI\). Let \(N,M\ge1\) be integers. Assume (1) for the row
+\[
+                          A=X^N,\qquad B=Y^M .
+\]
+
+\lbl{Theorem 3.}
+There are analytic solutions \(A G_1+B G_2=I\) with norms
+bounded by a constant depending only on \(K\).
+In particular this constant is independent of \(N/M\).
+
+\lbl{Proof.}
+Interchanging the two entries if needed, suppose \(N\ge M\).
+Put \(\theta(t)=t^M\). The two identities used are
+\[
+                AB=\theta X^{N-M},\qquad B X^M=\theta I .       \tag{14}
+\]
+Take the polynomial relation \(P(x,y)=xy\) in the
+sense of coefficients independent of \(t\).
+On \(\{|\theta|<a\}\) the error has norm at most \(a\).
+Choose \(0<a<1\) small in terms of \(K\).
+The last assertion on page 8 gives analytic solutions of
+uniform norm there commuting with the row.
+
+On \(\{|\theta|>a/2\}\) use \(G_1=0,\ G_2=X^M/\theta\),
+bounded by \(2/a\), again commuting.
+Glue by pages 6--7 with the scalar parameter \(\theta\)
+of norm one. This proves the assertion. \done
+
+\lbl{More generally.}
+Let \(\theta\) be any scalar analytic function of norm at most
+one with
+\(\theta I=A U+B V\), where \(U,V\) are bounded analytic and
+commute with the row at each point.
+On \(\{|\theta|<a\}\) it suffices to verify the error bound in
+Theorem 2, with parameters satisfying (12) on the full disk.
+Cover the compact parameter range of \((\theta,c)\) by patches
+inside \(|\theta|<a\) as on page 8 and the patch
+\(|\theta|>a/2\). Use \((U,V)/\theta\) on the latter.
+The gluing gives the uniform conclusion, now allowing dependence
+also on \(a,\supnorm U,\supnorm V\).
+
+\newpage
+\pdfbookmark[0]{A necessary condition for failure}{consequence}
+\sect{07\quad APPLICATION TO THE BIDISK}{What a failure must avoid}
+For a polynomial row \(F=(f,g)\) with
+\(\delta\le |F|\le1\) on the bidisk, use the pairs
+\[
+   X(t)=V(I-P+tP),\qquad Y(t)=(P+t(I-P))V^*
+\]
+of Section 55 of the longer paper. Here \(V\) is unitary
+and \(P\) is an orthogonal projection, in arbitrary finite
+dimension. These pencils have \(XY=YX=tI\).
+For \(A=f(X,Y), B=g(X,Y)\) the entries are contractions.
+The annulus calculation there gives (1) with \(K=K(\delta)\).
+A uniform bound for analytic solutions of (4) would imply the
+\(H^2\) estimate of that section by multiplying by the given
+right side. That estimate for all these rows would solve
+the two-generator bidisk problem.
+
+Consequently if the two-generator estimate fails, there are
+polynomial rows with fixed \(\delta\) and choices of the matrices
+for which the best \(H^2\) bounds tend to infinity. In particular
+for every fixed \(d,L\) the following must hold for all
+sufficiently late terms, with \(\epsilon=\epsilon(d,K,L)>0\):
+\[
+ \boxed{\displaystyle\quad
+    \inf_{\text{\rm(12)}}\ \sup_{\{t:\,|\det A(t)|<1/2\}}
+                        \n{P_t(A(t),B(t))} \ \ge\ \epsilon .\quad} \tag{15}
+\]
+Indeed \(\theta=\det A\) has the lift \(U=\operatorname{adj} A\),
+\(V=0\) in the observation on page 10.
+The adjugate commutes with both entries by Cayley--Hamilton
+and has norm at most one by the singular value decomposition.
+Use the same argument with \(\det B\).
+Also both the matrix sizes and the maximum minimal polynomial
+degrees of the products must tend to infinity by page 9.
+
+The parameter-dependent polynomials in (15) may be chosen
+afresh at each term of the sequence. No relation of bounded
+degree with the required error is known here for arbitrary
+bidisk rows. In particular Theorem 3 does not give such a relation
+for arbitrary polynomials in the two pencils.
+\end{document}

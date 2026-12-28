@@ -1,0 +1,418 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Commuting inner operators with pointwise commuting inverses},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cost}{\mathfrak m}
+\newcommand{\Logt}{\mathcal T}
+\newcommand{\mcH}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Psiop}{\mathcal C_F}
+\newcommand{\Al}{\mathcal A}
+\newcommand{\nuN}{\mathcal N}
+\newcommand{\Logc}{\mathcal L}
+\newcommand{\Ko}{\iota_P}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\MC}{\mathfrak C}
+\newcommand{\Hp}{\{q\in\C:\re q>0\}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\Laq}{\lambda\cdot q}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\pol}{\operatorname{pole}}
+\newcommand{\MCL}{\mathcal M}
+\newcommand{\Tv}{\mathcal T}
+\newcommand{\xj}{\mathbf x}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Statement}{first}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 17 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Commuting inner operators\\[1pt] with pointwise commuting inverses\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+The disk test in Section 55 of \emph{A singular generator in the
+bidisk corona problem} uses functions of the two commuting pencils
+\[
+ X(t)=U(I-P+tP),\qquad Y(t)=(P+t(I-P))U^* ,
+\]
+where \(U\) is unitary and \(P\) is an orthogonal projection.
+For two rational inner generators regular on the closed bidisk, the
+substituted functions commute, are unitary on the circle and have
+uniformly bounded commuting B\'ezout coefficients at each point
+of the disk, assuming a fixed corona lower bound.
+This follows by the annulus argument in that section.
+We test the sufficiency of these properties in general.
+
+\lbl{Theorem.}
+There is an absolute \(C\) such that for every \(n\ge2\) one can
+find a separable infinite dimensional Hilbert space \(H\) and
+operator polynomials \(S,T\) on \(H\) such that
+\begin{itemize}
+\item \(S,T\) commute pointwise and are unitary on \(\T\).
+\item At every \(t\in\bd\) there are \(D,E\) with
+\(\n D,\n E\le C\) and \(S D+T E=I\), with all four
+operators commuting at that \(t\).
+\item For some unit polynomial \(h\) in \(H^2(\D;H)\), every
+analytic \(H^2\) solution satisfies
+\[
+             Sx+Ty=h\quad\Longrightarrow\quad
+             \n{(x,y)}_{H^2}\ge c\log n
+\]
+with \(c>0\) absolute. Analytic solutions do exist.
+\end{itemize}
+Thus the scalar functional calculus and the finite matrices in the
+bidisk test warrant separate attention. The theorem gives no
+counterexample for the bidisk.
+
+\newpage
+\pdfbookmark[0]{A rectangular row}{row}
+\sect{01\quad THE INITIAL ROW}{A finite dimensional loss}
+We recall the example of Section 56 of the long note, including its
+estimates. All norms on matrices are Euclidean operator norms.
+Use the \(n\)-square matrices
+\[
+ M_{ij}=\begin{cases}1/(j-i)& j>i,\\0& j\le i,\end{cases}
+\quad D_0(t)=\operatorname{diag}(t^{2^j})_{j=1}^n,\quad
+            G=D_0 M D_0 .
+\]
+Take triangular factorizations
+\(I+M^*M=R^*R,\ I+MM^*=L L^*\)
+with \(R\) upper and \(L\) lower triangular, and put
+\[
+ W=D_0^{-1} R D_0,\qquad V=D_0 L D_0^{-1},\qquad
+ A=\binom{I}{G} W^{-1},\qquad B=V^{-1}\begin{pmatrix}-G&I\end{pmatrix}.
+\]
+The conjugates \(W,V\) and their inverses are polynomial, by
+triangularity. On the circle \(W^*W=I+G^*G,\ VV^*=I+GG^*\),
+so \(A^*A=B B^*=I\) there. Throughout the plane \(B A=0\),
+\(\operatorname{ran}A=\ker B\) and \(A\) has polynomial left inverse
+\((W,0)\). We check on page 3 that
+\[
+              A^* A\ge cI,\qquad B B^*\ge c I
+                              \qquad(t\in\bd)                     \tag{1}
+\]
+with an absolute \(c>0\).
+
+\lbl{Cost.}
+Choose \(|v|=1\) with \(|L v|=\n L\) and set \(h_0=D_0 v\).
+The equation \(B(x,y)^{\mathsf T}=h_0\) gives
+\(y-Gx=D_0 L v\). On the circle multiply by \(D_0^*\) and average.
+Since \(M D_0 x\) has zero mean,
+\[
+             \n y_{H^2}\ge |Lv|=\sqrt{1+\n M^2}\ge c'\log n.       \tag{2}
+\]
+Test \(M\) on a normalized constant vector and use its first half of
+rows for the last inequality.
+
+\newpage
+\pdfbookmark[1]{Pointwise estimates}{point}
+\sect{01\quad THE POINTWISE BOUNDS}{Estimating a variance}
+Let \(\omega_t\) be harmonic measure at \(t\in\D\).
+Both \(G\) and \(G^{\mathsf T}\) satisfy
+\[
+             \int_\T |(G(\xi)-G(t))v|^2\dd\omega_t(\xi)
+                               \le C |v|^2 .                       \tag{3}
+\]
+Here and throughout the proof absolute constants may change.
+
+Put \(r=|t|\) and split the indices into low and high according as
+\(2^j(1-r)\le1\) or \(>1\).
+The off-diagonal blocks of \(M\) have bounded norm. The nonzero
+one, ordered outwards from the split, has entries \(1/(a+b+1)\)
+for \(a,b\ge0\). The Schur test with weights \((a+1)^{-1/2}\)
+applies by summing separately over \(b\le a\) and \(b>a\).
+The off-diagonal terms therefore satisfy (3).
+
+On the low block replace each \(D_0\) in turn. The square of
+the Hilbert--Schmidt norm of the difference is bounded by
+\(C\sum_{j\ {\rm low}}|\xi^{2^j}-t^{2^j}|^2\),
+using bounded row and column lengths of \(M\). Its mean is at most
+\(C (1-r)\sum_{j\ {\rm low}}2^j\le C'\).
+On the high block the variance is bounded by the second moment.
+The left \(D_0(\xi)\) drops out. The matrix in the resulting quadratic
+form has entries bounded by \(C r^{|2^i-2^j|}\) by the column
+bounds and harmonic averaging. Its absolute row and column sums
+are bounded. Indeed off the diagonal the larger index, say \(i\),
+gives the bound \(C\exp(-2^{i-1}(1-r))\), summable even with
+multiplicity \(i-k\) where \(k\) is the number of low indices.
+These arguments include the transpose.
+
+By harmonic majorization of \(|Wv|^2\) and (3),
+\[
+       |W(t)v|^2\le (1+C)|v|^2+|G(t)v|^2 .
+\]
+Applying the transpose estimate to the adjoint on conjugated vectors
+gives \(|V(t)^*v|^2\le (1+C)|v|^2+|G(t)^*v|^2\).
+These inequalities give (1) by change of vector.
+
+\newpage
+\pdfbookmark[0]{Two square inner functions}{square}
+\sect{02\quad COMPLETION}{Two square inner blocks}
+Write \(A=(A_1,A_2)^{\mathsf T}\) in block column notation
+and \(B=(B_1,B_2)\). Fix \(J>\deg A\). Use the matrix polynomials
+whose boundary values are
+\[
+                C_i(t)=t^J A_i(t)^*\qquad(t\in\T).
+\]
+Thus \(\left(\begin{smallmatrix}B_1&B_2\\ C_1&C_2\end{smallmatrix}\right)\)
+is unitary on the circle, by the orthogonality on page 2.
+Put \(K=\C^{3n}\), and on \(K\) set
+\[
+ \Theta=
+ \begin{pmatrix}
+  B_1&t^J B_2&0\\ C_1&t^J C_2&0\\ 0&0&I
+ \end{pmatrix},\qquad
+ \Phi=
+ \begin{pmatrix}
+  B_2&0&t^J B_1\\ 0&I&0\\ C_2&0&t^J C_1
+ \end{pmatrix}.
+\]
+Each is unitary on the circle and contractive in the disk.
+At each point of \(\bd\) the row \(\mathcal B=(\Theta,\Phi)\)
+has a right inverse of absolute bounded norm. Indeed use the
+two first inputs in the respective triples for \(B_1,B_2\)
+to obtain the first output by (1), and use the two identity
+blocks to correct the other outputs.
+
+For inputs \((a,b,c)\), \((d,e,f)\), its first output is
+\[
+                    B\binom{a+t^J f}{d+t^J b}.
+\]
+Thus with \(h_K=(h_0,0,0)\) any \(H^2\) solution for \(h_K\)
+has norm at least \(c\log n\), by (2) and the norm bound
+\(\sqrt2\) for the map to the displayed column.
+The row does have a polynomial right inverse. Use the polynomial
+solution from \(B_2^{-1}=V\) for its first output, then the
+identity blocks.
+
+\newpage
+\pdfbookmark[1]{The kernel column}{kernel}
+\sect{02\quad THE OTHER TWO BLOCKS}{A uniformly conditioned kernel}
+We construct square inner polynomials \(\Psi,\Xi\) on \(K\)
+with
+\[
+ \Theta\Psi=\Phi\Xi=:\Omega,\qquad
+    \mathcal J=\binom{\Psi}{-\Xi},\qquad
+ \operatorname{ran}\mathcal J=\ker\mathcal B,\qquad
+                    \mathcal J^*\mathcal J\ge c I                 \tag{4}
+\]
+throughout the closed disk.
+
+First parametrize the kernel by \(v\in\C^n,\ y=(f,b)\in\C^{2n}\)
+using the polynomial matrix \(N:(v,y)\mapsto (a,b,c,d,e,f)\)
+given by
+\[
+  \binom a d=Av-t^J y,\qquad
+        c=-C_2 d-t^J C_1 f,\qquad e=-C_1 a-t^J C_2 b .
+\]
+This is onto the kernel at each point. It satisfies
+\(c_0 I\le N^*N\le C_0 I\) by (1), since \(y\) is read directly
+and \(Av\) is then recovered with bounded norm.
+It has a polynomial left inverse \(Q\) by the formula on page 2.
+
+\lbl{Normalizing.}
+In \(H^2(K\oplus K)\) the space \(\mathcal W=N H^2(K)\)
+is closed by the lower bound, and invariant under the shift \(t\).
+Choose an orthonormal basis of \(\mathcal W\ominus t\mathcal W\)
+as the columns of \(Z\). There are \(\dim K\) columns by the
+isomorphism induced by \(N\) on shift quotients.
+All their nonnegative shifts form an orthonormal basis of
+\(\mathcal W\), by telescoping and
+\(\bigcap_j t^j\mathcal W=0\). Thus \(Z^*Z=I\) a.e. by taking
+Fourier coefficients on the circle. In particular \(Z\) is
+bounded analytic. Multiplication by \(Z\) is unitary onto
+\(\mathcal W\).
+
+\newpage
+\pdfbookmark[1]{Polynomiality and the grid}{poly}
+\sect{02\quad PROOF OF (4)}{Polynomiality and the lower bound}
+Write \(N=Z R_0\), column by column, with \(R_0\) analytic
+in \(H^2\). Then \(R_0=Z^*N\) on the circle and
+\(\supnorm{R_0}\le\sqrt{C_0}\). Also \(Z=N Q Z\) by membership
+in \(\mathcal W\). Hence \(R_0 Q Z=I\), first on the circle
+and therefore inside. It follows that \(R_0\) is invertible there and
+\[
+                  |Z(t)x|\ge \sqrt{c_0/C_0}\,|x| .
+\]
+On the circle the kernel projection is
+\(Z Z^*=I-\mathcal B^*\mathcal B/2\).
+Consequently
+\[
+                   Z^*=R_0 Q (I-\mathcal B^*\mathcal B/2)
+\]
+has only finitely many negative Fourier indices. This proves
+that \(Z\) is polynomial. Set \(\mathcal J=\sqrt2\,Z\).
+On the circle the two block components of \(Z\) have equal
+Gram matrices, since \(\mathcal B Z=0\) and the two input blocks
+of \(\mathcal B\) are unitary. Each Gram matrix is \(I/2\).
+Thus (4) holds with square inner polynomials, by continuity and
+dimension.
+
+\pdfbookmark[0]{The commuting operators}{grid}
+\sect{03\quad A LATTICE OF COPIES OF \(K\)}{Commuting shifts}
+Set \(H=\ell^2(\mathbb Z^2;K)\). Let \(S,T\) shift forward by
+\((1,0),(0,1)\), respectively. The weights are identities except
+on the following edges, indexed by their endpoints.
+\[
+ \begin{array}{c|cc}
+ &\text{endpoint}&\text{weight}\\ \hline
+ S &(0,j),\ j\ge0&\Theta\\
+ S &(0,j),\ j<0 &\Xi\\
+ T &(i,0),\ i\ge0&\Phi\\
+ T &(i,0),\ i<0 &\Psi
+ \end{array}
+\]
+The square ending at \((0,0)\) commutes by (4), and every other
+square commutes directly. Both shifts are operator polynomials
+and unitary on the circle.
+
+\newpage
+\pdfbookmark[1]{Bounded commuting inverses}{inverse}
+\sect{03\quad COMMUTING COEFFICIENTS}{Pointwise division}
+Fix \(0<|t|\le1\). All four weights are invertible, since a square
+inner polynomial has determinant a unimodular multiple of a power
+of \(t\) by scalar reflection. Use the block diagonal operator
+\(\mathcal L\) with entries
+\[
+    L_{ij}=\begin{cases}
+     I&i,j\ge0,\\
+     \Theta&i<0,\ j\ge0,\\
+     \Phi&i\ge0,\ j<0,\\
+     \Omega&i,j<0 .
+    \end{cases}
+\]
+Conjugating by \(\mathcal L\), that is, passing to
+\(\mathcal L S\mathcal L^{-1},\mathcal L T\mathcal L^{-1}\),
+gives the two unweighted shifts by (4).
+
+Choose \(\Theta X_0+\Phi Y_0=I\) with \(\n{X_0},\n{Y_0}\le C\)
+by page 4. Put \(P_0=\Theta X_0,\ Q_0=\Phi Y_0=I-P_0\).
+In the unweighted representation use the two backward shifts
+with constant weights \(P_0,Q_0\) as B\'ezout coefficients.
+They commute with both shifts and with each other.
+Conjugate back to get \(D,E\), with weights on the edges
+starting at \((i,j)\)
+\[
+      L_{i-1,j}^{-1} P_0 L_{ij},\qquad L_{i,j-1}^{-1} Q_0 L_{ij}.
+\]
+We check that these remain bounded uniformly in \(n,t\).
+
+For \(D\) on the upper half \(j\ge0\) the possibilities are
+\(P_0,X_0,X_0\Theta\).
+On the lower half, first observe that
+\[
+    \Theta X_0\Phi=\Phi (I-Y_0\Phi).
+\]
+By (4) there is a matrix \(Z_0\) with
+\(\Psi Z_0=X_0\Phi,\ \Xi Z_0=I-Y_0\Phi\), and \(\n{Z_0}\le C'\).
+The three possibilities are therefore
+\(I-Y_0\Phi,\ Z_0,\ Z_0\Xi\), using \(\Omega=\Theta\Psi=\Phi\Xi\).
+This gives the desired bound. For \(E\) exchange the coordinates
+and \(\Theta,\Phi\), \(\Psi,\Xi\), \(X_0,Y_0\).
+
+\newpage
+\pdfbookmark[1]{Proof at zero and lower bound}{end}
+\sect{03\quad THE ORIGIN AND THE ANALYTIC COST}{The singular parameter}
+At \(t=0\) take limits along a sequence of nonzero parameters
+tending to zero. Each of the two backward shifts uses a fixed
+finite list of bounded matrices on the same regions of the lattice.
+For each \(n\) extract a common subsequence on which all these
+matrices converge. The backward shifts converge in operator
+norm since each weight is used on disjoint input and output
+copies. The commutations and the identity \(S D+T E=I\)
+therefore pass to zero.
+
+In fact commuting coefficients can be taken analytic, with
+bounds allowed to depend on \(n\). Choose the polynomial
+\(X_0,Y_0\) on page 4. In the formula for \(Z_0\) on page 7
+the inverse of \(\Psi\) is Laurent polynomial by its determinant.
+The same argument gives boundedness at zero for this fixed
+\(n\), which removes the possible pole. The resulting coefficients
+are polynomial. Also, on a small disk of fixed pseudohyperbolic
+radius about any point, one may take the bounded \(X_0,Y_0\)
+at the center and correct them on the right by the inverse of
+\(\Theta X_0+\Phi Y_0\). The variation bound follows by composing
+the two contractive polynomials with the disk automorphism and
+using the power series bound near zero. The weight formulas
+then give bounded analytic commuting coefficients locally, with
+absolute bounds including across zero.
+
+\lbl{The lower bound.}
+Place \(h_K\) of page 4 at the origin of the lattice and zeros
+elsewhere to define \(h\). Any solution of \(Sx+Ty=h\) has
+\[
+            \Theta x_{-1,0}+\Phi y_{0,-1}=h_K .
+\]
+Page 4 gives \(\n{(x,y)}_{H^2}\ge c\log n\), completing the proof.
+\done
+
+\lbl{Scope.}
+The functions from the one-variable test for the bidisk lie in a scalar functional
+calculus of two particular linear pencils. This proof uses a lattice
+of copies with arbitrary constant matrices in its description of
+the commuting coefficients, and does not realize those operators
+by the bidisk construction. The finite dimensional version with
+all the pointwise commutations also requires a separate argument.
+\end{document}

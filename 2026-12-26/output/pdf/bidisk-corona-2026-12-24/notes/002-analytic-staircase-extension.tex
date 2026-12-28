@@ -1,0 +1,1063 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Analytic extension from a random staircase},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cost}{\mathfrak m}
+\newcommand{\Logt}{\mathcal T}
+\newcommand{\mcH}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Psiop}{\mathcal C_F}
+\newcommand{\Al}{\mathcal A}
+\newcommand{\nuN}{\mathcal N}
+\newcommand{\Logc}{\mathcal L}
+\newcommand{\Ko}{\iota_P}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\MC}{\mathfrak C}
+\newcommand{\Hp}{\{q\in\C:\re q>0\}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\Laq}{\lambda\cdot q}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\pol}{\operatorname{pole}}
+\newcommand{\MCL}{\mathcal M}
+\newcommand{\Tv}{\mathcal T}
+\newcommand{\xj}{\mathbf x}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\defe}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\Tail}{\mathcal M}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\ilim}{\mathop{\rm ess\,sup}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\suppchi}{\mathcal K}
+\newcommand{\Tgt}{\mathcal C}
+\newcommand{\rr}{\mathsf r}
+\newcommand{\ssm}{\mathsf s}
+
+\newcommand{\LX}{\mathcal L}
+\newcommand{\alfa}{\alpha}
+\newcommand{\ck}{\vphantom{\bigg|}}
+\newcommand{\phit}{\varphi}
+
+\newcommand{\Eab}{\mathcal E}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\YY}{\mathsf Y}
+\newcommand{\QQ}{\mathcal Q}
+
+\newcommand{\bB}{\mathcal B}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\bT}{\mathcal T}
+\newcommand{\bud}{B}
+\newcommand{\cc}{\mathcal E}
+\newcommand{\AAx}{\mathscr A}
+\newcommand{\ch}{\chi}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\st}{\mathcal S}
+\newcommand{\ok}{\mathcal K}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Main results}{first}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 18 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Analytic extension from\\[1pt] a random staircase\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+The bidisk corona problem admits a formulation on two lists of
+independent circles. The data and the inverse are analytic in
+each list for the lexicographic order. We study what can be
+prescribed at a collection of pairs of depths closed under
+decreasing either depth. The collection can depend on the
+observations, subject to a rule on page 2.
+
+\lbl{An extension estimate.}
+Suppose an analytic array on this region is bounded by one.
+Require that its variation on each new disk in the first list
+be controlled by the variation of one globally bounded analytic
+vector \(h\) there. Then the array extends to the whole grid
+with a constant independent of the lengths of the lists, the
+dimensions and the number of corners. Section 1 states the
+precise hypothesis. Sections 2--4 give the proof.
+
+For example, if \(\|h\|_\infty\le1\) and its partial means have
+modulus at most \(b\le1\) on the region, the \(p\)-th power
+of those values extends with bound \(C p b^{p-1}\).
+Truncating the double martingale expansion directly would
+introduce a factor depending on the number of corners.
+
+\lbl{A consequence for the corona problem.}
+A character annihilating a corona row would have to make a
+consistent binary choice for \emph{every} increasing region.
+It has a representing probability on partial histories realizing
+all the choices at once. The same histories suffice to approximate
+each scalar character value. The distinction between a scalar
+test and the required joint test is described in Section 8. Sections 9--10 give a local
+joint test in terms of changes of direction of one-list inverses.
+
+The input connecting this with Theorem D is Test I of
+\emph{Two tree tests for the bidisk corona problem}.
+The argument here gives a localization theorem. It leaves the
+full assertion unresolved.
+
+\newpage
+\pdfbookmark[0]{The extension theorem}{extension}
+\sect{01\quad SETTING}{The admissible regions}
+Take independent Haar circles in two finite lists
+\(X=(\xi_1,\dots,\xi_n)\), \(Y=(\eta_1,\dots,\eta_l)\).
+Use probability measure throughout. Write \(\FF_{ij}\) for
+the information through \(i,j\) in the two lists and
+\(h_{ij}=P_{ij}h=\EE(h\mid\FF_{ij})\).
+Use \(P^X_i,P^Y_j\) for the projections that keep all of the
+other list. All assertions concerning measurable functions
+hold up to null sets.
+
+Write \(\LX\) for the bounded functions whose Fourier indices
+in each list separately are zero or have positive last nonzero
+entry. Equivalently, at each step in either list the new mean,
+with the other list fully exposed, is analytic in the newest circle.
+The means \(P_{ij}\) are multiplicative on \(\LX\). This follows
+by taking out the last variables successively by the disk mean
+formula. We use Euclidean norms and allow vectors in \(\LX\)
+componentwise.
+
+A region \(D\) specifies an event \(D_{ij}\) at every pair of
+depths \(0\le i\le n,\ 0\le j\le l\). Assume
+\[
+ D_{ij}\in\FF_{(i-1)_+,(j-1)_+},\qquad
+ D_{ij}\subset D_{ab}\quad\text{if }a\le i,\ b\le j .            \tag{1}
+\]
+Thus the decision to include a new step in either
+direction uses only the earlier variables.
+The empty region is allowed. We call such a region a
+\emph{predictable down-set}. Its complement is a predictable
+up-set.
+
+An \emph{analytic array} \(a\) on \(D\) is a family of
+\(\FF_{ij}\)-measurable values \(a_{ij}\) on \(D_{ij}\).
+At each included step the new value must be a bounded analytic
+function of the new circle, with the preceding value as mean.
+This applies separately in either direction whenever the step
+exists. Condition (1) makes these whole-circle requirements.
+Restriction of \(P_{ij}h\) for \(h\in\LX\) gives examples.
+
+\newpage
+\pdfbookmark[1]{Statement and examples}{statement}
+\sect{01\quad THE HYPOTHESIS IN ONE DIRECTION}{An estimate independent of the staircase}
+\lbl{Theorem 1.}
+Let \(h\in\LX^d\), \(\supnorm h\le1\). Let \(a\) be an analytic
+array of vectors on \(D\) with \(|a_{ij}|\le A\).
+At each included \(X\)-step use the analytic disk functions
+\[
+        t\mapsto a(t),\quad t\mapsto h(t)
+\]
+with boundary data \(a_{ij}, h_{ij}\) in \(\xi_i\), fixing the
+remaining history. Suppose
+\[
+             |a(t)-a(s)|\le L |h(t)-h(s)|\qquad(s,t\in\D).       \tag{2}
+\]
+There is a vector \(u\in\LX\) with
+\[
+             P_{ij}u=a_{ij}\ \text{on }D_{ij},\qquad
+                         \supnorm u\le C(A+L).                    \tag{3}
+\]
+Here \(C\) is absolute. The same conclusion holds if (2)
+is imposed only in the \(Y\)-direction instead.
+The proof in fact needs (2) only locally at each interior point.
+
+\lbl{Powers.}
+Take scalar \(h\) with \(|h_{ij}|\le b\le1\) on \(D\).
+The same bound holds on each included disk by the maximum
+principle. Use \(a_{ij}=h_{ij}^p\), \(p\ge1\) an integer.
+Then \(A=b^p\) and \(L=p b^{p-1}\), with \(b^0=1\).
+
+\lbl{Reciprocals.}
+If \(|h|\ge d_0>0\) on all the included disks in both directions
+and at the initial point, then \(1/h_{ij}\) extends from \(D\)
+with bound \(C(d_0^{-1}+d_0^{-2})\). Here the disk hypothesis
+ensures analyticity of the array. Merely knowing the lower
+bound on circle values need not suffice.
+
+The estimates also apply to products of local holomorphic
+expressions on different pieces, provided their means agree
+at predecessors and (2) holds on individual disks. No single
+formula on the entire image of \(h\) is required.
+
+\newpage
+\pdfbookmark[0]{A constrained disk lift}{lift}
+\sect{02\quad A DISK WITH VALUES IN A FUNCTION SPACE}{A convex constraint on the remaining list}
+Let \(Z\) be another finite list of independent Haar circles,
+possibly empty. Let \(\HHH\) be the bounded analytic vectors in
+that list. Write
+\[
+    \cc(u)=\EE_Z (1-|u|^2)^{-2},
+\]
+with integrand \(+\infty\) for \(|u|\ge1\). This is a convex
+functional. On the unit ball of \(L^\infty\) it is weak-star
+lower semicontinuous. Indeed its epigraph is convex and closed
+for strong \(L^2\) convergence by Fatou, hence weakly closed
+there. Weak-star convergence on the ball implies weak
+\(L^2\) convergence. The analytic subspace is weak-star closed
+by its Fourier conditions.
+
+For \(|q|\le1\) and \(0\le r\le1\) define
+\[
+     B(q,r)=2+\gamma\big(|q|^2-5r+\tfrac12 r^2\big),              \tag{4}
+\]
+where \(\gamma>0\) will be an absolute small constant.
+We can and do keep \(1.8\le B\le 3\).
+
+\lbl{Lemma 2.}
+Suppose \(q,a\) are bounded holomorphic vectors on the unit disk,
+\(|q|\le1,\ |a|\le\gamma\), and
+\[
+                 |a(t)-a(s)|\le\gamma |q(t)-q(s)|
+\]
+locally at every interior point. Let \(r\) be harmonic with
+values in \([0,1]\). For interior or almost every boundary
+point \(t\) put
+\[
+   K(t)=\{u\in\HHH:\EE_Z u=a(t),\quad \cc(u)\le B(q(t),r(t))\}.
+                                                                    \tag{5}
+\]
+For each \(u_0\in K(0)\) there exist jointly measurable
+boundary values \(U(\xi,Z)\) analytic in the disk variable
+and separately in the list, with
+\[
+           U(\xi,\cdot)\in K(\xi)\ \text{a.e.},\qquad
+                        \EE_\xi U=u_0 .                          \tag{6}
+\]
+We use radial boundary values and take the disk to be \(\D\).
+
+\newpage
+\pdfbookmark[1]{A direction of positive derivative}{direction}
+\sect{02\quad THE PROOF OF LEMMA 2}{Two directions compatible with the margin}
+At an interior point \(s\) take \(u\in K(s)\) and put
+\(a_0=\EE u,\ S=1-|u|^2\). Thus \(S>0\) almost everywhere.
+For changes \(v\) with \(|v|\le bS\), \(0\le b\le1/8\), Taylor's
+formula gives
+\[
+ \begin{split}
+   \cc(u+v)&\le \cc(u)+2\re L_u(v)+C_0 b^2,\\
+   L_u(v)&=2\EE\, S^{-3} u^*v,\qquad |L_u(v)|\le6b .            
+ \end{split} \tag{7}
+\]
+Indeed the change in \(S\) is \(-2\re(u^*v)-|v|^2\), of modulus
+at most \(3bS\). The integrated remainder is bounded by a
+constant times \(b^2\EE S^{-2}\). The linear bound holds for
+any finite \(b\).
+
+Use the analytic function \(H\) in the list with real part
+\(S^{-1}\), real mean and \(\EE |H|^2\le2\cc(u)\).
+To construct it, retain the mean of \(S^{-1}\) and double its
+strictly positive Fourier part in the list order.
+Then \(\phi=1/H\) is bounded and analytic, with
+\[
+            |\phi|\le S,\qquad \EE\phi=1/\EE S^{-1}\ge1/\sqrt3 .
+                                                                    \tag{8}
+\]
+For justification take positive Fej\'er means of \(H\) in
+all variables. Their real parts are at least one, and the
+reciprocals of these polynomials are analytic in the list
+with the stated mean by successively removing the last
+circle. The reciprocals converge in \(L^2\) since inversion
+is Lipschitz on that half-plane.
+
+Thus \(e(d)=\phi d/\EE\phi\) changes the mean by \(d\) at
+cost \(|e(d)|\le\sqrt3 S|d|\). We also have a mean-zero
+direction
+\[
+                 v_*=(u-a_0)\phi,\qquad |v_*|\le 2S,
+\]
+using multiplicativity of the mean.
+
+\newpage
+\pdfbookmark[1]{A local section}{local}
+\sect{02\quad THE PROOF OF LEMMA 2}{A local holomorphic choice through every point}
+If \(c=\cc(u)\ge1.8\), then
+\[
+                  \re L_u(v_*)\ge 1/100 .                       \tag{9}
+\]
+In fact on \(\{|H|\le6/S\}\) we have
+\(\re\phi=S^{-1}/|H|^2\ge S/36\).
+The integral of \(S^{-2}\) on its complement is at most
+\(2c/36\). Consequently
+\[
+ \re L_u(v_*)\ge \tfrac{2}{36}(c-\sqrt c-2c/36)-2c\gamma
+\]
+by \(\EE S^{-1}\le\sqrt c\). This implies (9) for
+\(1.8\le c\le3,\ \gamma\le10^{-4}\).
+
+If \(\cc(u)< B(q(s),r(s))\), then \(u+e(a(t)-a_0)\) is a local
+holomorphic section through \(u\) by (7).
+At equality take a holomorphic function \(R\) with
+\(R(s)=0\) and \(\re R=r(t)-r(s)\). Put \(q_0=q(s)\),
+\(r_0=r(s)\), \(\Delta q=q(t)-q_0\) and
+\[
+       p(t)=\gamma\left(q_0^*\Delta q+
+                  \tfrac{r_0-5}{2}R+\tfrac18 R^2\right).
+\]
+The quadratic term gives the exact identity
+\[
+ B(q(t),r(t))-B(q_0,r_0)
+       =2\re p(t)+\gamma\big(|\Delta q|^2+|R|^2/4\big).           \tag{10}
+\]
+Set \(e=e(a(t)-a_0)\) and
+\[
+           v=e+v_*\frac{p(t)-L_u(e)}{L_u(v_*)} .
+\]
+This is holomorphic in \(t\), has the required change of mean
+and gives \(L_u(v)=p(t)\). By (7)--(9), near \(s\) we have
+\(|v|\le C_1\gamma (|\Delta q|+|R|)S\) for an absolute \(C_1\).
+Take \(\gamma\) small enough that \(2C_0 C_1^2\gamma\le1/4\).
+Equations (7) and (10) then give \(u+v\in K(t)\) locally,
+as claimed.
+
+\newpage
+\pdfbookmark[1]{Globalizing the section}{global}
+\sect{03\quad THE PROOF OF LEMMA 2}{From local sections to boundary moments}
+The sets \(K(t)\) are nonempty, convex and weak-star compact
+in the unit ball. The constant \(a(t)\) belongs to them.
+For a holomorphic polynomial \(p(t)\) with coefficients in
+\(L^1(Z)\) of the appropriate row size, put
+\[
+       g(t)=\max_{u\in K(t)}\re\int_Z p(t)u .
+\]
+This is upper semicontinuous in the interior by the closed
+graph property of (5) and compactness. At every point it has
+a local harmonic minorant attaining equality, obtained by
+using the local section just constructed through a maximizer.
+Hence \(g\) is subharmonic. All these statements use the
+ordinary real dual pairing of complex vector spaces.
+
+At almost every boundary point the data \(q,r,a\) have radial
+limits, so upper semicontinuity in the parameters gives
+\(\limsup_{\rho\uparrow1}g(\rho\xi)\le g(\xi)\).
+The functions are uniformly bounded. Thus
+\[
+                 \re\int_Z p(0)u_0
+                 \le g(0)\le \int_\T g(\xi)\dd\xi .               \tag{11}
+\]
+Here and below \(\dd\xi\) denotes normalized Haar measure.
+
+Let \(\bB\) be the convex set of bounded measurable vectors
+\(V(\xi,Z)\) with \(V(\xi,\cdot)\in K(\xi)\) almost everywhere.
+The right side of (11) is the maximum of
+\(\re\int_{\T\times Z}p(\xi)V\) over \(\bB\).
+The elementary selection details are on the next page.
+The set \(\bB\) is weak-star compact. Indeed its pointwise
+constraints are convex and closed under strong \(L^2\)
+convergence by a subsequence and Fatou. The analytic conditions
+in \(Z\) and the mean constraints are closed linear or affine
+conditions. As above, weak closedness in \(L^2\) suffices.
+
+\newpage
+\pdfbookmark[1]{The separation argument}{selection}
+\sect{03\quad THE PROOF OF LEMMA 2}{Separation and measurability}
+Require the equations
+\[
+        \int_{\T\times Z}p(\xi)U(\xi,Z)=\int_Z p(0)u_0             \tag{12}
+\]
+for every such polynomial. A finite set of these requirements
+has a solution in \(\bB\). Otherwise separating its target from
+the compact convex set of attained moment vectors in finite
+dimensions would contradict (11) for a complex linear combination
+of the polynomials. Compactness gives one \(U\) satisfying them
+all. The constant tests give the prescribed mean. The tests
+\(\xi^k p_k,\ k>0\) give the vanishing negative frequencies
+in the disk variable. This is (6).
+
+\lbl{Measurable choices.}
+For clarity, the unit balls here have compact metrizable
+weak-star topology since their preduals are separable.
+The conditions defining the allowed sets can be written as
+countably many closed inequalities, each continuous in the
+unknown and measurable in the parameters. For the integral
+constraint use supporting affine minorants of
+\((1-|u|^2)^{-2}\) at a countable dense set of points inside
+the ball, including the origin. The supremum is the extended
+integrand. Integrate finite maxima by allowing a choice of
+the minorant on each piece of a measurable partition.
+Partitions from a countable generating algebra suffice by
+approximation in measure. For conditional inequalities also
+test the integrals on all sets in the generating algebra of
+the conditioning variables. Linear equations use a countable
+dense set of tests.
+
+For a fixed compact subset, nonemptiness of its intersection
+with such a feasible set is measurable. Test each finite initial
+list by minimizing the maximum of the positive violations over
+that compact set, using a countable dense subset. Then use
+compactness. The same test gives measurability of a maximum
+of a continuous objective and allows its value to be imposed.
+Choose nested compact pieces by successive finite closed covers
+of diameter tending to zero, taking the first feasible piece
+each time. This gives a measurable selector.
+
+\newpage
+\pdfbookmark[0]{Construction on the grid}{construction}
+\sect{04\quad PROOF OF THEOREM 1}{A bound that survives shortening the second list}
+A measurable choice of bounded functions in the weak-star ball
+has a jointly measurable representative. For instance use
+conditional means over increasing finite generating partitions
+in the function variables and their almost everywhere limit.
+This finishes Lemma 2, including measurability in any earlier
+histories used as parameters. \done
+
+Scale \(a\) so \(A+L\le\gamma\), treating zero data separately.
+For \(0\le i\le n,\ 0\le j\le l\) define
+\[
+        r_{ij}=P_i^X |h_{nj}|^2,\qquad B_{ij}=B(h_{ij},r_{ij}).
+\]
+For fixed \(j\), \(r_{ij}\) is a martingale in \(X\).
+For fixed \(i\), \(B_{ij}\) is a supermartingale in \(Y\).
+To check the latter put \(\Delta r=r_{ij}-r_{i,j-1}\) and
+\(V=P_{i,j-1}|h_{nj}-h_{n,j-1}|^2\). Then
+\[
+ \begin{split}
+      P_{i,j-1}\Delta r&=V,\\
+      P_{i,j-1}|h_{ij}-h_{i,j-1}|^2&\le V,\\
+      P_{i,j-1}|\Delta r|^2&\le 4V .
+ \end{split}                                                       \tag{13}
+\]
+The first equality is the conditional square identity in \(Y\),
+followed by averaging in \(X\). The bounds use conditional
+Jensen and the Lipschitz bound two for the squared norm.
+
+Indeed (4) and (13) give
+\[
+ P_{i,j-1}(B_{ij}-B_{i,j-1})
+     \le\gamma\left(V+(r_{i,j-1}-5)V+2V\right)\le0 .
+\]
+The strict convexity in both arguments of \(B\) was used
+instead in (10), for motion in \(X\). The two roles of this
+function are the reason for using \(r_{ij}\) in addition to
+\(h_{ij}\).
+
+\newpage
+\pdfbookmark[1]{The induction}{induct}
+\sect{04\quad PROOF OF THEOREM 1}{Advancing one step in the first list}
+If \(D_{00}\) is empty use zero. Otherwise write
+\(\tau_i=\max\{j:D_{ij}\text{ holds}\}\), with \(-1\) for the
+empty set. The \(\tau_i\) are nonincreasing. For \(i\ge1\)
+the event that \(\tau_i=-1\) depends only on \(X\) through
+\(i-1\). Otherwise \(\tau_i\) is a stopping time in \(Y\)
+given that same history in \(X\). Indeed
+\(\{\tau_i\ge j\}=D_{ij}\). Use no \(X\) history for \(i=0\).
+
+We construct \(u_i\), using \(X\) through \(i\) and all of \(Y\),
+analytic in both lists, with \(\supnorm{u_i}\le1\).
+Require \(P^X_{i-1}u_i=u_{i-1}\) for \(i>0\).
+At every included pair in row \(i\) require
+\[
+     P_j^Y u_i=a_{ij},\qquad
+                  P_j^Y (1-|u_i|^2)^{-2}\le B_{ij}.               \tag{14}
+\]
+It is enough to verify these at \(\tau_i\) when it exists.
+Indeed averaging backwards in \(Y\) uses the conditional means
+of the analytic array, the stopped supermartingale inequality
+for \(B\), and the fact that the decision to take a step in
+\(Y\) precedes that step. For the equality in (14) this is
+ordinary stopping of the prescribed martingale.
+
+At \(i=0\) use \(u_0=a_{0,\tau_0}\). Stopping preserves
+analyticity in the list by the same predictability. Its
+size is at most \(\gamma\), proving (14).
+At step \(i>0\) keep \(u_{i-1}\) unchanged on \(\{\tau_i=-1\}\).
+Otherwise fix the earlier \(X\) variables and the stopped
+\(Y\) history through \(j=\tau_i\). Apply Lemma 2 with the
+remaining \(Y\) list as \(Z\), with center \(u_{i-1}\), and
+with the following disk data in \(\xi_i\):
+\[
+    q=h_{ij},\qquad a=a_{ij},\qquad
+            r=\text{the Poisson extension of } r_{ij}.
+\]
+
+\newpage
+\pdfbookmark[1]{Completion and interpretation}{finish}
+\sect{04\quad PROOF OF THEOREM 1}{Why the two analytic conditions hold}
+The center values are \(h_{i-1,j},a_{i-1,j},r_{i-1,j}\)
+respectively, using \(D_{ij}\subset D_{i-1,j}\). Condition
+(14) at the preceding row gives exactly the center constraint
+in (5). Condition (2) after scaling supplies the hypothesis
+on the disk. The measurable choices in Lemma 2 give \(u_i\)
+with (14) at \(j=\tau_i\) and with the required mean in
+\(\xi_i\). This proves the induction estimates.
+
+For analyticity in \(X\), the new difference has zero mean
+and is analytic in \(\xi_i\). The entire preceding history may
+occur in its coefficients. For analyticity in \(Y\), write
+\[
+            u_i=a_{i,\tau_i}+(u_i-a_{i,\tau_i})
+                     \quad\text{when }\tau_i\ge0.
+\]
+The first term is the stopped analytic array in \(Y\).
+The second is analytic in the remaining \(Y\)'s with zero
+mean there. Each piece \(\{\tau_i=j\}\) is known through \(j\),
+so the arbitrary dependence on the first \(j\) variables in
+the second term does not affect the positive last entry.
+The case \(\tau_i=-1\) was unchanged and depends on no
+\(Y\) variables in its decision.
+
+Thus \(u_n\in\LX\), and \(P_{ij}u_n=P_j^Y u_i=a_{ij}\)
+on \(D_{ij}\). Undo the scaling to obtain (3), with
+\(C=1/\gamma\). \done
+
+\lbl{Interpretation.}
+The bound on \(h\) is required globally. The array \(a\) may
+have different formulas at different locations, but (2)
+requires one global analytic vector controlling all the relevant
+changes. A family of bounded values on an arbitrary staircase
+does not by itself give this estimate.
+
+\newpage
+\pdfbookmark[0]{Ideals of increasing regions}{ideals}
+\sect{05\quad AN EXACT SUM OF TWO IDEALS}{Splitting a function without taking a power}
+For a predictable up-set \(U\) define
+\[
+       \J_U=\{h\in\LX:h_{ij}=0\ \text{off }U_{ij}
+                         \text{ for every }i,j\}.
+\]
+These are closed ideals by multiplicativity of partial means.
+The notation will also be used for bounded sequences of
+functions on such grids with varying finite lengths. All
+identities below hold with uniform constants on those sequences.
+
+\lbl{Theorem 3.}
+For any two predictable up-sets \(U,V\),
+\[
+       \J_{U\cap V}=\J_U\cap\J_V,\qquad
+       \J_{U\cup V}=\J_U+\J_V.                                  \tag{15}
+\]
+For the sum the two summands can be taken with norms bounded
+by an absolute constant times the norm of the given function.
+
+Only the reverse inclusion for the sum needs proof.
+Let \(h\in\J_{U\cup V}\) with \(\supnorm h\le1\).
+On \(D=(U\cap V)^c\) set
+\[
+          a_{ij}=\begin{cases}
+                 h_{ij}&\text{on }U_{ij},\\
+                 0&\text{elsewhere}.
+                \end{cases}
+\]
+On a step ending inside \(U\) the previous position cannot
+have been in \(V\). If it was outside \(U\) as well, its
+\(h\) value was zero. Thus the preceding value agrees with
+the center of the prescribed disk in every case. On a step
+ending outside \(U\) the preceding value and the new value
+are both zero. The decision is known before the step.
+The array is analytic, and (2) holds with \(L=1\).
+
+Theorem 1 gives \(u\in\LX\) of bounded norm with these
+prescribed partial means. Every position outside \(U\)
+is in \(D\), so \(u\in\J_U\). Likewise \(h-u\in\J_V\).
+This proves (15). \done
+
+The regions may have arbitrarily many alternating minimal
+positions. The argument places no bound on their number.
+
+\newpage
+\pdfbookmark[1]{An advance in one direction}{advance}
+\sect{05\quad A CORONA ROW}{Moving an increasing region by one step}
+Suppose \(f\in\LX^m\), \(\delta\le |f_{ij}|\le1\), and suppose
+there are columns \(b_i\) with
+\[
+     f_{i l}b_i=1,\qquad \supnorm{b_i}\le K,\qquad
+     \supnorm{f_{i l}-f_{i-1,l}}\le 1/(2K)\quad(i\ge1).           \tag{16}
+\]
+Here \(b_i\) uses \(X\) only through \(i\), with arbitrary
+dependence there, and is analytic in \(Y\). Require the
+analogous hypotheses with the lists reversed. They hold for
+the small-step rows used below by the one-list inverse lemma
+in \emph{Stopping rectangles and the bidisk corona problem},
+Section 1.
+
+Define \(U^X_{ij}=U_{i-1,j}\) for \(i>0\), empty for \(i=0\).
+Define \(U^Y\) analogously. These are predictable up-sets
+contained in \(U\).
+
+\lbl{Theorem 4.}
+Under (16),
+\[
+            \J_U\subset f\LX^m+\J_{U^X},\qquad
+            \J_U\subset f\LX^m+\J_{U^Y}.                         \tag{17}
+\]
+The decompositions have bounds depending only on \(K\).
+
+Given \(g\in\J_U\), \(\supnorm g\le1\), use \(D=(U^X)^c\).
+Write \(b_{k,j}=P_j^Y b_k\). On \(D\) prescribe
+\[
+  a_{0j}=g_{0j}b_{0,j},\qquad
+  a_{ij}=g_{ij}\frac{b_{i-1,j}}{f_{ij}b_{i-1,j}}\quad(i>0).
+                                                                    \tag{18}
+\]
+The denominator is within \(1/2\) of one by (16), since
+\(f_{i-1,j}b_{i-1,j}=1\). This holds on each relevant disk
+as well, by the maximum principle. The array is analytic
+in \(Y\) by the formulas. At an included \(X\)-step \(i>0\)
+we have \(g_{i-1,j}=0\), so the new analytic disk in (18)
+has center zero, as required.
+
+\newpage
+\pdfbookmark[1]{Prime filters}{prime}
+\sect{06\quad SEQUENCES OF GRIDS}{The choices forced by a character}
+In each such \(X\)-disk the column \(b_{i-1,j}\) is fixed.
+The difference of the values of (18) at any two points is
+bounded by
+\(2K|\Delta g|+4K^2|\Delta f|\).
+Apply Theorem 1 with \(h=(g,f)/\sqrt2\). Its extension \(u\)
+satisfies \(g-fu\in\J_{U^X}\) since \(f_{ij}a_{ij}=g_{ij}\)
+on \(D\). Interchanging the lists proves (17). \done
+
+Now take the unital Banach algebra \(\Alg\) of all uniformly
+bounded sequences of elements of \(\LX\) on a sequence of
+grids. A region is a sequence of predictable regions, with
+no common complexity bound. Suppose \(\chi\) is a character
+on \(\Alg\). Say it \emph{passes} \(U\) if
+\[
+                              \chi(\J_U)\ne0 .
+\]
+These choices form a prime filter. More explicitly,
+\begin{itemize}\setlength\itemsep{2pt}
+\item The whole grid is passed, the empty region is not, and
+enlarging a passed region preserves the property.
+\item \(U\cap V\) is passed if and only if both are passed.
+For the nontrivial direction multiply witnesses in the two
+ideals.
+\item \(U\cup V\) is passed if and only if at least one of
+\(U,V\) is passed. This follows from the uniform sum in (15).
+\end{itemize}
+If in addition \(\chi(f)=0\) for a row satisfying (16)
+uniformly in both directions, then (17) gives
+\[
+      U\text{ passed}\ \Longleftrightarrow\
+      U^X\text{ passed}\ \Longleftrightarrow\
+      U^Y\text{ passed}.                                        \tag{19}
+\]
+The equivalence can be iterated any fixed number of times.
+
+A failure of the uniform bidisk corona assertion at length \(m\)
+would give such an \(f,\chi\) with the maximum size of each
+step of \(f\) tending to zero along the sequence. For the
+reduction see Test I of \emph{Two tree tests} and Sections 1
+and 5 of \emph{Stopping rectangles}. One takes rows whose
+inverse costs tend to infinity and a character annihilating
+the resulting proper ideal.
+
+\newpage
+\pdfbookmark[0]{The common support}{support}
+\sect{07\quad A REPRESENTING MEASURE}{All increasing regions simultaneously}
+Consider the commutative \(C^*\)-algebra of all bounded arrays
+over the sequence of grids, with each entry measurable at its
+own pair of depths. Write its compact spectrum as \(\Omega\).
+An array of events gives a clopen subset of \(\Omega\) via
+its indicator. Use the same symbol for a region and its set.
+The map
+\[
+                 \Gamma:\Alg\longrightarrow C(\Omega),\qquad
+                 \Gamma h=(h_{ij})_{ij}
+\]
+is an isometric homomorphism. The spectrum accounts for limits
+over the sequence and for measurable functions modulo null
+sets.
+
+For a character \(\chi\) define
+\[
+    \ok_\chi=
+      \bigcap_{U\ {\rm passed}} U
+                \ \cap\!
+      \bigcap_{V\ {\rm not\ passed}}(\Omega\setminus V).          \tag{20}
+\]
+This compact set is nonempty. Each finite intersection has
+the form \(U\setminus V\) with \(U\) passed and \(V\) not passed,
+by Section 6. It is nonempty because \(U\subset V\) would
+force \(V\) to be passed.
+
+\lbl{Theorem 5.}
+For every character, whether or not it kills a corona row,
+\[
+                   |\chi(h)|\le \max_{\ok_\chi}|\Gamma h|
+                            \qquad(h\in\Alg).                    \tag{21}
+\]
+Consequently there is a Borel probability \(\nu\) on
+\(\ok_\chi\) such that
+\(\chi(h)=\int\Gamma h\dd\nu\) for all \(h\in\Alg\).
+
+\lbl{Proof.}
+Normalize \(\supnorm h\le1\). Fix \(U,V\) as above and take
+\(g\in\J_U\) with \(\supnorm g\le1,\ \chi(g)\ne0\).
+Suppose \(0<b\le1\) bounds \(|\Gamma h|\) on \(U\setminus V\).
+On \(D=V^c\) prescribe the analytic array
+\[
+                         a_{ij}=g_{ij}h_{ij}^p,\qquad p\ge1 .
+\]
+Its modulus is bounded by \(b^p\), since \(g_{ij}\) vanishes
+off \(U\).
+
+\newpage
+\pdfbookmark[1]{Taking powers}{powers}
+\sect{07\quad PROOF OF THEOREM 5}{A bound on the quotient norm}
+On an included \(X\)-step outside \(U\) the disk of \(a\)
+vanishes identically. Inside \(U\) the disk of \(h\) has
+modulus bounded by \(b\) throughout. This uses predictability
+of both \(U\) and \(V\) and the maximum principle. Between
+two points of that disk
+\[
+              |\Delta a|\le b^p |\Delta g|
+                                 +p b^{p-1}|\Delta h|.
+\]
+Apply Theorem 1 with controlling vector \((g,h)/\sqrt2\).
+It gives \(u\) with
+\[
+          gh^p-u\in\J_V,\qquad \supnorm u\le C' p b^{p-1}.       \tag{22}
+\]
+In particular \(|\chi(g)|\,|\chi(h)|^p\le C'p b^{p-1}\).
+Taking \(p\)-th roots and then the limit shows \(|\chi(h)|\le b\).
+The same holds when the supremum is zero by decreasing \(b\).
+Taking the infimum over the finite intersections proves (21)
+by compactness.
+
+Thus \(\Gamma h|_{\ok_\chi}\mapsto\chi(h)\) defines a unital
+contractive linear functional on this subalgebra.
+A norm-preserving extension to \(C(\ok_\chi)\) is positive,
+so the Riesz representation theorem gives \(\nu\). \done
+
+\lbl{An implication for histories.}
+For a stopping rectangle \(R=(r,s)\) the region
+\(U_R=\{i>r,\ j>s\}\) is a predictable up-set. On it consider
+any event \(E\) known at that rectangle, meaning
+\(E\cap\{R=(a,b)\}\in\FF_{ab}\) for every \(a,b\).
+The regions \(U_R\cap E\) and \(U_R\cap E^c\) are disjoint
+predictable up-sets with union \(U_R\).
+If \(U_R\) is passed then exactly one of these regions is
+passed. Therefore every point of \(\ok_\chi\) makes the same
+choice of \(E\). This recovers the agreement on passed
+histories using (15) alone.
+
+\newpage
+\pdfbookmark[1]{Scalar values versus a joint value}{scalar}
+\sect{08\quad SCALAR LOCALIZATION}{What a single coordinate can detect}
+Suppose \(\chi\) kills sequences supported at finitely many
+indices. This holds for the character obtained from the
+finite-cost rows in Section 6. Say \(h\) has vanishing steps
+if the largest essential norm of a successive change of its
+partial means in either direction tends to zero.
+
+\lbl{Theorem 6.}
+For every scalar \(h\in\Alg\) with vanishing steps,
+\[
+                              \chi(h)\in\Gamma h(\ok_\chi).       \tag{23}
+\]
+
+Subtract \(\chi(h)\) and normalize \(\supnorm h\le1\).
+If (23) fails, compactness gives \(U\) passed, \(V\) not passed
+and \(|h_{ij}|\ge\varepsilon>0\) on \(U\setminus V\).
+We may discard finitely many components by adding them to
+\(V\), keeping it unpassed. Thus the step sizes are at most
+\(\varepsilon/4\). On each included disk of \(D=V^c\)
+ending in \(U\), the value of \(h\) differs from its center
+by at most \(\varepsilon/4\) by the maximum principle.
+Hence its modulus is at least \(\varepsilon/2\) throughout.
+
+Choose \(g\in\J_U\) as on page 15. Prescribe \(a=g_{ij}/h_{ij}\)
+inside \(U\) on \(D\), and zero outside \(U\) there.
+This is an analytic array. At an entry into \(U\) the
+numerator has zero center and the denominator has nonzero
+center, so the means agree. Condition (2) holds with
+\((g,h)/\sqrt2\) and a constant depending only on
+\(\varepsilon\), by the difference formula for quotients.
+Theorem 1 gives \(u\) with \(g-hu\in\J_V\). This contradicts
+\(\chi(g)\ne0\) and \(\chi(h)=0\). \done
+
+For a hypothetical bad row \(f\), each scalar linear combination
+of its entries thus vanishes somewhere on the same compact
+set \(\ok_\chi\), while the row has norm at least \(\delta\)
+there. The point furnished by (23) may depend on the combination.
+Even the unit sphere in \(\C^m\), \(m\ge2\), meets every
+complex hyperplane through zero and supports a probability
+representing evaluation at zero on holomorphic polynomials.
+Excluding a joint obstruction for these particular histories
+would still be needed to settle the full problem.
+
+\newpage
+\pdfbookmark[0]{Transporting a local inverse}{transport}
+\sect{09\quad A JOINT ESTIMATE}{A sum of exterior products}
+There is a case where the common set in (20) rules out a
+joint zero of the character. The following estimate also
+shows the type of variation that would be necessary in a
+counterexample. Return to a single finite grid and (16), with
+\(K\ge1\). Write \(b_{ij}=P_j^Y b_i\) and define, for \(i>0\),
+\[
+   c_{ij}=\frac{b_{i-1,j}}{f_{ij}b_{i-1,j}},\qquad
+   d_{ij}=b_{ij}\wedge c_{ij}.
+\]
+The exterior square has its usual Hilbert norm. For a row \(a\)
+write \(\iota_a(v\wedge w)=(av)w-(aw)v\).
+This operator has norm at most \(|a|\), as seen in unitary
+coordinates with \(a=(|a|,0,\ldots,0)\).
+In particular \(\iota_{f_{ij}}d_{ij}=c_{ij}-b_{ij}\).
+
+Let \(g\in\LX\) be scalar with \(\supnorm g\le1\) and set
+\[
+                    T_{ij}=\sum_{k=1}^i g_{kj} d_{kj}.            \tag{24}
+\]
+There is no analyticity assumption in \(X\) on these sums.
+They are analytic martingales in \(Y\), including the factors
+with denominators, by (16).
+
+\lbl{Theorem 7.}
+On a predictable down-set \(D\) suppose
+\[
+                        |T_{ij}|\le B_0 .
+\]
+Then there is a column \(u\in\LX^m\) with
+\[
+       g-fu\in\J_{D^c},\qquad
+                   \supnorm u\le C(K^2+B_0)                     \tag{25}
+\]
+for an absolute \(C\). Neither the length of the sum nor the
+number of corners occurs in the bound. Cancellation in (24)
+is permitted.
+
+\newpage
+\pdfbookmark[1]{The proof of the transport estimate}{transportproof}
+\sect{09\quad THE PROOF OF THEOREM 7}{An array with two formulas}
+Define
+\[
+              a_{ij}=g_{ij} b_{ij}+\iota_{f_{ij}}T_{ij}.           \tag{26}
+\]
+These values solve \(f_{ij}a_{ij}=g_{ij}\), are bounded by
+\(K+B_0\) on \(D\) and form an analytic array in \(Y\).
+For \(i>0\) the same expression equals
+\[
+                  a_{ij}=g_{ij} c_{ij}+\iota_{f_{ij}}T_{i-1,j}.
+                                                                    \tag{27}
+\]
+Here \(b_{i-1,j}\) and \(T_{i-1,j}\) are known before the new
+\(X\) step. Thus the right side of (27) is analytic in
+\(\xi_i\) with mean (26) at the previous step.
+Between any two points in this disk,
+\[
+    |\Delta a|\le 2K|\Delta g|+(4K^2+B_0)|\Delta f|
+\]
+since the preceding position is in \(D\). Use Theorem 1 with
+controlling vector \((g,f)/\sqrt2\). This proves (25). \done
+
+\lbl{Where a counterexample must vary.}
+Take a sequence of such rows and a character as above.
+If \(\chi(f)=0\), \(U\) is passed and \(V\) unpassed, then for
+\emph{every} uniformly bounded family of choices (16),
+\[
+    \sup_{(i,j)\notin V}\ 
+        \sum_{\substack{1\le k\le i\\(k,j)\in U}}
+                     |b_{kj}\wedge b_{k-1,j}|=+\infty .           \tag{28}
+\]
+Here the supremum includes sequence indices and is essential
+over histories. Indeed take \(g\in\J_U\) with \(\chi(g)\ne0\),
+normalizing its norm to one. A finite bound in (28) gives
+twice that bound for (24) on \(D=V^c\), by (16).
+Then (25) gives \(\chi(g)=0\), a contradiction.
+In fact (24) itself must be unbounded for each such \(g\).
+Both statements also hold with the lists reversed.
+Only the change of direction of \(b\) enters (28).
+
+\newpage
+\pdfbookmark[1]{A causal choice}{causal}
+\sect{10\quad USING ONLY THE ROW}{Identical histories in the second list}
+For rows with sufficiently small steps we can choose \(b_{ij}\)
+by a single deterministic rule of the form
+\[
+                   b_{ij}=\Phi_j(f_{i0},\ldots,f_{ij}).           \tag{29}
+\]
+Use the one-list inverse method of \emph{Stopping rectangles},
+starting with \(p_f=f^*/|f|^2\). At each new \(Y\) step from
+\(f\) to \(F\) take \(p_f/(F p_f)\) as preliminary inverse and
+apply formula (4) of \emph{Holomorphic selection on disks and
+the bidisk}. The formula depends only on the old row, the new
+row and the current column. The convex combination for an
+interior value can be chosen deterministically as well.
+For clarity a smooth choice and its stability are described
+on the next page. Use the same constants at every \(X\) history.
+
+A bounded analytic function of a list with zero terminal value
+on an event has zero earlier means on that event almost surely.
+In fact, given the preceding history, a nonzero bounded analytic
+function of the newest circle has boundary zero set of measure
+zero. Apply this fact successively, beginning at the terminal
+circle. Apply it componentwise to the difference of two rows
+in \(Y\), with \(X\) fixed. Consequently
+\[
+        f_{kj}=f_{k-1,j}\quad\Longrightarrow\quad
+           b_{kj}=b_{k-1,j}\qquad\text{almost surely}.            \tag{30}
+\]
+All the earlier inputs to (29) agree.
+
+\lbl{A consequence.}
+For a bad character, every passed \(U\) and unpassed \(V\) must
+satisfy
+\[
+  \sup_{(i,j)\notin V}
+  \#\{k:1\le k\le i,\ (k,j)\in U,\ f_{kj}\ne f_{k-1,j}\}
+                    =+\infty .                                   \tag{31}
+\]
+Indeed each nonzero summand in (28) costs at most \(K^2\)
+and requires a change counted in (31). This excludes in
+particular a row constant along every included horizontal
+segment starting with the entrance step into \(U\).
+The vertical assertion is identical.
+
+\newpage
+\pdfbookmark[1]{Stability of the one-list inverse}{stability}
+\sect{10\quad A QUANTITATIVE CHOICE}{A smooth rule for the one-list step}
+Use \(s=|f|^2,\ p=f^*/s,\ R=M\sqrt{s(1+s)}\).
+Suppose the old column is \(p+v\), with \(fv=0,\ |v|\le R\).
+Take a new row \(F=f+d,\ |d|\le\delta/4\) and put
+\[
+ \begin{split}
+   P&=p/(Fp),\qquad A=(Fp)v-(Fv)p,\\
+   L(f,d,p+v)&=P+
+             \left(\frac{1+F f^*}{1+s}+\frac{d v}{s R^2}\right)A .
+ \end{split}                                                       \tag{32}
+\]
+On the boundary \(|v|=R\) this is precisely that prescribed-value
+formula, because its first summand reduces to \(P\) with this
+preliminary inverse. Take \(M\) sufficiently large in terms of
+\(\delta\) as in that result, using lower bound \(\delta/2\)
+and preliminary inverse bound \(2/\delta\).
+For interior \(v\), (32) is holomorphic in \(v\) on each line
+in the kernel, so the same ball bound at \(F\) holds by the
+maximum principle. For a single entry only \(v=0\) occurs.
+Thus (32) solves the new equation, has the old value when
+\(d=0\) and gives a fixed bound \(K=K(\delta)\) throughout
+the recursion. Require the step size also to be at most
+\(1/(2K)\) as in (16).
+
+For \(c=p+v\) consider \(E(f,d,c)=L(f,d,c)-c\).
+The formula is smooth with bounded derivatives through order
+two on a neighborhood of the compact range under consideration,
+and \(E(f,0,c)=0\), also without the equation \(fc=1\).
+Thus for two triples with tildes distinguishing the second,
+\[
+ \begin{split}
+ |E(f,d,c)-E(\tilde f,\tilde d,\tilde c)|
+  &\le C_\delta|d-\tilde d|\\
+  &\quad+C_\delta(|d|+|\tilde d|)
+              (|f-\tilde f|+|c-\tilde c|). 
+ \end{split}                                                       \tag{33}
+\]
+One can first vary \(d\), then use the bounded derivatives
+of \(E\) in \(f,c\), of size \(O_\delta(|d|)\).
+For separated \(f,\tilde f\) use the size bound on \(E\) itself.
+
+\newpage
+\pdfbookmark[1]{Variation bounds}{variation}
+\sect{10\quad A CONDITION ON THE DATA}{A bound with no choice of inverses}
+Write \(\Delta_X f_{kj}=f_{kj}-f_{k-1,j}\) and use
+\(\Delta_Y\) analogously. At a pair \(k>0,j\ge0\) put
+\[
+ \begin{split}
+   l_{kj}&=\sum_{a=1}^j
+         (|\Delta_Y f_{ka}|+|\Delta_Y f_{k-1,a}|),\\
+   q_{kj}&=|\Delta_X f_{k0}|+
+                      \sum_{a=1}^j|\Delta_X\Delta_Y f_{ka}| .
+ \end{split}                                                       \tag{34}
+\]
+For the rule (32),
+\[
+       |b_{kj}-b_{k-1,j}|
+              \le C_\delta\exp(C_\delta l_{kj})\,q_{kj}.           \tag{35}
+\]
+Indeed \(|\Delta_X f_{ka}|\le q_{kj}\) for \(0\le a\le j\)
+and the difference of the initial columns is bounded by
+\(C_\delta q_{kj}\). At step \(a\) use (33). The previous
+difference is multiplied by at most \(1+C_\delta\Delta_Y l_{ka}\).
+The added term is bounded by
+\(C_\delta(|\Delta_X\Delta_Y f_{ka}|+q_{kj}\Delta_Y l_{ka})\).
+Iterating and absorbing \(1+l_{kj}\) into the exponential
+proves (35).
+
+By (28), (30) and (35), for each passed \(U\) and unpassed \(V\)
+the following supremum must be infinite with a fixed
+\(C_\delta\) as in (35).
+\[
+ \sup_{(i,j)\notin V}
+   \sum_{\substack{1\le k\le i\\(k,j)\in U}}
+       \min\{1,\exp(C_\delta l_{kj})q_{kj}\}.                     \tag{36}
+\]
+One can also restrict the sum to \(\Delta_X f_{kj}\ne0\).
+In interpreting (36) take the essential supremum, including
+all components, as in (28).
+
+These restrictions permit arbitrarily many small changes when
+their combined effect is finite. The given bounds on the row
+do not supply a bound for (36) or for (24) by this argument.
+A proof that rules out the simultaneous obstructions in both
+directions is still missing.
+\end{document}

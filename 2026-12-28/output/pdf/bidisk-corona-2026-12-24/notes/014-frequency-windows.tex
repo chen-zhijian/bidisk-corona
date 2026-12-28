@@ -1,0 +1,751 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Frequency windows and the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cost}{\mathfrak m}
+\newcommand{\Logt}{\mathcal T}
+\newcommand{\mcH}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Psiop}{\mathcal C_F}
+\newcommand{\Al}{\mathcal A}
+\newcommand{\nuN}{\mathcal N}
+\newcommand{\Logc}{\mathcal L}
+\newcommand{\Ko}{\iota_P}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\MC}{\mathfrak C}
+\newcommand{\Hp}{\{q\in\C:\re q>0\}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\Laq}{\lambda\cdot q}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\pol}{\operatorname{pole}}
+\newcommand{\MCL}{\mathcal M}
+\newcommand{\Tv}{\mathcal T}
+\newcommand{\xj}{\mathbf x}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\defe}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\Tail}{\mathcal M}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\ilim}{\mathop{\rm ess\,sup}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\suppchi}{\mathcal K}
+\newcommand{\Tgt}{\mathcal C}
+\newcommand{\rr}{\mathsf r}
+\newcommand{\ssm}{\mathsf s}
+
+\newcommand{\LX}{\mathcal L}
+\newcommand{\alfa}{\alpha}
+\newcommand{\ck}{\vphantom{\bigg|}}
+\newcommand{\phit}{\varphi}
+
+\newcommand{\Eab}{\mathcal E}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\YY}{\mathsf Y}
+\newcommand{\QQ}{\mathcal Q}
+
+\newcommand{\rad}{\mathsf P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\wtc}{\widetilde\chi}
+\newcommand{\Aa}{\mathfrak A}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\yy}{\mathsf y}
+\newcommand{\slo}{\mathsf L}
+\newcommand{\sqk}{\mathsf J}
+
+\newcommand{\cut}{\mathsf V}
+\newcommand{\opp}{\emph{Oppositely ordered frequency blocks}}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{The improvement}{theorem}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 18 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Frequency windows and the\\[2pt] bidisk corona problem\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Write \(A=H^\infty(\D^2)\) and use Euclidean vector norms.
+Let \(F\in A^m\) satisfy \(0<\delta\le|F|\le1\)
+everywhere on the bidisk. We seek a bounded analytic column
+\(G\) with \(FG=1\). This note strengthens the estimates of
+\opp{} in two ways.
+
+\lbl{Theorem 1.}
+Suppose the nonconstant Taylor terms of \(F\) lie in a finite
+list of rectangles with positive integer endpoints
+\[
+             [p_i,P_i]\times[q_i,Q_i],\qquad 1\le i\le n .
+\]
+Assume
+\[
+  p_{i+1}\ge 2P_i,\qquad q_i\ge2 Q_{i+1},\qquad
+                    \min(P_i/p_i,Q_i/q_i)\le H .
+\]
+It suffices that for \emph{some} fixed \(b>0\),
+\[
+   \sum_{i<n}\left[(P_i/p_{i+1})^b+(Q_{i+1}/q_i)^b\right]\le K .
+                                                                    \tag{1}
+\]
+Then
+\[
+                  \boxed{\supnorm G\le C(m,\delta,H,b,K).}
+\]
+In particular, gaps of factors \(2(i+1)^\alpha\) in both
+directions suffice for any \(\alpha>0\), by taking \(b>1/\alpha\).
+The other ratio inside each rectangle can be arbitrarily large.
+
+\lbl{Theorem 2.}
+A second estimate, made precise on page 2, allows all frequencies
+in \(R\le k l\le A_0 R\), with no imposed gaps. It requires
+a uniform smallness condition on sums of neighboring bands.
+The estimate is independent of \(R\).
+An example on the last page explains the distinction.
+
+In both results the bound depends on \(\delta\).
+The unrestricted assertion equivalent to Theorem D in
+\emph{A singular generator in the bidisk corona problem}
+remains unresolved here.
+
+\newpage
+\pdfbookmark[0]{The hyperbolic region}{strip}
+\sect{01\quad THEOREM 2}{No missing bands required}
+Fix a real even smooth cutoff \(\phi\), one on \([-1/2,1/2]\)
+and zero outside \((-1,1)\). For \(t\ge1\) let \(\cut_t^z\)
+be the multiplier \(\phi(k/t)\) in the first coordinate,
+and similarly in the second coordinate. These operators have
+norm at most an absolute constant \(C_\phi\ge1\) on
+\(L^\infty(\T^2)\) by periodizing a scaled Schwartz kernel.
+
+Take \(R\ge1,\ A_0\ge1\) and let
+\[
+    F=F(0,0)+h,\qquad
+    \supp\widehat h\ \subset\ \{(k,l)\in\mathbb N^2:
+                                      R\le k l\le A_0 R\}.
+\]
+Here \(\mathbb N\) starts at one. Write
+\[
+    T= \lceil\log_2(4 A_0 R)\rceil,\qquad
+    s=\lceil 3\log_2(T+1)\rceil,\qquad
+    d_j=(\cut_{2^{j+1}}^z-\cut_{2^j}^z)h\quad(0\le j<T).
+\]
+In particular \(h=\sum_{0\le j<T} d_j\).
+One sufficient condition for Theorem 2 is
+\[
+ \boxed{\quad
+     \left\|\sum_{j\in J}d_j\right\|_\infty
+           \le\delta/4\quad
+  \text{for every interval \(J\) of at most \(s\) indices.}\quad}   \tag{2}
+\]
+Under this condition \(FG=1\) has a solution with
+\(\supnorm G\le C(m,\delta,A_0)\).
+
+The condition can be weakened. In (2) it is enough to test
+the disjoint intervals of length \(s\) starting at \(0,s,2s,\ldots\),
+including a possible shorter last interval.
+We will prove this version. The numerical multiplier three
+in \(s\) may be replaced by any fixed positive constant, at the
+cost of changing the bound.
+
+The hypotheses for the two theorems are different.
+In Theorem 1 a single block can be large. In Theorem 2
+there may be a large number of adjacent nonzero \(d_j\)'s.
+Theorems 1 and 2 are consequences of one decomposition
+on moving intervals of indices. The interval used to estimate
+a piece may be much wider than the piece itself.
+
+\newpage
+\pdfbookmark[0]{The main decomposition}{dec}
+\sect{02\quad THE MAIN ESTIMATE}{Cuts in one variable}
+Take an analytic polynomial row \(h\) of length \(m\),
+\(\supnorm h\le1\). Use integers
+\[
+     p_{i+1}\ge2p_i\ge2\quad(1\le i\le n),\qquad
+     q_i\ge2q_{i+1}\quad(1\le i<n),\qquad q_n\ge1.
+\]
+Assume \(\cut_{p_1}^z h=0\) and \(\cut_{p_{n+1}}^z h=h\).
+Set
+\[
+   S_i=\cut^z_{p_{i+1}}h,\quad D_i=S_i-S_{i-1}\quad (1\le i\le n),
+     \qquad S_0=0 .
+\]
+Require \(w^{q_i}\) to divide \(D_i\). Take
+\(P_i\ge\max(p_i,\deg_z S_i)\),
+\(Q_i\ge\max(q_i,\deg_w D_i)\).
+These are upper bounds, with no ratio hypothesis within
+a single block. Extend \(P_i,Q_i\) by zero outside the list.
+For an integer \(L\ge2\) assume
+\[
+      \sum_{i=1}^n\left(\frac{P_{i-L}}{p_i}
+                          +\frac{Q_{i+L}}{q_i}\right)\le K .     \tag{3}
+\]
+
+\lbl{Theorem 3.}
+There exist rows \(g_i\) in the bidisk algebra with
+\[
+  h=\sum_i z^{\lceil p_i/4\rceil}w^{\lceil q_i/2\rceil}g_i,\qquad
+  \boxed{\quad\sup_{\D^2}\sum_i |g_i|\le C(m,L,K).\quad}           \tag{4}
+\]
+For rows of arbitrary norm multiply the bound by \(\supnorm h\).
+
+The proof uses one input from \opp,
+the gap estimate (18) with a parameter as in (24), proved
+on pages 12--15 there. We recall its precise form on page 7.
+The numerical separation two in this theorem is used in the
+support check, summation of geometric series and the identity
+on page 5. The constant for each \(D_i\) is automatically
+bounded since every consecutive sum has norm at most
+\(2C_\phi\).
+
+\lbl{The change from the previous proof.}
+We compare two real functions \(W_b,W_a\) with
+\(a=i-L,\ b=i+L-1\), truncating at the ends.
+This moves all losses to distances \(L\) from \(i\).
+The estimate for \(D_i\) follows from a rectangular difference
+of the entire sum \(D_{a+1}+\cdots+D_b\).
+
+\newpage
+\pdfbookmark[0]{Exact monotonicity}{mono}
+\sect{03\quad THE REAL FUNCTIONS}{A penalty that pays for the change}
+Work on the torus, writing \(x,y\) for the angles
+and \(d\) for angular distance.
+Let \(\ell\) run over the \(4m\) real functionals
+given by the real and imaginary parts of individual entries,
+with both signs. Set \(N_j=2C_\phi\sum_{t>j} Q_t\)
+for \(0\le j\le n\), and put
+\[
+   U_j^\ell(x,y)=\max_v\{\ell(S_j(x,v))-N_j d(v,y)\},
+                  \qquad W_j=\sum_\ell U_j^\ell .                \tag{5}
+\]
+All are bounded by \(C=C(m)\) in absolute value, allowing
+dependence on the fixed cutoff throughout.
+Their Lipschitz constants are at most \(C P_j\) in \(x\)
+by Bernstein's inequality and \(C N_j\) in \(y\).
+
+The difference \(N_{j-1}-N_j\) covers the full Lipschitz
+constant in \(y\) of \(D_j\). Using a maximizing \(v\)
+for the previous step in (5) gives
+\[
+           U_j^\ell(x,y)-U_{j-1}^\ell(x,y)
+                                     \ge\ell(D_j(x,y)).
+\]
+In fact the new term at \(v\) differs from its value at \(y\)
+by at most \(2C_\phi Q_j d(v,y)\). The saved penalty pays
+for this entire difference. In particular
+\[
+                0=W_0\le W_1\le\cdots\le W_n\le C .             \tag{6}
+\]
+There is no additive error in (6).
+
+For fixed \(i\) put
+\[
+   a=\max(0,i-L),\qquad b=\min(n,i+L-1),\qquad B=S_b-S_a .
+\]
+Sum the preceding inequalities and then change only the slow
+arguments of the two functions. For all \(x,u,y,v\) we get
+\[
+ \begin{split}
+ U_b^\ell(u,y)-U_a^\ell(x,v)&\ge\ell(B(u,v))-C E,\\
+ E&=P_a d(x,u)+N_b d(y,v).
+ \end{split}                                                       \tag{7}
+\]
+This step uses the estimate on each \(D_j\) only at its own
+index in (5). The comparison (7) uses just the two endpoints.
+
+\newpage
+\pdfbookmark[1]{Four corners}{corners}
+\sect{03\quad THE TWO ENDS OF THE WINDOW}{Separating the two changes}
+With a fixed sufficiently large \(C_0\), let
+\[
+ \begin{split}
+  L_i&=W_b-W_a,\\
+  X_i(x,y)&=W_b(x,y)-\min_u\{W_b(u,y)+C_0P_a d(x,u)\},\\
+  Y_i(x,y)&=\max_v\{W_a(x,v)-C_0N_b d(y,v)\}-W_a(x,y).
+ \end{split}                                                       \tag{8}
+\]
+Summing (7) over \(\ell\) and using the minimizing and maximizing
+arguments gives
+\[
+        0\le X_i+Y_i\le L_i,\qquad
+                          \sum_i L_i\le C(2L-1).
+\]
+Both changes are nonnegative individually. The sum bound
+uses (6), as each increment of \(W\) occurs at most \(2L-1\)
+times. The Lipschitz bounds of \(X_i\) in \(y\) and \(Y_i\)
+in \(x\) are \(C N_b,C P_a\), respectively.
+
+Add the lower bounds (7) for all but one functional to obtain
+an upper bound for its error. Use
+\[
+ W_b(u,y)-W_a(x,v)\le L_i(x,y)+X_i(u,y)+Y_i(x,v)+C_0 E .
+\]
+Thus the absolute error in (7) is bounded by a constant
+times this last right side. At the four corners the differences
+of the two \(U\)'s cancel. For
+\[
+   B^\Delta(u,v)=B(x,y)-B(u,y)-B(x,v)+B(u,v)
+\]
+we have
+\[
+ |B^\Delta(u,v)|\le
+ C\big(L_i(x,y)+X_i(u,y)+Y_i(x,v)+E\big).                        \tag{9}
+\]
+
+\lbl{Which coefficient to take.}
+Apply the multiplier
+\[
+        (\cut^u_{p_{i+1}}-\cut^u_{p_i})\cut^v_{q_i}
+\]
+to \(B^\Delta\), evaluating at \((x,y)\) in these two arguments.
+The result is exactly \(-D_i(x,y)\).
+Indeed the first difference kills constants in \(u\) and takes
+\(B\) to \(D_i\). On the support of this multiplier in \(u\)
+the upper cutoff defining \(S_b\) equals one, or \(b=n\).
+The lower one defining \(S_a\) vanishes there, or \(a=0\).
+This uses \(L\ge2\) and the factor two between the \(p\)'s.
+Finally \(\cut^v_{q_i}D_i(u,v)=0\) by divisibility in \(w\).
+
+\newpage
+\pdfbookmark[0]{The size of the extracted coefficient}{extract}
+\sect{04\quad A FRACTIONAL MOMENT}{A local bound for the smooth cutoff}
+Let \(\rad_p\) denote Poisson averaging at radius
+\(r=\exp(-1/p)\). For an analytic polynomial \(g\) on one
+circle,
+\[
+        |\cut_p g(x)|^{1/2}\le C\,\rad_p(|g|^{1/2})(x).          \tag{10}
+\]
+Indeed write \(\cut_p g\) as the multiplier with symbol
+\(\phi(k/p)\exp(k/p)\) applied to \(g(r\,\cdot)\).
+Its kernel is bounded by \(C p(1+p d(x,u))^{-6}\)
+by the same periodization as on page 2. By subharmonicity
+and comparison of Poisson kernels,
+\[
+   |g(r\e^{iu})|^{1/2}\le\rad_p(|g|^{1/2})(u)
+        \le C(1+p d(x,u))^2 \rad_p(|g|^{1/2})(x).
+\]
+Square this bound and integrate against the absolute kernel.
+The product is integrable with a common bound since \(6-4>1\).
+This gives (10) for scalars and vectors.
+
+Use (10) twice on the polynomial in (9), analytic in \(u,v\)
+in the circle sense. For the first variable use the triangle
+inequality for the two cutoffs on page 5.
+The Poisson kernel bound gives
+\(\rad_p(d(x,\cdot)^{1/2})(x)\le C p^{-1/2}\).
+Taking square roots on the right in (9), averaging, and
+squaring gives
+\[
+ \begin{split}
+  |D_i|&\le C\big(L_i+M_i^x+M_i^y+e_i\big),\\
+  M_i^x&=(\rad_{p_i}^x\sqrt{X_i})^2+
+                        (\rad_{p_{i+1}}^x\sqrt{X_i})^2,\\
+  M_i^y&=(\rad_{q_i}^y\sqrt{Y_i})^2,\qquad
+                  e_i=P_a/p_i+N_b/q_i .
+ \end{split}                                                       \tag{11}
+\]
+In particular no ratio between \(p_{i+1}\) and \(p_i\) enters
+the constant in this estimate.
+
+The errors satisfy \(\sum_i e_i\le C K\). For the second part,
+change the order of summation to get
+\[
+  \sum_i N_b/q_i=2C_\phi\sum_{j>L} Q_j\sum_{i\le j-L} 1/q_i
+                    \le4C_\phi\sum_{j>L} Q_j/q_{j-L}.
+\]
+This is precisely where the displacement by \(L\) in (3)
+is used.
+
+\newpage
+\pdfbookmark[0]{The analytic estimate}{an}
+\sect{05\quad THE FACTORS}{Leaving enough room for a gap}
+We use (24) on page 15 of \opp.
+For a nonnegative continuous \(X(x,y)\le C(m)\), Lipschitz
+in \(y\) with constant \(J\), and integers
+\(1\le M\le p,\ q\ge0\), there is a factor \(U\)
+analytic up to continuous boundary values in \(x\)
+and a Laurent polynomial of degree at most \(q\) in \(y\).
+Its difference from one has \(x\) frequencies at least \(M\).
+For any \(\epsilon>0\) the factor can be chosen with
+\[
+ |U|+c|1-U|+c(\rad_p^x\sqrt X)^2
+             \le 1+C\left(X+M/p+J/(q+1)\right)+\epsilon .       \tag{12}
+\]
+The constants depend on the bound for \(X\). For \(q=0\)
+average a continuous choice in the parameter over the circle,
+exactly as in the proof of (24) with the constant kernel.
+For positive \(q\) the change in the denominator costs
+at most a factor of two.
+
+Apply (12) to \(X_i\) for \(i>L\), using
+\[
+ M=p_{i-L},\qquad p=p_i\text{ or }p_{i+1},\qquad
+                       q=\lfloor q_i/32\rfloor.
+\]
+Take \(U_i\) to be the average of the two factors. Both have
+the same prescribed gap and the same allowed negative degrees.
+Apply the reversed version to \(Y_i\) for \(i+L\le n\),
+using
+\[
+ M=q_{i+L},\qquad p=q_i,\qquad q=\lfloor p_i/32\rfloor.
+\]
+Call this factor \(V_i\). Put the unused factors equal to one.
+Take \(\epsilon=1/n\). From (8), (11) and (12),
+\[
+ \begin{split}
+ |U_i|+c|1-U_i|+c M_i^x&\le1+B_i \qquad(i>L),\\
+ |V_i|+c|1-V_i|+c M_i^y&\le1+B_i \qquad(i+L\le n),\\
+ B_i&=C(L_i+e_i)+1/n,\qquad
+                   \sum_i B_i\le C(1+L+K).
+ \end{split}                                                       \tag{13}
+\]
+Here \(p_{i-L}\le P_a,\ q_{i+L}\le C N_b\) where used,
+and the Lipschitz errors are bounded by \(C e_i\).
+The averaging for \(U_i\) uses convexity and a smaller \(c\).
+
+\newpage
+\pdfbookmark[1]{Expanding the products}{prod}
+\sect{05\quad THE PRODUCTS}{The price of keeping a longer interval}
+Put
+\[
+ \begin{array}{ll}
+   A_i=\prod_{j>i} U_j,& C_i=(1-U_i) A_i,\\[2pt]
+   T_i=\prod_{j<i} V_j,& E_i=(1-V_i) T_i.
+ \end{array}
+\]
+Every product has norm at most \(\exp(C(1+L+K))\).
+Use \(C'\) for constants depending on \(m,L,K\).
+Multiply the first inequality of (13) by \(|A_i|\)
+and sum over \(i>L\), telescoping
+\(|A_i|-|U_i A_i|\). Use the second one with \(|T_i|\)
+in the opposite order. The omitted indices for each of
+\(M_i^x,M_i^y\) number at most \(L\). We obtain
+\[
+      \sum_i (|C_i|+|E_i|+M_i^x|A_i|+M_i^y|T_i|)\le C'.
+\]
+In particular (11) gives \(\sum_i |D_i A_i T_i|\le C'\).
+As in (27) of \opp, expanding
+\(1-A_i=\sum_{k>i} C_k\), \(1-T_i=\sum_{l<i} E_l\) gives
+\[
+ \begin{split}
+ h={}&\sum_i D_i A_i T_i
+       +\sum_k C_k\sum_{i<k}D_i
+       +\sum_l E_l\sum_{i>l}D_i\\
+     &\hspace{12mm} -\sum_{l+1<k} C_k E_l\sum_{l<i<k}D_i .
+ \end{split}                                                       \tag{14}
+\]
+The sum of the absolute values of the terms of all four
+outer sums is bounded by \(C'\). In the last three we may
+split each inner sum into up to \(L+1\) consecutive pieces
+and retain such a bound, since every consecutive piece of
+the \(D_i\)'s has norm at most \(2C_\phi\).
+
+\lbl{Checking the first sum.}
+The negative degrees of \(A_i\) occur only in \(w\)
+and cost at most \(\sum_{j>i}q_j/32\le q_i/32\).
+The negative degrees of \(T_i\) occur only in \(z\) and cost
+at most \(p_i/32\). Since \(D_i\) starts strictly above
+\(p_i/2\) in \(z\) and at least at \(q_i\) in \(w\),
+this term contains the monomial in (4) at \(i\).
+All checks concern Fourier supports on the torus and can
+first be made on Fej\'er approximants preserving the gaps.
+
+\newpage
+\pdfbookmark[1]{Divisibility after the split}{divide}
+\sect{05\quad PROOF OF THEOREM 3}{Assigning the remaining terms}
+The bounds for the starting frequencies of the other factors
+are as follows, whenever the factors are nonzero.
+\[
+ \begin{array}{c|cc}
+               &z&w\\ \hline
+ C_k\ (k>L)    &p_{k-L}&-q_k/16\\
+ E_l\ (l+L\le n)&-p_l/16&q_{l+L}
+ \end{array}
+\]
+These bounds follow from the gaps in (12) and geometric
+summation of the degrees in the other coordinate.
+
+\lbl{The second sum.}
+Keep the prefix \(i\le k-L\) as one piece. It starts at
+least at \(q_{k-L}\) in \(w\), so its product with \(C_k\)
+contains the monomial in (4) at \(k-L\).
+Keep each of the at most \(L-1\) remaining \(D_i\)'s
+separately. Each product contains its own monomial since
+\(q_k\le q_i\) and \(C_k\) uses only nonnegative \(z\) powers.
+
+\lbl{The third sum.}
+Keep the suffix \(i\ge l+L\) as one piece. It starts
+strictly above \(p_{l+L}/2\) in \(z\). Its product
+with \(E_l\) contains the monomial at \(l+L\).
+Each of the remaining terms has its own monomial since
+\(p_l\le p_i\).
+
+\lbl{The fourth sum.}
+Keep \(l<i\le k-L\) as one piece if it is nonempty.
+Then \(p_l\le p_{k-L}\), and \(C_k E_l\) has \(z\) powers
+at least \((15/16)p_{k-L}\).
+The piece supplies \(w\) powers at least \(q_{k-L}\),
+so the product contains the monomial at \(k-L\).
+Again there are at most \(L-1\) remaining \(D_i\)'s.
+For each one the two possible losses are bounded by
+\(p_i/16,q_i/16\), and its own monomial suffices.
+
+Group by the assigned index and divide by its monomial.
+All quotients are in the bidisk algebra, with the sum
+of their norms bounded pointwise on the torus by \(C'\).
+Apply the maximum principle to the resulting vector with
+the sum norm. This proves (4). \done
+
+In particular, the large distance between the endpoints
+in (7) is compatible with the exact supports in (4).
+It costs a fixed number of extra pieces in (14).
+
+\newpage
+\pdfbookmark[0]{From the decomposition to a column}{use}
+\sect{06\quad PASSAGE TO THE CORONA EQUATION}{A local error in the splitting}
+Here is the version of Theorem 3 of \opp{} we will use.
+Suppose \(0<\delta\le |F|\le1\) and
+\[
+        F=\sum_{j=1}^d u_j(z)v_j(w)+\sum_{t=1}^d h_t ,
+\]
+where \(u_j,v_j\) are bounded analytic scalar and row functions,
+respectively. Suppose the \(h_t\) have representations (4).
+Use a common bound \(B\) for the factors, the \(h_t\)'s
+and the absolute sums in (4). At \emph{every} index \(i\)
+for \(h_t\) assume a splitting
+\[
+ \begin{split}
+ h_t&=a_i+b_i+c_i,\qquad
+           \deg_z a_i\le H p_i,\qquad \deg_w b_i\le H q_i ,\\
+       \supnorm{a_i}+\supnorm{b_i}&\le B,\qquad
+                       \supnorm{c_i}\le\delta/(4d).
+ \end{split}                                                      \tag{15}
+\]
+All terms belong to \(A^m\). The indices and thresholds may
+be different for each \(h_t\).
+Then there is a solution of norm at most \(C(m,\delta,d,B,H)\).
+
+\lbl{Reason for the error allowance.}
+Repeat pages 3--7 of \opp{} on a sequence with unbounded costs.
+The existence of a character \(\chi\) killing \(F\), the
+dichotomy for coordinate powers, and the vanishing of the
+unavailable lists in the character use no splitting.
+Select the available lists successively. For selected lists
+the bounds in (15) relative to the exponents in (4)
+are at most \(4H\). Freeze \(a_i,b_i\) in their low degree
+variables by the same phase constraints. Include their frozen
+values among the one-variable tests for choosing ordinary
+points. Unavailable lists are small there as on page 7 of
+that note. At a selected index the extra term \(c_i\)
+costs at most \(\delta/(4d)\) both in the character and at
+the ordinary point. Thus, with arbitrarily small remaining
+error,
+\[
+                 |F(z,w)|\le|\chi(F)|+\delta/2+o(1),
+\]
+which is impossible. This proves the assertion. \done
+
+In particular we may apply either result to each of finitely
+many bounded lists with a background of separated products,
+using \(\delta/(4d)\) for the block bound in Theorem 2.
+
+\newpage
+\pdfbookmark[1]{Proof of Theorem 1}{p1}
+\sect{06\quad SUMMABLE POWERS}{Proof of Theorem 1}
+Take \(h=F-F(0,0)\), so \(\supnorm h\le2\).
+Use the \(p_i,q_i,P_i,Q_i\) of Theorem 1 in Theorem 3, adding
+\(p_{n+1}=2P_n\). Then the \(D_i\) are exactly the original
+blocks. Indeed at \(p_{i+1}\) the smooth cutoff keeps every
+exponent through \(P_i\), and it kills the entire next block
+and every later one. Thus all the hypotheses on supports hold.
+
+Take \(L=\max(2,\lceil b\rceil)\). Write the two adjacent
+ratios as \(\alpha_j=P_j/p_{j+1}\),
+\(\beta_j=Q_{j+1}/q_j\). For \(i>L\),
+\[
+      \frac{P_{i-L}}{p_i}\le\prod_{j=i-L}^{i-1}\alpha_j
+              \le\frac1L\sum_{j=i-L}^{i-1}\alpha_j^L
+              \le\frac1L\sum_{j=i-L}^{i-1}\alpha_j^b .
+\]
+The first inequality uses \(p_j\le P_j\), and the last
+uses \(\alpha_j\le1\). Similarly for \(i+L\le n\),
+\[
+     \frac{Q_{i+L}}{q_i}\le\prod_{j=i}^{i+L-1}\beta_j
+                        \le\frac1L\sum_{j=i}^{i+L-1}\beta_j^b .
+\]
+Summing gives (3) with the very same \(K\) as in (1).
+Theorem 3 therefore gives (4) with the required uniformity.
+
+For (15), if \(P_i\le H p_i\), use the prefix through \(i\)
+and the remaining suffix. The suffix has \(w\) degree at
+most \(q_i\). Otherwise use the prefix through \(i-1\)
+and the suffix starting at \(i\). This prefix has \(z\)
+degree at most \(p_i\) and the suffix has \(w\) degree
+at most \(H q_i\). The norm bounds follow from the smooth
+cutoffs, and the error is zero in both choices.
+Empty sums are allowed. Apply page 10 with the single list
+and the constant row as background. \done
+
+\lbl{A variant.}
+For example, (3) can also hold if only every third gap
+grows. If in each three consecutive gaps one has
+\(\alpha_j\le C/(j+1)^2\), and the analogous condition
+holds independently for \(\beta\), use the products above
+with \(L=3\). This need not give (1) for any \(b\).
+The same conclusion follows directly from (3) and (15).
+
+\newpage
+\pdfbookmark[1]{Proof of Theorem 2}{p2}
+\sect{06\quad ADJACENT BANDS}{Proof of Theorem 2}
+Take integers \(0=b_0<b_1<\cdots<b_n=T\)
+with increments \(s\) except possibly the last, which
+is at most \(s\). Replace \(w\) by \(w^c\) in \(F,h\)
+where \(c=\lceil 8A_0\rceil\).
+The upper and lower bounds on the full row persist.
+Use
+\[
+          p_i=2^{b_{i-1}},\qquad q_i=2^{T-b_i}
+                         \quad(1\le i\le n),\qquad p_{n+1}=2^T .
+\]
+For the new \(h\), each \(D_i\) is precisely
+\(\sum_{b_{i-1}\le j<b_i} d_j(z,w^c)\). Thus
+\(\supnorm{D_i}\le\delta/4\). On this support the original
+exponents satisfy \(p_i/2<k<p_{i+1}\), so
+\[
+            q_i\le cR/p_{i+1}\le c l
+                       \le 2c A_0 R/p_i\le c\,2^T/p_i .
+\]
+Here \(4 A_0 R\le2^T<8 A_0 R\). Take
+\(P_i=p_{i+1},\ Q_i=c\,2^T/p_i\) in Theorem 3.
+The endpoint conditions there hold since \(k\ge1\)
+and \(k\le A_0 R\).
+
+Take \(L=2\) in (3). Each nonzero ratio
+\(P_{i-2}/p_i\) equals \(2^{-s}\).
+Likewise \(Q_{i+2}/q_i=c\,2^{-s}\).
+Neither comparison uses the possibly shorter last increment.
+Since \(n\le T\), the sum in (3) is at most \(1+c\).
+If \(s=\lceil \alpha\log_2(T+1)\rceil\) with
+\(\alpha>0\), take \(L\ge2\) with \((L-1)\alpha\ge1\).
+The same calculation gives the factor \(2^{-(L-1)s}\)
+in each comparison. Thus (4) holds with common bounds.
+
+In (15) put \(c_i=D_i\) for the single list.
+The prefix ending before \(i\) has \(z\) degree at most \(p_i\).
+The suffix starting after \(i\) has \(w\) degree at most
+\(c\,2^T/p_{i+1}=c q_i\).
+This proves the required splitting and yields the solution
+for \(F(z,w^c)\). Average that solution over the rotations
+\(w\mapsto\zeta w,\ \zeta^c=1\). The averaged column
+is a function of \(z,w^c\) with the same bound.
+It therefore gives a solution for the original row. \done
+
+\newpage
+\pdfbookmark[0]{An example}{example}
+\sect{07\quad AN EXAMPLE}{Many adjacent bands with a common lower bound}
+Let \(r\ge1\) be an integer, \(R=2^r\), and put
+\[
+   e_j(z)=\frac1{2^j}\sum_{k=2^j}^{2^{j+1}-1} z^k,\qquad
+   u(z,w)=\frac1{r+1}\sum_{j=0}^r e_j(z)e_{r-j}(w).
+\]
+Let \(\omega=\exp(2\pi i/3)\), \(v(z,w)=u(\omega z,w)\)
+and use the row
+\[
+                   F=\tfrac13(1-u,\ 1-v).
+\]
+Both entries have a zero on the torus, at \((1,1)\) and
+\((\bar\omega,1)\), respectively. The nonconstant
+support lies in \(R\le k l\le 4R\). It includes every
+pair in each of \(r+1\) abutting dyadic rectangles.
+
+Clearly \(|F|\le2\sqrt2/3\). For each \(j\), at most
+half the integers in \([2^j,2^{j+1})\) are divisible by three.
+For \(j=0\) this is immediate. For \(j\ge1\), split into
+pairs of consecutive integers. Since \(|1+\omega^k|=1\)
+off the multiples of three, it follows that
+\[
+       |u+v|\le 3/2,\qquad
+              |F|\ge |2-u-v|/(3\sqrt2)\ge1/(6\sqrt2).
+\]
+For an interval of at most \(s\) consecutive smooth bands
+in (2), the difference of the two endpoint cutoffs sees
+at most \(s+2\) of the summands in \(u,v\).
+Each summand before division by \(r+1\) has norm at most
+one. The norm in (2) is consequently at most
+\(C(s+2)/(r+1)\), tending to zero with \(r\).
+The hypotheses of Theorem 2 hold for large \(r\).
+
+In this example there is also a short direct solution using
+the sum of the entries. The example illustrates only the
+support and size hypotheses. The proof of Theorem 2 requires
+no lower bound for any fixed linear combination.
+
+\lbl{What the proof leaves open.}
+For the full hyperbolic region, one does not have (2)
+from the corona lower bound. Even a single monomial with a
+large coefficient can violate (2). The difficulty is to
+handle arbitrarily long lists of windows of substantial norm.
+The estimates give no bound in this situation.
+\end{document}

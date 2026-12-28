@@ -1,0 +1,615 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Rotation bounds for the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Summary and setting}{intro}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 17 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Rotation bounds for the bidisk\\[1pt] corona problem\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Here we study the disk formulation of the bidisk problem in
+Sections 31--37 of \emph{A singular generator in the bidisk corona
+problem}. It uses an algebra with prescribed Taylor zeros.
+The goal is to bound the distance of \(h\) to this algebra using
+the distances of \(f_i h\). We obtain a stronger estimate for the
+change in \(h\) under rotation or holomorphic substitution.
+For the extremal Blaschke products, this also restricts the
+distribution of the measures attaining the distance.
+
+\lbl{Setting.}
+For an integer \(N\ge2\) put \(Z=t^N,\ W=t^{N+1}\),
+\(M=N(N+1)\) and \(d=N^2-N-1\). Use
+\[
+  \La=\{iN+j(N+1):i,j\ge0\text{ integers}\},\qquad
+  \Ar=\{h\in H^\infty(\D):\supp\ft h\subset\La\}.
+\]
+Take \(f=(f_1,\ldots,f_m)\) in the closed unit ball of \({\Ar}^m\) in
+the entrywise norm. We assume that for \(l=N,N+1\),
+\(0\le b<1\) and \(t\in\D\),
+\[
+ \max_i
+ \left|\frac{\sum_{\xi^l=1} |1-b\xi|^{-2} f_i(\xi t)}
+                   {\sum_{\xi^l=1} |1-b\xi|^{-2}}\right|
+                \ge\delta>0 .                                     \tag{1}
+\]
+This includes the usual lower bound by taking \(b\uparrow1\).
+For \(h\in H^\infty(\D)\) write
+\[
+ \Delta(h)=\operatorname{dist}_{H^\infty}(h,\Ar),\qquad
+        \eps(h)=\max_i\Delta(f_i h).
+\]
+Uniform division in \(\Ar\) under (1) for all \(m\) would give the full
+bidisk theorem, hence also the singular-generator conclusion of
+Theorem D. For two entries it suffices to prove
+\(\Delta(h)\le C(\delta)\eps(h)\) for all \(h\).
+The bounds proved here retain a factor which can grow with \(N\).
+
+\newpage
+\pdfbookmark[0]{Substitutions and extremal measures}{results}
+\sect{01\quad THE ESTIMATES}{How much does substitution change the class?}
+Throughout, \(C\) and \(0<\alpha<1\) can be chosen in terms of
+\(m,\delta\) only. Put
+\[
+       \Lfun(s)=(1+\log(1+s))^\alpha,\qquad s\ge0 .
+\]
+Let \(v\) be holomorphic on the disk with \(|v|\le1\)
+and \(v^N,v^{N+1}\in\Ar\). Write
+\[
+          \gamma=N\max\{\supnorm{1-v^N},\supnorm{1-v^{N+1}}\}.
+\]
+Then we have
+\[
+ \boxed{\quad \Delta\big(h(t v(t))-h(t)\big)
+          \le C\eps(h)\min\{\gamma,\Lfun(\gamma)\}. \quad}         \tag{2}
+\]
+In particular rotation by \(j\) steps among the \(N\)-th or
+\((N+1)\)-st roots of unity costs at most
+\(C\eps(h)\Lfun(|j|)\). A radial contraction \(t\mapsto rt\)
+costs at most \(C\eps(h)\Lfun(M(1-r))\).
+
+A finite Blaschke product \(B\) with \(\Delta(B)=1\) has a probability
+\(\mu\) on \(\T\) with \(\bar B\mu\) annihilating \(\Ar\)
+(see page \pageref{witness}). Every such probability with a density
+satisfies
+\[
+      \int_\T |B(tv(t))-B(t)|^2\,d\mu(t)
+                \le C\eps(B)\min\{\gamma,\Lfun(\gamma)\}.          \tag{3}
+\]
+Despite this small change, the image of \(\mu\) by \(t\mapsto(Z,W)\)
+cannot put much mass in a small square. For \(x,y\in\T,\ R\ge1\),
+\[
+ \boxed{\quad
+ \mu\{t: |Z-x|\le R/N,\ |W-y|\le R/N\}
+                  \le C\eps(B)\Lfun(R).\quad}                     \tag{4}
+\]
+We also improve a bound from Section 59 of the preceding paper to
+\[
+      1\le C\eps(B)\Lfun(\deg B).                                 \tag{5}
+\]
+A uniform bound in (2) for the rotations by all \(N\)-th roots would
+suffice for two entries. Indeed their average sends \(h\) into \(\Ar\).
+Equation (4) at \(R=2N\) also shows precisely why its dependence on
+\(R\) matters.
+
+\newpage
+\pdfbookmark[0]{Inputs from the previous paper}{inputs}
+\sect{02\quad THE TWO INPUTS}{Powers and the coefficient at the last gap}
+We record explicitly what is used from the preceding paper.
+The references to numbered sections above 20 refer to that paper.
+
+\lbl{The power estimate.}
+By (81) of Section 37 with the saving in (144) of Sections 60--62,
+for \(1\le L\le N\) there are columns in \({\Ar}^m\) with
+\[
+       fG=Z^L,\quad fH=W^L,\qquad
+           \supnorm G+\supnorm H\le C\Lfun(N/L).                  \tag{6}
+\]
+There is also a solution for 1 bounded by \(C\Lfun(N)\).
+Multiplying these equations by \(h\) and subtracting approximants
+to \(f_i h\) gives
+\[
+    \Delta(Z^L h)+\Delta(W^L h)\le C\eps(h)\Lfun(N/L),
+    \qquad \Delta(h)\le C\eps(h)\Lfun(N).                          \tag{7}
+\]
+Constants absorb the number of entries.
+
+\lbl{The estimate near \(d\).}
+Let \(H^1_{\La}\) be the subspace of \(L^1(\T)\) with spectrum in
+\(\La\). There is a fixed \(0<\eta<1/20\) and a bounded smooth
+frequency cutoff \(Q\) on \(H^1_{\La}\) such that
+\[
+ \begin{split}
+ \supp \ft{Qa} &\subset
+  \{d+iN+j(N+1): |i|,|j|\le2\eta N,\quad i>0\text{ or } j>0\},\\
+ a-Qa&=fb,\quad b\in (H^1_{\La})^m,\qquad
+               \n{Qa}_1+\n b_1\le C\n a_1.                      \end{split}\tag{8}
+\]
+This is (105)--(108) of Section 46. The cutoff is a product of two
+periodic cutoffs in the residues of \(k-d\) modulo \(N+1,N\)
+and a smooth cutoff in \((k-d)/N^2\).
+We need it only for the estimates allowing arbitrary argument and
+radius in (2). The two finite rotation groups and (5) use just (7).
+
+\lbl{Why \(d\) occurs.}
+For any integer \(k=Nq+j\) with \(0\le j<N\), membership in \(\La\)
+is equivalent to \(q\ge j\). Thus \(k\notin\La\) if and only if
+\(d-k\in\La\). In particular all integers greater than \(d\)
+belong to \(\La\).
+
+\newpage
+\pdfbookmark[0]{Cutoffs in one residue}{res}
+\sect{03\quad REMOVING RESIDUES}{One power treats the entire complement}
+Use normalized circle measure. Throughout, a smooth cutoff
+\(\chi\) is even, equal to 1 on \([-1,1]\) and zero outside
+\((-2,2)\). Denote by \(S_D\) the multiplier \(\chi(k/D)\).
+For \(l=N\) or \(N+1\) let \(P_{l,L}\) be the multiplier
+\[
+     \chi\big(r_l(k)/L\big),\qquad
+      r_l(k)\equiv k\pmod l,\quad -l/2<r_l(k)\le l/2 .
+\]
+Use \(1\le L\le N/8\). All these operators are uniformly bounded
+on \(L^1\) and \(L^\infty\). For \(S_D,\ D\ge1\), the kernel is at most
+\(C D(1+D|\theta|)^{-2}\) in principal angles, by two differences of
+its coefficients. For \(P_{l,L}\), sample the smooth \(l\)-periodic
+extension of \(\chi(s/L)\) from the centered interval.
+Its Fourier coefficients have bounds \(C(L/l)(1+|j|L/l)^{-2}\)
+by integration twice by parts. The resulting combination of rotations
+has bounded sum of absolute coefficients. These facts apply also to
+any fixed smooth compactly supported profile after adjusting its scale.
+
+We claim
+\[
+              \Delta((I-P_{l,L})h)\le C\eps(h)\Lfun(N/L).          \tag{9}
+\]
+Take \(l=N+1\) and an integer \(L\). Approximate \(Z^L h\)
+by \(a\in\Ar\) according to (7). On the circle apply \(I-P_{l,L}\)
+to \(t^{-LN}a\). Every exponent of \(a\) can be written as
+\(iN+j(N+1)\), with \(0\le i\le N,\ j\ge0\). If \(i\ge L\),
+subtracting \(LN\) leaves an exponent in \(\La\).
+If \(i<L\), the shifted exponent is congruent to \(L-i\) modulo
+\(N+1\), so the multiplier kills it.
+Thus \((I-P_{l,L})(t^{-LN}a)\in\Ar\), and the error is bounded
+by the operator norm times the original error.
+For \(l=N\) interchange the roles, using \(W^L\).
+For a real \(L\) one may use \(\lfloor L\rfloor\) as the power
+without changing the multiplier. \done
+
+The argument controls a whole complement in a single step.
+In particular the exponent in (6) survives without a loss from
+summing the costs of successive annuli.
+
+
+\newpage
+\pdfbookmark[0]{Rotations}{rots}
+\sect{04\quad THE TWO CYCLIC GROUPS}{Turning through a prescribed number of steps}
+Let \(\xi^l=1\), \(l=N\) or \(N+1\), and set
+\(u=|\arg\xi|\in[0,\pi]\). Then
+\[
+          \Delta(h(\xi t)-h(t))
+                         \le C\eps(h)\Lfun(Nu).                   \tag{10}
+\]
+If \(u=0\) the difference vanishes. When \(u\ge1/64\) or
+\(N<64\), use (7), since rotations preserve \(\Ar\) and the norm.
+Otherwise let \(L\) be the largest power of two at most \(1/(8u)\).
+Since \(u\ge2\pi/l\), \(2L\le N/8\).
+For \((I-P_{l,L})h\) the bound follows by (9), since
+\(L>1/(16u)\).
+
+Write \(P_{l,L}h\) as \(P_{l,1}h\) plus the differences
+\[
+            h_D=(P_{l,2D}-P_{l,D})h,\qquad D=1,2,\ldots,L/2
+                      \quad\text{in powers of two}.
+\]
+By (9), \(\Delta(h_D)\le C\eps(h)\Lfun(N/D)\).
+On the support of \(h_D\), rotation minus identity has the multiplier
+\(\xi^{r_l(k)}-1\). Insert a smooth cutoff equal to 1 through
+\(|r_l(k)|\le4D\) and zero from \(8D\) onwards. The operator on
+the quotient by \(\Ar\) has norm at most \(C u D\).
+Indeed in the rescaled variable \(r_l(k)/D\) the product of this
+cutoff and the difference has its first two derivatives and its
+value bounded by \(C uD\). Apply the periodic multiplier proof on
+page 4. The multiplier preserves \(\Ar\), which gives the same bound
+on the quotient. On \(P_{l,1}h\) use the same estimate with \(D=1\)
+and the second part of (7).
+
+The resulting sum is bounded by
+\[
+   C\eps(h) \sum_{D\le L} uD\,\Lfun(N/D)
+                     \le C'\eps(h)\Lfun(Nu),
+\]
+where the sum is dyadic. To verify this put \(D=2^{-s}L\) and
+use \(\Lfun(N/D)\le C(1+s)^\alpha\Lfun(Nu)\).
+This proves (10). \done
+
+\newpage
+\pdfbookmark[0]{A cutoff in the ordinary disk frequency}{tail}
+\sect{05\quad FROM RESIDUES TO DEGREE}{The error after a Taylor cutoff}
+For \(D\ge1\) we have
+\[
+            \Delta((I-S_D)h)\le C\eps(h)\Lfun(M/D).               \tag{11}
+\]
+We may assume \(32N\le D<d\). For \(D<32N\) use (7) and
+boundedness of \(S_D\) on the quotient, and for \(D\ge d\) the
+distance is zero. We use the dual formula
+\[
+     \Delta(g)=\sup_{a\in H^1_{\La},\,\n a_1\le1}
+                         |\ft{ag}(d)| .                          \tag{12}
+\]
+Indeed the annihilator in \(L^1\) of \(\Ar\) is \(t^{-d}H^1_{\La}\)
+by the symmetry on page 3, and the annihilator of this subspace in
+\(L^\infty\) is \(\Ar\). Extend the functional of \(g\) on the
+subspace by Hahn--Banach to obtain (12).
+
+For \(a\) in (12) transfer the multiplier \(I-S_D\) on \(h\)
+to the multiplier \(1-\chi((d-k)/D)\) on \(a\). Call the result \(a'\).
+It has bounded \(L^1\) norm and still lies in \(H^1_{\La}\).
+By (8), \(a'-Qa'\) has a bounded \(H^1_{\La}\) lift through \(f\).
+
+Put \(L=\lfloor D/(16N)\rfloor\). At the indices in (8) we have
+\[
+     |d-k|=|iN+j(N+1)|>D,\qquad
+     r_{N+1}(k-d)=-i,\qquad r_N(k-d)=j
+\]
+whenever the coefficient of \(Qa'\) is nonzero.
+Apply the smooth multiplier \(1-\chi(i/L)\) to this part.
+The result is divisible in \(H^1_{\La}\) by \(Z^L\).
+Indeed for \(i>L\) use
+\(k=(i-1)N+(N-1+j)(N+1)\).
+For \(i<-L\) we must have \(j>0\), and can use
+\(k=(N+i)N+(j-1)(N+1)\). In both cases the first coefficient
+is at least \(L\).
+
+\newpage
+\pdfbookmark[0]{The small holomorphic substitutions}{subs}
+\sect{05\quad PROOF CONTINUED}{Moving the argument inside the disk}
+The remaining part has \(|i|\le2L\), so \(|j|>2L\)
+since \((4N+2)L<D\). It is divisible by \(W^L\) by the two representations
+on page 6, using the second one for \(j>2L\) and
+the first for \(j<-2L\), when \(i>0\).
+Both parts have bounded \(L^1\) norm by the periodic multiplier
+bound on page 4. Division by a monomial preserves this norm.
+Thus (6) gives \(a'=fb'\) with
+\(\n{b'}_1\le C\Lfun(M/D)\). In the coefficient of \(a'h\) at
+\(d\), subtract \(\Ar\) approximants to \(f_i h\), since their
+products with \(b'_i\) have a zero there. This proves (11)
+by (12). \done
+
+\lbl{Substitution near 1.}
+Assume \(|u|\le1\) holomorphic with \(u^N,u^{N+1}\in\Ar\).
+Composition \(C_u h(t)=h(tu(t))\) acts contractively on the quotient.
+It preserves \(\Ar\) by substitution on monomials and passage to
+Taylor coefficients. Put \(r=\supnorm{1-u}\). Then
+\[
+    \Delta(C_u h-h)\le C\eps(h)\min\{Mr,\Lfun(Mr)\}.               \tag{13}
+\]
+Here is a useful bound on a polynomial \(p\) of degree at most \(4D\)
+with \(D\ge1\),
+\[
+              \Delta(C_u p-p)\le C rD\,\Delta(p).                \tag{14}
+\]
+Given an approximant \(a\in\Ar\), replace it by \(S_{4D}a\).
+The difference is a polynomial of degree at most \(8D\) with norm
+at most \(C\supnorm{p-a}\). Apply Bernstein's inequality on the
+unit circle and the maximum principle for its derivative, then
+integrate along the chord from \(t\) to \(tu(t)\).
+The substituted approximant is still in \(\Ar\).
+This gives (14) by taking the infimum.
+
+
+\newpage
+\pdfbookmark[0]{Joining the three motions}{three}
+\sect{06\quad COMPLETING THE PROOF OF (2)}{One rotation and one substitution}
+To prove (13), we may take \(0<r<1\), using (7) otherwise.
+Let \(K\) be the largest dyadic integer at most \(\min(M,1/r)\).
+For \((I-S_K)h\) use (11) and contractivity of substitution if
+\(1/r<M\). When \(1/r\ge M\), take instead the smallest dyadic \(K\ge M\)
+so this tail is zero in the quotient.
+Telescope \(S_K h\) from \(S_1h\). For the block
+\((S_{2D}-S_D)h\), (11) and (14) give a bound
+\(C rD\eps(h)\Lfun(M/D)\). The first term has the same bound
+for \(D=1\) by (7). Summing as on page 5 gives
+\(C rK\eps(h)\Lfun(M/K)\), as required. \done
+
+\lbl{From \(u\) to \(v\).}
+If \(\gamma\ge N/10\), (7) gives (2).
+For \(\gamma<N/10\), the function \(v\) is nonvanishing and
+\(\supnorm{1-v}\le3\gamma/N\), by dividing \(v^{N+1}\) by \(v^N\).
+Take the logarithm with argument close to 0. The power bounds show
+that for two fixed integers \(j,k\),
+\[
+ \begin{split}
+     N\log v&=2\pi i j+O(\gamma/N),\\
+     (N+1)\log v&=2\pi i k+O(\gamma/N).
+ \end{split}
+\]
+The integers are constant by connectedness.
+Subtracting the equations gives \(j=k\), since
+\(|\log v|\le 4\gamma/N\) and the two logarithms of the powers
+have moduli at most \(2\gamma/N\).
+Also \(|j|\le C\gamma\).
+Put \(\xi=\exp(2\pi i j/N)\), \(u=v/\xi\).
+Then \(\supnorm{1-u}\le C\gamma/N^2\), and \(u\) still meets
+both power conditions. Use the decomposition
+\[
+             C_v h-h=C_u(h(\xi\,\cdot)-h)+C_u h-h.
+\]
+Apply (10) and (13). When \(j\ne0\) the parameter \(\gamma\)
+is bounded below by an absolute positive constant, so the minimum
+in (2) is valid also in that case. \done
+
+\newpage
+\pdfbookmark[0]{Extremal products}{witness}
+\sect{07\quad THE PROBABILITY IN (3)}{Attaining the distance}\label{witness}
+For \(h\) with \(\Delta(h)>0\), choose a least-norm representative
+\(B\) of its class divided by \(\Delta(h)\). It exists by normal
+families since only finitely many Taylor coefficients are prescribed.
+Then \(\supnorm B=\Delta(B)=1\). Formula (12) supplies \(a\) with
+\[
+             \n a_1=1,\qquad a\in H^1_{\La},\qquad \ft{aB}(d)=1 .
+\]
+To see attainment use a maximizing sequence with phases adjusted,
+take a locally uniform subsequential limit and use integral means
+at each smaller radius. The coefficient passes to the limit.
+
+Equality implies \(|B|=1\) and \(t^{-d}aB=|a|\) almost everywhere,
+since a nonzero disk Hardy function has nonzero trace almost everywhere.
+The real function \(|a|\) has no indices below \(-d\), so it is a
+trigonometric polynomial of degree at most \(d\).
+Write \(|a|=|q|^2\) for an outer polynomial \(q\) of degree at most
+\(d\) by Fej\'er--Riesz. Then \(a=I q^2\) with \(I\) inner and
+\[
+        I B q=t^d\bar q\quad\text{on }\T .
+\]
+The right side is the trace of a polynomial of degree at most \(d\).
+It follows by inner factorization that \(B\) is a finite Blaschke
+product of degree at most \(d\). The probability \(d\mu=|q|^2\,dm\)
+satisfies
+\[
+                      \int_\T \bar B g\,d\mu=0
+                                     \quad(g\in\Ar).              \tag{15}
+\]
+This is the extremal reduction of Section 58, included here to specify
+the probability precisely. Any finite Blaschke product of distance 1
+can itself play the role of \(B\).
+
+For an absolutely continuous probability satisfying (15), use
+\[
+ |B(tv(t))-B(t)|^2\le2\re\big(\overline{B(t)}(B(t)-B(tv(t)))\big)
+ \qquad\text{a.e. on }\T .
+\]
+The integral of the right side is at most \(2\Delta(B-C_v B)\)
+by (15). This proves (3). \done
+
+
+\newpage
+\pdfbookmark[0]{Small squares}{small}
+\sect{08\quad PROOF OF (4)}{A single phase in each small square}
+For \(x,y\in\T\) and \(R\ge1\) write
+\[
+      A_R=A_R(x,y)=\{t\in\T: |t^N-x|,\ |t^{N+1}-y|\le R/N\}.
+\]
+We first claim that for some \(b_R\) of modulus 1,
+\[
+             \int_{A_R}|B-b_R|^2\,d\mu\le C\eps(B)\Lfun(R).        \tag{16}
+\]
+If the set is empty we are done. Its Haar measure is bounded above by
+\(C\min(1,R^2/N^2)\). Indeed the possible \(t^N\) form an arc
+of measure at most \(C R/N\), and at each such value at most \(C R\)
+of the \(N\) roots can occur, by the equal spacing of \(t^{N+1}\).
+
+For a matching lower bound with a slightly enlarged square, take
+\(t_0\in A_R\) and write
+\[
+    H_R=\{\xi\in\T: |\xi^N-1|,\ |\xi^{N+1}-1|\le R/N\}.
+\]
+Then \(t_0 H_R\subset A_{2R}\), and
+\(m(H_R)\ge c\min(1,R^2/N^2)\).
+For \(1\le R\le N\) use all
+\(\xi=\exp(2\pi i j/N+i\theta)\) with
+\(|j|\le R/(8\pi)\), \(|\theta|\le R/(8N^2)\).
+The arcs are disjoint and meet the bounds.
+For \(R>N\) use monotonicity.
+
+For \(t\in A_R,\ s\in A_{2R}\) the ratio \(s/t\) lies in \(H_{3R}\).
+Thus by (3) for constant rotations and Fubini,
+\[
+ \begin{split}
+  \int_{A_{2R}}\!\!\int_{A_R}|B(t)-B(s)|^2\,d\mu(t)\,dm(s)
+       &\le\int_{H_{3R}}\!\!\int_\T|B(t)-B(\xi t)|^2\,d\mu(t)\,dm(\xi)\\
+       &\le C m(H_{3R})\eps(B)\Lfun(R).
+ \end{split}
+\]
+The upper and lower bounds just proved show that
+\(m(H_{3R})\le C m(A_{2R})\). Choose \(b_R=B(s)\) for some
+\(s\in A_{2R}\) with at most the mean squared error. This gives
+(16). \done
+
+\newpage
+\pdfbookmark[0]{An analytic peak and the mass estimate}{mass}
+\sect{08\quad USING THE CANCELLATION}{How much of the probability can be there?}
+Fix \(x,y\) and take \(R\ge1\) for which
+\(\mu(A_R)/\Lfun(R)\) is at least half its supremum over \(R\ge1\).
+Write \(m_0=\mu(A_R)>0\).
+For \(R_k=2^k R\) we have
+\[
+      \mu(A_{R_k})\le C(1+k)^\alpha m_0,\qquad
+      \Lfun(R_k)\le C(1+k)^\alpha\Lfun(R).
+\]
+Let \(b=b_R\). Comparing the two phases \(b,b_{R_k}\)
+on \(A_R\) by (16) gives
+\[
+        m_0|b-b_{R_k}|^2\le C(1+k)^\alpha\eps(B)\Lfun(R).
+\]
+Use (16) on \(A_{R_k}\) and the bound on its mass to conclude
+\[
+       \int_{A_{R_k}}|B-b|^2\,d\mu
+             \le C(1+k)^{2\alpha}\eps(B)\Lfun(R).                 \tag{17}
+\]
+
+Put \(\rho=\min(1,R/N)\) and form the function in \(\Ar\)
+\[
+  p(t)=
+    \left(\frac{\rho}{1-(1-\rho)\bar x Z}\right)^{1/3}
+    \left(\frac{\rho}{1-(1-\rho)\bar y W}\right)^{1/3}
+\]
+with principal roots. Then \(\re p\ge |p|/2\) and
+\(|p|\ge c\) on \(A_R\). On \(A_{R_{k+1}}\setminus A_{R_k}\)
+it is at most \(C2^{-k/3}\), by
+\(|1-(1-\rho)u|\ge c(\rho+|1-u|)\) on the circle.
+Consequently (17) gives
+\(\int|p||B-b|^2\,d\mu\le C\eps(B)\Lfun(R)\).
+By (15) and Cauchy--Schwarz,
+\[
+  \tfrac12\int |p|\,d\mu
+     \le\left|\int (\bar b-\bar B)p\,d\mu\right|
+     \le\left(\int |p|\,d\mu\right)^{1/2}
+                         \left(C\eps(B)\Lfun(R)\right)^{1/2}.
+\]
+Thus \(m_0\le C\eps(B)\Lfun(R)\), and the choice of \(R\)
+proves (4) at all scales. \done
+
+
+\newpage
+\pdfbookmark[0]{Degree and the boundary derivative}{degree}
+\sect{09\quad CONSEQUENCES FOR THE ZEROS}{The degree and the angular derivative}
+For any bounded disk function \(h\) set
+\[
+     R(h)=\sum_{D=1,2,4,\ldots}D\max_{D\le k<2D}|\ft h(k)|.
+\]
+For \(1\le L\le N/32\), take \(l=N+1\) in (9). In the part
+\(P_{l,L}h\), only coefficients within \(2L\) of \(l\mathbb Z\)
+can remain. Choose \(i\) with \(|f_i(0)|\ge\delta\) and let
+\(J=\lfloor N/3\rfloor\). Since \(N\) is the first positive nongap,
+\(S_J(f_i h)=f_i(0) S_J h\), and \(S_J\) sends \(\Ar\)
+to constants. Therefore \(S_J h\) differs from a constant by at most
+\(C\eps(h)\) in norm.
+
+All retained indices of \((I-S_J)h\) are at least \(N/2\)
+after applying \(P_{l,L}\). In each dyadic interval \([D,2D)\)
+meeting this range there are at most \(C D L/N\) retained indices.
+Adding their coefficient moduli gives
+\[
+            \Delta(h)\le C\eps(h)\Lfun(N/L)+C(L/N)R(h).           \tag{18}
+\]
+For a Blaschke product \(B\) of degree \(b\), \(R(B)\le C b\).
+The next page recalls the short trace proof. Choose
+\(L=\lfloor c N/(1+b)\rfloor\) with \(c>0\) small and fixed.
+When \(L\ge1\), (18) implies (5) by absorption.
+Otherwise \(N\le C(1+b)\) and (7) suffices. \done
+
+\lbl{At the norming probability.} For every \(B,\mu\) as in (15),
+\[
+                \int_\T |B'|\,d\mu\le C M\eps(B).                 \tag{19}
+\]
+Indeed take \(u=r<1\) in (13). By (15),
+\(\abs{\int\bar B(B-B(r\,\cdot))\,d\mu}\le C M(1-r)\eps(B)\).
+Divide by \(1-r\) and let \(r\uparrow1\), using the analytic
+continuation of the finite product. The boundary identity
+\(\bar B(t)t B'(t)=|B'(t)|\) follows by differentiating
+its factors.
+
+\newpage
+\pdfbookmark[0]{Trace calculation and remaining estimate}{trace}
+\sect{09\quad A FINITE RANK CALCULATION}{Why the degree is enough in (18)}
+The Hankel matrix \(H=(\ft B(i+j+1))_{i,j\ge0}\) is a contraction.
+Indeed it gives the nonnegative coefficients of the product of \(B\)
+with an \(L^2\) function supported at the indices \(-1,-2,\ldots\).
+Its rank is at most \(b\). Write \(B=P/Q\) with degrees at most
+\(b\), \(Q(0)\ne0\), and use the coefficient recursion for
+\(k>b\) to express each column after the first \(b\)
+in terms of earlier columns. Thus the trace norm is at most \(b\).
+
+For each dyadic \(D\ge16\) choose a maximizing \(k\in[D,2D)\).
+On the partial antidiagonal \(i+j+1=k,\ k/3\le i\le k/2\)
+put a constant of modulus 1 giving a nonnegative contribution
+in the Hilbert--Schmidt pairing with \(H\), and zero elsewhere.
+This matrix has norm at most one and the contribution is at least
+\(c D|\ft B(k)|\). Both indices lie between \(D/4\) and \(2D\).
+Group the dyadic exponents modulo four. In one group, the sum over
+any finite set of these partial antidiagonals is still a contraction,
+by disjointness of the row and column ranges. Pair with \(H\) and
+use the trace norm. Adding the four bounds and the finitely many
+small scales proves \(R(B)\le C b\) when \(b\ge1\).
+It is zero for a constant. \done
+
+\lbl{The remaining estimate.}
+For a hypothetical sequence of extremal products with \(\eps(B)\to0\),
+(5) forces degrees tending to infinity and (4) forces vanishing mass
+in every square of side \(O(1/N)\), uniformly over its center.
+At the same time (16) bounds the mean square variation there.
+
+To obtain the two-entry corona theorem from this argument it would
+suffice to bound
+\[
+               \Delta(B(\xi t)-B(t))\le C(\delta)\eps(B)
+                                 \qquad(\xi^N=1)
+\]
+for all extremal products, including rotations through angles of
+order one. Averaging gives the distance bound for \(B\),
+then for every \(h\) by page \pageref{witness}. Section 35 of the
+preceding paper gives the conclusion. The present proof leaves
+the factor \(\Lfun(N|\arg\xi|)\) in (10).
+\end{document}

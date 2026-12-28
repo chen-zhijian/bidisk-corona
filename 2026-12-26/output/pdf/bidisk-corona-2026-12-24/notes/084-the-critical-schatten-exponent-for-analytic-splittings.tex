@@ -1,0 +1,877 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={The critical Schatten exponent for analytic splittings},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qtr}{\tau_N}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\dA}{\dd A}
+\newcommand{\dW}{\dd W}
+\newcommand{\sps}{S_{p,N}}
+\newcommand{\tps}{S_{p',N}}
+\newcommand{\pstar}{p_{\!*}}
+\newcommand{\bW}{\overline W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ang}{\vartheta}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\ranx}{\operatorname{ran}}
+\newcommand{\sep}{\operatorname{sep}}
+
+\newcommand{\Jt}{\mathfrak J}
+\newcommand{\Xn}{\mathfrak X}
+\newcommand{\Yh}{\mathcal Y}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Mat}{\mathbb M}
+\newcommand{\stp}{\sigma}
+\newcommand{\trN}{\tau}
+\newcommand{\uss}{\mathfrak u}
+\newcommand{\nnu}{\nu^\circ}
+\newcommand{\dualn}{\Jt^\circ}
+\newcommand{\On}{\mathrm{op}}
+\newcommand{\Hinf}{H^\infty}
+\newcommand{\Upp}{\Upsilon}
+
+\newcommand{\qX}{\mathfrak q}
+\newcommand{\Qn}{\mathfrak Q}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Xb}{\mathcal X}
+\newcommand{\PS}{\Psi}
+\newcommand{\psig}{\mathfrak e}
+\newcommand{\wH}{\mathcal H}
+\newcommand{\WT}{\Theta}
+\newcommand{\kkk}{\mathcal I}
+\newcommand{\smx}{\mathsf M}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\Hdisc}{H^2(\D)}
+
+\newcommand{\ol}{\overline}
+\newcommand{\sch}{\mathrm{HS}}
+\newcommand{\sn}{s}
+\newcommand{\dK}{\mathsf D}
+\newcommand{\wtd}{\mathsf H}
+\newcommand{\trp}{\mathsf T}
+\newcommand{\BBa}{\mathbb B}
+\newcommand{\Cxx}{\mathcal X}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\Ci}{\mathsf C}
+\begin{document}
+\pdfbookmark[0]{Critical Schatten exponent}{start}
+{\color{sea}\sffamily\bfseries RESEARCH NOTE\quad / \quad OPERATOR CORONA ESTIMATES\par}
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+The critical Schatten exponent\\[2pt] for analytic splittings\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Fix \(0<d<1\), and write
+\[
+     \theta=\arccos d,\qquad \beta=\theta/\pi,\qquad
+     \gamma=2\beta,\qquad p_*=\frac{1}{\gamma}.
+\]
+Use the normalized norm
+\(\n X_{p,n}=(\Tr |X|^p/n)^{1/p}\) on a matrix with \(n\)
+input columns. Write \(\n X\) for operator norm.
+
+\lbl{Theorem 1.}
+For each \(n\ge2\) there are polynomial matrices forming an
+exact complex at every point of the closed disk,
+\[
+       0\longrightarrow\C^n\xrightarrow{\ A\ }\C^{2n}
+          \xrightarrow{\ B\ }\C^n\longrightarrow 0 .
+\]
+They satisfy \(d^2 I\le A^*A,BB^*\le I\), with equality
+at the upper bound on the circle. Every bounded holomorphic
+right inverse \(Z\) of \(B\) satisfies, for \(1\le p<\infty\),
+\[
+ \boxed{\quad
+   \sup_{t\in\D}\n{Z(t)}_{p,n}
+    \ \ge\ c_d\left(\frac1n\sum_{j=1}^n
+                            (n/j)^{\gamma p}\right)^{1/p}.\quad}    \tag{1}
+\]
+There is a polynomial right inverse with supremum operator
+norm at most \(C_d n^\gamma\). This order is necessary.
+
+In particular the lower bound is \(c_d(\log n)^{1/p_*}\)
+at \(p_*\). Combined with the upper estimate for \(1<p<p_*\)
+in \emph{Normalized Schatten bounds for analytic splittings},
+this identifies the critical exponent and rules out a uniform
+strong estimate at the endpoint.
+
+Sections 9--13 give an application to two commuting matrices
+of size \(O(n\log^2 n)\). Section 14 explains two restrictions
+on using these examples for Theorem D on the bidisk.
+
+\newpage
+\pdfbookmark[0]{Fractional matrices}{fractional}
+\sect{01\quad THE MATRIX}{An estimate at every initial segment}
+Index the coordinates from \(0\) to \(n-1\). For the lower
+shift \(J e_i=e_{i+1}\) with \(J e_{n-1}=0\), put
+\[
+       b(z)=(1-z)^{-\beta}=\sum_{k\ge0} b_k z^k,\quad
+       L=b(J),\qquad M=\varepsilon L L^* .
+\]
+Here the power uses the branch equal to one at zero.
+The number \(\varepsilon>0\) will be fixed depending only
+on \(d\). The recurrence
+\(b_{k+1}/b_k=(k+\beta)/(k+1)\) gives
+\(b_k\asymp_\beta (k+1)^{\beta-1}\), by summing logarithms
+and using the summable quadratic errors. Hence \(b\in H^2\)
+and
+\[
+                \n L\le\sum_{k<n} b_k\le C_d n^\beta.
+\]
+The following estimate is the source of the precise gap.
+Let \(P_k\) project onto indices \(0,\ldots,k-1\).
+For \(x=P_k x,\ k<n\), we have
+\[
+  \n{(I-P_k)Mx}^2+\kappa |(Mx)_k|^2
+              \le s^2\n{Mx}^2,\qquad s=\sin\theta ,              \tag{2}
+\]
+where \(\kappa>0\) depends only on \(d\).
+
+Indeed \(g=\varepsilon L^*x\), identified with a polynomial,
+has degree \(<k\). The coordinates of \(Mx\) are the first
+\(n\) coefficients of \(h=bg\).
+On the circle write \(h=\phi \bar b g\), with
+\[
+    \phi(e^{it})=e^{i\beta(\pi-t)}\quad(0<t<2\pi),\qquad
+             \ft\phi(l)=\frac{s}{\pi(l+\beta)} .
+\]
+The Fourier support of \(\bar b g\) is below \(k\), and
+its norm equals \(\n h_2\). We estimate the coefficients of
+\(h\) starting at \(k\).
+
+\newpage
+\pdfbookmark[1]{Weighted Hilbert matrix}{hilbert}
+\sect{02\quad THE FIRST OMITTED COEFFICIENT}{A strict gain in the first row}
+In reverse order below \(k\), put
+\(a_j=(\bar b g)^{\wedge}(k-1-j)\) for \(j\ge0\).
+Then
+\[
+   \ft h(k+i)=\frac{s}{\pi}\sum_{j\ge0} H_{ij}a_j,\qquad
+         H_{ij}=\frac1{i+j+1+\beta},\quad i\ge0 .
+\]
+This follows by Fourier pairing in \(L^2\).
+For \(w_j=4^{-j}\binom{2j}{j}\) one has
+\[
+ \sum_{j\ge0}\frac{w_j}{i+j+1/2}
+       =\int_0^1 t^{i-1/2}(1-t)^{-1/2}\,dt=\pi w_i.
+\]
+The integral follows from the generating function and
+integration by parts starting at \(i=0\).
+Thus \(h_i'=\sum_j H_{ij}w_j<\pi w_i\).
+For \(\kappa=\pi w_0/h_0'-1>0\), Cauchy--Schwarz gives
+\[
+ \begin{split}
+ \sum_i(1+\kappa\ind_{i=0})|(Ha)_i|^2
+    &\le \pi\sum_i w_i\sum_j H_{ij}|a_j|^2/w_j\\
+    &\le \pi^2\sum_j|a_j|^2 .
+ \end{split}
+\]
+One can first truncate \(a\) and pass to the limit.
+Multiplication by \(s^2/\pi^2\) gives (2) for the infinite
+sequence \(h\) in place of \(Mx\).
+Deleting indices from \(n\) onwards subtracts their squared
+norm on the left and only \(s^2\) times that norm on the
+right. This proves (2). \done
+
+The positive term at the first omitted coefficient will
+absorb the interaction when exactly one power of \(t\) has
+intermediate modulus. The other constants do not depend on
+that power.
+
+\newpage
+\pdfbookmark[0]{Cholesky normalization}{chol}
+\sect{03\quad NORMALIZATION}{Small changes along the diagonal}
+Take the real Cholesky factor \(R\), upper triangular
+with positive diagonal, and set
+\[
+       R^*R=I+M^2,\qquad C=R^{-1},\quad Z_0=M C .
+\]
+We use the subscript to distinguish \(Z_0\) from the inverse
+in (1). Then
+\[
+          C^* C+Z_0^*Z_0=I,\qquad
+                 \n R\le C_d(1+\varepsilon n^\gamma).          \tag{3}
+\]
+For any \(\rho>0\) we can choose \(\varepsilon>0\)
+independently of \(n\) so that
+\[
+                        C_{ii}^2\ge1-\rho^2.                    \tag{4}
+\]
+In fact \(R_{ii}^2\) is the minimum of
+\(\n x^2+\n{Mx}^2\) over \(x\) supported through \(i\)
+with \(x_i=1\). Use \(\n{Rx}^2\) and cancel all entries
+before \(i\) by triangularity.
+
+Put \(a=1/b\in H^\infty\), and take a fixed Taylor
+polynomial \(q\) of \(b\), of degree \(l\), sufficiently long
+that \(p=a q\) satisfies \(\n p_2^2<1+\eta\). This is
+possible by \(H^2\) convergence and \(ab=1\).
+Use \(x_{i-j}=\ft p(j)\) for \(0\le j\le i\).
+Then \(x_i=1\), and \((L^*x)_{i-j}=\ft q(j)\) by \(bp=q\).
+Each column of \(L\) has norm at most \(\n b_2\).
+Consequently
+\[
+           R_{ii}^2\le 1+\eta+
+                 \varepsilon^2\n b_2^2
+                              \left(\sum_{j=0}^l b_j\right)^2 .
+\]
+Choose \(\eta\) first, then decrease \(\varepsilon\).
+Since \(C_{ii}=1/R_{ii}\), this proves (4).
+In particular the whole \(i\)-th column of \(Z_0\) and
+the off-diagonal part of the \(i\)-th column of \(C\)
+have combined norm at most \(\rho\).
+
+\newpage
+\pdfbookmark[0]{The polynomial complex}{complex}
+\sect{04\quad THE TWO MAPS}{Putting powers into the matrices}
+Let \(b_{\rm gap}\ge2\) be an integer specified later.
+The notation \(b_{\rm gap}\) refers only to frequency spacing.
+Use \(m_i=b_{\rm gap}^i\) and define
+\[
+ \begin{gathered}
+   D(t)=\diag(t^{m_i}),\quad G=D M D,\quad
+   W=D^{-1} R D,\qquad V=W^{\trp}=D R^* D^{-1},\\
+   A=\binom{I}{G}W^{-1}=\binom{D^{-1}C D}{D Z_0 D},
+   \qquad B=V^{-1}(-G,\ I).
+ \end{gathered}                                                   \tag{5}
+\]
+Superscript \(\trp\) is transpose. All expressions in (5)
+extend as polynomials through zero by triangularity.
+The maps have the indicated ranks everywhere, \(BA=0\),
+and \(\binom0V\) is a polynomial right inverse of \(B\).
+Since \(M\) is symmetric, \(B\) consists of the transposes
+of the two blocks of \(A\), in reverse order with one sign
+change. Its output singular values coincide with the
+singular values of \(A\).
+
+On \(\T\) we have \(W^*W=I+G^*G\).
+Thus \(A^*A=BB^*=I\) there.
+The norm upper estimates follow by the maximum principle.
+It remains to prove \(A^*A\ge d^2 I\).
+For \(t\ne0\) unitary diagonal factors on the left and
+right of \(A\) remove the phases of \(t\), by (5).
+It suffices to consider \(0\le t\le1\).
+
+We first give a lower bound on an idealized matrix
+where one index is allowed to vary continuously. The
+approximation by actual powers will then use the strict
+margin in that bound.
+
+\newpage
+\pdfbookmark[1]{Prefix estimates}{pref}
+\sect{05\quad THE INITIAL BLOCK}{Measuring the remaining margin}
+Fix \(0\le k<n\) and decompose the indices into those
+before \(k\), index \(k\), and those after it. Write
+\[
+ C=\begin{pmatrix}
+   C_0 & c & *\\ 0&a&*\\0&0&*
+ \end{pmatrix},\qquad
+ Z_0=\begin{pmatrix}
+   Z_1 & z & *\\ w^* & b' & *\\ * & * & *
+ \end{pmatrix}.
+\]
+The symbol \(b'\) here denotes an entry.
+For \(0\le r\le1\) consider the two output blocks
+on the first \(k+1\) inputs,
+\[
+       \binom{\begin{pmatrix} C_0&r c\\0&a\end{pmatrix}}
+             {\begin{pmatrix} Z_1&r z\\r w^*&r^2 b'\end{pmatrix}} .
+\]
+Let \(q_r(u,v)\) be the squared norm of this array applied
+to \((u,v)\in\C^k\oplus\C\). Put
+\(g_r(u,v)=q_r(u,v)-d^2(\n u^2+|v|^2)\).
+
+For any initial segment \(P=P_j\) and \(y=Py\)
+we have \(x=Cy=Px\). By (2), (3),
+\[
+ \begin{split}
+ \n{Cy}^2+\n{PZ_0 y}^2-d^2\n y^2
+       &=s^2\n y^2-\n{(I-P)Mx}^2\\
+       &\ge s^2\n{Cy}^2+\kappa |(Z_0 y)_j|^2 .
+ \end{split}                                                     \tag{6}
+\]
+Omit the last term if \(j=n\). In particular
+\[
+ \begin{aligned}
+ g_0(u,0)&\ge s^2\n{C_0u}^2+\kappa |w^*u|^2,\\
+ g_1(u,v)&\ge s^2\n{C_0u+cv}^2+s^2 a^2|v|^2.
+ \end{aligned}                                                   \tag{7}
+\]
+The second inequality follows by using \(P_{k+1}\).
+It includes the contribution from the diagonal of \(C\).
+
+\newpage
+\pdfbookmark[1]{The transition}{transition}
+\sect{06\quad ONE INTERMEDIATE POWER}{Interpolating the two quadratic forms}
+For \(0<r\le1\) direct expansion gives
+\[
+\begin{aligned}
+ g_r(u,v)={}&(1-r^2)g_0(u,0)+r^2g_1(u,v/r)\\
+ &-(1-r^2)(\n c^2+\n z^2)|v|^2-(1-r^4)|b'|^2 |v|^2\\
+ &-2r(1-r^2)\re\big(\ol{w^*u}\, b'v\big).
+\end{aligned}                                                     \tag{8}
+\]
+The cross terms from \(C_0u,Z_1u\) agree exactly.
+The remaining cross term comes from the bottom right
+entry \(r^2 b'\).
+
+In (7) use
+\(\n{r C_0u+cv}^2\ge r^2\n{C_0u}^2/2-\n c^2 |v|^2\).
+The last line of (8) costs at most
+\[
+   (1-r^2)\kappa |w^*u|^2+
+                            \kappa^{-1}|b'|^2 |v|^2 .
+\]
+By (4) we have \(a^2\ge1-\rho^2\) and
+\(\n c^2+\n z^2+|b'|^2\le\rho^2\).
+It follows that
+\[
+ g_r(u,v)\ge
+ \tfrac12 s^2\n{C_0u}^2+
+       \big(s^2-(2s^2+1+\kappa^{-1})\rho^2\big)|v|^2 .
+\]
+Choose \(\rho>0\) depending only on \(d\) to make the
+parenthesis at least \(s^2/2\) and \(\rho^2\le s^2/2\).
+Fix \(\varepsilon\) as in Section 3. The estimate extends
+to \(r=0\) by continuity.
+
+On later input indices put only the diagonal \(C_{ii}\)
+in the top block, with all other entries involving those
+indices zero. Call this whole matrix \(A_{k,r}\).
+Since \(\n{C_0^{-1}}\le\n R\) when \(k>0\), (3) gives
+\[
+             A_{k,r}^* A_{k,r}\ge
+                         (d^2+c_d n^{-2\gamma})I.                \tag{9}
+\]
+This covers the two extreme cuts as well.
+
+\newpage
+\pdfbookmark[1]{Spacing the powers}{spacing}
+\sect{07\quad UNIFORMITY ON THE DISK}{Returning to the actual powers}
+Write \(b_g=b_{\rm gap}\), \(0<t<1\), and \(h=-\log t\).
+Take \(0<\eta<1/2\).
+If \(h m_i<\eta\) for every \(i\), compare with \(A(1)\).
+The two blocks change by at most \(C\eta\) in operator norm
+by (3) and the diagonal factors in (5). Otherwise let \(k\)
+be the first index with \(h m_k\ge\eta\), and set
+\(r=t^{m_k}\). We claim that for \(\eta b_g\ge2\)
+\[
+            \n{A(t)-A_{k,r}}
+                         \le C(\eta+e^{-\eta b_g/2}).             \tag{10}
+\]
+Indeed on earlier indices \(D\) differs from \(I\) by at
+most \(\eta\) and \(D^{-1}\) by at most \(2\eta\).
+On the first \(k+1\) indices this gives the claim using
+(5), leaving the diagonal entry \(C_{kk}\) unchanged.
+In the lower block each part using an index after \(k\)
+costs at most \(e^{-\eta b_g}\) by the two factors of \(D\).
+In the top block the diagonal is exact and the off-diagonal
+part in column \(k+l,\ l\ge1\), has norm at most
+\[
+                 \exp(-h m_{k+l}/2)\le e^{-\eta b_g^l/2}.
+\]
+Sum these bounds to obtain (10).
+
+Choose \(\eta=c'_d n^{-2\gamma}\) with \(c'_d\) sufficiently
+small. Then an integer \(b_g\le C_d n^4\) can make the
+exponential in (10) at most \(\eta\). Equations (9)--(10)
+imply \(A(t)^* A(t)\ge d^2 I\), using
+\(\n{A(t)}\le1\) and the small norm difference to compare
+the two Gram matrices. The all-early case uses \(A(1)^*A(1)=I\).
+Continuity includes the endpoints.
+
+For any fixed smaller gap \(d'<d\), a constant spacing
+\(b_g=b_g(d,d')\) works by the same proof with constant
+\(\eta\). This distinction will be useful for finite tests.
+
+\newpage
+\pdfbookmark[0]{The inverse cost}{cost}
+\sect{08\quad EXTRACTING COEFFICIENTS}{The critical sum}
+If \(B\binom XY=I\), then \(Y-GX=V\).
+Multiplying on the circle by \(D^*\) on the left, \(D\)
+on the right and averaging gives
+\[
+          \int_\T D^*Y D\,dm=R^*                              \tag{11}
+\]
+because \(M D X D\) has zero mean. Here \(dm\) is
+normalized arc measure. Thus the norm in (1) dominates
+\(\n R_{p,n}\), by convexity and the boundary values of
+bounded holomorphic functions. This quantity dominates
+\(\n M_{p,n}\) by (3).
+
+Use the orthonormal Fourier vectors
+\(v_j=n^{-1/2}(e^{2\pi i j l/n})_{0\le l<n}\).
+For \(j_0(d)\le j\le n/2\) one has
+\[
+                \la M v_j,v_j\ra
+                     =\varepsilon\n{L^* v_j}^2
+                     \ge c_d(n/j)^{2\beta}.
+\]
+Indeed in the first half of the coordinates, after the
+constant phases and normalization, the sums are initial
+segments of \(b(e^{2\pi i j/n})\) of length at least \(n/2\).
+The full sum has modulus at least \((n/(2\pi j))^\beta\).
+The omitted tail is bounded by \(C_d n^\beta/j\) by
+summation by parts using decreasing \(b_l\) and the finite
+geometric series. The convergent series equals its radial
+limit. Choose \(j_0\) to make the error at most half.
+
+The constant vector \(v_0\) gives
+\(\la Mv_0,v_0\ra\ge c_d n^\gamma\) by summing \(b_l\).
+Also \(M\ge c_d I\) since \(L^{-1}\) is a compression
+of multiplication by \(1/b\). Using the \(v_0\) bound for
+the finitely many missing small indices, convexity gives
+\(\Tr M^p\ge\sum_{j=0}^{n-1}\la Mv_j,v_j\ra^p\)
+and (1), adjusting \(c_d\). The polynomial inverse in (5)
+has norm at most \(\n R\) by the maximum principle. \done
+
+\newpage
+\pdfbookmark[0]{What the example rules out}{consequences}
+\sect{09\quad THREE CONSEQUENCES}{Splittings, finite sections and commuting rows}
+\lbl{Graded complexes.}
+Use \(A,B\) in consecutive degrees of a differential \(a\)
+on \(\C^n\oplus\C^{2n}\oplus\C^n\).
+Then \(a^2=0\) and \(d^2 I\le aa^*+a^*a\le I\).
+In the middle degree use \(\rg A=\ker B\)
+and its orthogonal complement. The bottom input block
+of any analytic splitting \(aX+Xa=I\) is a right inverse
+of \(B\) after projection to the middle degree.
+Normalization by \(4n\) changes the bound only by \(4^{-1/p}\).
+
+\lbl{Finite sections.}
+Choose a unit vector \(v\) maximizing
+\(|R^*v|=\n R\). Every vector solution of
+\(B(x,y)=D v\) satisfies \(\int D^* y\,dm=R^*v\).
+This gives a lower bound \(c_d n^\gamma\) for the solution
+norm in \(H^2\). The same calculation works modulo
+\(t^N,\ N=1+\max_i m_i\). Indeed the polynomial \(V\)
+preserves the congruence and all the coefficients read
+from \(y\) have index below \(N\).
+Thus \(B(J_N)\) for the \(N\)-dimensional lower shift has
+smallest output singular value at most \(C_d n^{-\gamma}\).
+At fixed smaller gap, \(\log(nN)=O_d(n)\) with the constant
+also depending on the smaller gap. No power below \(\gamma\)
+of \(1+\log(nN)\) can bound the inverse for these sections.
+
+\lbl{Theorem 2.}
+For each \(0<\gamma<1\) there are pairs of commuting
+holomorphic matrix contractions \(S,T\) of size
+\(N'=O_\gamma(n\log^2 n)\) with uniformly bounded local
+holomorphic commuting B\'ezout coefficients on disks of
+fixed pseudohyperbolic radius. For a constant unit vector
+\(h_*\) the equation \(Sx+Ty=h_*\) requires
+\(\n{(x,y)}_{H^2}\ge c_\gamma n^\gamma\).
+The matrices are rational and regular on the closed disk.
+
+\newpage
+\pdfbookmark[1]{Boundary weights}{metric}
+\sect{10\quad SMALL CYCLES}{Boundary weights in place of high order zeros}
+Take \(d=\cos(\pi\gamma/2)\) and the matrices of Theorem 1.
+On \(\C^{3n}\) put
+\[
+       \BBa(x,y,\sigma)=(B(x,y)-D\sigma,\sigma).
+\]
+It has bounded pointwise right inverses and kernel
+\(\{(A u,0):u\in\C^n\}\), with \(\n u\le d^{-1}\n{Au}\).
+On \(K=\C^{2n}\oplus\C^{3n}\), with \(e=(p,q)\), use
+\[
+          C_1 e=p,\qquad C_2 e=(p-\BBa q)/4 .
+\]
+Both are polynomial contractions. Take
+\(l=\lceil\log_2(4n)\rceil\), with \(0\le i,j\le l\).
+Use a polynomial matrix \(H_{ij}\) invertible on the closed
+disk with
+\[
+ |H_{ij} e|^2=
+     |e|^2+(4^i-1)|C_1e|^2+(4^j-1)|C_2e|^2
+                                         \quad\text{on }\T.     \tag{12}
+\]
+Take \(H_{00}=I\).
+
+To see existence, use the right side as boundary norm
+on \(H^2(K)\). This is equivalent to the ordinary Hardy
+norm for fixed \(n,i,j\). The shift remains an isometry.
+An orthonormal basis for the orthogonal complement of
+\(tH^2(K)\) gives \(\dim K\) columns of a matrix \(Z\).
+All their shifts form a basis by telescoping, as the
+intersection of the shifted spaces is zero. Thus multiplication
+by \(Z\) is a bounded isomorphism from ordinary Hardy space
+onto the weighted space. Its inverse commutes with the shift,
+so it is multiplication by an analytic matrix \(H\).
+Indeed apply the map to constants and then to polynomials.
+Both multipliers are bounded in the ordinary norm, hence
+bounded pointwise by testing the adjoints on Hardy kernels.
+
+\newpage
+\pdfbookmark[1]{The interior norm}{interior}
+\sect{11\quad CONTROLLING THE INVERSE}{Extending a vector at a single point}
+Write \(W_b\) for the matrix of the form in (12).
+Taking all Fourier coefficients using the shifted basis gives
+\(Z^*W_b Z=I\) almost everywhere. Thus \(H^* H=W_b\)
+and \(H=Z^* W_b\) there. The latter has finite upper
+Fourier support since \(W_b\) is a trigonometric polynomial.
+Therefore \(H\) is polynomial and (12) holds everywhere
+on the circle. The pointwise inverse \(Z\) is bounded in
+the disk. This proves the assertion on the closed disk.
+
+Uniformly at each \(t\) we have
+\[
+      |H_{ij}(t)e|\asymp_d |e|_{ij,t}
+                :=|e|+2^i|C_1e|+2^j|C_2(t)e| .                 \tag{13}
+\]
+The lower bound follows by applying the maximum principle
+to \(H_{ij}^{-1}\) and \(2^i C_1H_{ij}^{-1},2^j C_2 H_{ij}^{-1}\)
+using (12). For the upper bound choose a right inverse
+\(L_0\) of \(\BBa(t)\) with \(\n{L_0}\le C_d\).
+Write \(p=C_1e,\ v=4 C_2(t)e\). Then
+\[
+        e=(p,L_0p)+(0,-L_0 v)+(0,(A(t)u,0))
+\]
+for some \(|u|\le C_d|e|\), by Section 10.
+Define the polynomial vector in a variable \(\xi\) by
+\[
+       E(\xi)=(\BBa(\xi)L_0p,L_0p)+(0,-L_0v)
+                                      +(0,(A(\xi)u,0)).
+\]
+It equals \(e\) at \(t\). The first term has zero
+\(C_2(\xi)\)-image, the second has zero \(C_1\)-image,
+and the last has both images zero. Hence (12) gives
+\(|H_{ij}(\xi)E(\xi)|\le C_d |e|_{ij,t}\) on the circle.
+Apply the maximum principle at \(t\). This proves (13).
+We have used only a constant matrix \(L_0\) in this extension.
+
+\newpage
+\pdfbookmark[1]{Commuting shifts}{shifts}
+\sect{12\quad THE PAIR}{Two cyclic shifts and their local inverses}
+Use the orthogonal sum of copies of \(K\) at \((i,j)\)
+with cyclic indexing modulo \(l+1\). At the vertex \((i,j)\)
+write the original input as \(H_{ij} e\).
+In the \(e\) coordinates take the two forward shifts with
+weights \(c_i,c_j\), respectively, where
+\(c_i=1/2\) for \(i<l\) and \(c_l=1\).
+For example the original first block on an ordinary step is
+\(\tfrac12 H_{i+1,j} H_{ij}^{-1}\).
+These rational shifts commute, and
+\[
+                    S^{l+1}=T^{l+1}=2^{-l} I .
+\]
+Both are contractions. On the circle compare the two forms
+(12) across an edge using \(\n{C_i}\le1\) for \(i=1,2\).
+On a return edge the corresponding weight in the form drops
+to zero. Apply the maximum principle inside.
+
+Around each point one can take \(L_0(t)\) analytic and
+bounded by \(C_d\) on a disk of pseudohyperbolic radius
+depending only on \(d\). Multiply the center right inverse
+on the right by \((\BBa(t)L_0)^{-1}\), using the power
+series estimate for \(\BBa\) after a disk automorphism.
+Use the same two projections at all vertices in the \(e\)
+coordinates,
+\[
+           Q(p,q)=(p,L_0(t)p),\qquad P=I-Q .
+\]
+They commute with both shifts. The pair \(S^{-1}P,T^{-1}Q\)
+solves the identity and commutes throughout.
+To check the bound use (13).
+For \(S^{-1}P\), \(C_1P=0,\ C_2P=C_2\), so the changed
+first weight in (13) has no effect. The reverse shift costs
+at most two in scalar weight. For \(T^{-1}Q\) use
+\(C_2Q=0,\ C_1Q=C_1\). Taking the orthogonal sum gives the
+claimed uniform bounds in the original coordinates.
+
+\newpage
+\pdfbookmark[1]{The lower estimate}{last}
+\sect{13\quad ANALYTIC COST}{Testing one vertex with a constant vector}
+Take \(v\) from Section 9 and put \(h_*=((0,v),0)\)
+at \((0,0)\), zero elsewhere. Write \(L_*\) for the
+\(H^2\) norm of a solution. At \((0,0)\) the equation reads
+\[
+     e_1+e_2=((0,v),0),\qquad
+      e_1=H_{l0}^{-1}x_{l0},\quad e_2=H_{0l}^{-1}y_{0l}.
+\]
+In \(e_2=(p,q)\) we have
+\[
+       \BBa q=(0,v)+e',\qquad e'=-C_1 e_1-4 C_2 e_2,\qquad
+                 \n{e'}_2\le C 2^{-l} L_* ,
+\]
+by (12), and \(\n q_2\le L_*\).
+Write \(q=(x',y',\sigma)\). Then
+\(B(x',y')=D v+e''\) with \(\n{e''}_2\le 2\n{e'}_2\).
+By Section 8,
+\[
+     \n R=|R^*v|\le \n{y'}_2+\supnorm V\n{e''}_2
+                   \le (1+C_d n^\gamma 2^{-l}) L_* .
+\]
+This proves Theorem 2 since the dimension is
+\(5n(l+1)^2\). In particular for each \(p>1\), taking
+\(\gamma>1/p\) precludes a size-independent normalized
+Schatten \(p\) bound for these commuting rows, with the
+local bound allowed to depend on \(p\).
+Indeed a solution column for the identity must cost at least
+\(c_\gamma n^\gamma/(5n(l+1)^2)^{1/p}\) in that norm.
+
+\lbl{An upper bound for this vector.}
+In fact the order \(n^\gamma\) suffices for \(h_*\).
+Put \(q=(0,V D v,v)\), so \(\BBa q=(0,v)\).
+Take \(e_2=((0,v),q)\) and \(e_1=(0,-q)\).
+Use the original inputs \(x_{l0}=H_{l0}e_1\),
+\(y_{0l}=H_{0l}e_2\), and zero elsewhere.
+Since \(C_1e_1=C_2e_2=0\), (12) gives the required bound
+with no factor depending on the length of the cycles.
+
+\newpage
+\pdfbookmark[0]{Scalar functional calculus}{scalar}
+\sect{14\quad THEOREM D}{Two restrictions on the construction}
+\lbl{At one point.}
+At fixed \(t\), if both inverse coefficients are polynomials
+in \(S,T\), at least one has norm \(\ge c 2^l\).
+Indeed the algebra is spanned by \(S^iT^j\), \(0\le i,j\le l\),
+with distinct shift patterns. Keeping a single pattern is
+contractive by taking the maximum of the retained block norms.
+Comparing diagonal blocks forces the two reverse patterns
+to be \(\lambda S^{-1},(1-\lambda)T^{-1}\).
+Both inverses have norm at least \(c 2^l\), by (13) at
+\((0,0)\) on a vector \((p,0)\).
+This explains the use of a larger commutant in Section 12.
+
+\lbl{Linear pencils.}
+One may replace \(t\) by \(t^2\) in the entire example.
+All bounds persist, since the coefficient extraction now
+uses \(2m_i\). Denote the resulting even matrices again
+by \(S,T\). They cannot both belong pointwise to the algebra
+generated by two commuting affine pencils on the same space.
+Indeed each pencil would commute with both matrices.
+Evaluating at \(t,-t\) shows both pencil coefficients commute
+with every value of \(S,T\). Thus \(S(a)\) commutes with
+\(T(b)\) for all \(a,b\).
+
+Choose \(H_{i0}=\diag(2^i I,I)\), which satisfies (12).
+On the vertices with \(j=0\), the action of \(S\) is
+constant. Applying successive powers of the invertible
+\(T(b)\) would force \(S\) to be constant everywhere.
+The return block \(H_{01}H_{l1}^{-1}\) would then be constant.
+By subtracting the two forms (12) after conjugation by
+\(H_{01}^{-1}\), this implies \(J=C_1H_{01}^{-1}\) has
+constant \(J^*J\) on the circle.
+
+\newpage
+\pdfbookmark[1]{A varying Gram matrix}{gram}
+\sect{14\quad CONTINUED}{A varying Gram matrix}
+The kernel of \(J\) on the circle would be constant.
+Its restriction to the orthogonal complement of that kernel
+is square with constant positive definite Gram matrix there.
+The kernel persists throughout the disk by analyticity,
+and \(J\) has full row rank everywhere because \(H_{01}\)
+is invertible. After a constant normalization on the right,
+this square restriction is therefore unitary on the circle
+and invertible throughout the closed disk. Applying the
+maximum principle to it and its inverse shows it is unitary
+everywhere, hence constant by the squared column norms.
+Thus \(JJ^*\) would also be constant.
+
+But on the circle (12) and the formula for the inverse
+of \(I+L^*L\) give
+\[
+ \begin{aligned}
+ JJ^*&=I-\lambda\big(I+\lambda(I+\BBa\BBa^*)\big)^{-1},
+                              \qquad \lambda=3/16,\\
+ \BBa\BBa^*&=\begin{pmatrix}2I&-D\\-D^*&I\end{pmatrix}.
+ \end{aligned}
+\]
+Here \(D\) also uses the substitution \(t^2\).
+This is nonconstant, a contradiction. \done
+
+\lbl{Scope.}
+A scalar bidisk test can use one pair of commuting linear
+pencils \(U(I-P+tP),(P+t(I-P))U^*\), with \(U\) unitary
+and \(P\) an orthogonal projection. For bidisk algebra
+data, its outputs lie pointwise in that generated algebra
+by polynomial approximation in finite dimension.
+The calculation above excludes this particular realization
+of the even example. It places no restriction on all
+possible dilations to larger spaces.
+
+The matrix counterexamples therefore do not resolve the
+scalar problem. In particular they provide no counterexample
+with the fixed generator
+\(\exp(-(1+zw)/(1-zw))\) in Theorem D.
+\end{document}

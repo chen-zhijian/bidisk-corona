@@ -1,0 +1,578 @@
+% 26 December 2026. Build with tectonic --only-cached in the source directory.
+% Companion calculations are supplied separately in check_exact_penalties_20261226.py.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=1in,right=1in,top=1.00in,bottom=1.02in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,graphicx,hyperref}
+\DeclareMathSizes{10}{10.95}{8}{6}
+\definecolor{ink}{HTML}{192D49}
+\definecolor{muted}{HTML}{4D6473}
+\definecolor{teal}{HTML}{155D84}
+\definecolor{rust}{HTML}{96401A}
+\definecolor{pale}{HTML}{EAF3F9}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Bidisk corona research notes},pdftitle={Finite budgets and inexact moments in corona division}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.25em}
+\renewcommand{\baselinestretch}{1.32}
+\raggedbottom
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\sffamily\color{muted}BIDISK CORONA\hfill WEIGHTED DIVISION\quad/\quad 26 DEC 2026}%
+\def\@oddfoot{\small\sffamily\color{muted}\hyperlink{main}{Theorems}\hspace{15pt}\hyperlink{scheme}{Bidisk test}\hfill\hyperlink{limits}{Status and sources}\hspace{16pt}\textcolor{teal}{\bfseries\thepage}}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\newcommand{\head}[3]{\clearpage\pdfbookmark[0]{#3}{book#1}\hypertarget{#1}{}\label{pg#1}%
+{\small\sffamily\bfseries\color{teal}#2\par}\vspace{1pt}%
+{\Large\bfseries\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\key}[1]{\textbf{\color{teal}#1}}
+\newcommand{\aside}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\color{ink}#1}}\endgroup\par}
+\newcommand{\pg}[1]{\hyperlink{#1}{p.~\pageref*{pg#1}}}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\sn}[1]{\norm{#1}_\infty}
+\newcommand{\dd}{\,d}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\wrt}{\widetilde}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\K}{K_{\rm inv}}
+\newcommand{\low}{P_{<T}}
+\newcommand{\pa}{\partial}
+\newcommand{\ang}{\operatorname{dist}_{\T}}
+\newcommand{\mone}{m_1}
+\newcommand{\pwr}{\pi_M}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\del}{\partial}
+\newcommand{\bbK}{b_K}
+\newcommand{\PSH}{\operatorname{PSH}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\kk}{\kappa}
+\newcommand{\ga}{\gamma}
+\newcommand{\tth}{\Theta}
+\newcommand{\cin}{C_{\rm inv}}
+\newcommand{\Mm}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\IR}{\mathcal I}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\J}{\mathcal J}
+\newcommand{\RE}{\operatorname{Re}}
+\newcommand{\onep}{\mathcal E}
+\newcommand{\KL}{\mathcal K}
+\newcommand{\SC}{\mathcal D}
+\begin{document}
+\head{main}{THEOREM A\quad / \quad A FIXED ROW}{Finite budgets in weighted corona division}
+Can one replace both quadratic norms in a weighted corona problem by first norms? For the worst probability obeying a prescribed family of moments, a small mean absolute error gives a quantitative bound on the squared quadratic error. The column budgets are explicit.
+
+Let \(\A=A(\D^2)\) on \(X=\T^2\), \(I\) a proper closed ideal and \(F\in\A^{1\times m}\) a row with \(\sn F\le1\) and an individual algebra inverse. Norms use Euclidean lengths. Write \(\PP_I\) for probabilities on \(X\) annihilating \(I\). For \(K>0\) put
+\[
+ E_{p,K}=\sup_{\nu\in\PP_I}\ \inf_{\substack{G\in\A^m\\ \norm G_{L^p(\nu)}\le K}}
+                 \int |1-FG|^p\dd\nu,\qquad p=1,2 .
+\]
+There is no ideal constraint on this residual. Introduce the constrained cost and its scalar transform, for \(t>0\),
+\[
+ C(t)=\inf_{\substack{Y\in\A^m\\1-FY\in I}}
+       \sn{|1-FY|^2+t|Y|^2},\qquad b(t)=(1-C(t)^{-1})_+ .
+\]
+
+\aside{\key{Theorem A.} For every \(K,L>0\),
+\begin{align}
+       E_{2,L}&=\sup_{t>0} b(t)(1-tL^2)_+ ,                    \tag{1}\\
+       E_{2,L}&\le E_{1,K}+K/L .                                \tag{2}
+\end{align}
+With \(t_0=\max\{t:C(t)\le1\}\), the exact division cost satisfies
+\[
+  \sup_{\nu\in\PP_I}\inf_{FG=1}\int|G|^2\dd\nu
+  =\inf_{FG=1}\sup_{\nu\in\PP_I}\int|G|^2\dd\nu=1/t_0 .          \tag{3}
+\]}
+Both infima in (3) use algebra columns. In (1) and (2) each probability has its own budget and column. The derivation uses two variations of a constrained minimization problem (\pg{variation}). They give two equivalent extremal probabilities, including a bounded test for the first norm (\pg{first}).
+
+\key{Scope.} The bidisk application on \pg{scheme} keeps the original lower bound on the parent. The required uniform estimate remains open.
+
+\head{family}{THEOREM B\quad / \quad LIMITS ACROSS A FAMILY}{What survives a change of norm}
+Let \(\Cl\) be any nonempty collection of pairs \((F,I)\) as on \pg{main}. All constants in a common budget are independent of the pair. Put
+\[
+ s=\lim_{K\to\infty}\sup_{\Cl}\inf_{\substack{1-FH\in I\\
+                              H\in\A^m,\ \sn H\le K}}\sn{1-FH}.
+\]
+Allow \(+\infty\). For \(0\le r<1\), use the following larger set of probabilities,
+\[
+ \PP_{I,r}=\left\{\nu:\left|\int h\dd\nu\right|\le r\int|h|\dd\nu
+                                  \quad\text{for every }h\in I\right\}.
+\]
+The disk version of this set for the ideal of functions vanishing at zero is \(\LL_r\). Let \(dm\) be normalized circle measure. For \(0<a<1\) put \(P_a(\xi)=(1-a^2)/|1-a\xi|^2\) and define
+\[
+ \SC(a,r)=\sup_{w\,dm\in\LL_r}\exp\int P_a\log(w/P_a)\dd m,     \tag{4}
+\]
+where the supremum uses strictly positive trigonometric polynomials \(w\).
+
+\aside{\key{Theorem B.} For \(1\le p<\infty,\ 1\le q\le\infty\),
+\[
+ \lim_{K\to\infty}\sup_{\substack{(F,I)\in\Cl\\ \nu\in\PP_{I,r}}}
+ \inf_{\substack{G\in\A^m\\\norm G_{L^q(\nu)}\le K}}
+        \int|1-FG|^p\dd\nu
+   =\begin{cases}
+        0 & s\le1,\\
+        \SC(1/s,r) & 1<s<\infty,\\
+        1 & s=\infty.
+     \end{cases}                                                \tag{5}
+\]
+The answer is the same if one must choose a single algebra column with \(\sn G\le K\) for all the laws of each pair.}
+The formula concerns a power of the error. The disk constant is \(1-a^2\) at \(r=0\), and is one exactly when \(r\ge a\). As \(a\uparrow1\), its sharp power for each fixed \(r<1\) is
+\[
+                       1-\tfrac{2}{\pi}\arcsin r .              \tag{6}
+\]
+See \pg{sector} for bounds with explicit dependence on \(r\). The proof of (5) occupies \pg{minimax} through \pg{holder}.
+
+\head{scheme}{BIDISK TEST\quad / \quad THE PARENT ROW AND THE BUDGET}{A first norm question on the same curves}
+Fix \(m\) and \(0<\delta\le1\), take \(I=z\A\), and use \emph{all} rows satisfying
+\[
+               \delta\le|F(z,w)|\le1
+                   \qquad ((z,w)\in\overline\D^{\,2}).           \tag{7}
+\]
+An individual algebra inverse exists by the character description of the bidisk algebra. Indeed a character evaluates each coordinate in the closed disk, hence evaluates all polynomials and then all of \(\A\). Denote the \(s\) of \pg{family} by \(S_z\), and let \(B_z^2=\lim_{K\to\infty}\sup_F E_{2,K}\).
+
+Fix \emph{any} \(M(N)\ge1\) tending to infinity. For integers \(N\ge2\) take positive trigonometric polynomials \(\rho\) on \(X\), of degrees below \(N\) and at most \(M(N)\) in each variable, satisfying
+\[
+           1/M(N)\le\rho\le M(N),\qquad \rho\,dm_2\in\PP_I ,
+\]
+where \(m_2\) is product Haar probability. Set \(\gamma_N(\xi)=(\xi^N,\xi^{N+1})\), \(f=F\circ\gamma_N,\ w_N=\rho\circ\gamma_N\). Let \(\A_N\) be the uniform closure on the circle of the span of \(\xi^{Na+(N+1)b}\) for \(a,b\ge0\) integers.
+
+\aside{\key{Curve criterion.} In this class
+\[
+ B_z^2=\lim_{K\to\infty}\ \sup_{N,F,\rho}
+     \inf_{\substack{g\in\A_N^m\\\int |g|w_N\,dm\le K}}
+                         \int|1-fg| w_N\dd m .                   \tag{8}
+\]
+One may impose any fixed lower bound on \(N\). The fixed-budget comparison (2) holds after taking suprema on the same curves.}
+The reductions on \pg{curves} and \pg{smoothing} require no uniform tail estimate. Formula (5) gives \(B_z=0\) exactly for \(S_z\le1\). Strict inequality \(S_z<1\) would give a common inverse bound by division by \(FH\), and then \(S_z=0\). The equality case \(S_z=1\) under failure remains separate.
+
+\key{Example of (2).} A first norm error at most \(\eps^2/2\) uniformly at budget \(K\) would give quadratic error in norm at most \(\eps\) uniformly at budget \(2K/\eps^2\). Both budgets precede the choice of weight and degree.
+
+\head{variation}{01\quad / \quad THE EXTREMAL LAW}{Two variations of the constrained column}
+Fix \(t>0\), abbreviate \(C=C(t)\), \(\lambda=C^{-1/2}\), and write \(R=1-FY\). The majorants in \(C(X,\rr)\) of
+\(c_Y=|R|^2+t|Y|^2\) for feasible \(Y\) form a convex set. Separate this set from the open convex set of functions strictly below \(C\). Upward closure gives a positive separating functional, which can be normalized to a probability \(\sigma\). Testing constants below \(C\) and taking near minimizers shows
+\[
+                   \inf_{1-FY\in I}\int c_Y\dd\sigma=C .
+\]
+For \(Y_n\) with \(\sup_X c_{Y_n}\to C\), use the parallelogram identity at feasible midpoints. The columns are Cauchy in \(L^2(\sigma)\), as are \(R_n=1-FY_n\). Denote their limits by \(Y,R\). Then \(|R|^2+t|Y|^2=C\) almost everywhere, by the upper bound and equality of the integral.
+
+Write \(\HH_\sigma=\overline\A^{L^2(\sigma)}\), \(\J_\sigma=\overline I^{L^2(\sigma)}\). The limits are bounded multipliers on both closures, by approximation on algebra inputs and then density. Also \(R\HH_\sigma\subset\J_\sigma\).
+
+For algebra columns \(D\) with \(FD\in I\), vary \(Y_n\) by arbitrary complex multiples of \(D\) and pass to the limit. We get
+\[
+               \int \bar RFD\dd\sigma=t\int Y^*D\dd\sigma .
+\]
+This persists on the second norm closure of such variations. First take \(D=G-YFG\) for an algebra column \(G\), using \(Y_n\) first to see admissibility. Since \(FD=RFG\), the left side after moving the \(YFG\) term is \(C\int FG\dd\sigma\). Next take \(D=hY\) for \(h\in I\). With \(v=\lambda\sqrt t\,Y,\ W=\lambda R\), the two identities become
+\begin{align}
+  \int FG\dd\sigma&=\lambda\sqrt t\int v^*G\dd\sigma
+                           &&(G\in\HH_\sigma^m),                \tag{9}\\
+  \int h\dd\sigma&=\lambda\int\bar W h\dd\sigma
+                           &&(h\in\J_\sigma).                   \tag{10}
+\end{align}
+Here density gives the indicated test spaces. We also have
+\[
+  |v|^2+|W|^2=1,\qquad Fv=\sqrt t(\lambda-W),\qquad W\in\J_\sigma. \tag{11}
+\]
+
+\head{projection}{02\quad / \quad PROJECTION FORMULA}{The constant vector suffices}
+For any probability \(\rho\) on \(X\), use the closures \(\HH_\rho,\J_\rho\) of \pg{variation}. In \(\HH_\rho\) let \(Q_\rho\) project orthogonally onto \(\J_\rho\), and put \(P_\rho=1-Q_\rho\). Write \(M_F:\HH_\rho^m\to\HH_\rho\) for multiplication and \(A_\rho=M_F M_F^*\).
+
+The sharp lower bound is
+\[
+   C(t)^{-1}
+    =\inf_{\rho,\ x\in\HH_\rho,\ \norm x=1}
+                 \langle(A_\rho/t+Q_\rho)x,x\rangle .           \tag{12}
+\]
+Indeed \([M_F/\sqrt t,Q_\rho]\) has right inverses
+\(x\mapsto(\sqrt t\,Y_nx,R_nx)\) with squared norms at most \(\sup_X c_{Y_n}\). This follows from \(R_n\in I\). Apply adjoints, then pass to the limit to obtain the lower bound. At the law \(\sigma\) of \pg{variation}, (9) and (10) give
+\[
+           M_F^*1=\lambda\sqrt t\,v,\qquad Q_\sigma 1=\lambda W.
+\]
+Thus equality holds for \(x=1\) by (11). The minimizing probability may depend on the parent and on \(t\).
+
+\key{A second scalar formula.} For \(p_\rho=\norm{M_F^*1}^2\) and \(r_\rho=\norm{P_\rho1}^2\), (12) yields
+\[
+                   b(t)=\max_{\rho}(r_\rho-p_\rho/t)_+ .        \tag{13}
+\]
+Here \(p_\rho>0\) by the fixed inverse. The variables have the representations
+\[
+ \begin{split}
+     p_\rho&=\sup_{G\in\A^m}\int(2\RE FG-|G|^2)\dd\rho,\\
+     r_\rho&=\inf_{h\in I}\int|1-h|^2\dd\rho .
+ \end{split}
+\]
+Complete the square for the first and project for the second. They are respectively lower and upper semicontinuous in the weak topology of probabilities. In particular the maximum in (13) also follows from compactness.
+
+\aside{\key{Direction of the projections.} \(P_\rho\) measures the part perpendicular to the ideal. The test \(1\in P_\rho\HH_\rho\) is equivalent to \(\rho\in\PP_I\). In (12) and (13) the law itself is unrestricted.}
+
+\head{budget}{03\quad / \quad PROOF OF (1) AND (3)}{A supporting vector for the budget}
+The Hilbert space distance from 1 to the closure of the image under \(M_F\) of the ball of radius \(L\) equals
+\[
+        \sup_{\norm x\le1}
+               \big(\RE\langle1,x\rangle-L\norm{M_F^*x}\big).
+\]
+This is the separating hyperplane formula, or follows by using the unit direction from the nearest point to 1 for a positive distance. Density and rescaling give the same distance with algebra columns. For \(\nu\in\PP_I\), \(1=P_\nu1\), so \(\RE\langle1,x\rangle\le\norm{P_\nu x}\). By homogeneity and (12),
+\[
+ \begin{split}
+   E_{2,L}&\le\sup_{\rho,\ \norm x=1}
+                     (\norm{P_\rho x}-L\norm{M_F^*x})_+^2\\
+           &=\sup_{t>0} b(t)(1-tL^2)_+ .                        
+ \end{split}\tag{14}
+\]
+In fact for \(r,p\ge0,\ p>0\), the supremum of \((r-p/t)_+(1-tL^2)_+\) is \((\sqrt r-L\sqrt p)_+^2\), attained in the positive case at \(t=\sqrt{p/r}/L\). Use (12) and exchange the two suprema.
+
+For the reverse bound (13) allows \(x=1\) in (14). Fix \(\rho\) with \(r_\rho>0\). Then \(u=P_\rho1\) gives \(\nu=|u|^2\rho/r_\rho\in\PP_I\) since \(Iu\subset\J_\rho\). For a feasible \(G\) at \(\nu\), pair \(u(1-FG)/\sqrt{r_\rho}\) with 1 at \(\rho\). In fact \(\int u\dd\rho=r_\rho\) and \(\norm{uG}_{L^2(\rho)}\le L\sqrt{r_\rho}\), so the error has lower bound
+\[
+   \frac{\RE\int u(1-FG)\dd\rho}{\sqrt{r_\rho}}
+             \ge \sqrt{r_\rho}-L\sqrt{p_\rho} .
+\] We have proved (1) and
+\[
+                 E_{2,L}^{1/2}=\max_\rho
+                        (\sqrt{r_\rho}-L\sqrt{p_\rho})_+ .        \tag{15}
+\]
+
+Let \(\fr_F\) be the infimum uniform inverse norm. Since \(I\) is proper, \(\sn{1-R}\ge1\) for \(R\in I\), by the geometric series. Thus \(t\le C(t)\le t\fr_F^2\), and \(C(t)\le C(t')\le(t'/t)C(t)\) for \(t'\ge t\). Hence \(t_0\) exists in \((0,1]\), and (1) gives \(E_{2,L}=0\) exactly for \(L\ge1/\sqrt{t_0}\). The zero error case is justified on \pg{exact}.
+
+\head{exact}{03\quad / \quad EXACT DIVISION AND MINIMAX}{From a small residual to an exact column}
+For a fixed law, vanishing distance at budget \(L\) gives an exact solution in the closed Hilbert ball. Indeed a sequence of feasible columns with residual tending to zero has a weakly convergent subsequence. The weak limit solves the equation and has norm at most \(L\). Conversely such a limit solution gives distance zero by density with slack.
+
+The infimum norm over exact algebra solutions equals the minimum in the closure. For an individual inverse \(J\in\A^m\) and algebra approximants \(G_n\) to a solution, use the exact columns
+\[
+                       G_n+J(1-FG_n).
+\]
+The correction tends to zero in the second norm at this law. No common bound on \(J\) is used. Thus the least \(L^2\) for which \(E_{2,L}=0\) is the first expression in (3).
+
+\key{A useful elementary minimax argument.} Let the measures vary in a nonempty compact convex set, and the competitors in a convex set. Suppose the payoff is continuous affine in the measure and convex in the competitor. For a level \(c\) strictly above the supremum of the infima, finitely many competitors cover the measures by their open sets of payoff below \(c\). The compact convex set of their payoff vectors misses the closed orthant \([c,\infty)^n\).
+
+Strict separation therefore gives nonnegative weights of sum one for which the weighted payoff is uniformly below \(c\). By convexity the corresponding convex combination is a common competitor below \(c\). This proves equality of the two orders.
+
+Apply this to the affine space of exact algebra inverses, the payoff \(\int |G|^2\dd\nu\), and the weakly compact convex set \(\PP_I\), proving the second equality in (3). The law set is nonempty. Indeed \(c+h\mapsto c\) on the constants plus \(I\) has norm one, by properness. A norm-preserving extension to \(C(X)\) is positive because its norm equals its value at one.
+
+\aside{\key{Threshold.} Formula (3) shows that a common exact quadratic bound across a family is equivalent to \(C(t)\le1\) for all its pairs at some fixed \(t>0\). A bound on the limit as \(t\downarrow0\) need not supply such a \(t\) by this argument.}
+
+\head{common}{04\quad / \quad A PENALTY WITH AN EXPLICIT MINIMIZER}{One column for all exact moment laws}
+Define the worst penalized cost
+\[
+   L(\alpha)=\sup_{\nu\in\PP_I}\inf_{G\in\A^m}
+           \int(|1-FG|^2+\alpha|G|^2)\dd\nu,\qquad \alpha\ge0 .
+\]
+The two orders agree by \pg{exact}. We show directly that
+\[
+                        L(t b(t))=b(t).                         \tag{16}
+\]
+When \(C(t)\le1\), use the individual inverse. Now fix \(t\) with \(C(t)>1\) and write \(\lambda=C(t)^{-1/2}<1,\ b=1-\lambda^2\).
+
+\key{The upper bound.} For any \(0<\ell<\lambda\) choose a feasible algebra column \(Y\) with \(\sup c_Y\le\ell^{-2}\). Put
+\[
+  V=\ell\sqrt t\,Y,\quad T=\ell(1-FY),\quad U=1-\ell T,\quad d=1-\ell^2 .
+\]
+Thus \(T\in I,\ |V|^2+|T|^2\le1,\ FV=\sqrt t(\ell-T)\), and \(U^{-1}\in\A\). For \(G=\ell V/(\sqrt t\,U)\),
+\[
+   1-FG=d/U,\qquad
+   |1-FG|^2+td|G|^2\le d\,\RE\frac{1+\ell T}{1-\ell T}.          \tag{17}
+\]
+To check the inequality multiply by \(|U|^2\). The two sides become \(d^2+d\ell^2|V|^2\) and \(d(1-\ell^2|T|^2)\). The real part of the fraction integrates to one for every \(\nu\in\PP_I\), since the fraction minus one belongs to \(I\). Therefore the cost at penalty \(tb<td\) is at most \(d\) for every such law. Let \(\ell\uparrow\lambda\).
+
+\key{A first norm version.} In the same notation,
+\[
+   G_1=\frac{\ell V(U+d)}{\sqrt t\,U^2},
+                  \qquad 1-FG_1=d^2/U^2 .
+\]
+Here \(d/|U|\le1+\ell\), so \(\sn{G_1}\le3/[\sqrt t\,(1-\lambda)]\). By (17) the mean absolute error is at most \(d\) at every law. Taking the infimum at this budget gives \(E_{1,3/[\sqrt t\,(1-\lambda)]}\le b\).
+
+\head{attain}{04\quad / \quad EQUIVALENT PROBABILITIES}{How the extremal law changes}
+Continue to assume \(C(t)>1\), and use \(\sigma,v,W\) from (9)--(11). Put
+\[
+        u=1-\lambda W,\quad \beta=\int |u|^2\dd\sigma,\qquad
+                              \dd\nu=|u|^2\dd\sigma/\beta .
+\]
+Since \(u=P_\sigma1\), the argument on \pg{budget} gives \(\nu\in\PP_I\). Also
+\[
+ \beta=\int u\dd\sigma=b+\lambda^2\int|v|^2\dd\sigma,\qquad
+   \frac{(1-\lambda)^2}{\beta}\le\frac{d\nu}{d\sigma}
+                    \le\frac{(1+\lambda)^2}{\beta}.               \tag{18}
+\]
+Indeed \(\beta=1-\lambda^2\int|W|^2\dd\sigma\). Both analytic closures have the same elements. Their ideal closures agree as well. The inverse \(u^{-1}\) acts on these spaces by the uniformly convergent geometric series.
+
+\key{The lower bound in (16).} In the analytic closure set
+\[
+       G_*=\frac{\lambda v}{\sqrt t\,u},\qquad
+                             H=1-FG_*=\frac b u.
+\]
+For every analytic column \(J\) in that closure, (9) gives the normal equation
+\[
+ \begin{split}
+  \int\bar H FJ\dd\nu
+     &=\frac b\beta\int u FJ\dd\sigma
+       =\frac{b\lambda\sqrt t}{\beta}\int u v^*J\dd\sigma\\
+     &=tb\int G_*^*J\dd\nu .
+ \end{split}
+\]
+Expanding the squared cost at \(G_*+J\) shows minimality. Its value at \(G_*\) is
+\[
+   \frac{b^2+b\lambda^2\int|v|^2\dd\sigma}{\beta}=b .
+\]
+Approximation by algebra columns proves (16), and the law \(\nu\) attains that worst value.
+
+\aside{The ratio in (18) is exact. Its bounds are uniform when \(\lambda\) stays away from one. The argument for the equality case of (5) uses a different upper estimate (\pg{upper}).}
+
+\head{first}{05\quad / \quad PROOF OF (2)}{A bounded test for the mean absolute error}
+For the same \(\nu\) at \(C(t)>1\), let \(Z=u/\bar u\). It has modulus one. The square of \(u\) can be used as a multiplier in (9), giving for every algebra column \(G\)
+\[
+ \left|\int ZFG\dd\nu\right|
+   =\frac{\lambda\sqrt t}{\beta}\left|\int u^2v^*G\dd\sigma\right|
+   \le\lambda\sqrt t\int |G|\dd\nu .                            \tag{19}
+\]
+Next \(u=b+\lambda Fv/\sqrt t\) by (11). Multiply by \(u\) and use (9) with \(uv\), then apply (18), to obtain
+\[
+ \int u^2\dd\sigma=b\beta+\lambda^2\int u|v|^2\dd\sigma .
+\]
+Consequently
+\[
+   \RE\int Z\dd\nu\ge b+
+       \frac{\lambda^2(1-\lambda)}{\beta}\int |v|^2\dd\sigma
+       \ge b.                                                   \tag{20}
+\]
+Testing \(1-FG\) on \(Z\) for every \(G\) in the first norm ball of radius \(K\) yields
+\[
+                 E_{1,K}\ge (b(t)-\lambda\sqrt t K)_+ .         \tag{21}
+\]
+In (1) only \(t<L^{-2}\) with \(C(t)>1\) can contribute. On this range (21) gives \(b(t)\le E_{1,K}+K/L\), proving (2).
+
+\key{A consequence without any moment error.} For each pair, Cauchy--Schwarz and feasibility imply \(E_{1,K}\le E_{2,K}^{1/2}\). Hence vanishing of either worst error in the budget limit is equivalent to vanishing of the other. Equality of their limits, even if positive, will follow from (5).
+
+\aside{\key{Why the phase matters.} Reweighting by \(|u|^2\) creates a law satisfying the exact moments. Multiplying that law by \(Z\) replaces the weight by the analytic square \(u^2\) up to normalization. This permits (9) to test a column controlled only in first norm.}
+
+\head{minimax}{06\quad / \quad THE DISK CONSTANT}{An extremal problem at one point}
+Here \(\LL_r\) consists of circle probabilities \(\pi\) satisfying
+\[
+                 |\int \xi f(\xi)\dd\pi|\le r\int|f|\dd\pi
+                           \qquad(f\in A(\D)).
+\]
+This is a compact convex family by testing continuous functions in all phases. For every \(1\le p<\infty\) and \(0<a<1\),
+\[
+ \SC(a,r)=\inf_{\substack{U\in A(\D)\\ U(a)=1}}
+             \ \sup_{\pi\in\LL_r}\int|U|^p\dd\pi .               \tag{22}
+\]
+The order on the right can be reversed by \pg{exact}.
+
+\key{Positive polynomial laws.} First take \(\pi=w\,dm\) as in (4), and let \(c_w\) denote its exponential there. By submean for \(\log|U|\) at \(a\) and the arithmetic-geometric mean inequality for the probability \(P_a\,dm\),
+\[
+ \log\int|U|^p w\dd m
+       \ \ge\int P_a\log(|U|^p w/P_a)\dd m\ \ge \log c_w .
+\]
+The lower bound applies more generally if \(\log w\) is integrable. For a polynomial law write \(w=|d|^2\) with \(d\) a polynomial having no zeros on the closed disk. This follows by pairing the reciprocal conjugate roots of the Laurent polynomial, choosing all outside roots and fixing the positive scalar factor.
+Since \(\exp(-\int P_a\log P_a\dd m)=1-a^2\), harmonic integration of \(\log|d|\) gives \(c_w=(1-a^2)|d(a)|^2\). The zero-free function
+\[
+          U(x)=\left(\frac{c_w(1-a^2)}
+                           {(1-ax)^2d(x)^2}\right)^{1/p}
+\]
+has modulus one at \(a\) and attains the lower bound after a constant rotation. Fractional powers here and below use analytic logarithms.
+
+\key{Approximation of the measures.} To see that such laws suffice after the order is reversed, start from any \(\pi\). Mix in a fraction \(\eta>0\) of Haar to obtain \(\pi_\eta\), then convolve with circle Fej\'er kernels. Both operations preserve \(\LL_r\) by rotation and convexity. The remaining detail is to control competitors varying with the convolution.
+
+\head{smoothdisk}{06\quad / \quad THE DISK CONSTANT}{Why smoothing preserves the supremum}
+Write \(D(\pi)=\inf_{U(a)=1}\int |U|^p\dd\pi\), with disk algebra competitors. Then \(D(\pi_\eta)\ge(1-\eta)D(\pi)\). After convolution with the kernel \(\Phi_n\), choose \(U_n\) with payoff within \(1/n\) of the new infimum. The mixed densities are at least \(\eta\), so
+\[
+                \int|U_n|^p\dd m\le(1+1/n)/\eta
+\]
+by the constant competitor. The Cauchy formula therefore bounds \(|U_n(e^{i\alpha}a)-1|\) by \(C(a,\eta)|\alpha|\). Homogeneity gives
+\[
+  \int |U_n(e^{i\alpha}\xi)|^p\dd\pi_\eta(\xi)
+            \ge |U_n(e^{i\alpha}a)|^p D(\pi_\eta).
+\]
+Average in \(\alpha\) with \(\Phi_n\), first keeping \(\eta\) fixed. The lower limit is at least \(D(\pi_\eta)\). Then let \(\eta\downarrow0\). The convolved laws are strictly positive polynomial laws, proving (22).
+
+\key{The endpoints in \(r\).} We have
+\[
+      1-a^2\le\SC(a,r)\le1,\qquad \SC(a,0)=1-a^2 .
+\]
+Use Haar and the constant competitor. At \(r=0\) the moments force Haar. For \(r\ge a\), the law \(P_a\,dm\) belongs to \(\LL_r\) by evaluation and submean, so \(\SC(a,r)=1\). If \(r<a\), (22) at \(p=2\) with \(U(x)=1+\eps(x-a)\) gives an upper bound of \(1+2\eps(r-a)+4\eps^2<1\) for small positive \(\eps\).
+
+\key{A disk multiplier.} For \(w\) as in (4), apply Hahn--Banach to the integral functional of norm at most \(r\) on \(\xi A(\D)\) in \(L^1(w\,dm)\). There is a function \(v_0\) with \(|v_0|\le r\) such that
+\[
+                  \int \xi f(1-v_0)w\dd m=0
+                                      \qquad (f\in A(\D)).
+\]
+Thus the Poisson extension \(D\) of \((1-v_0)w\) is bounded analytic, since the negative Fourier coefficients vanish. With \(w^h\) the harmonic extension,
+\[
+                   |D(x)-w^h(x)|\le r w^h(x)\quad (x\in\D).     \tag{23}
+\]
+
+\head{sector}{07\quad / \quad SHARPNESS OF (6)}{An analytic sector and a matching density}
+Let \(0<r<1,\ \phi=\arcsin r\), and \(\theta=2\phi/\pi\). Define
+\[
+             U_0=(1-a^2)\left(\frac{1+a}{1-a}\right)^\theta .
+\]
+\aside{\key{Two-sided estimate.} For \(0<a<1\),
+\[
+       \sqrt{1-r^2}\,U_0 \le\SC(a,r)
+                  \le\min\{1,\tfrac{1+r}{1-r}U_0\}.             \tag{24}
+\]
+This proves (6) for fixed \(r\). The constants in (24) deteriorate as \(r\uparrow1\). For \(r=0\) the bounds coincide.}
+
+\key{Upper bound.} By (23), \(D\) lies in \(|\arg D|\le\phi\), using the tangent from zero to the disk of radius \(r\) centered at 1. Also \(\RE D\ge(1-r)\min w>0\). Harmonic integration of the bounded \(\log|D|\) gives
+\[
+            \exp\int P_a\log w\dd m\le |D(a)|/(1-r).
+\]
+Now \(T=D^{1/\theta}\) has nonnegative real part. Schwarz applied to \((T-T(0))/(T+\overline{T(0)})\) gives \(|T(a)|\le(1+a)|T(0)|/(1-a)\) unless \(T\) is a purely imaginary constant, where that bound is immediate. Raise to \(\theta\), use \(|D(0)|\le1+r\), and multiply by \(1-a^2\).
+
+\key{Lower bound.} With the right half-plane branch put
+\[
+  H(x)=((1+x)/(1-x))^\theta,\qquad w=\RE H=\cos\phi\,|H|
+                               \quad\text{on }\T.
+\]
+The radial limits converge in first norm, by domination by a constant times \(|1-\xi|^{-\theta}\) for radii at least \(1/2\). Thus \(w\,dm\) is a probability. For \(D=\cos^2\phi\,H\) one has \(D/w=\cos\phi\, e^{\pm i\phi}\), giving \(|D-w|=r w\) almost everywhere. Since \(D\) annihilates \(\xi A(\D)\) against Haar, \(w\,dm\in\LL_r\).
+
+Here \(\log w\) is integrable. Harmonic integration of \(\log|1\pm\xi|\) gives \(\exp\int P_a\log w\dd m=\cos\phi\, H(a)\). Apply the lower estimate of \pg{minimax} to this law in (22). No boundedness or polynomial assumption on this particular density is needed.
+
+\head{upper}{08\quad / \quad PROOF OF (5)}{Upper estimates for one common column}
+Assume \(s<\infty\) and choose \(s'>\max(1,s)\). At each pair take an algebra column \(H\) of common uniform budget such that \(W=(1-FH)/s'\in I\) has norm at most one. Put \(a'=1/s'\). For \(\nu\in\PP_{I,r}\) take the image under \(W\), then average the circle Poisson laws at the image points, using point masses on the circle itself. The resulting \(\pi\) belongs to \(\LL_r\). Indeed for \(f\in A(\D)\),
+\[
+  \left|\int \xi f\dd\pi\right|
+   =\left|\int W f(W)\dd\nu\right|
+   \le r\int|W f(W)|\dd\nu
+   \le r\int|f|\dd\pi
+\]
+by the ideal property and submean. Also \(\int|U(W)|^p\dd\nu\le\int|U|^p\dd\pi\).
+
+For any disk algebra \(U\) with \(U(a')=1\), use the column
+\[
+             G=H\,V(W),\qquad V(x)=\frac{1-U(x)}{1-s'x}.
+\]
+The singularity is removable. The residual is \(U(W)\), and the uniform budget depends only on the chosen \(s',U\) and the budget for \(H\). If \(s>1\), fix a near minimizer in (22) at \(a=1/s\), divide it by its value at \(a'\) and let \(s'\downarrow s\). This gives the upper bound. For \(s=1\), (22) and (24) directly give the upper bound tending to zero as \(s'\downarrow1\). For \(s<1\), take a common residual bound below one and divide by \(FH\).
+
+\key{The case \(s=\infty\).} The zero column gives the upper bound. Here \(\sup_\Cl C(t)=\infty\) for every \(t>0\), since a finite supremum also bounds the feasible budget up to slack. Take pairs with \(C(t)\to\infty\). By (21), for every fixed \(K\) the supremum of the mean absolute error at the first norm budget \(K\) equals one. This holds on the smaller law class \(\PP_I\). Jensen proves the full lower bound for all \(p,q\) in (5).
+
+\aside{It remains to prove the lower bound for \(1<s<\infty\). The pairs used in that proof can depend on the target accuracy. All moments in the constructed probabilities hold exactly in the stated inequalities.}
+
+\head{circle}{09\quad / \quad PROOF OF (5)}{Forcing a variable onto the circle}
+Suppose \(1<s<\infty\), \(a=1/s,\ b=1-a^2\). Choose \(s_j\downarrow s\) strictly above \(s\) with common budgets \(K_j\) giving constrained residuals of norm at most \(s_j\). Take \(t_j\downarrow0\) with \(\sqrt{t_j}K_j\to0\). The penalties at this scale satisfy
+\[
+                 s^2\le\sup_\Cl C(t_j)\le s_j^2+t_j K_j^2 .
+\]
+For the lower bound a strict improvement would give a common budget with residual norm below \(s\) by the term \(t_j|Y|^2\). Choose pairs with \(C(t_j)\to s^2\).
+
+Use (9)--(11), (18) at those pairs and suppress \(j\) where convenient. Thus \(\lambda\to a\). Write \(R'=1-FH'\in I\) for a competitor from the budget \(K_j\). We have
+\[
+   \int R'\dd\sigma=1+o(1),\qquad
+   \int \bar W R'\dd\sigma=\lambda^{-1}\int R'\dd\sigma=s+o(1).
+\]
+The first assertion uses (9) and \(\sqrt{t_j}K_j\to0\). The second uses (10), which is available for the comparison residual even though it need not minimize the penalty. Since \(\sn{R'}\le s_j\) and \(|W|\le1\), Cauchy--Schwarz forces \(\int|W|^2\dd\sigma\to1\). Consequently
+\[
+    \int|v|^2\dd\sigma\to0,\qquad
+             \beta\to b,\qquad \norm{R'-sW}_{L^2(\sigma)}\to0 .
+\]
+In particular \(\int(1-|W|^2)\dd\nu\to0\) by (18). Also \(\int W^k\dd\nu=0\) for all integers \(k\ge1\), since \(W^k\in\J_\nu\). Every weak limit of the image probabilities on the closed disk is supported on the circle and has Haar moments. Hence
+\[
+  W_*\nu\longrightarrow dm,\qquad
+  Y_0=\frac{d\sigma}{d\nu}=\frac{\beta}{|1-\lambda W|^2}
+                  =\frac{b}{|1-aW|^2}+o(1) .                   \tag{25}
+\]
+The error in the density is uniform almost everywhere. Here \(a<1\) is fixed. No such uniform comparison in a moving \(a\uparrow1\) is required.
+
+\head{holder}{10\quad / \quad PROOF OF (5)}{Matching any fixed polynomial law}
+Fix \(w\,dm\in\LL_r\) as in (4), use its harmonic extension \(w^h\), and set \(\dd\nu'=w^h(W)\dd\nu\). This is a probability by the exact moments of \(W\). It belongs to \(\PP_{I,r}\). Indeed for \(0<\tau<1\), the power series for \(D(\tau W)\) from (23) acts on \(\J_\nu\). Thus \(\int hD(\tau W)\dd\nu=0\) for \(h\in I\). Use (23) to bound \(|\int h w^h(\tau W)\dd\nu|\) by \(r\int |h| w^h(\tau W)\dd\nu\), then let \(\tau\uparrow1\) by continuity of \(w^h\).
+
+Write \(w=|d|^2\) as on \pg{minimax}, and choose
+\[
+  J(x)=\gamma\left(d(x)^2(1-ax)^2/b\right)^{1/p},
+            \quad J(a)=1,\qquad Z=Y_0 J(W)/w^h(W).
+\]
+Then \(|\gamma|=c_w^{-1/p}\). From (25) and Poisson evaluation of \(J\),
+\(\int Z\dd\nu'\to1\). By (9) with the multiplier \(J(W)\) and the positive minimum of \(w\),
+\[
+      \left|\int ZFG\dd\nu'\right|
+                   \le O_{a,w,p}(\sqrt{t_j})\int|G|\dd\nu' .    \tag{26}
+\]
+The factor \(J(W)\) preserves the analytic closure by uniform polynomial approximation.
+
+If \(p>1\), the limiting law of the disk variable at \(\nu'\) is \(w\,dm\), and the limiting modulus of the test as a function on the circle is \(c_w^{-1/p}(P_a/w)^{1-1/p}\). All factors in (25) are uniformly bounded for this fixed choice of \(a,w,p\). Integration of the conjugate power gives \(\norm Z_{L^{p'}(\nu')}\to c_w^{-1/p}\). For \(p=1\) use the pointwise bound
+\[
+ |Z|\le c_w^{-1}\frac{\beta}{b}
+      \frac{|1-aW|^2}{|1-\lambda W|^2}\frac{|d(W)|^2}{w^h(W)}
+       \le (1+o(1))c_w^{-1}
+\]
+by submean. Weak convergence alone would not suffice here.
+
+For every fixed first norm budget, H\"older applied to \(Z(1-FG)\) and (26) give a lower limit at least \(c_w\) for the \(p\)-th power of the error. Take the supremum over \(w\) and then the budget limit. This proves (5).
+
+\head{curves}{11\quad / \quad PROOF OF (8)}{Curves and columns of unbounded degree}
+Return to \pg{scheme} and \(I=z\A\). At a fixed pair \(F,K\) and \(p=1,2\), let \(e(\nu)\) be the infimum of \(\norm{1-FG}_{L^p(\nu)}\) at budget \(\norm G_{L^p(\nu)}\le K\) for algebra columns. Fix a strictly positive polynomial density \(\rho\) as there, set \(\tau_N=(\gamma_N)_*dm\), and write \(\nu_N=\rho\tau_N\). Once \(N\) exceeds both degrees, \(\nu_N\in\PP_I\), and
+\[
+                        e(\nu_N)\to e(\rho m_2).                \tag{27}
+\]
+Indeed the frequencies integrating nontrivially on \(\tau_N\) form the line \(\mathbb Z(N+1,-N)\). Every nonzero vector on it has one coordinate at most \(-N\). Thus all analytic moments against \(\rho\tau_N\) agree with those against \(\rho m_2\). Weak convergence follows by testing fixed trigonometric polynomials. Test a fixed column with slack by rescaling to obtain the upper limit in (27).
+
+For the other direction take a product Fej\'er kernel \(\Phi_D\) of degree \(D<N\) in both coordinates with \(D\to\infty\), and put
+\[
+                     J(x)=\int\Phi_D(x/y)G(y)\dd\tau_N(y).
+\]
+Division is coordinatewise. The kernel has integral one for each \(x\). Also \(J\) is analytic. For an analytic monomial its retained frequencies differ from the monomial index by \(k(N+1,-N)\). If \(k\ne0\) one coordinate exceeds \(D\). Use uniform approximation for the general case.
+
+For \(c=\min\rho\) put \(a_D=\sn{\Phi_D*\rho-\rho}/c\) and
+\[
+ e_D^p=c^{-1}\sup_y\int |F(x)-F(y)|^p\rho(x)\Phi_D(x/y)\dd m_2(x).
+\]
+Both errors tend to zero. Jensen gives \(\norm J_{L^p(\rho m_2)}\le(1+a_D)^{1/p}K\). Insert \(F(y)\) in \(F(x)J(x)\). The same estimate on the residual and Jensen on the difference give
+\[
+ \norm{1-FJ}_{L^p(\rho m_2)}
+            \le(1+a_D)^{1/p}\norm{1-FG}_{L^p(\nu_N)}+e_D K .
+\]
+Divide \(J\) by \((1+a_D)^{1/p}\) at extra cost at most \(((1+a_D)^{1/p}-1)K\). This proves (27) uniformly over the choice of the moving feasible column at each \(N\).
+
+\head{smoothing}{11\quad / \quad PROOF OF (8)}{From any probability to a polynomial density}
+To recover the supremum over all \(\nu\in\PP_I\) at fixed \(F,K\), convolve \(\nu\) with a continuous probability kernel \(k\) supported in a neighborhood of radius \(\eta\) of the identity. Write \(\nu_0\) for this convolution. Mix it with a fraction \(\eta\in(0,1)\) of product Haar. The resulting continuous density is bounded below by \(\eta\). Convolve this mixture with a product Fej\'er kernel fine enough to obtain a positive polynomial density \(\rho\) satisfying
+\[
+               \rho m_2\ge(1-\eta)^2\nu_0,\qquad
+                                  \rho m_2\in\PP_I .
+\]
+The domination follows by uniform approximation of the mixture to error at most \(\eta\) times its minimum. The moment condition persists by rotations and convexity.
+
+Average any feasible column for \(\rho m_2\) back to \(\nu\) by \(J(x)=\int G(xu)k(u)\dd m_2(u)\), using only the supported kernel. This belongs to the algebra. With \(A=(1-\eta)^{-2/p}\), Jensen and the supported modulus of continuity \(\omega_F(\eta)\) give
+\[
+ \norm J_{L^p(\nu)}\le AK,\qquad
+ \norm{1-FJ}_{L^p(\nu)}
+      \le A\big(\norm{1-FG}_{L^p(\rho m_2)}+\omega_F(\eta)K\big).
+\]
+Indeed insert \(F(xu)\) and use \(|F(x)-F(xu)|\le\omega_F(\eta)\) on the support. Divide \(J\) by \(A\) for the exact budget, at cost at most \((A-1)K\). Let \(\eta\downarrow0\). This works also at \(p=1\) where a moving column could otherwise concentrate in the tail of a smoothing kernel.
+
+\key{Order of choices.} Choose \(N\) only after fixing \(\rho\). All envelope bounds on \pg{scheme} then hold for sufficiently large \(N\). On the curve the restrictions of algebra columns are uniformly dense in \(\A_N^m\) because each allowed monomial lifts. Rescaling if needed preserves the infimum. With (27) this proves the supremum reduction for each \(p,K,F\).
+
+Now (2) transfers at fixed budgets by taking suprema. The two limiting powers coincide by (5) at \(r=0\), proving (8). No quantitative relation between the smoothing radius and the parent degree is used.
+
+\head{limits}{12\quad / \quad STATUS AND SOURCES}{What would settle the remaining estimates}
+Write \(C_*(t)=\sup_{\Cl} C(t)\). Across any of the families considered here,
+\[
+                       C_*(0+)=s^2 .
+\]
+A common column budget bounds the upper limit up to the residual cost and \(tK^2\). Conversely a finite uniform penalty value bounds the budget at that \(t\) up to arbitrary positive slack. For (7) and \(I=z\A\) this gives the following implications.
+
+\key{Approximation.} A proof that the right side of (8) vanishes, including weights without a uniform tail estimate, gives \(C_*(0+)\le1\). An explicit fixed-budget upper bound tending to zero would suffice by (2).
+
+\key{Exact restricted division.} The stronger finite assertion \(C_*(t)\le1\) at one \(t>0\) is equivalent to a common exact quadratic bound in (3). This note does not deduce it from the limiting inequality.
+
+\key{Full division.} If \(C_*(t)<1\) at some \(t>0\), then \(S_z<1\) and uniform algebra division follows. The converse follows by using the exact inverses. Uniform algebra division for every fixed gap and length would give the bounded holomorphic theorem by dilating the data and taking a normal family limit of the columns. The exclusion of \(S_z=1\) under failure remains open here.
+
+\key{Checks and sources.} This research note develops project notes 202--205 of 26 December 2026. The curve argument extends Theorem 1 and equation (3) of \emph{Moving fibers and the bidisk corona endpoint} to first norm budgets. The proofs above are included in full. The analytic arguments have not been independently refereed.
+
+The supplied script checks the operator identities on finite shift sections and complex matrices, including the threshold and a separate rank-one budget calculation. The disk example is \(F=(0.4+0.2z,0.3+0.15z^2)\) at dimensions \(4,9,24,48\). The checks agreed within \(4\cdot10^{-15}\) in the recorded run. They test the algebra of the formulas and do not approximate the full supremum over bidisk laws.
+
+\end{document}
+

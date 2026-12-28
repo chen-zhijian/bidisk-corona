@@ -1,0 +1,668 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Scalar corona equations on cyclic covers},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cost}{\mathfrak m}
+\newcommand{\Logt}{\mathcal T}
+\newcommand{\mcH}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Psiop}{\mathcal C_F}
+\newcommand{\Al}{\mathcal A}
+\newcommand{\nuN}{\mathcal N}
+\newcommand{\Logc}{\mathcal L}
+\newcommand{\Ko}{\iota_P}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\MC}{\mathfrak C}
+\newcommand{\Hp}{\{q\in\C:\re q>0\}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\Laq}{\lambda\cdot q}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\pol}{\operatorname{pole}}
+\newcommand{\MCL}{\mathcal M}
+\newcommand{\Tv}{\mathcal T}
+\newcommand{\xj}{\mathbf x}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\defe}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\Tail}{\mathcal M}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\ilim}{\mathop{\rm ess\,sup}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\suppchi}{\mathcal K}
+\newcommand{\Tgt}{\mathcal C}
+\newcommand{\rr}{\mathsf r}
+\newcommand{\ssm}{\mathsf s}
+
+\newcommand{\LX}{\mathcal L}
+\newcommand{\alfa}{\alpha}
+\newcommand{\ck}{\vphantom{\bigg|}}
+\newcommand{\phit}{\varphi}
+
+\newcommand{\Eab}{\mathcal E}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\YY}{\mathsf Y}
+\newcommand{\QQ}{\mathcal Q}
+
+\newcommand{\bB}{\mathcal B}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\bT}{\mathcal T}
+\newcommand{\bud}{B}
+\newcommand{\cc}{\mathcal E}
+\newcommand{\AAx}{\mathscr A}
+\newcommand{\ch}{\chi}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\st}{\mathcal S}
+\newcommand{\ok}{\mathcal K}
+
+\newcommand{\op}{\mathcal L}
+\newcommand{\K}{K_B}
+\newcommand{\Sd}{S_B}
+\newcommand{\cv}{\operatorname{cv}}
+\newcommand{\Sat}{S_{B}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Ha}{H^2}
+\newcommand{\mut}{\mathfrak m}
+\newcommand{\rd}{\rho}
+\newcommand{\ds}{\mathcal D}
+
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\DD}{\mathbb D^2}
+\newcommand{\HHinf}{H^\infty(\mathbb D^2)}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\VF}{\mathcal F}
+\newcommand{\VW}{\mathcal W}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Results}{front}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 18 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Scalar corona equations\\[1pt] on cyclic covers\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Fix a holomorphic \(q:\D\to\D\), an integer \(d\ge1\) and
+a holomorphic row \(F=(f_1,\ldots,f_m)\) on \(\DD\)
+with \(0<\delta\le |F|\le1\), using Euclidean norms.
+We seek a column \(G\) bounded and holomorphic
+\emph{on the bidisk} such that
+\[
+                    FG=1\quad\bmod (w^d-q(z)).
+\]
+Here the quotient of the difference by \(w^d-q(z)\)
+must be holomorphic. We impose no bound on that quotient.
+This convention retains multiplicities, including when \(q=0\).
+
+\lbl{Theorem 1.}
+For every integer \(0\le s<d\) one can obtain
+\[
+ \boxed{\quad
+ \begin{gathered}
+             FG=w^s\quad\bmod (w^d-q(z)),\\[-1pt]
+             \supnorm G\le C(\delta)
+                        \left(1+\log\frac{d}{s+1}\right).
+ \end{gathered}\quad}                                             \tag{1}
+\]
+For \(s=d-1\) the column can be polynomial in \(w\).
+The constant is independent of \(q,d,m\).
+
+\lbl{Theorem 2.}
+For \(s=0\) a uniform bound in \(d\) holds if no
+automorphic translates of \(q\) converge locally uniformly
+to zero. Otherwise the existence of such bounds for every
+row, even allowing dependence on the row, is equivalent to
+the full bidisk corona theorem.
+
+\lbl{The open case.}
+The singular function of Theorem D belongs to the second class.
+Section 6 reduces the unresolved estimate to cancellation of
+averages on the upper diagonals of bounded analytic matrices.
+
+\newpage
+\pdfbookmark[0]{From matrices to scalars}{matrix}
+\sect{01\quad THE MATRIX INPUT}{A bounded polynomial in the second variable}
+On \(\C^d\) put \(S_d(t)e_b=e_{b+1}\) for \(0\le b<d-1\)
+and \(S_d(t)e_{d-1}=t e_0\). Write \(W=S_d(q(z))\).
+We use Theorem A of the companion note
+\emph{Uniform matrix inverses on branched covers}.
+It gives an analytic matrix column \(Y\) satisfying
+\[
+        A Y=I,\qquad A=F(z,W),\qquad
+                 \supnorm Y\le K(\delta).                        \tag{2}
+\]
+The column maps \(\C^d\) to \(\C^m\otimes\C^d\).
+This uses the bidisk \(H^2\) estimate of
+\link{https://arxiv.org/pdf/math/0409494\#page=5}{Treil and Wick,
+Theorem 0.2}, together with the disk arguments of that note.
+
+For \(0\le s<d\) define
+\[
+ V_j(z,w)=\frac{1}{s+1}\sum_{b=0}^s\sum_{a=0}^{d-1}
+                            w^{s+a-b}(Y_j(z))_{ab}.              \tag{3}
+\]
+Then
+\[
+           FV=w^s\quad\bmod (w^d-q(z)),\qquad
+               \supnorm V\le K(\delta)\sqrt{\frac{d}{s+1}}.       \tag{4}
+\]
+Indeed on \(|w|=1\) apply \(Y\) to the vector with first
+\(s+1\) entries \(w^{s-b}\) and all other entries zero.
+Apply the row \(e(w)=(1,w,\ldots,w^{d-1})\) to each output.
+The two norms are \(\sqrt{s+1}\) and \(\sqrt d\), giving (4)
+by the maximum principle.
+
+For the algebraic identity,
+\(e(w)W\equiv w e(w)\) modulo \(w^d-q(z)\), so
+\(e(w)A_j\equiv f_j(z,w)e(w)\).
+This extends from polynomials by the holomorphic functional
+calculus, or by local division as on page 3.
+Thus \(F V\) equals \(e(w)\) applied to the same input
+and divided by \(s+1\), modulo the relation. This gives \(w^s\).
+\done
+
+\newpage
+\pdfbookmark[1]{Multiplicities and the quotient}{division}
+\sect{01\quad DIVISION}{The distinction between two quotient norms}
+For clarity, near any \(z_0\) choose \(r<1\) so that
+\(|q(z)|<r^d\) on the neighborhood. For holomorphic \(h\),
+the polynomial in \(w\)
+\[
+        \frac{1}{2\pi i}\int_{|\xi|=r}
+          \frac{h(z,\xi)}{\xi^d-q(z)}
+             \,\frac{\xi^d-w^d}{\xi-w}\,d\xi
+\]
+has degree \(<d\). Subtracting it from \(h\) on \(|w|<r\)
+gives \(w^d-q(z)\) times a holomorphic function by Cauchy's
+formula. Applied to a polynomial the integral is the usual
+remainder. Approximation on the contour proves the congruence
+used on page 2, with all multiplicities. The local quotients
+agree off the curve and hence agree everywhere.
+
+Let \(T_d(F;q)\) be the infimum of the column norms in
+the unshifted equation on page 1. Define
+\[
+ L(F;q)=\inf\big\{\max(\supnorm H,\supnorm R):
+  FH+qR=1,\quad H\in(\HHinf)^m,\ R\in\HHinf\big\}.               \tag{5}
+\]
+An empty infimum is \(+\infty\). In (5) the remainder \(R\)
+is required to be bounded. Both norms enter the infimum.
+
+\lbl{Comparison.}
+For a fixed \(F,q\),
+\[
+ \begin{split}
+   L(F;q)&\le 2\left(1+\liminf_{d\to\infty} T_d(F;q)\right),\\
+   \sup_{d\ge1}T_d(F;q)&\le (1+K(\delta))L(F;q).
+ \end{split}                                                       \tag{6}
+\]
+In particular, a bound on an arbitrary unbounded subsequence
+of degrees is enough. This comparison uses the scalar
+right side \(w^{d-1}\) in (4).
+
+\newpage
+\pdfbookmark[1]{Proof of the comparison}{comparison}
+\sect{02\quad THE COMPARISON}{Converting a solution in either direction}
+Suppose the lower limit in (6) is finite, and choose
+\(d_\nu\to\infty\) with corresponding columns \(G_\nu\)
+whose norms converge to that lower limit. Write
+\[
+                1-FG_\nu=(q-w^{d_\nu})R_\nu .
+\]
+For fixed \(z\), applying the maximum principle in \(w\) on
+circles tending to the boundary gives
+\[
+            \sup_{w\in\D}|R_\nu(z,w)|
+                      \le\frac{1+\supnorm{G_\nu}}{1-|q(z)|}.       \tag{7}
+\]
+Hence both sequences are locally bounded.
+Take simultaneous locally uniform limits along a subsequence.
+Then \(1-FH=qR\). Where \(|q|\le1/2\), (7) bounds \(R\)
+by \(2(1+\lim_\nu\supnorm{G_\nu})\). Where \(|q|>1/2\),
+division in the limiting identity gives the same bound.
+This proves the first inequality.
+
+Conversely let \(H,R\) be as in (5). Take \(V\) from
+(4) for \(s=d-1\). Then \(F(w V)\equiv w^d\equiv q\) and
+\[
+                G=H+R\,w V,\qquad
+                     \supnorm G\le \supnorm H+K(\delta)\supnorm R
+\]
+solves the desired congruence. This proves (6). \done
+
+\lbl{An operator consequence.}
+Each ambient column \(G\) gives a commuting analytic column
+\(G(z,W)\) with \(A G(z,W)=I\), by the congruence,
+and with no increase in norm. For this last assertion
+\(W^*\) is the restriction of \(M_w^*\) to a coinvariant
+subspace, using the isometry
+\[
+    e_b\longmapsto\frac{\sqrt{1-|q(z)|^2}\, w^b}
+                                {1-\overline{q(z)}\,w^d}.
+\]
+The functions are orthonormal by their disjoint power
+classes, and the backward shift acts by \(W^*\).
+This gives the assertion for analytic multipliers by
+compression, first for polynomials and then by radial limits.
+
+\newpage
+\pdfbookmark[0]{The logarithmic bound}{log}
+\sect{03\quad PROOF OF THEOREM 1}{Only the scales between the shift and the degree}
+The following calculation uses the telescoping idea of
+Section 26 of \emph{A singular generator in the bidisk
+corona problem}. For every \(n\ge1\) use (4) with
+\(q=0\), degree \(5n-1\), and shift \(n-1\). This yields
+\[
+     F V_n=w^{n-1} E_n,\qquad E_n=1-w^{4n}U_n,\qquad
+         \supnorm{V_n}+\supnorm{U_n}\le C(\delta).               \tag{8}
+\]
+Indeed division by a power of \(w\) preserves the norm
+when the quotient is holomorphic, by the maximum principle.
+Apply this to both \(E_n\) and \(U_n\).
+Now
+\[
+ \begin{split}
+     D_n&=w^{2n+1}U_n V_{2n}-w^{7n+1}U_{2n} V_n ,\\
+     F D_n&=(1-E_n)E_{2n}-(1-E_{2n})E_n=E_{2n}-E_n .
+ \end{split}                                                       \tag{9}
+\]
+In particular \(\supnorm{D_n}\le C(\delta)\).
+
+Start at \(n=s+1\) and take the first \(N=2^k n\) with
+\(4N\ge d\). Then
+\[
+              B= V_n+w^s\sum_{j=0}^{k-1} D_{2^j n}
+                        \quad\text{satisfies}\quad FB=w^s E_N.
+\]
+Return to the given \(q,d\) and use the column \(V\)
+in (4) for shift \(d-1\). The desired answer is
+\[
+                        B+w^{s+4N-d+1}U_N V .
+\]
+Its product with \(F\) is congruent to
+\(w^s E_N+w^{s+4N}U_N=w^s\).
+The exponent is nonnegative and \(1+k\le C(1+\log(d/(s+1)))\).
+This proves (1), including \(s=0\). \done
+
+\newpage
+\pdfbookmark[0]{A test for the disk map}{positive}
+\sect{04\quad PROOF OF THEOREM 2}{When the unshifted bound is uniform}
+Write \(\ds(a,r)=\{z:|(z-a)/(1-\bar a z)|<r\}\) and set
+\[
+              \gamma(q)=\inf_{a\in\D}\ 
+                         \sup_{\ds(a,1/2)}|q| .
+\]
+This number vanishes precisely when some automorphisms
+\(\phi_k\) have \(q\circ\phi_k\to0\) locally uniformly.
+Indeed move zero to a sequence of near-minimizers, use
+normal families, and apply the identity theorem on the
+half-disk. The converse follows from compact convergence.
+
+Suppose \(\gamma(q)\ge\gamma>0\).
+For each \(0<r<1\) there is a number
+\(b=b(\gamma,r)>0\) such that every component of
+\(\{|q|<b\}\) lies in \(\ds(a,r)\) about any of its points \(a\).
+Otherwise translate such points to zero for a sequence with
+\(b\downarrow0\) and take a locally uniform limit of the
+translated functions. The limit has maximum modulus at least
+\(\gamma\) on the closed half-disk. Yet it has a zero on
+each centered circle of radius between \(r/3\) and \(2r/3\),
+by connectedness and compactness. This is impossible.
+
+By the disk corona theorem, at \(z=a\) choose a column
+\(B_a(w)\) of norm at most \(C_1(\delta)\) with
+\(F(a,w)B_a(w)=1\), using the bound independent of row length in
+\link{https://arxiv.org/pdf/math/0409494\#page=4}{Treil and Wick,
+Theorem 0.1}. In \(\ds(a,r)\) we have
+\[
+              \sup_w |F(z,w)-F(a,w)|\le 2r
+\]
+by the scalar Schwarz lemma applied to pairings.
+Take \(r<1/(4C_1)\). On each component above we may use
+\(B=B_a/(F B_a)\), of norm at most \(2C_1\).
+It satisfies \(FB=1\) on the entire sublevel set times \(\D\).
+
+\newpage
+\pdfbookmark[1]{The sublevel extension}{extension}
+\sect{04\quad A SCALAR REMAINDER}{Extending in one variable}
+We recall the disk estimates used here. Pages 7--9 of
+\emph{Uniform matrix inverses on branched covers}
+give a smooth cutoff \(0\le\theta\le1\), equal to one
+on \(|q|<b/4\) and supported in \(|q|\le b/2\).
+For \(\sigma=|\nabla\theta|\),
+\[
+   \sup_{z\in\D}(1-|z|)\sigma(z)+
+          \sup_I\frac{1}{|I|}\int_{Q_I}\sigma\,dA\le C(b),
+\]
+where \(Q_I\) is the Carleson square over the arc \(I\)
+of normalized length \(|I|\).
+Use the partition there for \(q\) with oscillation
+less than \(b/8\), summing the labels that meet \(|q|<b/4\).
+
+Solve in \(z\)
+\[
+      \partial_{\bar z}U(z,w)=
+                     \frac{B(z,w)\,\partial_{\bar z}\theta(z)}{q(z)}
+\]
+with right side zero away from the transition.
+It is bounded by \(8 C_1\sigma/b\).
+The integral on page 9 of the companion note gives
+\(\supnorm U\le C(\delta,b)\). Its kernel is independent
+of \(w\). Absolute domination for each \(z\) and Morera's
+theorem give holomorphic dependence on \(w\).
+Hence
+\[
+         H=\theta B-qU,\qquad R=(1-\theta)/q+F U
+\]
+are bounded, with the evident zero extensions of the cutoff
+terms. They satisfy \(FH+qR=1\).
+Both are holomorphic, as follows by applying
+\(\partial_{\bar z}\) distributionally, using \(FB=1\)
+on the transition. Equivalently take the analytic
+representatives of the bounded distributional solutions.
+
+This proves \(L(F;q)\le C(\delta,\gamma)\) and hence
+\(\sup_d T_d(F;q)\le C(\delta,\gamma)\) by (6).
+It includes any nonzero constant \(q\).
+For \(q(z)=z^N\) the number \(\gamma(q)\) is positive
+for fixed \(N\), but it is at most \(2^{-N}\).
+
+\newpage
+\pdfbookmark[0]{Rescaling as in Theorem D}{hard}
+\sect{05\quad PROOF OF THEOREM 2}{When a single map tests the full theorem}
+Suppose \(\gamma(q)=0\). There exist a disk self-map \(P\)
+and automorphisms \(\phi_k\) with
+\[
+             q\circ\phi_k\longrightarrow0,\qquad
+          P\circ\phi_k\longrightarrow\operatorname{id}             \tag{10}
+\]
+locally uniformly. We use the rescaling lemma in the proof
+of Theorem D of \emph{Uniform corona estimates for structured
+data on the polydisk and ball}. Here we give the one-coordinate
+argument, as in Section 1 of \emph{A singular generator in
+the bidisk corona problem}.
+
+If \(q\equiv0\), use the identity maps. Otherwise choose
+\(\phi_k\) as on page 6. The points \(a_k=\phi_k(0)\)
+escape compact sets, since an interior limit would give
+a limiting automorphism and force \(q\equiv0\).
+Pass to a subsequence with \(a_k\to\xi\in\T\).
+Put \(v(z)=(1-\bar\xi z)/(1+\bar\xi z)\),
+\(r_k=|v(a_k)|\), and thin so \(r_k\downarrow0\) with
+\(r_{k+1}/r_k\to0\), \(r_1<1\).
+Set \(b_0=1,\ b_k=\sqrt{r_k r_{k+1}}\) and
+\[
+   X_k=\frac v{v+b_k}-\frac v{v+b_{k-1}},\qquad
+              P(z)=\sum_{k\ge1} X_k(z)^2\phi_k^{-1}(z).
+\]
+Expanding
+\[
+       X_k^{-1}=\frac{v+b_k+b_{k-1}+b_k b_{k-1}/v}
+                              {b_{k-1}-b_k}
+\]
+gives \(\re(1/X_k)\ge1\). Thus
+\(\sum |X_k|^2\le\sum\re X_k\le1\) by telescoping,
+and the tails tend to zero on compact sets.
+Also \(X_k(a_k)\to1\) by the ratios defining \(b_k\).
+Normal families give \(X_k\circ\phi_k\to1\), and the square
+sum bounds all the other terms by \(1-|X_k\circ\phi_k|^2\).
+This proves (10) and ensures that \(P\) maps into the open disk.
+
+\newpage
+\pdfbookmark[1]{The reduction}{reduction}
+\sect{05\quad THE REDUCTION}{A fixed singular function is enough}
+For a given row \(F\) define the row of the same length
+\[
+                    \VF(z,w)=F(P(z),w).
+\]
+If \(T_d(\VF;q)\) stays bounded along an unbounded
+sequence, then (6) gives
+\[
+                   \VF(z,w)H(z,w)+q(z)R(z,w)=1
+\]
+with bounded holomorphic coefficients. Substitute
+\(z=\phi_k(u)\). By (10) and a normal limit of
+\(H(\phi_k(u),w)\) this yields \(F(u,w)G(u,w)=1\)
+on the bidisk, with \(G\) bounded.
+
+Conversely any bounded analytic solution for \(F\)
+composed with \(P\) solves all these congruences.
+Consequently for this fixed \(q\), requiring
+\(\liminf_{d\to\infty}T_d(\VF;q)<\infty\) for the encoded
+rows is equivalent to the full corona assertion.
+This proves Theorem 2. \done
+
+\lbl{The singular function in the reduction.}
+Take
+\[
+                 S(z)=\exp\!\left(-\frac{1+z}{1-z}\right).
+\]
+For \(\phi_a(u)=(a+u)/(1+au)\), \(0<a<1\), one has
+\[
+        S(\phi_a(u))=\exp\!\left(-\frac{1+a}{1-a}
+                                         \frac{1+u}{1-u}\right).
+\]
+Hence \(\gamma(S)=0\). For every \(d\) the curve \(w^d=S(z)\)
+consists of \(d\) disjoint graphs given by the \(d\)-th roots
+of unity times \(\exp(-(1+z)/(d(1-z)))\).
+Each graph separately has a disk corona bound. What matters
+in Theorem 2 is one bounded column on the ambient bidisk
+giving the prescribed identity on all the graphs at once.
+
+\newpage
+\pdfbookmark[0]{Averages of matrix entries}{means}
+\sect{06\quad AN EXACT TEST}{One average on each upper diagonal}
+Keep \(q,P,\phi_k,\VF\) as on pages 8--9. Let \(d_k\to\infty\)
+be any sequence of positive integers. Use (2) for \(\VF\)
+in degree \(d_k\), with a common bound \(M\) on the columns
+\(Y^{(k)}\). For \(h\ge1\) put
+\[
+    c_{-h}^{(k)}(u)=\frac1{d_k}
+        \sum_{a=0}^{d_k-1-h}
+       \left((Y_j^{(k)}(\phi_k(u)))_{a,a+h}\right)_{j=1}^m .
+\]
+Each is a vector, with an empty sum interpreted as zero.
+Fix any sequence of distinct points \(u_l\in\D\)
+with a limit point in \(\D\).
+
+\lbl{Theorem 3.}
+The original row \(F\) has a bounded analytic right inverse
+if and only if the matrix columns above can be chosen so that
+\[
+                   c_{-h}^{(k)}(u_l)\longrightarrow0
+                         \qquad\text{for each }h,l\ge1.           \tag{11}
+\]
+The infimum of possible common bounds \(M\) equals the
+infimum norm of the scalar column.
+Individual upper entries need not vanish in this test.
+
+\lbl{Necessity.}
+A scalar solution \(G\) gives the column \(G(P(z),W(z))\)
+by page 4. For fixed \(u\), replacing \(S_{d_k}(q(\phi_k(u)))\)
+by \(J_{d_k}=S_{d_k}(0)\) costs at most
+\(2\supnorm G\,|q(\phi_k(u))|\) in operator norm, by Schwarz
+in the parameter \(t\) of \(S_{d_k}(t)\).
+At \(J_{d_k}\) the column is lower triangular entrywise.
+This proves (11), by (10).
+
+\newpage
+\pdfbookmark[1]{Fourier coefficients}{Fourier}
+\sect{06\quad PROOF OF THEOREM 3}{Keeping the identity in the average}
+Write \(d=d_k\), \(Y=Y^{(k)}(\phi_k(u))\) and
+\(Y_{ab}=((Y_j)_{ab})_{j=1}^m\). For \(\zeta\in\T\) form
+\[
+             B_k(u,\zeta)=\frac1d\sum_{a,b<d}
+                                      \zeta^{a-b}Y_{ab}.
+\]
+Indices start at zero. The same argument as in (3) gives
+\(|B_k|\le M\). Its negative Fourier coefficients are those
+of (11). All coefficients are holomorphic functions of \(u\).
+Pass to a subsequence on which each converges locally uniformly.
+The negative limits vanish by (11) and the identity theorem.
+
+The nonnegative limits \(b_n(u)\) therefore define
+\(G(u,w)=\sum_{n\ge0} b_n(u)w^n\) of norm at most \(M\).
+Indeed take the limit of the Poisson extensions of \(B_k\)
+in the second variable. Local uniform convergence follows
+by geometric domination.
+
+For fixed \(u\) let \(R=F(u,J_d)\). We have
+\(\|RY-I\|=o(1)\).
+To see this, the exact row in (2) after substitution is
+\(F(P(\phi_k(u)),S_d(q(\phi_k(u))))\).
+As on page 10, the change of the second argument costs
+at most \(2|q(\phi_k(u))|\). The remaining change costs
+at most twice the pseudohyperbolic distance from
+\(P(\phi_k(u))\) to \(u\), by Schwarz and contractivity.
+Both tend to zero by (10).
+
+It remains to compare coefficients of
+\(F(u,\cdot)B_k(u,\cdot)\) with the matrix equation.
+This is where the order of averaging matters.
+
+\newpage
+\pdfbookmark[1]{The edge estimate}{edge}
+\sect{06\quad THE EDGE ESTIMATE}{Only finitely many columns are lost}
+Fix \(n\ge0\), and expand
+\(F(u,w)=\sum_{r\ge0} f_r w^r\), with \(f_r=0\) for \(r<0\).
+Take \(d>n\). The coefficient at \(n\) of the product on the
+circle is
+\[
+          \frac1d\sum_{b=0}^{d-1}\sum_{a=0}^{d-1}
+                                      f_{n+b-a}Y_{ab}.           \tag{12}
+\]
+For \(b<d-n\) the inner sum is exactly \((RY)_{b+n,b}\).
+For every other \(b\) it has modulus at most \(M\), since
+\[
+     \sum_{r\ge0}|f_r|^2\le1,\qquad \sum_{a<d}|Y_{ab}|^2\le M^2 .
+\]
+Thus the error in (12) from the desired coefficient
+\(\ind_{\{n=0\}}\) is at most
+\[
+                           \|RY-I\|+\frac{n M}{d}.
+\]
+This tends to zero. The coefficient (12) converges to the
+coefficient of \(FG\). In fact the contribution from \(r>L\)
+is bounded uniformly by \(M(\sum_{r>L}|f_r|^2)^{1/2}\)
+by Parseval for \(B_k\), and convergence for the other terms
+has already been proved. Consequently \(FG=1\). \done
+
+\lbl{A finite version for lower triangular matrices.}
+If \(F(u,J_d)Y=I\) exactly with an analytic lower triangular
+column of norm \(M\), use only the first \(p\) input columns
+in \(B_k\) and divide by \(p\), for \(1\le p\le d\).
+The sum then has no negative powers and norm at most
+\(M\sqrt{d/p}\). The calculation in (12) gives the identity
+modulo \(w^{d-p+1}\) exactly. Taking \(p=\lceil d/2\rceil\)
+retains at least half the coefficients with norm at most
+\(\sqrt2 M\).
+
+\newpage
+\pdfbookmark[0]{Finite sets of points}{finite}
+\sect{07\quad WHAT CAN BE IMPOSED}{A fixed finite set of sampling points}
+For any fixed \(u_1,\ldots,u_N\) from page 10, one can obtain
+(11) there for \emph{all} \(h\) with a bound independent of \(k\).
+The dependence on the finite set is the issue.
+
+Indeed, take \(Y\) in (2) for \(\VF\), with \(d=d_k\), and
+write \(z_l=\phi_k(u_l)\).
+At \(z_l\) the disk theorem in \(w\) gives a right inverse
+of \(\VF(z_l,w)\) bounded by \(C_1(\delta)\).
+Evaluate it at \(W(z_l)\), obtaining a matrix column \(D_l\)
+with \(A(z_l)D_l=I\) and the same bound.
+As in the necessity proof, its upper diagonal averages
+have norms at most \(2C_1(\delta)|q(z_l)|\).
+
+Let \(p_l\) be the Lagrange polynomials for the fixed nodes
+\(u_1,\ldots,u_N\), so that \(p_l(u_i)=\ind_{\{l=i\}}\).
+Set
+\[
+       \widetilde Y=Y+(I-YA)
+          \sum_{l=1}^N p_l(\phi_k^{-1}(z))(D_l-Y(z_l)).
+\]
+Then \(A\widetilde Y=I\) and \(\widetilde Y(z_l)=D_l\).
+Its norm is at most
+\[
+       K+(1+K)(C_1+K)
+                    \sup_{u\in\D}\sum_{l=1}^N |p_l(u)|.
+\]
+This proves the assertion. If \(u_l\) converge inside the
+disk, even arbitrary scalar interpolation on the initial
+sets cannot have uniform cost, by the Schwarz lemma on
+nearby pairs. Here the matrix values can be chosen and
+only their averages must tend to zero. That extra freedom
+is still unused in this interpolation estimate.
+
+\lbl{Remaining question.}
+For the single map \(q=S\), can (11) hold simultaneously
+on the whole sequence with a common bound? By Theorem 3
+an affirmative answer for every \(F\) would prove the
+full bidisk theorem. None of the estimates above supplies it.
+\end{document}

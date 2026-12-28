@@ -1,0 +1,790 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Bounded solutions with analytic moments along successive bidisk transitions},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\Th}{\Theta}
+\newcommand{\TTc}{\mathcal T}
+\newcommand{\ddF}{\mathscr{F}}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\ha}{\mathsf h}
+\newcommand{\alr}{\alpha}
+\newcommand{\Zs}{\mathcal Z}
+\newcommand{\Ws}{\mathcal W}
+\newcommand{\Mx}{\mathfrak M}
+\newcommand{\pg}{\mathcal P}
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Summary}{summary}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Bounded solutions with analytic moments\\[2pt] along successive bidisk transitions\par}
+\vspace{7pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+We strengthen the \(L^2\) result of
+\emph{Transport of corona solutions through representing
+measures}. In a finite process let \(F_j\) be a row of
+length \(m\), with \(\delta\le |F_j|\le1\). At each step,
+given the past, the row varies analytically on a new
+bidisk, retaining the bounds throughout that bidisk.
+The next point has a density between \(1/2\) and 2
+relative to Haar probability on the distinguished boundary,
+preserving analytic means.
+
+\lbl{Result.}
+There is a measurable column \(Z\) on the final probability
+space such that
+\[
+       \boxed{\quad F_N Z=1,\qquad |Z|\le C_{\delta,m},\qquad
+                      \EE(a_N Z)=a_0\, F_0^*/|F_0|^2 .\quad}      \tag{1}
+\]
+The last condition holds simultaneously for all bounded
+scalar processes \(a\) analytic at each step, as defined
+on page 2. The bound is independent of the number of steps.
+Analyticity of the column itself is a separate question.
+
+\lbl{Method.}
+We test the equation with a row \(\alpha\) analytic at
+each step. A local analytic lifting controls the change
+in the scalar pairing by a quantity quadratic on small
+changes and linear on large changes. The sum of these
+quantities for \(\alpha\wedge F\) is controlled by its
+terminal first moment.
+
+\lbl{Application.}
+One obtains \(L^1\) boundary division for all the analytic
+multiples of the mixed products of densities in the
+preceding note. A quantitative decomposition question
+for general complex measures remains.
+
+\newpage
+\pdfbookmark[0]{The process}{process}
+\sect{01\quad THE MODEL}{Analyticity along the process}
+Write \(A=A(\sq)\) for the bidisk algebra and \(dm\) for
+normalized Haar measure on \(\TT\), or on a single circle
+when indicated. Consider \(N\) successive samples
+\(\xi_j\in\TT\), with the natural filtration \(\FF_j\)
+and trivial \(\FF_0\). Write \(\EE_j\) for conditional
+expectation. Given the past, the next sample has a
+measurable density \(W_j\) satisfying
+\[
+      c\le W_j\le C,\qquad
+               \int b W_j\dd m=b(0)\quad(b\in A) .              \tag{2}
+\]
+Here \(c>0,\ C<\infty\) are fixed. Constants below may
+depend on them, along with \(m,\delta\).
+
+Call a bounded scalar process analytic if its initial value
+is constant and, given the past, \(a_j=b(\xi_j)\) with
+\(b\in A,\ b(0)=a_{j-1}\), allowing measurable dependence
+of \(b\) on the past. Use this definition entrywise for
+vectors. The terminal values form an algebra \(\mathcal B\),
+since the processes are martingales by (2) and multiplication
+preserves the defining condition. We use equality almost surely.
+
+\lbl{Theorem 1.}
+Suppose \(F\) is analytic in this sense. Require that the
+row at the start, and the analytic row on the whole closed
+bidisk at each step for almost every past, have norm between
+\(\delta\) and 1. Then (1) holds.
+
+For a row \(f\) with these bounds write \(p(f)=f^*/|f|^2\).
+Put \(p_j=p(F_j)\). We will prove the following inequality
+for every analytic row \(\alpha\) of the same length:
+\[
+       \boxed{\quad
+       |\EE(\alpha_N p_N)-\alpha_0 p_0|
+                   \le K\,\EE|\alpha_N\wedge F_N| .\quad}         \tag{3}
+\]
+Exterior powers have the Hilbert norm in the usual
+orthonormal basis. Norms of vectors are Euclidean.
+
+\newpage
+\pdfbookmark[0]{From the inequality to the column}{dual}
+\sect{02\quad THE DUAL ARGUMENT}{A single bounded column for all tests}
+Here is why (3) suffices. Define a functional on the
+subspace of \(L^1\) of exterior two-forms consisting of
+\(\alpha_N\wedge F_N\), with \(\alpha_N\in\mathcal B^m\),
+by the rule
+\[
+  \alpha_N\wedge F_N
+         \ \longmapsto\ \alpha_0p_0-\EE(\alpha_N p_N).
+\]
+It is well defined and has norm at most \(K\) by (3).
+The Hahn--Banach theorem and \(L^1\) duality give a bounded
+bivector \(B\), \(|B|\le K\), representing this functional by
+bilinear evaluation and expectation. Define \(Z\) by
+\[
+                   u Z=u p_N+(u\wedge F_N)(B)
+                              \quad\text{for every row }u .
+\]
+It is a measurable column of norm at most \(1/\delta+K\).
+Putting \(u=F_N\) gives \(F_N Z=1\).
+For \(u=\alpha_N\) take expectations and use the defining
+functional. In particular, using \(a_N\) in a single
+coordinate gives the moment equations in (1).
+
+\lbl{The quantity to be summed.}
+For \(t>0\) and vectors \(v\), write
+\[
+     \Th_t(v)=\min\{|v|,\ |v|^2/t\},\qquad \Th_0(v)=|v|.
+\]
+We use the estimates, with absolute constants,
+\[
+  \begin{aligned}
+   \Th_t(u+v)&\le4(\Th_t(u)+\Th_t(v)),\\
+   |v|s&\le C\big(\Th_t(v)+t s^2\big)\qquad(0\le s\le2).
+  \end{aligned}                                                    \tag{4}
+\]
+For the first, double the larger norm and use monotonicity.
+For the second, use the linear bound if \(|v|\ge t\),
+and the elementary inequality on a product of two numbers
+otherwise. Both hold also at \(t=0\).
+Constants inside \(\Th_t\) can be moved outside at cost
+at most the larger of a constant and its square.
+
+\newpage
+\pdfbookmark[0]{An analytic lifting}{lift}
+\sect{03\quad THE LOCAL LIFTING}{Matching an exterior product}
+Let \(f,\alpha\in A^m\) be rows with
+\(\delta\le|f|\le1\) and \(Q=\alpha\wedge f\).
+We need a row \(b\) with analytic \(H^1\) components such that
+\[
+         b\wedge f=Q,\qquad
+        \int\Th_t(b)\dd m\le C_{\delta,m}\int\Th_t(Q)\dd m
+                         \qquad(t\ge0).                           \tag{5}
+\]
+The same \(b\) works for all \(t\).
+We use the following boundary lemma, proved in Section 2
+of \emph{Fourier subspaces and the bidisk corona problem}.
+Let \(\Zs,\Ws\) denote the bounded functions analytic
+in the first or second variable, respectively. There exist
+columns \(H_z\in\Zs^m\), \(H_w\in\Ws^m\) and a bounded
+bivector \(P\), with bounds depending only on \(\delta,m\),
+such that
+\[
+    fH_z=fH_w=1,\qquad
+    H_w-H_z=\iota_f P,\qquad
+                \ft P(k,l)=0\quad(k<0,\ l<0).                   \tag{6}
+\]
+Here \(\iota_f(v\wedge w)=(fv)w-(fw)v\).
+
+Form the two rows
+\(b_z=\alpha-(\alpha H_z)f,\ b_w=\alpha-(\alpha H_w)f\).
+The first is analytic in the first variable, the second in
+the second. They satisfy
+\[
+ b_z\wedge f=b_w\wedge f=Q,\qquad
+    |b_z|+|b_w|\le C|Q|,\qquad b_w-b_z=Q(P)f .
+\]
+Indeed \(b_z v=Q(v,H_z)\), and
+\(\alpha(\iota_f P)=-Q(P)\).
+It suffices to write \(Q(P)=U+V\), with \(U\) analytic in
+the first variable, \(V\) in the second, and the bound
+of (5) on both. Then
+\[
+                       b=b_z+Uf=b_w-Vf
+\]
+has both analyticity conditions and satisfies (5) by (4).
+For the splitting we work componentwise.
+
+\newpage
+\pdfbookmark[1]{One-variable estimates}{squares}
+\sect{03\quad BUILDING THE SPLITTING}{Two square sums on the circle}
+We prove the splitting, including the estimate at intermediate
+\(t\). The \(H^1\) part uses the argument of Section 44 of
+\emph{A singular generator in the bidisk corona problem}.
+
+Let \(S_L\) on one circle have multiplier \(\chi(n/L)\),
+where \(\chi\) is smooth, even, one on \([-1,1]\) and zero
+outside \((-2,2)\). Put \(L=1,2,4,\ldots\) and write
+\(D_L\) for any fixed smooth multiplier \(d(n/L)\)
+supported away from zero with compact support.
+For \(\gamma>0\) fixed,
+\[
+ \begin{aligned}
+     \sum_L\n{D_L g}_2^2&\le C\n g_2^2,\\
+     \sum_L\int |S_{\gamma L}g|^2 |D_L k|^2\dd m
+                  &\le C_\gamma\n g_2^2\supnorm k^2 .
+ \end{aligned}                                                     \tag{7}
+\]
+The second also holds with \(|D_L k|\) replaced by
+\(\eta_L*|D_L k|\), where
+\(\eta_L(x)=L(1+L|x|)^{-4}\) in normalized angles.
+
+The first follows by bounded overlap. Smooth kernels above
+are bounded by \(C\eta_L\), by summation by parts four times
+and the elementary \(O(L)\) bound. For an arc \(I\),
+\[
+          \sum_{L^{-1}\le |I|}\int_I |D_L k|^2\dd m
+                    \le C |I|\supnorm k^2.
+\]
+Use the first sum on \(k\ind_{2I}\). The rest is bounded
+pointwise on \(I\) by \(C(L|I|)^{-3}\supnorm k\).
+For the convolved version dominate the square by
+\(C\eta_L*|D_L k|^2\), using the arc bound on \(2I\)
+and the same kernel tail outside \(2I\).
+Finally \(|S_{\gamma L}g(x)|\le C_\gamma\M g(y)\)
+whenever \(|x-y|\le1/L\), by summing the kernel on
+doubled arcs. Here \(\M\) is the arc maximal function.
+Sum the arc estimates over the components of
+\(\{\M g>s/C_\gamma\}\) and integrate against \(2s\dd s\).
+The \(L^2\) maximal inequality proves (7).
+
+\newpage
+\pdfbookmark[1]{The endpoint operator bounds}{endpoints}
+\sect{03\quad THE CIRCLE OPERATOR}{One operator for two endpoint estimates}
+Let \(\Delta_L\) have multiplier
+\(\ind_{\{n<0\}}(\chi(n/L)-\chi(2n/L))\).
+For a bounded \(k\) on the circle use
+\[
+                 T_k a=\sum_L(S_{2L}a)\Delta_L k .
+\]
+We claim
+\[
+                 \n{T_k a}_p\le C\supnorm k\n a_p
+                              \qquad(a\in H^p,\ p=1,2).          \tag{8}
+\]
+We first estimate finite sums. Write \(A_L=S_{L/32}\),
+\(B_L=S_{4L}\), \(E_L=B_L-A_L\).
+
+For \(p=2\), the part with \(A_L a\) in place of \(S_{2L}a\)
+has bounded overlap of output frequencies and is bounded
+by (7). Pair the remaining sum with \(g\in L^2\) bilinearly.
+It only uses \(S_{8L}g\), since the absolute output frequencies
+are at most \(6L\). Apply Cauchy--Schwarz to
+\((S_{2L}-A_L)a\) and \((S_{8L}g)\Delta_L k\)
+and use both estimates (7).
+
+For \(p=1\) write \(a=bc\) by disk factorization,
+\(\n b_2\n c_2=\n a_1\).
+Nonnegative frequencies give exactly
+\[
+    S_{2L}(bc)=(A_L b)(A_L c)+
+        S_{2L}\big((E_L b)(B_L c)+(A_L b)(E_L c)\big).
+\]
+For the first term pair against \(g\in L^\infty\).
+Only frequencies of \(g\) in \([3L/8,2L]\) occur, so insert
+a smooth cutoff \(\widetilde D_L\) equal to one there,
+supported on \([L/4,3L]\).
+Apply (7) to the two factors
+\((A_L b)\Delta_L k,\ (A_L c)\widetilde D_L g\).
+For the term with \(E_L b\) sum absolute integrals, bounded by
+\[
+    C\sum_L\int|E_L b|\,|B_L c|(\eta_L*|\Delta_L k|)\dd m
+                      \le C\n b_2\n c_2\supnorm k
+\]
+by (7). The last term uses the same argument with \(A_L b\).
+For polynomials the late terms sum in \(L^2\) by telescoping,
+and density proves (8). \done
+
+\newpage
+\pdfbookmark[1]{Combining the bounds}{combine}
+\sect{03\quad PROOF OF THE LIFTING}{A cutoff preserving one analytic direction}
+For \(t>0\), \(a\in H^\infty(\D)\), let \(H\) be analytic
+with real part the Poisson extension of
+\(\max(1,|a|/t)\) and real value at zero.
+Take \(\phi=1/H\), so \(|\phi|\le1\) and
+\(|a\phi|\le\min(|a|,t)\) on the circle. Also
+\[
+   \n{1-\phi}_2^2\le 2(1-\phi(0))
+               \le (2/t)\int_{\{|a|>t\}}|a|\dd m .
+\]
+Thus \(a_2=a\phi,\ a_1=a(1-\phi)\) satisfy
+\[
+             \n{a_1}_1+t^{-1}\n{a_2}_2^2
+                               \le C\int\Th_t(a)\dd m.
+\]
+For the first norm use the trivial bound on \(|a|>t\)
+and Cauchy--Schwarz on the complement with the preceding
+estimate. Both pieces are analytic. By (4) and (8), for
+\(\supnorm k\le1\),
+\[
+      \int\Th_t(T_k a)\dd m
+            \le4\left(\n{T_k a_1}_1+t^{-1}\n{T_k a_2}_2^2\right)
+            \le C\int\Th_t(a)\dd m .                             \tag{9}
+\]
+At \(t=0\) use (8) directly.
+
+For a scalar entry \(a\) of \(Q\) and the corresponding
+\(k\) of \(P\), apply the operator in the first variable
+for fixed boundary \(w\). Set \(V=T_k a,\ U=ak-V\).
+Every negative first frequency of \(ak\) is matched,
+since \(\Delta_L k\) has frequencies of modulus at most
+\(2L\) and \(S_{2L}\) retains all nonnegative frequencies
+up to \(2L\). Each term of \(V\) is analytic in \(w\)
+by (6). These claims pass by \(L^2\) convergence using
+(8), first for polynomial inputs. Integrate (9) in \(w\)
+and sum over the finitely many entries after rescaling
+\(k\). This proves the splitting and (5).
+\done
+
+\newpage
+\pdfbookmark[0]{The local inequality}{local}
+\sect{04\quad ONE TRANSITION}{Estimating the change of the pairing}
+Fix the past and write \(f,\alpha\in A^m\) for the new
+rows, \(f_0,\alpha_0\) for their center values, and \(E\) for
+the next average against \(W\dd m\) in (2).
+Use \(p=p(f),\ p_0=p(f_0)\) and
+\[
+     R=\alpha\wedge f,\quad t=|R_0|,\quad
+      d=\alpha_0-(\alpha_0 p_0)f_0,\quad
+                     Q=(\alpha-d)\wedge f .
+\]
+Then \(|d|\le t/\delta\) by orthogonal projection,
+\(Q(0)=0\), and \(Q=R-R_0-d\wedge(f-f_0)\).
+Consequently (4) gives
+\[
+          \Th_t(Q)\le C_\delta\big(
+                   \Th_t(R-R_0)+t|f-f_0|^2\big).                 \tag{10}
+\]
+At \(t=0\) the second term vanishes and \(Q=R\).
+
+Take \(b\) from (5) for \(\alpha-d\).
+Then \(\alpha-d-b=g f\) for a scalar analytic \(H^1\)
+function \(g\). Indeed multiply by any bidisk algebra
+inverse of \(f\) to get \(g\), using
+\((\alpha-d-b)\wedge f=0\).
+Such an inverse exists by the description of the characters
+of \(A\). No bound on it is used.
+The mean identity (2) extends to \(H^1\) by boundedness
+of the density and polynomial approximation. It applies
+to \(b\) entrywise and to \(g\). Hence
+\[
+                E(\alpha p)-\alpha_0p_0=E[(d+b)(p-p_0)].
+\]
+For \(d\) use \(|E(p-p_0)|\le C_\delta E|f-f_0|^2\)
+by real Taylor expansion and \(E f=f_0\).
+For \(b\) use \(|p-p_0|\le C_\delta|f-f_0|\) and (4),
+then (5) with both density bounds and (10). We obtain
+\[
+ \boxed{\quad |E(\alpha p)-\alpha_0p_0|
+       \le C'\big(E\Th_t(R-R_0)+t E|f-f_0|^2\big).\quad}          \tag{11}
+\]
+Only the inequality is used conditionally, so the auxiliary
+functions chosen in this proof need no joint selection.
+
+\newpage
+\pdfbookmark[0]{A convexity inequality}{convex}
+\sect{05\quad MARTINGALE ESTIMATES}{Paying for a change by the norm increase}
+We prove for every vector \(R\) in the bidisk algebra and
+every density (2) that
+\[
+            E\Th_{|R_0|}(R-R_0)
+                           \le C'(E|R|-|R_0|),\quad R_0=R(0).
+                                                                    \tag{12}
+\]
+First take one Haar circle and a bounded scalar analytic
+\(a\) there with mean \(a_0\), \(t=|a_0|\),
+\(L=\int|a|\dd m\).
+If \(L\ge2t\), use \(L+t\le3(L-t)\).
+Otherwise use disk factorization \(a=bc\) with
+\(\n b_2^2=\n c_2^2=L\). Then
+\[
+        \n{b-b_0}_2^2+\n{c-c_0}_2^2
+               =2L-|b_0|^2-|c_0|^2\le2(L-t).
+\]
+Expand \(a-a_0\) into
+\(b_0(c-c_0)+c_0(b-b_0)+(b-b_0)(c-c_0)\).
+In \(\Th_t\) use the quadratic bound on the first two
+terms, since \(|b_0|^2,|c_0|^2\le L<2t\), and the
+linear bound on the product. This proves the scalar result.
+
+For vectors one may use the same factorization \(R=bc\)
+with \(b\) scalar and \(c\) a vector. For a nonzero vector
+take \(b\) outer with modulus \(|R|^{1/2}\).
+The components of \(c=R/b\) are in \(H^2\) by the
+Smirnov theorem since their boundary values are square
+integrable. The logarithm for the outer function is
+integrable by a nonzero component and the upper bound.
+Now \(\n b_2^2=\n c_2^2=\int |R|\dd m\)
+and the same proof works with \(|c_0|\) the vector norm.
+The identically zero case is immediate.
+
+\newpage
+\pdfbookmark[1]{Changing centers}{centers}
+\sect{05\quad THE BIDISK AND A CHANGE OF LAW}{Two successive circle means}
+For vectors \(x,y,z\) we use
+\[
+       \Th_{|x|}(z-x)
+            \le C\big(\Th_{|x|}(y-x)+\Th_{|y|}(z-y)\big).        \tag{13}
+\]
+If \(|y|\le2|x|\), use (4) and comparison of denominators.
+If \(|y|>2|x|\), the first term on the right equals
+\(|y-x|\ge|y|/2\). It absorbs a change \(|z-y|\le|y|\)
+up to an absolute factor. For a larger change the second
+term is linear. These cases include zero denominators
+with the convention on page 3.
+
+Apply (13) to \(R(0,0), R(z,0), R(z,w)\).
+Use the circle inequality in \(w\) and then in \(z\)
+to get
+\[
+    \int\Th_{|R_0|}(R-R_0)\dd m
+                      \le C\left(\int |R|\dd m-|R_0|\right)
+\]
+on the product Haar torus. To pass to (2), take a real
+linear functional \(\ell\) of norm at most one attaining
+\(\ell(R_0)=|R_0|\). Then
+\[
+    E|R|-|R_0|=E(|R|-\ell(R))
+           \ge c\int (|R|-\ell(R))\dd m
+           =c\left(\int|R|\dd m-|R_0|\right) .
+\]
+The upper density bound controls the left side of (12).
+This proves (12). \done
+
+\lbl{Summing.}
+For any bounded analytic process \(R_j\) as on page 2,
+write \(\Delta R_j=R_j-R_{j-1}\). Taking conditional
+estimates (12) and telescoping gives
+\[
+             \sum_{j=1}^N\EE\Th_{|R_{j-1}|}(\Delta R_j)
+                                \le C'\EE |R_N| .                 \tag{14}
+\]
+We will also use a first-moment maximal estimate. We
+include a proof to specify the dependence on (14).
+
+\newpage
+\pdfbookmark[1]{A maximal bound}{max}
+\sect{05\quad MARTINGALE ESTIMATES, CONTINUED}{A first-moment maximal inequality}
+Let \(S_j=\max_{i\le j}|R_i|\).
+We claim
+\[
+                           \EE S_N\le C''\EE|R_N|.               \tag{15}
+\]
+Split each \(\Delta R_j\) into \(u_j\) on
+\(\{|\Delta R_j|>|R_{j-1}|\}\) and \(v_j\) on its complement.
+Center both conditionally, denoting the results by
+\(u'_j,v'_j\). They sum to \(\Delta R_j\). By (14),
+\[
+   \sum_j\EE|u'_j|\le2\sum_j\EE|u_j|\le C\EE|R_N|,
+      \qquad
+   \sum_j\EE\,\frac{|v'_j|^2}{S_{j-1}}
+         \le\sum_j\EE\,\frac{|v_j|^2}{S_{j-1}}\le C\EE|R_N| .
+\]
+On the event \(S_{j-1}=0\) the small part and its conditional
+mean are zero. Use value zero there for the quotients.
+
+The martingale \(T_k=\sum_{j\le k}v'_j/\sqrt{S_{j-1}}\)
+has \(\EE\max_k|T_k|^2\le C\EE|R_N|\)
+by orthogonality and the \(L^2\) maximal inequality.
+By summation by parts with nondecreasing coefficients,
+\[
+          \max_k\left|\sum_{j\le k}v'_j\right|
+                       \le2\sqrt{S_N}\max_k|T_k| .
+\]
+Using Cauchy--Schwarz and \(|R_0|\le\EE|R_N|\), we get
+\[
+            \EE S_N\le C\EE|R_N|
+                        +C\sqrt{\EE S_N}\sqrt{\EE|R_N|}.
+\]
+Absorb half of the left side to prove (15). \done
+
+The constants in (14)--(15) use just the two bounds in
+(2). In particular no Jensen property is assumed for
+the conditional laws. Positivity of the norm defect in
+the change of law was enough.
+
+\newpage
+\pdfbookmark[0]{Finishing the estimate}{finish}
+\sect{06\quad PROOF OF THEOREM 1}{The energy of the row}
+For the rows \(F,\alpha\) define
+\[
+      R_j=\alpha_j\wedge F_j,\qquad
+                  e_j=\EE_{j-1}|F_j-F_{j-1}|^2 .
+\]
+The \(R_j\)'s form an analytic process. The conditional
+energy identity for \(F\) is
+\[
+            \EE_i\sum_{j>i} e_j
+                  =\EE_i|F_N|^2-|F_i|^2\le1 .                   \tag{16}
+\]
+It follows just by expanding the squares using the
+martingale property and telescoping.
+
+For each \(s>0\) take the first \(i\) with \(|R_i|>s\),
+using \(+\infty\) if none. Applying (16) on each event
+where that first time is \(i\), we get
+\[
+    \EE\sum_{j=1}^N \ind_{\{|R_{j-1}|>s\}} e_j
+                                      \le\pr(S_N>s).
+\]
+Integrating with respect to \(s\) and using (15) gives
+\[
+             \sum_{j=1}^N \EE(|R_{j-1}|e_j)
+                           \le \EE S_N\le C\EE|R_N|.             \tag{17}
+\]
+Take the conditional inequality (11) at each step, and
+sum the expectations. The two terms on the right are
+controlled by (14) and (17), respectively. Consequently
+\[
+      \abs{\EE(\alpha_N p_N)-\alpha_0 p_0}
+                      \le C\EE|\alpha_N\wedge F_N|.
+\]
+The functional argument on page 3 proves the theorem.
+\done
+
+\lbl{What the proof supplies.}
+The constant is stable through any finite number of analytic
+steps with the indicated conditional laws. Only a bounded
+measurable column is produced by duality. It need not be
+the last value of a process analytic along the same steps.
+
+\newpage
+\pdfbookmark[0]{Boundary applications}{boundary}
+\sect{07\quad A PROCESS OF POINTS}{An endpoint division estimate}
+Let \(X_j\) be an analytic process of points of \(\Bds\),
+starting at \(x\), with terminal law \(\mu\).
+Namely each step is an analytic map from the closed bidisk
+into itself with prescribed center. Take a fixed bidisk
+algebra row \(f\) with \(\delta\le|f|\le1\).
+Then \(F_j=f(X_j)\) has the required hypotheses.
+Condition \(Z\) in (1) on \(X_N\) to obtain a column
+\(Z_\mu\) on the closed bidisk such that
+\[
+       f Z_\mu=1\quad\mu\text{-a.e.},\qquad
+       \n{Z_\mu}_{L^\infty(\mu)}\le C',\qquad
+       \int a Z_\mu\dd\mu=a(x)p(f(x))\quad(a\in A).              \tag{18}
+\]
+
+\lbl{Boundary laws.}
+For two such measures \(\mu,\nu\) on \(\TT\) starting
+at the same \(x\), take \(a\in A\) and put
+\(\sigma=a(\mu-\nu)\).
+A vector measure \(Y\) exists with
+\[
+   fY=\sigma,\qquad Y\perp A,\qquad
+   \n Y_{\rm TV}\le C'\left(\int |a|\dd\mu+\int |a|\dd\nu\right).
+                                                                    \tag{19}
+\]
+Use \(Y=a Z_\mu\mu-a Z_\nu\nu\), testing (18) on products.
+Here \(Y\perp A\) means that every entry integrates every
+element of \(A\) to zero. The one-measure version holds
+for \(a\mu\) if \(a(x)=0\).
+
+In particular, one can take \(\nu\) to be Haar probability
+and \(\mu\) any of the products of mixed densities of
+Theorem 3 of \emph{Transport of corona solutions through
+representing measures}. Its Sections 4--5 realize the
+required transitions by rescaled disk automorphisms and
+densities between \(1/2\) and 2. The bound in (19) uses
+first moments of the multiplier, improving the two
+second-moment norms in (17) of that note.
+
+\newpage
+\pdfbookmark[1]{Allowing an additional analytic process}{atoms}
+\sect{07\quad A LARGER SET OF TEST MEASURES}{What would suffice for pairs}
+Continue with the point process of page 13 and let \(a_j\)
+be any bounded scalar analytic process with \(a_0=0\),
+\(\EE|a_N|\le1\). Suppose \(X_N\) lies on \(\TT\).
+Define a measure by
+\[
+                 \int g\dd\sigma=\EE(a_N g(X_N))
+                                       \quad(g\in C(\TT)).
+\]
+The scalar need not be a function of \(X_N\).
+This measure annihilates \(A\) by the product property.
+Using the original column of (1), define a vector measure
+by \(\int g\dd Y=\EE(a_N g(X_N) Z)\).
+Then
+\[
+          fY=\sigma,\qquad Y\perp A,\qquad \n Y_{\rm TV}\le C'.
+\]
+The last two assertions follow by using \(a_j g(X_j)\)
+in (1) for analytic \(g\), and by the bound on \(Z\).
+
+With fixed density bounds (2), these same conclusions
+hold for every measure in the weak-star closed absolutely
+convex hull of the displayed tests. Indeed take the same
+linear combinations of the vector measures, then use weak-star
+compactness and continuity of multiplication by \(f\).
+
+If this hull contained a fixed positive multiple of the
+entire unit ball of annihilating measures, the bidisk
+corona theorem for pairs would follow by the determinant
+argument in Section 6 of the preceding note.
+The weight estimate concerns the chosen process before
+taking its image on \(\TT\). We have no decomposition of
+an arbitrary complex measure with the required norm bound.
+Also, for a general measure representing a point, the
+existence of a process satisfying (2) with common density
+bounds has not been established here. These distinctions
+leave the full Theorem D problem unresolved.
+\end{document}

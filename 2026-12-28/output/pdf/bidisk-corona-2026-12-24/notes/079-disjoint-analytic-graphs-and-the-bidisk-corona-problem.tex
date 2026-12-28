@@ -1,0 +1,793 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Disjoint analytic graphs and the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qtr}{\tau_N}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\dA}{\dd A}
+\newcommand{\dW}{\dd W}
+\newcommand{\sps}{S_{p,N}}
+\newcommand{\tps}{S_{p',N}}
+\newcommand{\pstar}{p_{\!*}}
+\newcommand{\bW}{\overline W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ang}{\vartheta}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\ranx}{\operatorname{ran}}
+\newcommand{\sep}{\operatorname{sep}}
+
+\newcommand{\Jt}{\mathfrak J}
+\newcommand{\Xn}{\mathfrak X}
+\newcommand{\Yh}{\mathcal Y}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Mat}{\mathbb M}
+\newcommand{\stp}{\sigma}
+\newcommand{\trN}{\tau}
+\newcommand{\uss}{\mathfrak u}
+\newcommand{\nnu}{\nu^\circ}
+\newcommand{\dualn}{\Jt^\circ}
+\newcommand{\On}{\mathrm{op}}
+\newcommand{\Hinf}{H^\infty}
+\newcommand{\Upp}{\Upsilon}
+
+\newcommand{\qX}{\mathfrak q}
+\newcommand{\Qn}{\mathfrak Q}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Xb}{\mathcal X}
+\newcommand{\PS}{\Psi}
+\newcommand{\psig}{\mathfrak e}
+\newcommand{\wH}{\mathcal H}
+\newcommand{\WT}{\Theta}
+\newcommand{\kkk}{\mathcal I}
+\newcommand{\smx}{\mathsf M}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\Hdisc}{H^2(\D)}
+
+\newcommand{\ol}{\overline}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\La}{\Lambda}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ci}{\mathrm i}
+\newcommand{\HC}{H^2(\D^2)}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\gev}{\mathcal E}
+\newcommand{\kb}{K_{\calI}}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\ggl}{\mathscr L}
+\newcommand{\bN}{b_n}
+\newcommand{\rn}{r_n}
+\newcommand{\Lr}{L_r}
+\newcommand{\Dlt}{\Delta}
+\newcommand{\bbt}{\beta}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\uJ}{\mathcal J}
+\newcommand{\Hdiscw}{H^2(\D_w)}
+\newcommand{\sun}{\mathcal S_n}
+\newcommand{\Gz}{\Gamma}
+\newcommand{\psp}{\mathscr P}
+\newcommand{\dgg}{\mathcal G}
+\begin{document}
+\pdfbookmark[0]{Disjoint graphs}{start}
+{\color{sea}\sffamily\bfseries RESEARCH NOTE\quad / \quad THEOREM D\par}
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Disjoint analytic graphs\\[2pt] and the bidisk corona problem\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Write \(H=\HC\). For a closed invariant subspace
+\(\calI\subset H\) and a bounded holomorphic row \(F\) of
+length \(m\), define
+\[
+        \kb(F)=\sup_{0\ne u\in\calI}
+             \ \inf_{\substack{FY=u\\Y\in\calI^m}}
+                           \frac{\n Y_2}{\n u_2}.
+\]
+Write \(\cm(F)\) for the least uniform Euclidean norm of
+a holomorphic solution of \(FG=1\), allowing infinity
+in both definitions.
+
+\lbl{Theorem 1.}
+There is one explicit holomorphic function \(g\) near zero
+with the following property. Use the graphs
+\[
+       \Gz_a=\{(z,w): z=a/(1-g(a)w),\quad w\in\D\}.
+\]
+They are pairwise disjoint even over the closed disk for
+all sufficiently small distinct \(a\). For a finite parameter
+set \(S\), let \(\calI_S\) consist of the functions vanishing
+on these graphs. For the finite collections \(\sun\) below,
+\[
+     \boxed{\displaystyle
+        \cm(F)=\lim_{n\to\infty}\ \max_{S\in\sun} K_{\calI_S}(F).}  \tag{1}
+\]
+This holds for each \(F\) itself, simultaneously for all
+finite lengths. The parameters in a test all have the same
+modulus \(r_n\to0\). One may prescribe arbitrarily high
+finite order of contact of \(a/(1-g(a)w)\) with \(a\) at zero.
+
+Only a choice between two halves of consecutive blocks
+of a circular grid is used. The choice is fixed outside a
+shrinking arc. Any prescribed divergent block half-length
+up to \(\sqrt n\) suffices. Section 10 gives a bound with a
+remaining dependence on the number of changes.
+
+\newpage
+\pdfbookmark[0]{The allowed graphs}{family}
+\sect{01\quad ONE FIXED FAMILY}{The graphs and their ideals}
+Take \(\rho=1/8\), fix any positive integer \(p\), and use
+\[
+      g(a)=\frac18\left(\frac a\rho\right)^p
+                   \exp\left(-\frac{\rho+a}{\rho-a}\right)
+                               \quad(|a|<\rho).
+\]
+Then \(|g|\le1/8\) and \(g(a)=O(a^p)\).
+Put \(\ph_a(w)=a/(1-g(a)w)\).
+As \(a\to0\), \(\partial_a\ph_a(w)\to1\) uniformly on
+\(|w|\le1\). Choose a fixed \(r_0\in(0,\rho/4)\)
+so that the deviation is at most \(1/2\) on \(|a|\le r_0\).
+Integration on the segment joining two parameters gives
+\[
+   \tfrac12 |a-a'|\le|\ph_a(w)-\ph_{a'}(w)|
+                     \le\tfrac32|a-a'|.                        \tag{2}
+\]
+Also \(\ph_a(w)=a+O(|a|^{p+1})\), uniformly up to the circle.
+
+For a finite set of such parameters put
+\[
+       P_S(z,w)=\prod_{a\in S}\big(z-a-g(a)zw\big).
+\]
+We have the exact equality
+\[
+                          \calI_S=P_S H .                        \tag{3}
+\]
+Indeed vanishing on each graph implies holomorphic divisibility
+by \(z-\ph_a(w)\) by subtraction at \(\ph_a(w)\).
+The other graphs are disjoint, and \(1-g(a)w\) is a unit.
+On \(1/2\le|z|\le1,\ |w|\le1\) the product has a positive
+lower bound for fixed \(S\). The integral means there bound
+the Hardy norm of the quotient. Conversely multiples vanish,
+and vanishing is a closed condition by point evaluations.
+
+In particular one can impose the conditions using distinct
+points in every vertical fiber. No coincident points or
+derivatives are used in (3).
+
+\newpage
+\pdfbookmark[0]{The block rule}{blocks}
+\sect{02\quad THE FINITE COLLECTIONS}{A choice in a shrinking arc}
+Take even \(n\to\infty\). Choose integers \(1\le b=b_n\le\sqrt n\)
+with \(b_n\to\infty\) as slowly as desired. Set
+\[
+    s=\frac1{\log(3+b)},\qquad r=r_n=r_0 s,\qquad
+           \theta_j=2\pi j/n\quad(0\le j<n).
+\]
+Use the \(2bn\) points of the grid
+\[
+          a_{j,h}= r \exp\left(i\theta_j+
+                          \frac{\pi i h}{bn}\right),
+                         \qquad 0\le h<2b .
+\]
+Block \(j\) contains its first half \(0\le h<b\) and its
+second half \(b\le h<2b\).
+
+\lbl{Default set.}
+Take the first half in every even block and the second half
+in every odd block. This set is denoted by \(S^0\).
+Every test in \(\sun\) takes exactly one half in each block.
+
+\lbl{Allowed changes.}
+Only in blocks with \(0\le\theta_j\le s\) may the selected
+half be switched. There is the further limit
+\[
+                  J\le n/\sqrt b                               \tag{4}
+\]
+on the number \(J\) of switched blocks. Thus all parameter
+sets have \(bn\) elements and they agree with \(S^0\) except
+on a fraction tending to zero. Switched parameters move by
+just \(\pi/n\) in angle if paired with their original partners.
+
+The proof of (1) has two parts. First we show that these binary
+choices approximate arbitrary analytic polynomials in the two
+variables \(\bar z,w\), with zero constant term, as logarithms
+of products on the torus. We then transfer this density to the
+division norms in (1). The proof of density also works if the
+logarithms are required to converge with any fixed finite number
+of derivatives.
+
+\newpage
+\pdfbookmark[0]{A density lemma}{density}
+\sect{03\quad A HOLOMORPHIC CURVE}{All the Taylor coefficients together}
+Use \(x=\bar z,\ y=w\) on the torus. For \(R=2\) let
+\(\calA_R\) be the bidisk algebra on \(|x|,|y|\le R\)
+with the uniform norm, and let \(\calA_R^0\) denote its
+subspace vanishing at the origin. Set
+\[
+       V(a)=\log(1-a x-g(a)y)
+                     =\sum_{k\ge1} v_k a^k\quad(|a|<\rho) .
+\]
+The series of the logarithm at 1 fixes the branch. This is
+a holomorphic function with values in \(\calA_R^0\).
+
+\lbl{Lemma 2.}
+The complex linear span of \(v_k,\ k\ge1\), is dense
+in \(\calA_R^0\).
+
+\lbl{Proof.}
+Let a bounded complex linear functional \(\Lambda\) on
+\(\calA_R^0\) annihilate every \(v_k\). Then
+\[
+       U(a,c)=\Lambda\big(\log(1-a x-c y)\big)
+\]
+is holomorphic on \(|a|+|c|<1/2\), and
+\(U(a,g(a))=0\) for \(|a|<\rho\).
+Every \(c\) with \(0<|c|<1/8\) is a cluster value of
+\(g\) at \(\rho\). Indeed choose \(t\) with
+\(\re t>0,\ \exp(-t)=8c\). Use
+\[
+       t_j=t+2\pi i j,\qquad a_j=\rho(t_j-1)/(t_j+1).
+\]
+Then \(a_j\to\rho\) within the disk and \(g(a_j)\to c\).
+Thus \(U(\rho,c)=0\) for the whole small disk.
+In a bidisk about \((\rho,0)\) we may divide \(U\) by
+\(a-\rho\). The quotient vanishes on the same graph where
+it is defined, so the same cluster argument applies again.
+
+\newpage
+\pdfbookmark[1]{Repeated division}{division}
+\sect{03\quad A HOLOMORPHIC CURVE}{From a local identity to density}
+To make the iteration precise, use a fixed product
+\(\{|a-\rho|<\epsilon,\ |c|<1/6\}\) inside the domain of \(U\).
+When \(U(\rho,c)=0\) for \(|c|<1/8\), it vanishes on that
+entire vertical slice by holomorphy. The quotient by \(a-\rho\)
+is holomorphic on the same product. On points
+\((a,g(a))\) with \(|a|<\rho,\ |a-\rho|<\epsilon\)
+it vanishes. Repeating shows that every \(a\)-derivative of
+\(U\) vanishes along the slice. Hence \(U\) vanishes in the
+product and then on \(|a|+|c|<1/2\).
+
+For \(i+j>0\) the coefficient of \(a^i c^j\) at the origin is
+\[
+                 -\frac1{i+j}\binom{i+j}{i}
+                             \Lambda(x^i y^j).
+\]
+All these values are zero. Polynomial density and Hahn--Banach
+prove the lemma. \done
+
+\lbl{Why a small neighborhood suffices.}
+The coefficients \(v_k\) come entirely from the germ at zero,
+where the graphs are uniformly close to the vertical disks
+\(z=a\). The larger parameter domain is used only for the
+uniqueness argument. No graphs near the singularity at
+\(a=\rho\) are used in the tests.
+
+We now have arbitrary complex linear combinations of
+Taylor coefficients. A product over a set \(S\) permits only
+sums of the actual values \(V(a)\), each with coefficient one.
+The block rule must produce both signs and both real dimensions
+of every desired coefficient.
+
+\newpage
+\pdfbookmark[0]{Real derivatives}{real}
+\sect{04\quad REAL COEFFICIENTS}{One short arc gives both phases}
+Write \(\Lr(t)=V(r e^{it})\) with \(r=r_0 s\) from Section 2.
+For each fixed nonnegative integer \(j\) we have
+\[
+          \Lr^{(j)}(0)=\sum_{k\ge1}(ik)^j r^k v_k .
+\]
+All fixed derivatives are bounded uniformly in \(t,r\) in
+\(\calA_R^0\) by Cauchy's estimates in the parameter.
+
+Fix a target \(T=\sum_{k=1}^D c_k v_k\) with arbitrary
+\(c_k\in\C\). Interpolate a polynomial \(Q_r\) of degree
+at most \(2D\) on the \(2D+1\) points \(0,\pm i,\dots,\pm iD\)
+by
+\[
+     Q_r(0)=0,\qquad Q_r(ik)=c_k r^{-k},\quad
+     Q_r(-ik)=\ol{c_k} r^{-k}\qquad (1\le k\le D).
+\]
+Uniqueness gives real coefficients \(d_j\) in
+\(Q_r(u)=\sum_{j=1}^{2D}d_j u^j\), with
+\(|d_j|\le C_T r^{-D}\) since the nodes are fixed. Now
+\[
+        \n{\sum_{j=1}^{2D}d_j \Lr^{(j)}(0)-T}_{\calA_R}
+              \le C_T r^{-D}\sum_{k>D}k^{2D} r^k\n{v_k}_{\calA_R}
+              \le C'_T r .                                      \tag{5}
+\]
+The last inequality uses geometric bounds for the coefficients
+on a parameter circle larger than \(r_0\).
+
+Thus a linear combination of positive-order derivatives with
+real coefficients suffices. The coefficients may grow as a
+fixed power of \(1/s\). This growth can be accommodated even
+when \(b_n\) tends to infinity very slowly.
+
+\newpage
+\pdfbookmark[0]{Differences and blocks}{deriv}
+\sect{05\quad FINITE DIFFERENCES}{How much one change contributes}
+Set \(t=s^{D+2}/(8D)\). For \(1\le j\le2D\) use the
+forward differences
+\[
+ \Lr^{(j)}(0)= t^{1-j}
+      \sum_{\ell=0}^{j-1}(-1)^{j-1-\ell}
+                      \binom{j-1}{\ell}\Lr'(\ell t)+O_D(t).
+\]
+This follows by integrating \(\Lr^{(j)}\) over a cube
+of side \(t\), then using the next derivative bound.
+Together with (5), it gives real \(\lambda_\ell\) with
+\[
+   \left\|T-\sum_{\ell=0}^{2D-1}\lambda_\ell\Lr'(\ell t)\right\|
+       \to0,\qquad |\lambda_\ell|\le C_T s^{-A_D}                \tag{6}
+\]
+for some finite \(A_D\). The derivative arguments lie in
+\([0,s/2]\). All function norms here are on the closed
+bidisk of radius \(R\).
+
+For \(S\) in the prescribed collection define
+\[
+                       U_S=\sum_{a\in S}V(a).
+\]
+The default set is invariant under multiplication by
+\(e^{4\pi i/n}\). Thus
+\[
+       \n{U_{S^0}}\le bn \sum_{k\ge n/2} r^k\n{v_k}
+                                 \longrightarrow 0.             \tag{7}
+\]
+Switching the choice in block \(j\) adds
+\[
+ \begin{split}
+   \Delta_j
+     &=(-1)^j\sum_{h=0}^{b-1}
+       \left[\Lr\left(\theta_j+\frac{\pi h}{bn}+\frac\pi n\right)
+                  -\Lr\left(\theta_j+\frac{\pi h}{bn}\right)\right]\\
+     &=(-1)^j\frac{\pi b}n\,\Lr'(\theta_j)+O(b/n^2).
+ \end{split}                                                      \tag{8}
+\]
+The error follows from the uniform second derivative bound.
+Different changes add exactly.
+
+\newpage
+\pdfbookmark[0]{Selecting the blocks}{select}
+\sect{06\quad INTEGER CHOICES}{Approximating each real coefficient}
+For each nonzero \(\lambda_\ell\) take the integer nearest to
+\[
+                     \frac{n|\lambda_\ell|}{\pi b}
+\]
+as the number of blocks to switch. Use successive blocks of
+the required parity starting at the first \(\theta_j\ge\ell t\).
+Their angles lie within
+\[
+                      C_T(s^{-A_D}/b+1/n)                       \tag{9}
+\]
+of \(\ell t\). Since \(s^{-1}=\log(3+b)\), this is \(o(t)\).
+Eventually the groups are disjoint and inside \([0,s]\).
+Their total size is at most \(C_T(1+n s^{-A_D}/b)\), which
+is below \(n/\sqrt b\) for large \(n\). This verifies (4).
+
+The rounding contributes \(O_T(b/n)\) to the error in (6).
+Replacing \(\Lr'(\ell t)\) by the derivatives at the chosen
+blocks has error
+\[
+          O_T\big((s^{-A_D}+b/n)(s^{-A_D}/b+1/n)\big)=o(1)
+\]
+by (9). The remainders in (8) sum to \(O(b/n)\).
+Combining (6)--(8) gives \(U_S\to T\).
+
+\lbl{Lemma 3.}
+For every \(U\in\calA_R^0\),
+\[
+         \lim_{n\to\infty}\min_{S\in\sun}\n{U_S-U}_{\calA_R}=0.    \tag{10}
+\]
+Indeed approximate \(U\) first by a finite combination as
+in Lemma 2, then use the preceding construction for all
+sufficiently large even \(n\). \done
+
+Convergence on the radius \(R=2\) bidisk implies convergence
+of every fixed finite number of derivatives on the unit
+torus. The membership rule has no dependence on \(U\)
+or on the row \(F\).
+
+\newpage
+\pdfbookmark[0]{Weights and division costs}{weights}
+\sect{07\quad TRANSFERRING THE DENSITY}{A weighted Hardy norm}
+For a continuous positive weight \(W\) on \(\TT\), use
+\(K_W(F)\) for the same division cost as on the first page,
+on \(H\) with norm \(\n u_W^2=\int_{\TT}|u|^2W\) in normalized
+Haar measure. By (3), multiplication by \(P_S\) gives
+\[
+   K_{\calI_S}(F)=K_{|P_S|^2}(F),\qquad
+             |P_S(z,w)|^2=\exp\big(2\re U_S(\bar z,w)\big)
+                             \quad (|z|=|w|=1).                 \tag{11}
+\]
+The factorization uses \(z-a-g(a)zw=z(1-a\bar z-g(a)w)\)
+on the torus. Multiplication by an analytic unit and its
+inverse on \(H\) also gives
+\[
+                 K_{|u|^2W}(F)=K_W(F)
+                     \quad(u,1/u\in\HH).
+\]
+If \(e^{-\epsilon}W\le W'\le e^\epsilon W\), the costs
+differ by factors of at most \(e^\epsilon\) by direct norm
+comparison. These statements also hold for infinite costs.
+
+Any \(\log W\) is uniformly approximated by a real
+trigonometric polynomial. Split its terms as
+\[
+                  2\re\big(A(z,w)+U(\bar z,w)\big),
+\]
+where \(A,U\) are analytic polynomials and \(U(0,0)=0\).
+Terms with the same weak sign go into \(A\), after reflection
+if necessary. Use (10) for \(U\) and the unit \(e^A\).
+It follows that
+\[
+         \liminf_n\ \max_{S\in\sun} K_{\calI_S}(F)\ge K_W(F)       \tag{12}
+\]
+for every \(W\). In passing from a weight to an analytic
+unit times that weight, it is important here that \(K_W\)
+allows all analytic right sides.
+
+\newpage
+\pdfbookmark[0]{Recovering the uniform norm}{uniform}
+\sect{08\quad PROOF OF THEOREM 1}{One solution for all weights}
+We recall the identity
+\[
+                    \cm(F)=\sup_{W>0} K_W(F)                     \tag{13}
+\]
+using positive continuous weights. A uniform solution acts
+by multiplication on each weighted space. In the other direction
+let \(M<\infty\) majorize the right side. For each probability
+weight there exists \(G\in H^m\) solving \(FG=1\) with
+weighted norm at most \(M\), by Hilbert space minimization.
+
+For each finite list of probability weights including Haar
+measure, take the vectors of squared costs of all such
+solutions of \(FG=1\) in \(H^m\), allowing arbitrary norms,
+and their coordinatewise majorants. This is a convex closed
+set in a finite-dimensional real space. Closedness follows
+from weak compactness in the Haar ball for bounded costs,
+and weak lower semicontinuity. If the vector with all entries
+\(M^2\) were outside this set, strict separation would give
+a nonnegative linear combination, after normalization a single
+probability weight contradicting its bound.
+
+Hence a single \(G\) works on every finite list.
+Weak compactness in the Haar ball gives one solution for all
+lists. Its boundary norm is at most \(M\) almost everywhere
+by testing against continuous positive probability densities.
+Poisson extension gives the same bound inside. This proves
+(13).
+
+Every bounded analytic inverse acts by multiplication on
+\(\calI_S\), giving \(K_{\calI_S}(F)\le\cm(F)\).
+Now (12) and (13) give (1), including the case when
+the maximum tends to infinity. \done
+
+The right side of (1) can also be replaced by a limsup along
+one sequence \(S_n\) independent of \(F\). Choose the \(U_{S_n}\)
+to approximate a dense sequence of polynomials, revisiting each
+polynomial with errors tending to zero. This is possible by
+(10), with arbitrary default choices in the gaps.
+
+\newpage
+\pdfbookmark[0]{The singular generator}{singular}
+\sect{09\quad THEOREM D}{Keeping the singular generator fixed}
+Use \(h(z,w)=\exp(-(1+zw)/(1-zw))\).
+There is a fixed holomorphic self-map \(\Phi\) of \(\sq\) with
+\[
+           \cm(F)=\cm\big((h,F\circ\Phi)\big)
+              =\lim_n\max_{S\in\sun} K_{\calI_S}
+                              \big((h,F\circ\Phi)\big).          \tag{14}
+\]
+Here is the rescaling argument for completeness.
+Put \(t_j=2^{-j^2}\) for \(j\ge0\),
+\(r_j'=(1-t_j)/(1+t_j)\), and
+\(A_j(z,w)=((z+r_j')/(1+r_j'z),(w+r_j')/(1+r_j'w))\).
+Write \(l=(1-zw)/(1+zw)\), \(c_j=\sqrt{t_jt_{j+1}}\), and set
+\[
+ L_j=\frac l{l+c_j}-\frac l{l+c_{j-1}},\qquad
+                     \Phi=\sum_{j\ge1} L_j^2 A_j^{-1} .
+\]
+For \(a=c_j<b=c_{j-1}\),
+\(\re(1/L_j)=\re(l+a+b+ab/l)/(b-a)>1\).
+Thus \(\sum |L_j|^2\le\sum\re L_j\le1\) by telescoping,
+with locally uniform tail control by the same calculation.
+This gives a self-map into the open bidisk.
+
+Direct substitution gives \(l\circ A_j/t_j\to
+2(1-zw)/((1+z)(1+w))\), a function with positive real part.
+It follows that \(L_j\circ A_j\to1\), since
+\(c_j/t_j\to0\) and \(c_{j-1}/t_j\to\infty\).
+Thus \(\Phi\circ A_j\to\id\) and \(h\circ A_j\to0\)
+locally uniformly. Composing a bounded inverse of the augmented
+row with \(A_j\) and taking a normal limit gives an inverse of
+\(F\) with no larger norm. The opposite inequality follows by
+composition with \(\Phi\). Apply (1) to obtain (14).
+
+\newpage
+\pdfbookmark[0]{Bounds in terms of the changes}{change}
+\sect{10\quad A QUANTITATIVE ESTIMATE}{How much freedom is still needed?}
+For \(W_S=|P_S|^2\) and \(0<\delta\le |F|\le1\) the estimate
+in \emph{Weighted Hardy projections and bidisk corona estimates},
+Theorems 1--2, uses the energy
+\[
+    E(W_S)=\sum_{k,l\ge1}kl\,|\ft{\log W_S}(k,-l)|^2.
+\]
+In (11) write \([x^ky^l]U_S\) for Taylor coefficients.
+For \(k,l\ge1\) their moduli are precisely the absolute
+Fourier coefficients in this sum. They are bounded by
+\(2^{-k-l}\n{U_S}_{\calA_2}\). In fact we can subtract the
+terms on the axes. With
+\[
+       U^\circ=U(x,y)-U(x,0)-U(0,y)+U(0,0)
+\]
+we have \(\n{V(a)^\circ}=O(|a|^{p+1})\), by the series of the
+logarithm, since each surviving term has a factor \(a g(a)\).
+Its angular derivative satisfies the same bound, by the Taylor
+series. Equations (7)--(8) now imply
+\[
+     \sqrt{E(W_S)}\le C\n{U_S^\circ}_{\calA_2}
+                  \le C_p\big(1+r^{p+1} b J/n\big).
+\]
+Consequently, with constants depending on \(p,m,\delta\)
+and \(0<\alpha<1\),
+\[
+  \boxed{\displaystyle
+     K_{\calI_S}(F)\le C
+            \big(1+\log(1+r^{p+1}bJ/n)\big)^\alpha .}            \tag{15}
+\]
+This is uniform when \(r^{p+1}bJ/n\) stays bounded. But
+\(J\le n/\sqrt b\) still permits this parameter to grow.
+For the default set, (7) already shows directly that its cost
+tends to \(K_H(F)\). Replacing \(S\) by all its complementary
+halves negates \(U_S\) up to a term tending to zero by the
+same rotational symmetry.
+
+\newpage
+\pdfbookmark[0]{A quotient on graphs}{quotient}
+\sect{11\quad A CONCRETE REMAINING PROBLEM}{The norm on the union of graphs}
+Let \(\calU_S\) consist of tuples of functions on the disk,
+one per graph, obtained by restricting \(H\), with the least
+\(H\)-norm of an extension. Its kernel, with \(a,b\in S\), is
+\[
+    \calK_{ab}(w,t)=
+      \frac1{(1-w\bar t)(1-\ph_a(w)\ol{\ph_b(t)})}.             \tag{16}
+\]
+Indeed it is the restriction of the bidisk Hardy kernel. The
+space is isometric to \(H/\calI_S\). As a set it consists of all
+tuples in \(\Hdiscw^{\,|S|}\). Restriction is bounded on each
+graph by Cauchy--Schwarz in the \(z\)-coefficients since the
+graphs lie in \(|z|<1/2\). For surjectivity, extend by
+Lagrange interpolation in \(z\) at the points \(\ph_a(w)\).
+All denominators are bounded away from zero for fixed \(S\)
+by (2). The comparison constants here may depend on \(S\).
+
+For \(m=2\) the following single inequality, uniformly over
+the tests, would suffice:
+\[
+       \n u_{\calU_S}\le C_\delta\left(
+          \n{f_1 u}_{\calU_S}^2+\n{f_2 u}_{\calU_S}^2
+                                       \right)^{1/2}.            \tag{17}
+\]
+Here \(f_i\) acts by its restriction on each graph.
+The analogous statement for arbitrary lengths uses one exterior
+power, as explained on the next page.
+
+A pointwise lower bound already gives (17) in the ordinary
+direct sum of disk Hardy norms. This argument leaves the
+dependence on \(S\) in the norm comparison with (16).
+The graphs remain disjoint, but the distances between adjacent
+ones tend to zero.
+
+\newpage
+\pdfbookmark[1]{The exterior power}{exterior}
+\sect{11\quad THE QUOTIENT CRITERION}{Why the second differential is enough}
+Use Euclidean exterior norms. On the quotient let
+\(D_1=F\), \(D_2(e_i\wedge e_j)=f_i e_j-f_j e_i\).
+Let \(E_S(F)\) be the least bound for
+\[
+    D_1u=0\quad\Longrightarrow\quad
+      D_2 v=u,\qquad \n v_{\calU_S}\le E_S(F)\n u_{\calU_S}.      \tag{18}
+\]
+This is a problem on (16) with vector-valued entries.
+For \(0<\delta\le |F|\le1\),
+\[
+          E_S(F)\le\cm(F),\qquad
+          K_{\calI_S}(F)\le K_H(F)(1+E_S(F)).                   \tag{19}
+\]
+Indeed a bounded inverse \(G\) sends \(u\) to \(G\wedge u\)
+with the required identity and cost, by using a least norm
+lift into \(H\). Conversely solve \(FY=x\in\calI_S\) first
+in \(H\), with cost \(K_H(F)\). The restriction \(u\)
+of \(Y\) satisfies \(D_1u=0\). Choose \(v\) by (18) and
+let \(V\) be its least norm lift. Then \(Y-D_2V\) belongs to
+\(\calI_S^m\), still solves the equation, and has the indicated
+bound since \(\n{D_2}\le1\) on the ambient Hardy spaces.
+For \(m=2\) every cycle is \((-f_2 u,f_1 u)\) graphwise
+with \(u\) analytic by local division and in the tuple space
+by the lower bound. Thus (18) is exactly (17).
+
+The ordinary estimate \(K_H(F)\le C_\delta\) follows, for
+example, from \emph{Fourier subspaces and the bidisk corona
+problem}, Sections 2--4. Hence (1), (19) reduce the uniform
+corona theorem to a uniform estimate in (18). Theorem D also
+allows (14), with the harmless adjustment for row norm
+\(\sqrt 2\). No uniform estimate for (18) is proved here.
+\end{document}

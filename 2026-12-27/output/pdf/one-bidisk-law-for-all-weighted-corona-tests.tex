@@ -1,0 +1,791 @@
+% 26 December 2026. Build with tectonic --only-cached in the source directory.
+% The proof does not depend on the optional diagram exceptional-scales.pdf.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=1in,right=1in,top=1.00in,bottom=1.02in,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,graphicx,hyperref}
+\DeclareMathSizes{10}{10.95}{8}{6}
+\definecolor{ink}{HTML}{15354A}
+\definecolor{muted}{HTML}{4D6473}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{rust}{HTML}{96401A}
+\definecolor{pale}{HTML}{E7F3F1}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Bidisk corona research notes},pdftitle={One bidisk law for all weighted corona tests}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.25em}
+\renewcommand{\baselinestretch}{1.155}
+\raggedbottom
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\sffamily\color{muted}BIDISK CORONA\hfill REPRESENTING MEASURES\quad/\quad 26 DEC 2026}%
+\def\@oddfoot{\small\sffamily\color{muted}\hyperlink{main}{Theorems}\hspace{15pt}\hyperlink{scheme}{Proof guide}\hfill\hyperlink{limits}{Scope and sources}\hspace{16pt}\textcolor{teal}{\bfseries\thepage}}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\newcommand{\head}[3]{\clearpage\pdfbookmark[0]{#3}{book#1}\hypertarget{#1}{}\label{pg#1}%
+{\small\sffamily\bfseries\color{teal}#2\par}\vspace{1pt}%
+{\Large\bfseries\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\key}[1]{\textbf{\color{teal}#1}}
+\newcommand{\aside}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\color{ink}#1}}\endgroup\par}
+\newcommand{\pg}[1]{\hyperlink{#1}{p.~\pageref*{pg#1}}}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\sn}[1]{\norm{#1}_\infty}
+\newcommand{\dd}{\,d}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\wrt}{\widetilde}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\K}{K_{\rm inv}}
+\newcommand{\low}{P_{<T}}
+\newcommand{\pa}{\partial}
+\newcommand{\ang}{\operatorname{dist}_{\T}}
+\newcommand{\mone}{m_1}
+\newcommand{\pwr}{\pi_M}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\del}{\partial}
+\newcommand{\bbK}{b_K}
+\newcommand{\PSH}{\operatorname{PSH}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\kk}{\kappa}
+\newcommand{\ga}{\gamma}
+\newcommand{\tth}{\Theta}
+\newcommand{\cin}{C_{\rm inv}}
+\newcommand{\Mm}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\head{main}{THEOREM A\quad / \quad A SINGLE WEIGHTED MODEL}{One bidisk law for all weighted corona tests}
+A single probability on the distinguished boundary suffices for two different tests of corona division. It can be carried by a set that every signed process measure defined on \pg{process} misses. This separates a proposed family of tests from the full class of annihilating measures.
+
+Write \(\A=A(\D^2)\), \(m\) for product Haar probability on \(\T^2\), and \(\PP_0\) for probabilities there representing evaluation at \(0=(0,0)\) on \(\A\). For any boundary probability \(\lambda\), let
+\[
+  \HH_\lambda=\overline{\A}^{\,L^2(\lambda)},\qquad
+  b_K(F,\lambda;h)=\inf_{\substack{G\in\HH_\lambda^d\\
+                         \norm{G}_\lambda\le K}}\norm{h-FG}_\lambda .
+\]
+Degrees below are the maximum absolute index in either coordinate. Here \(F\in\A^{1\times d}\), \(h\in\A\), and \(\norm{\cdot}_\lambda\) is the quadratic norm with Euclidean lengths. Omit \(h\) for target one. Write \(\pi_M(z,w)=(z^M,w^M)\).
+
+\aside{\key{Theorem A.} There exists \(\nu\in\PP_0\) such that for every finite row \(F\) and every \(K\ge0\),
+\[
+  \sup_{\lambda\in\PP_0} b_K(F,\lambda)
+             = \limsup_{M\to\infty} b_K(F\circ\pi_M,\nu).          \tag{1}
+\]
+For every probability \(\lambda\) on \(\T^2\) there are \(e_j=(z^{N_j}-w^{N_j})/\sqrt{2\eps_j}\) with \(\norm{e_j}_\nu\to1\), weakly null in \(L^2(\nu)\), such that simultaneously for all \(F,K,h\),
+\[
+               b_K(F,\lambda;h)=\lim_j b_K(F,\nu;e_j h).           \tag{2}
+\]}
+For a row satisfying the closed-bidisk bounds
+\[
+                  0<\delta\le |F(z,w)|\le1 ,
+             \qquad (z,w)\in\overline{\D}^{\,2},                 \tag{3}
+\]
+its optimal algebra inverse cost is also the reciprocal essential minimum modulus of the adjoint of multiplication on \(\HH_\nu\), by \pg{inverse}. Formula (2) fixes the row and its gap. In (1), the substitution preserves (3), the point value and any constant values on the axes.
+
+\key{Status.} The formulas preserve the original budget. A positive uniform lower bound for the essential minimum modulus remains open here.
+
+\head{process}{THEOREM B\quad / \quad MEASURES MISSED BY ANALYTIC PROCESSES}{A common exceptional set}
+A process starts at any \(x\in\overline{\D}^{\,2}\). At each of finitely many steps, conditionally on its entire past, it samples \(\xi\in\T^2\) with density \(W\) satisfying
+\[
+                  c\le W\le C,\qquad Wm\in\PP_0,                 \tag{4}
+\]
+for fixed \(0<c\le1\le C<\infty\). Its point and a bounded scalar are updated to \(X(\xi)\) and \(a(\xi)\), where \(X\) is an algebra map to the closed bidisk and \(a\in\A\). Their values at zero are the preceding point and scalar. The choices may depend measurably on the past. Denote the successive values by \(Y_j,a_j\), \(0\le j\le n\).
+
+When \(Y_n\in\T^2\) almost surely, \(a_0=0\), and \(\E|a_n|\le1\), put
+\[
+            \int b\dd\sigma=\E[a_n b(Y_n)]\qquad(b\in C(\T^2)).
+\]
+This annihilates \(\A\) by the martingale property of products. Let \(\Sg_{c,C}\) be the weak-star closed absolutely convex hull of these measures, over all lengths and starting points. This is the signed family of project note [62].
+
+\aside{\key{Theorem B.} The same \(\nu\) in Theorem A can be chosen with a Borel set \(E\subset\T^2\) satisfying
+\[
+        \nu(E)=1,\qquad |\sigma|(E)=0
+                \quad(\sigma\in\Sg_{c,C},\ \text{every } c,C).
+                                                                    \tag{5}
+\]
+Also \(\lambda(E)=0\) for every Jensen probability at every point of the closed bidisk outside \(\T^2\). A nonpositive plurisubharmonic function, finite in \(\D^2\), tends to \(-\infty\) at every point of \(E\) from inside the bidisk.}
+Here Jensen means the submean inequality for every continuous function on the closed bidisk which is plurisubharmonic inside.
+
+The annihilator \(z\nu\) has norm one and is mutually singular to every measure in the total variation closed linear span of the union of the hulls. This answers the decomposition question of [62, \S7] negatively. We make no assertion about taking the weak-star closure \emph{after} this union.
+
+\head{scheme}{PROOF GUIDE\quad / \quad HOW THE TWO RESULTS FIT TOGETHER}{What grows and what stays bounded}
+The proof constructs the probability as a weak limit of products. Two different kinds of factors can be inserted into the same product. The separation argument controls the first kind. A calculation with orthogonal projections controls the second.
+
+\key{1. A restriction on each sampling law.}
+Although (4) allows non-Jensen laws, it forces a submean inequality for \(|a|^p\), uniformly for \(p\) close enough to one. A fixed weighted cusp violates every exponent \(0<p<1\), with different scalar tests. See \pg{truncate}--\pg{cusp}.
+
+\key{2. A restriction on the signed tests.}
+A positive sum of analytic squares \(g\) may have arbitrarily large supremum. The signed tests still have bounded pairing with it if a bounded potential controls its derivatives and has enough mean gain at each step. The proof on \pg{criterion}--\pg{sum} includes the one-variable splitting used in [62], with details on \pg{circle}--\pg{one}.
+
+\key{3. The separating functions.}
+We introduce analytic components of small size \(\eta\), one at a time. Multiplication by copies of the cusp test can reduce their fractional moments. The earlier amplitudes give a large test \(g\). The later amplitudes control a bounded potential. The ordering of frequencies lets these two effects coexist in two variables. See \pg{small}--\pg{levi}.
+
+\key{4. One set for all steps and all bounds.}
+The tests can be normalized to converge to one almost surely for a single origin law, and to zero in \(L^1(|\sigma|)\) for every signed measure in (5). Here multiplication by a fixed continuous function needs a separate argument. See \pg{local}--\pg{exception}.
+
+\key{5. One model for the weighted spaces.}
+The remaining factors allow us to transfer both the norm of a function and the norm of its analytic projection. The latter is essential for the lower bound on the constrained error. The construction is on \pg{proj}--\pg{inverse}.
+
+\aside{The external interpolation input is the unweighted case of Borovitskiy's Theorem 4, stated on \pg{truncate}. The last page records the sources and the limits of the conclusions.}
+
+\head{truncate}{I\quad / \quad FRACTIONAL MEANS}{Truncating an analytic test}
+Write \(a\in\A\), \(a(0)=1\), \(u=a-1\), and \(3/4\le p<1\). Set
+\[
+       D=\int|a|^p\dd m-1,\qquad J=\int\min(|u|^2,|u|^p)\dd m .
+\]
+Then \(J\lesssim D\), with an absolute constant. Indeed
+\(\Phi(s)=|s-1|^2(1+|s-1|^2)^{p/2-1}\) is comparable to the integrand at \(s=a\). Differentiation gives
+\[
+ |\Delta\Phi(s)|\lesssim (1+|s-1|^2)^{p/2-1}\lesssim |s|^{p-2}.
+\]
+Since \(\Delta|s|^p=p^2|s|^{p-2}\), the function \(|s|^p-c_0\Phi(s)\) is subharmonic for a small absolute \(c_0>0\). The formula at zero holds distributionally by vanishing flux. Compose with \(a\) and apply the disk submean inequality twice.
+
+\key{Interpolation input [B].}
+For \(r=1/2\), if \(u\in\A\) is split into \(L^r(m)\) and \(L^2(m)\) parts, it also has an analytic split \(u=v+w\), with \(v\in H^r,\ w\in H^2\), whose respective quasinorms are bounded by an absolute multiple of those of the original parts. This is \(K\)-closedness, with the Hardy spaces defined by polynomial closure.
+
+Let \(V\) be a real bounded density annihilating \(\A\). Split at \(|u|>t\) and its complement for \(t\ge1\). The analytic split satisfies
+\[
+ \int |v|^r\dd m\lesssim\int_{|u|>t}|u|^r\dd m,\qquad
+ \int |w|^2\dd m\lesssim\int_{|u|\le t}|u|^2\dd m.
+\]
+On \(|u|\le t\), bound \(|u-w|\) by \(2t^{1-r}|v|^r\) when \(|v|\le2t\), and by \(2|w|^2/t\) otherwise. On \(|u|>t\) use \(|w|\le t+|w|^2/t\). Subtract the zero pairing with \(w\) to get
+\[
+ \left|\int_{|u|\le t}Vu\dd m\right|
+ \lesssim\sn V\left(t^{1-r}\int_{|u|>t}|u|^r\dd m+
+                t^{-1}\int_{|u|\le t}|u|^2\dd m\right).
+\]
+Integrate against \((1-p)t^{p-2}\dd t\) from 1 to infinity. The factors \(1/(p-r)\) and \(1/(2-p)\) are bounded. Thus
+\[
+  \left|\int V u\max(1,|u|)^{p-1}\dd m\right|
+                          \lesssim(1-p)\sn V J .                 \tag{6}
+\]
+
+\head{frac}{I\quad / \quad THE ONE-STEP INEQUALITY}{A positive fraction of the Haar gain}
+For \(A_p(s)=s|s|^{p-1}\), extended by zero at zero, we have
+\[
+\begin{split}
+ &\left|A_p(1+u)-1-
+       \left(\tfrac{p+1}2u+\tfrac{p-1}2\bar u\right)
+                          \max(1,|u|)^{p-1}\right|\\
+ &\hspace{40mm}\lesssim (1-p)\min(|u|^2,|u|^p).
+\end{split} \tag{7}
+\]
+For \(|u|<1/2\) use Taylor's formula with second derivative \(O(1-p)\). On \(1/2\le|u|\le2\) differentiate in \(p\), using boundedness of \(t^p\log t\) for \(0<t\le3\). For \(|u|>2\) replace the linear expression times \(|u|^{p-1}\) by \(A_p(u)\) at the stated cost. Differentiating \(A_p(1+u)-A_p(u)-1\) in \(p\) and integrating in space along the segment from \(u\) to \(1+u\) costs at most \(O((1-p)(1+\log|u|))\) in the resulting difference from \(p=1\).
+
+For the density in (4), apply (6) with \(V=W-1\) and use (7) and \(J\lesssim D\). We obtain
+\[
+             \left|\int(W-1)A_p(a)\dd m\right|
+                                  \lesssim(1+C)(1-p)D .
+\]
+Also \(\Re\int A_p(a)\dd m\ge1-C_1(1-p)D\), since
+\(\Delta\Re A_p(s)=(p^2-1)|s|^{p-2}\cos(\arg s)\) and we can add \(C_1(1-p)|s|^p\) to get a subharmonic function. Use \(|a|^p\ge\Re A_p(a)\) on \(W-c\), and retain the contribution of \(c\) exactly. This gives
+\[
+    \int W |a|^p\dd m\ge1+\big(c-C_2(1+C)(1-p)\big)D .
+\]
+
+\aside{\key{Fractional mean lemma.} There is \(p_*=p_*(c,C)<1\) such that for all \(p_*\le p\le1\), all \(W\) in (4) and all \(a\in\A\),
+\[
+  \int W |a|^p\dd m-|a(0)|^p\ \ge\
+            \tfrac c2\left(\int |a|^p\dd m-|a(0)|^p\right).       \tag{8}
+\]}
+Scale for nonzero initial values, use \(W\ge c\) for zero values, and pass to the limit at one. We choose \(p_*\) increasing in \((1+C)/c\). In particular \(|a_j|^p\) is a submartingale in every allowed process.
+
+\head{cusp}{I\quad / \quad A LAW OUTSIDE THIS CLASS}{A cusp that violates every subunit power}
+Let \(\mone\) denote Haar probability on the circle. The curve
+\((t^2,t^3)\) with parameter law \((1-\Re t)\dd\mone(t)\)
+represents zero since no positive combination of 2 and 3 equals 1. For each fixed \(0<p<1\) we construct a polynomial taking value one at the origin and having \(p\)-th moment strictly less than one.
+
+For \(x>0\) small, put \(a_0=e^{-x}\). Let \(\lambda<1\) be positive and close to one and set \(q=\lambda-p\sinh x\). Take
+\[
+ f(t)=\frac{a_0-t}{a_0(1-a_0t)}
+                  \left(\frac{1-qt}{1-\lambda t}\right)^{2/p}.
+\]
+Use analytic logarithms zero at the origin. Then \(f(0)=1\), and
+\[
+             f'(0)=-2\sinh x+2(\lambda-q)/p=0 .
+\]
+As \(\lambda\uparrow1\) at fixed \(x\), the boundary integral tends to
+\[
+\begin{split}
+ \lim_{\lambda\uparrow1}\int |f(t)|^p(1-\Re t)\dd\mone(t)
+     &= e^{px}\,\frac{1+(1-p\sinh x)^2}{2}\\
+     &=1-\frac{p(1-p^2)}{6}x^3+O_p(x^4) <1.
+\end{split} \tag{9}
+\]
+The limit uses the unit boundary modulus of the Blaschke factor and
+\(|1-t|^2/|1-\lambda t|^2\le1/\lambda\). Choose \(x\) first, then
+\(\lambda\), and approximate by Taylor polynomials retaining zero linear coefficient. Lift the nonconstant terms to a polynomial in \(t^2,t^3\).
+
+\key{Clearing both exponents.}
+We need a polynomial with constant values on both axes. Use
+\((z,w)=(t^3,t^4)\) and weight \(1-\Re t^5\), which still represents zero since 5 is a gap. Substitute \(z^2w,zw^3\) into the preceding polynomial. These restrict to \(t^{10},t^{15}\). The unweighted parameter \(t^5\) is Haar, so the same strict inequality holds.
+
+Finally convolve the law on \(\T^2\) with product Fej\'er kernels and mix in a small Haar part. The strict inequality survives for the fixed polynomial, giving a strictly positive trigonometric polynomial density in \(\PP_0\). In this last phrase we identify a density with its probability.
+\head{criterion}{II\quad / \quad A TEST FOR THE SIGNED HULL}{The potential and its mean gain}
+We give sufficient conditions for a real function \(g\) to satisfy
+\[
+             \sup_{\sigma\in\Sg_{c,C}}\left|\int g\dd\sigma\right|
+                          \le C'(c,C,\kk).                        \tag{10}
+\]
+Let \(g=\sum_i|A_i|^2\) be a finite sum of analytic polynomial squares. The potential \(U\) is smooth, \(0\le U\le1\), and satisfies
+\[
+       \LL g\le\LL U,\qquad
+             |\partial g|^2\le\LL U,\qquad
+             |\partial U|^2\le\LL U .                            \tag{11}
+\]
+Here \(\LL\) is the Levi form. The inequalities are in every tangent direction, with \(|\partial g|^2[v]=|\partial_v g|^2\). Write \(E_W\) for integration with density \(W\) at one step from \(x=X(0)\). Assume
+\[
+   E_W U(X)-U(x)\ge
+           \kk\left(\int U(X)\dd m-U(x)\right),\qquad\kk>0 .     \tag{12}
+\]
+
+\key{Potentials used below.}
+Take a positive linear combination of squares of analytic moduli and regularized powers
+\((|f|^2+\eps)^{p/2}\), with \(f\) polynomial, \(\eps>0\), and \(p_*\le p<1\) as in (8). For the latter use the unitary invariant mean on the complex unit sphere in dimension two of
+\[
+                       |u_1 f+u_2\sqrt\eps|^p .
+\]
+This mean is a positive multiple of the regularized power. Apply (8) after composition with \(X\) and average. For squares, use the analytic mean identity and \(W\ge c\). Thus (12) holds with \(\kk=c/2\).
+
+Each summand has plurisubharmonic logarithm off its zeros. Cauchy--Schwarz for the sum gives \(|\partial U|^2\le U\LL U\), including zeros by continuity or regularization. The last inequality in (11) therefore holds as soon as \(U\le1\).
+
+\aside{The bound (10) is independent of the degrees, the number of squares, the supremum of \(g\), and the length of the process. Fixed constants on the first two right sides in (11) can be absorbed by a fixed rescaling of \(g\).}
+
+\head{disk}{II\quad / \quad ONE DISK}{Two estimates from the Levi form}
+For any disk algebra map \(Z\) to the closed bidisk set
+\(G=g\circ Z,\ V=U\circ Z\). Then
+\(0\le G_{t\bar t}\le V_{t\bar t}\) and
+\(|G_t|^2,|V_t|^2\le V_{t\bar t}\). We claim
+\[
+ \begin{split}
+  \int |G-G(0)|^2\dd\mone&\lesssim\int V\dd\mone-V(0),\\
+  \left|\int b G\dd\mone\right|&\lesssim\norm b_1
+                         \qquad(b\in H^1,\ b(0)=0).
+ \end{split}                                                     \tag{13}
+\]
+Here all Hardy spaces are on one circle. We may dilate \(Z\) first and pass to the boundary by uniform convergence.
+
+\key{Quadratic oscillation.}
+For small absolute \(s>0\), the functions
+\((2-V)e^{\pm s(G-G(0))}\) are superharmonic. Their complex second derivatives divided by the exponential are at most
+\[
+     -V_{t\bar t}+2sG_{t\bar t}+2s^2|G_t|^2+2s|V_t||G_t|
+                   \le(-1+4s+2s^2)V_{t\bar t}.
+\]
+Average the two supermean inequalities. Use \(2-V\ge1\) and
+\(\cosh u\ge1+u^2/2\) to get the first bound in (13).
+
+\key{An analytic multiplier of zero mean.}
+Take \(d\omega=(2/\pi)\log(1/|t|)\dd A_{\rm Eucl}\) in Green's formula, so integrating \(H_{t\bar t}\) gives the boundary mean minus the central value. For analytic \(h\in H^2\),
+\[
+       \int |h|^2 V_{t\bar t}\dd\omega\le e\norm h_2^2 ,
+\]
+because \((e^V|h|^2)_{t\bar t}=e^V(|h'+V_t h|^2+V_{t\bar t}|h|^2)\).
+Use polynomials first, then Fatou.
+
+For polynomial \(b\) with \(b(0)=0\), write \(b=h k\) by disk factorization with \(\norm h_2\norm k_2=\norm b_1\). Green's formula for \(bG\) uses
+\(bG_{t\bar t}+b'G_{\bar t}\). For the first term apply the displayed estimate to \(h,k\) and use Cauchy--Schwarz. For \(b'=h'k+hk'\) use it with
+\(\int |h'|^2\dd\omega\le\norm h_2^2\) and the analogous estimate for \(k\). Approximation proves the second bound in (13).
+
+\head{split}{II\quad / \quad ONE BIDISK}{Two pieces with strictly positive frequencies}
+Let \(a_0=a(0)\), \(d_0=a-a_0\), \(t=|a_0|\), and
+\[
+   \tth_t(s)=\min(|s|,|s|^2/t),\qquad \tth_0(s)=|s|.
+\]
+These functions are comparable to the convex functions
+\(|s|^2/(t+|s|)\), with value zero at \(s=0\). A useful estimate is
+\[
+           \int\tth_t(d_0)\dd m\lesssim_c E_W|a|-t .              \tag{14}
+\]
+Indeed at \(p=1\) use \(J\lesssim D\) of \pg{truncate}, by continuity, after scaling the initial value to one. Then use \(W\ge c\) and the analytic mean identity for \(W-c\). The case \(t=0\) is immediate.
+
+Set \(Q=W d_0\). Every analytic moment vanishes, so its Fourier support misses \(\{(j,k):j\le0,\ k\le0\}\). We use
+\[
+ \begin{split}
+ Q&=Q_z+Q_w,\qquad
+      \operatorname{supp}\widehat Q_z\subset\{j>0\},\quad
+      \operatorname{supp}\widehat Q_w\subset\{k>0\},\\
+ \int(\tth_t(Q_z)+\tth_t(Q_w))\dd m
+                  &\lesssim_C\int\tth_t(d_0)\dd m .
+\end{split} \tag{15}
+\]
+Here both pieces are in \(L^2\). To obtain them use the circle operator \(T_W d_0\) of \pg{circle}--\pg{one} in the first variable. It matches all negative first frequencies of \(Q\) and has the bound in (15). It uses only negative first bands of \(W\), multiplied by low passes of \(d_0\). Each such band has strictly positive second frequency since \(Wm\) represents zero. Thus \(T_W d_0\) is strictly positive in the second variable.
+
+The difference \(Q-T_W d_0\) has nonnegative first frequencies. Move its zero first-frequency coefficient to \(T_W d_0\). This coefficient too has strictly positive second frequencies by the vanishing moments. The averaging preserves the estimate up to an absolute constant by convex comparability. The same comparison controls sums and differences. This proves (15).
+
+\key{Why move the zero term?} The second estimate of (13) requires zero mean along the slice. The move achieves this for both pieces, even when the two coordinates are strongly dependent under the sampling law.
+
+\head{sum}{II\quad / \quad THE MARTINGALE ESTIMATE}{A constant independent of the number of steps}
+On each first-variable circle at fixed \(w\), split \(Q_z/z\) by the analytic truncation on \pg{one} and multiply back by \(z\). We get
+\(Q_z=b_1+b_2\), analytic pieces of zero constant, with
+\[
+        \norm{b_1}_1+t^{-1}\norm{b_2}_2^2
+                               \lesssim\int\tth_t(Q_z)\dd\mone.
+\]
+At \(t=0\) take just \(b_1=Q_z\). Apply (13) to \(b_1\), and pair \(b_2\) with \(g(X)-g(X(0,w))\). The quadratic bound and \(2uv\le u^2+v^2\) give
+\[
+ \left|\int Q_z\,g(X)\dd\mone\right|\lesssim
+   \int\tth_t(Q_z)\dd\mone+
+             t\left(\int U(X)\dd\mone-U(X(0,w))\right).
+\]
+Integrate in \(w\). The last mean gain is bounded by the full Haar gain by subharmonicity in \(w\) at the first center. Only numerical bounds are integrated. Treat \(Q_w\) in the other order. By (12), (14), (15),
+\[
+ |E_W[(a-a_0)g(X)]|\lesssim E_W|a|-t+t(E_W U(X)-U(x)).
+\]
+Constants now depend on \(c,C,\kk\). Also
+\[
+ \begin{split}
+ 0\le E_Wg(X)-g(x)&=\sum_i E_W|A_i(X)-A_i(x)|^2\\
+ &\le C\left(\int g(X)\dd m-g(x)\right)
+       \le(C/\kk)(E_W U(X)-U(x)).
+ \end{split}
+\]
+Use subharmonicity of \(U-g\). Consequently the same signed bound holds with left side \(|E_W[a g(X)]-a_0 g(x)|\).
+
+Write \(U_j=U(Y_j)\), \(M_j=\max_{i\le j}|a_i|\). Since \(U_j\) is a submartingale in \([0,1]\), summation by parts yields
+\[
+ \sum_j\E[|a_{j-1}|(U_j-U_{j-1})]
+ \le \E\sum_j M_{j-1}(U_j-U_{j-1})\le\E M_n.
+\]
+By (8), \(|a_j|^p\) is a submartingale for fixed \(p\in[p_*,1)\). Doob's \(L^{1/p}\) bound gives \(\E M_n\le(1-p)^{-1/p}\E|a_n|\). The other terms telescope. This proves (10) for the original tests and hence for their hull by continuity.
+
+\head{small}{III\quad / \quad INDEPENDENT VARIABLES}{Many small analytic components}
+Fix the sampling bounds \(c,C\) and \(p_*\le p<q<1\). By \pg{cusp}, applied at \(q\), fix an analytic polynomial \(a\) with \(a-1\in zw\A\) and a strictly positive trigonometric polynomial origin density \(\rho_0\) such that
+\[
+            \int|a|^q\rho_0\dd m<1,\qquad
+            \beta=\int|a|^p\rho_0\dd m<1.
+\]
+Let \(M_0=\max(1,\sn a)\). Fix \(0<\tau<1/(4M_0)\). Use continuous cutoffs \(C_0,D_0\) in \([0,1]\), with \(C_0=1\) up to 1 and zero from 2 on, and \(D_0=1\) up to \(\tau\) and zero from \(2\tau\) on.
+
+Take \(0<\eta<\tau\) small. Set
+\[
+      n=\lfloor\eta^{-(p+q)/2}\rfloor,\qquad
+      \text{choose an integer }l\text{ with }\beta^l\le\eta^{q-p}.
+\]
+Use \(nl\) independent variables \(u_{ij}\in\T^2\), each with law \(\rho_0 m\), in lexicographic order. The following recursion defines continuous functions.
+\[
+ \begin{split}
+ C_i&=C_0\Big(\sum_{h<i}|b_{hl}|^p\Big),\qquad b_{i0}=\eta C_i,\\
+ D_{ij}&=D_0(|b_{i,j-1}|),\\
+ b_{ij}&=b_{i,j-1}(1+D_{ij}(a(u_{ij})-1)),\qquad 1\le j\le l .
+ \end{split}                                                     \tag{16}
+\]
+Each cutoff depends only on earlier variables. On the whole product torus \(|b_{ij}|\le2M_0\tau<1\) and \(\sum_i|b_{il}|^p\le3\). Once the running sum exceeds two, every new row starts at zero. Within a row growth stops from modulus \(2\tau\) on.
+
+Condition on earlier rows. Until modulus \(\tau\) is reached we multiply by \(a\) alone. The chance of reaching it is at most \((\eta/\tau)^q\), by stopping the nonnegative supermartingale given by the \(q\)-th power of the plain product's modulus. On the complement the final \(p\)-moment contribution is at most \(\eta^p\beta^l\). Thus
+\[
+    \E|b_{il}|^p\lesssim_\tau\eta^q,\qquad
+               1-\E C_i^2\lesssim_\tau n\eta^q                  \tag{17}
+\]
+by Markov's inequality. The key is \(n\eta^q\to0\) while \(n\eta^p\to\infty\).
+
+\head{embed}{III\quad / \quad TWO VARIABLES}{Turning the cutoffs into analytic polynomials}
+Fix the finite parameters in (16). Approximate each \(C_i,D_{ij}\) uniformly by real trigonometric polynomials \(C_i',D_{ij}'\) on the same earlier variables, retaining values in \([0,1]\) by product Fej\'er means. Substitute these approximants directly, without recomputing the cutoffs. By continuity of finite products and (17) we can ensure
+\[
+  \sum_i\left|\eta C_i'\prod_j(1+D_{ij}'(a(u_{ij})-1))\right|^p
+            \le4,\qquad \min_i \E(C_i')^2\longrightarrow1 .       \tag{18}
+\]
+The inequality is pointwise. The convergence is as \(\eta\downarrow0\).
+
+Substitute \(u_{ij}=(z^{m_{ij}},w^{m_{ij}})\) in order. Just before the first substitution in each row choose another integer \(k_i\). Form
+\[
+ \begin{split}
+       A_i&=\eta(zw)^{k_i}C_i',\\
+       R_i&=\prod_{j=1}^l
+             (1+D_{ij}'(a(z^{m_{ij}},w^{m_{ij}})-1)),\qquad
+       f_i=A_iR_i .
+ \end{split}                                                     \tag{19}
+\]
+Choose \(k_i\) large enough to leave both exponents of \(A_i\) strictly positive. All earlier exponents in \(D_{ij}'\) are known when choosing \(m_{ij}\). Since \(a-1\) has both exponents strictly positive, each factor in \(R_i\) is analytic for large \(m_{ij}\).
+
+The density \(\rho=\prod_{ij}\rho_0(z^{m_{ij}},w^{m_{ij}})\) is strictly positive and represents zero. Indeed every nonconstant frequency of an origin density is strictly mixed. Make each \(m_{ij}\) larger than the sum of all earlier powers times a common integer exceeding all absolute degrees in \(\prod\rho_0\) and \((C_i')^2\prod\rho_0\) before substitution. The last nonconstant factor determines both signs in the density. In the other products no nonconstant frequency tuple can become constant. This preserves the expectations in (18) exactly.
+
+By the boundary bounds, the maximum principle and separate subharmonicity,
+\[
+ |A_i|\le\eta,\qquad\sum_i |f_i|^p\le4\qquad\text{on }\overline{\D}^{\,2}.
+\]
+The test \(g_0=\eta^{p-2}\sum_i|A_i|^2\) has \(g_0(0)=0\), is at most \(n\eta^p\), and has mean \((1-o(1))n\eta^p\) under \(\rho m\).
+
+\head{scales}{III\quad / \quad CHOOSING THE POWERS}{Which amplitude is visible at each radius?}
+We impose further size conditions in the same order as on \pg{embed}. Put \(d(z,w)=\min(|z|,|w|)\). Choose integers \(N_i\ge2\) strictly increasing, each after \(k_i\) and before the \(m_{ij}\) of that row. Write
+\[
+                          E_i=\{d\le1-1/N_i\}.
+\]
+Choose \(k_i\) for \(i>1\) to make \(|A_i|\le2^{-i}\eta\) on \(E_{i-1}\), by multiplying the already cleared polynomial by another power of \(zw\).
+\IfFileExists{exceptional-scales.pdf}{\par\smallskip\includegraphics[width=\linewidth]{exceptional-scales.pdf}\par}{}
+
+After fixing \(A_i\), let \(L_i\ge1\) bound its complex gradient norm on the closed bidisk. Take \(N_i\) so large that
+\[
+        V_i=64 n\eta^{p-2}L_i^2 N_i^{-2}
+                         (|z|^{2N_i}+|w|^{2N_i})
+                  \quad\text{has}\quad\sn{V_i}\le2^{-i}.
+\]
+Outside \(E_i\) we have \(\LL V_i\ge n\eta^{p-2}L_i^2 I\), since both diagonal powers \(|z|^{2N_i-2},|w|^{2N_i-2}\) are at least \(e^{-2}\) there.
+
+Now choose the \(m_{ij}\) of this row so large that on \(E_i\)
+\[
+ |f_i|\le2\eta,\qquad
+       |\partial(f_i-A_i)|\le e_i,\qquad n\eta^{p-2}e_i^2\le2^{-i}. \tag{20}
+\]
+Indeed, at each step the new nonconstant part is a fixed Laurent coefficient times \(a(z^m,w^m)-1\). Its \(C^1\) norm on \(E_i\) tends to zero. Both exponents are at least \(m\) minus a fixed constant, one coordinate has modulus at most \(1-1/N_i\), and differentiation costs only \(O(1+m)\) at this step. Choose a sufficiently small tolerance for each of the finitely many factors. No earlier choice needs to be changed.
+
+\head{levi}{III\quad / \quad A BOUNDED POTENTIAL}{Controlling the sum and its first derivative}
+Take \(\eps>0\) with \(n\eps^{p/2}\le1,\ \eps\le\eta^2\). Set
+\[
+    U_i=(|f_i|^2+\eps)^{p/2},\qquad
+    U_0=|z|^2+|w|^2+\sum_i (U_i+V_i).
+\]
+By the bounds on \pg{embed} and subadditivity, \(0\le U_0\le8\).
+At points of \(E_i\), direct differentiation gives
+\[
+   \LL U_i\ge(p/2)^2(|f_i|^2+\eps)^{p/2-1}|\partial f_i|^2
+                           \ge c_p\eta^{p-2}|\partial f_i|^2 .
+\]
+Together with (20) and the lower bound for \(\LL V_i\) on the complement, this proves
+\[
+                     \LL g_0=\eta^{p-2}\sum_i|\partial A_i|^2
+                                             \lesssim_p \LL U_0 .
+\]
+The sum of the error forms from (20) is bounded by a constant times the Levi form of \(|z|^2+|w|^2\).
+
+\key{First derivatives.}
+At a fixed point put \(J=\{i:(z,w)\in E_i\}\). If \(J\) is nonempty, all its indices except the first have \(|A_i|\le2^{-i}\eta\) there. Hence \(\sum_{i\in J}|A_i|^2\le2\eta^2\). By Cauchy--Schwarz for any tangent vector \(v\),
+\[
+ \left|\eta^{p-2}\sum_{i\in J}\bar A_i\partial_v A_i\right|^2
+                                    \le2\eta^p\LL g_0[v].
+\]
+For the other indices use \(n\eta^2\) in place of \(2\eta^2\), then use the lower bounds for \(\LL V_i\). This part is at most
+\(\eta^p\sum_i\LL V_i[v]\). Thus \(|\partial g_0|^2\lesssim_p\LL U_0\).
+
+\aside{Set \(U=U_0/8,\ g=g_0/C_p\) for a sufficiently large fixed \(C_p\). Conditions (11) and (12) hold, with \(\kk=c/2\). As \(\eta\downarrow0\),
+\[
+  0\le g\le L=\frac{n\eta^p}{C_p}\to\infty,\qquad
+           \int (1-g/L)\rho\dd m\to0,\qquad \int g\dd m\le1 .     \tag{21}
+\]
+The final inequality follows from plurisubharmonicity of \(U-g\) and \(g(0)=0\). The signed bound (10) stays fixed.}
+
+\head{local}{IV\quad / \quad ABSOLUTE VARIATION}{Localizing a signed measure}
+For the special tests in (21), the Haar and weighted means separate. By itself that observation controls just one pairing for each signed measure. To obtain nullity for the total variation of a measure we need pairings with its complex phase as well.
+
+For a new integer \(M\) put \(G=g\circ\pi_M,\ V=U\circ\pi_M\). Both (11) and (12) persist, by composition and the description of the potential on \pg{criterion}. Each component in the squared norm \(G\) has a factor \((zw)^M\). The divided vector has boundary norm at most \(\sqrt L\). By the maximum principle
+\[
+                        G(z,w)\le L|zw|^{2M}.                    \tag{22}
+\]
+For an analytic polynomial \(h\) with \(\sn h+\sn{\partial h}\le D\), the function \(G|h|^2\) is again a sum of analytic squares. The product rule gives
+\[
+ \begin{split}
+ \LL(G|h|^2)&\le2D^2(\LL G+G I),\\
+ |\partial(G|h|^2)|^2&\le 2D^4(|\partial G|^2+G^2 I).
+ \end{split}
+\]
+If \(M\ge L\ge1\), both \(G I\) and \(G^2 I\) are bounded by
+\(\LL(|z|^{2M}+|w|^{2M})\) by (22). Apply (10) after a fixed rescaling depending on \(D\), with potential \((V+|z|^{2M}+|w|^{2M})/3\).
+
+Every trigonometric monomial on the distinguished boundary is a product of one analytic monomial and the conjugate of another. Polarization now gives
+\[
+        \sup_{\sigma\in\Sg_{c,C}}\left|\int bG\dd\sigma\right|
+              \le C'(c,C,\deg b)
+           \quad\text{for each trigonometric monomial } b.         \tag{23}
+\]
+This estimate is independent of \(L,M\).
+
+At stage \(j\ge2\) choose \(c=1/j,\ C=j\). Take \(L_j\ge2^j\) so large that (23) divided by \(L_j\) is at most \(2^{-j}\) for every monomial of degree through \(j\), and that the weighted deficit in (21) is at most \(2^{-j}\). Then take \(M_j\ge L_j\) as large as needed for the frequency choices on \pg{exception}.
+
+\head{exception}{IV\quad / \quad ONE INFINITE PRODUCT}{A set missed by every signed hull}
+Start with density one. At separation stage \(j\), multiply by
+\(\rho_j\circ\pi_{M_j}\) and record \(B_j=G_j/L_j\), with \(G_j,V_j\) as on \pg{local}. Between these stages we may insert further strictly positive polynomial origin densities.
+
+Every nonconstant frequency of a new factor must be strictly mixed, with both absolute indices larger than the degree of the entire earlier product plus a growing integer \(H\). We can require \(H\) to exceed any finite list of previous test degrees. Then the change in density has only strictly mixed frequencies of both absolute indices \(>H\). Every finite product represents zero. Every Fourier coefficient stabilizes, giving a unique weak probability limit \(\nu\in\PP_0\).
+
+Just after the separation stage, the integral of \(B_j\) equals \(\int (g_j/L_j)\rho_j\dd m\). The earlier product has degree less than \(M_j\) and mean one. Record \(\deg B_j\) for all future restrictions. Thus \(\sum_j\int(1-B_j)\dd\nu<\infty\). Take
+\[
+                        E=\{\lim_j B_j=1\}.
+\]
+Then \(\nu(E)=1\). For any fixed \(\sigma\in\Sg_{c,C}\), (23) gives
+\(\int b B_j\dd\sigma\to0\) for every trigonometric polynomial \(b\), by eventual membership in \(\Sg_{1/j,j}\). Since \(0\le B_j\le1\), density in \(L^1(|\sigma|)\) extends this to the conjugate of \(d\sigma/d|\sigma|\). Hence \(\int B_j\dd|\sigma|\to0\). Fatou proves (5).
+
+For a Jensen law at \(x\) use \(V_j-G_j\), which is plurisubharmonic. By (22),
+\[
+                   \int B_j\dd\lambda\le |x_1x_2|^{2M_j}+1/L_j.
+\]
+This tends to zero if \(x\notin\T^2\). Finally,
+\[
+                       u=\sum_j(V_j-1-G_j)/L_j
+\]
+is a decreasing limit of continuous plurisubharmonic functions. It is finite in the open bidisk by (22). At any point of \(E\) the boundary series diverges to minus infinity. Every finite partial sum bounds \(u\) above and is continuous at the point. This proves the asserted unrestricted limit and Theorem B, subject only to the promised insertions.
+\head{proj}{V\quad / \quad ANALYTIC PROJECTIONS}{Two limits that preserve the projection norm}
+Let \(P_\lambda\) be orthogonal projection onto \(\HH_\lambda\) and write
+\(p_\lambda(b)=\norm{P_\lambda b}_\lambda\). Our target is the following transfer for every continuous \(b\):
+\[
+  \norm{T_j b}_\nu\to\norm b_\lambda,\qquad
+           p_\nu(T_j b)\to p_\lambda(b).                        \tag{24}
+\]
+For \(\lambda\in\PP_0\) we can take \(T_j b=b\circ\pi_{M_j}\). For arbitrary \(\lambda\) we use \(T_j b=e_j b\) as in (2). Here \(j\) indexes a new subsequence chosen for \(\lambda\).
+
+For continuous \(b\), \(p_\lambda(b)\) is the supremum of
+\(|\langle G,b\rangle_\lambda|/\norm G_\lambda\) over analytic polynomials with nonzero norm. Use the first argument linear. This gives lower semicontinuity under weak convergence. Below are two matching upper bounds.
+
+\key{Smoothing.}
+Approximate any \(\lambda\) by convolution with product Fej\'er kernels and a vanishing mixture of Haar. For a rotation \(\ga\) of the torus,
+\[
+ |\langle G\circ\ga,b\circ\ga\rangle_\lambda|
+           \le\norm{G\circ\ga}_\lambda\,p_\lambda(b\circ\ga).
+\]
+Average by the convolution law and use Cauchy--Schwarz. The new projection norm is at most the quadratic mean of \(p_\lambda(b\circ\ga)\), tending to \(p_\lambda(b)\) by uniform continuity. This also preserves origin representation when present.
+
+\key{A distant mixed tail.}
+Fix a strictly positive polynomial origin density \(A_0\). Let \(\theta\in\PP_0\) have both absolute indices \(>H\) at all nonconstant frequencies. Then, uniformly in such \(\theta\),
+\[
+                p_{A_0\theta}(b)\to p_{A_0m}(b)
+                           \qquad(H\to\infty).                    \tag{25}
+\]
+Weak convergence holds by the frequency gaps. The orthogonal complement for \(A_0m\) is the closure of \(u/A_0\) with \(u\) trigonometric supported off the nonnegative quadrant, by equivalence of norms. Each such function stays orthogonal for \(A_0\theta\) when \(H>\deg u\). Indeed \(\int G\bar u\dd\theta=0\) since any nonconstant mixed frequency of \(\theta\) has a positive index too large to cancel. Bound the projection by \(\norm{b-u/A_0}_{A_0\theta}\), pass to the upper limit, and take the infimum.
+
+\head{origin}{V\quad / \quad THE TWO INSERTIONS}{Preserving a test with target one}
+Let \(A_0\) be the strictly positive polynomial density of the finite product constructed so far. Suppose \(W\) is another strictly positive trigonometric polynomial probability density, with \(Wm\in\PP_0\). Choose \(M\) larger than \(\deg A_0\) and large enough for all earlier frequency restrictions. Multiply by \(W\circ\pi_M\) to obtain \(\lambda'=A_0(W\circ\pi_M)m\). We have exactly
+\[
+    \norm{b\circ\pi_M}_{\lambda'}=\norm b_{Wm},\qquad
+          p_{\lambda'}(b\circ\pi_M)=p_{Wm}(b).                   \tag{26}
+\]
+The \(M^2\) roots over each pair have conditional weights \(A_0/M^2\). These sum to one by the degree restriction. Their weighted average of an analytic polynomial \(G\) keeps the coefficients of \(A_0G\) at pairs of multiples of \(M\), dividing the exponents by \(M\). No negative multiples occur.
+
+Thus conditional expectation is contractive and preserves analyticity. Testing against arbitrary analytic polynomials gives one projection inequality. Testing with \(G=g\circ\pi_M\) gives the other.
+
+\key{The other insertion.}
+If \(Wm\) does not represent zero, direct multiplication would spoil the required frequency support. We instead introduce an extra pair of powers, using the two signs from project note [75]. The minus sign carries the desired norm. The plus sign forces two weak limits to agree after a change of sign, making their common value analytic in both variables.
+
+Keep \(A_0\) fixed and let \(W\) now be any strictly positive trigonometric polynomial probability density. For \(\eps\downarrow0\), choose a real trigonometric polynomial \(0<r<1\) with
+\[
+              W_\eps=A_0(1-r)/\eps\longrightarrow W
+                                     \quad\text{uniformly}.
+\]
+Approximate \(1-\eps W/A_0\) within \(o(\eps)\). For each \(\eps\) take a finite \(L\) so large that
+\[
+       1+2\Re\sum_{k=1}^L r^k t^k\ge(1-r)/4
+                                   \qquad (|t|=1) .
+\]
+This is possible by uniform convergence to the Poisson kernel whose minimum is \((1-r)/(1+r)\).
+
+\head{signs}{V\quad / \quad KEEPING THE ROW FIXED}{Two signs and two weak limits}
+Set \(t=z^N\bar w^N\), \(P=1+2\Re\sum_{k=1}^L r^k t^k\),
+\(\lambda'=A_0 Pm\), \(Q_\pm=z^N\pm w^N\) and \(e=Q_-/\sqrt{2\eps}\). Take \(N\) so large that \(N\) minus the degrees of the coefficients \(A_0 r^k\) and \(r^k\) tends to infinity, subject also to the earlier restrictions. Thus \(P\) itself is an admissible strictly positive origin factor.
+
+For each fixed trigonometric polynomial \(b\) and all analytic polynomials \(Y\), eventually
+\[
+ \begin{split}
+   \langle Y,Q_\pm b\rangle_{\lambda'}
+      &=\langle \bar z^N Y\pm\bar w^N Y,A_0(1\pm r)b\rangle_m,\\
+   \norm{Q_\pm b}_{\lambda'}^2&=2\int A_0(1\pm r)|b|^2\dd m .
+ \end{split}                                                     \tag{27}
+\]
+In \(P\bar z^N\) only \(\bar z^N+r\bar w^N\) can survive in the first pairing. Every other term has some positive index at least \(N\) before the coefficient shifts. Interchange \(z,w\) for the other summand. For the second identity use \(|Q_\pm|^2=2\pm(t+\bar t)\). The size condition on \(N\) is independent of the degree of \(Y\).
+
+We obtain \(\norm{eb}_{\lambda'}\to\norm b_{Wm}\), and \(\int e b\dd\lambda'\to0\) by the same support restrictions. Testing with \(Y=eG\) gives the lower bound for \(p_{\lambda'}(eb)\). For the upper bound take analytic polynomial tests \(Y\) of norm at most one approaching the supremum along a sequence realizing the upper limit.
+
+Put \(Y'=\sqrt{2\eps}Y\). Since \(A_0 P\ge\eps W_\eps/4\), these functions are bounded in ordinary \(L^2\). Pass to a further subsequence with
+\[
+             \bar z^N Y'\rightharpoonup U,\qquad
+             \bar w^N Y'\rightharpoonup V .
+\]
+The plus identity for \(Y'\) gives \(U+V=0\), since the left pairing tends to zero for every fixed trigonometric test and \(A_0(1+r)\to2A_0\) uniformly. The first weak limit is analytic in \(w\), the second in \(z\). Hence \(U\) is analytic in both.
+
+\head{schedule}{V\quad / \quad PASSAGE TO THE LIMIT}{Choosing all the tests in one construction}
+For every fixed trigonometric test \(b\), the minus identity in (27) gives
+\[
+   \langle Y,e b\rangle_{\lambda'}
+      =\tfrac12\langle\bar z^N Y'-\bar w^N Y', W_\eps b\rangle_m
+              \longrightarrow \langle U,b\rangle_{Wm}.
+\]
+Cauchy--Schwarz and the norm limit for \(eb\) yield \(\norm U_{Wm}\le1\). This proves the upper projection bound, so altogether
+\[
+ \norm{eb}_{\lambda'}\to\norm b_{Wm},\qquad
+ p_{\lambda'}(eb)\to p_{Wm}(b),\qquad
+                 \int eb\dd\lambda'\to0 .                       \tag{28}
+\]
+Uniform approximation extends this to every continuous \(b\).
+
+\key{Choosing a countable list.}
+Use countably many trigonometric tests dense in the uniform norm, including one. In each of the two classes of probabilities, take a countable list of strictly positive trigonometric polynomial densities dense for simultaneous convergence of the measures and projection norms on these tests. This is possible by the smoothing on \pg{proj} and second countability of the product of the weak probability space with countably many scalar values.
+
+\key{Inserting the list.}
+Between consecutive separation stages on \pg{exception}, insert one factor of each type, repeating each listed density infinitely often. At the \(j\)-th insertion of each type impose (26) or (28) within \(1/j\) for the first \(j\) tests. The preceding density \(A_0\) is fixed \emph{before} these choices.
+
+After each insertion increase the future frequency restriction so (25), and ordinary norm and mean convergence, preserve the finitely many transferred tests within another \(1/j\). This works for the limiting tail itself. Every new minimum absolute mixed index exceeds the sum of earlier degrees plus the recorded restrictions. Hence each future tail product represents zero with the required gaps, as does its weak limit. Multiplying that limit by the given finite density gives the final law.
+
+Every \(\lambda\) of the appropriate class is a simultaneous limit along a subsequence of insertions. This proves (24) on the countable tests and then on all continuous functions since \(\norm{T_j 1}_\nu\) stays bounded. In the second case \(\int e_j b\dd\nu\to0\) for all continuous \(b\) proves weak convergence to zero also after multiplication by any fixed continuous function.
+
+\head{cost}{V\quad / \quad QUADRATIC BUDGETS}{Passing from projections to residuals}
+For \(f\in\A\), let \(M_f^\lambda\) denote multiplication on \(\HH_\lambda\), using the row version for a row \(F\). The exact dual formula is
+\[
+ b_K(F,\lambda;h)=
+     \sup_{\substack{x\in\HH_\lambda\\ \norm x_\lambda\le1}}
+       \big(\Re\langle h,x\rangle_\lambda
+              -K\norm{(M_F^\lambda)^*x}_\lambda\big).            \tag{29}
+\]
+Indeed project \(h\) onto the weakly compact image of the closed column ball and use the normalized residual. At zero distance take \(x=0\). Analytic polynomial tests suffice by density and scaling. Likewise one can use polynomial competitors in the original infimum.
+
+For the maps \(T_j\) in (24), multiplication by \(a\in\A\) intertwines with multiplication by \(a\circ\pi_{M_j}\) in the first case, and by \(a\) itself in the second. Transfer a fixed analytic polynomial \(x\) in (29) by \(T_j\), scaling to the unit ball if needed. The first term converges by polarization. For the other use (24) entrywise, since
+\[
+                        (M_f^\lambda)^*x=P_\lambda(\bar f x).
+\]
+This proves the lower limit for the transferred residuals. For the reverse limit transfer any fixed polynomial competitor and use the same scaling to budget. At \(K=0\) use just the zero column. We get (2) and, for every \(\lambda\in\PP_0\), a sequence with
+\[
+  b_K(F\circ\pi_{M_j},\nu;h\circ\pi_{M_j})\longrightarrow b_K(F,\lambda;h).
+\]
+For every other integer \(M\ge1\), pulling back polynomial competitors from the image law gives
+\[
+   b_K(F\circ\pi_M,\nu)\le b_K(F,(\pi_M)_*\nu).
+\]
+The image still represents zero. This proves (1), and its right side is unchanged on replacing the limit superior by the supremum.
+
+\aside{The sum of projection errors at different budgets is never used. For any fixed \(\lambda\), the transfers in (24) work for all \(F,K,h\), and each competitor or dual vector is held fixed until after the limit.}
+
+\head{inverse}{V\quad / \quad THE EXACT COST}{Essential minimum modulus}
+For a bounded operator \(T\) define
+\[
+       \ga_{\rm ess}(T)=\sup_{\dim E<\infty}
+                       \inf_{x\perp E,\ \norm x=1}\norm{Tx}.
+\]
+Take any fixed algebra row satisfying (3), and write
+\[
+ \cin(F)=\inf_{G\in\A^d,\ FG=1}\sn G.
+\]
+Then our exceptional measure retains the full inverse norm identity of project note [75].
+\[
+               \boxed{\ \cin(F)=1/\ga_{\rm ess}((M_F^\nu)^*)\ }. \tag{30}
+\]
+The individual row has some algebra inverse by the maximal ideal theorem. Its multiplication operator is a right inverse and gives the lower bound for the essential minimum modulus.
+
+For the other direction let \(\ga=\ga_{\rm ess}((M_F^\nu)^*)>0\).
+For every probability \(\lambda\), unit polynomial tests on \(\HH_\lambda\) transfer by (24) with the fixed row to asymptotically unit vectors weakly converging to zero. Their adjoint norms converge as on \pg{cost}. Projecting away any fixed finite-dimensional space proves
+\[
+                    \norm{(M_F^\lambda)^*x}_\lambda
+                                   \ge\ga\norm x_\lambda.
+\]
+By (29) this gives a solution of \(FG=1\) of norm at most \(1/\ga\) in \(\HH_\lambda^d\). Algebra solutions attain arbitrarily close costs. Approximate the column by polynomials and correct the residual with a fixed algebra inverse of this one row.
+
+The supremum over all probabilities of these exact costs equals \(\cin(F)\). Indeed the continuous real majorants of squared lengths of exact algebra solutions form a convex upward set by pointwise convexity. For \(s<\cin(F)^2\) separate it from the open convex set of continuous functions with maximum below \(s\). Upward closure makes the separating functional positive. Normalize to get a probability with all squared costs at least \(s\). This proves (30).
+
+\key{Scope.} Small essential gaps have therefore survived every restriction imposed to construct \(\nu\). A uniform positive lower bound in (30), at fixed row length and fixed closed-bidisk gap, is the missing estimate for exact division.
+\head{circle}{APPENDIX\quad / \quad THE SPLITTING IN (15)}{One circle operator at two exponents}
+Here are details of the splitting adapted from [62, \S3]. For a smooth even cutoff \(\chi\), one on \([-1,1]\) and zero outside \((-2,2)\), write \(S_L\) for the Fourier multiplier \(\chi(n/L)\). Use \(L=1,2,4,\ldots\). Write \(D_L\) for any fixed smooth multiplier \(d(n/L)\) compactly supported away from zero. With normalized angles and \(\eta_L(x)=L(1+L|x|)^{-4}\),
+\[
+ \sum_L\norm{D_L u}_2^2\lesssim\norm u_2^2,\qquad
+ \sum_L\int |S_{\alpha L}u|^2 |D_L k|^2\dd\mone
+                  \lesssim_\alpha\norm u_2^2\sn k^2 .            \tag{31}
+\]
+The second bound also holds with \(|D_L k|\) replaced by \(\eta_L*|D_L k|\).
+
+The first estimate follows by bounded overlap. All smooth kernels here are bounded by a constant times \(\eta_L\), by four summations by parts and the trivial \(O(L)\) estimate. For an arc \(I\),
+\[
+             \sum_{1/L\le|I|}\int_I |D_L k|^2\dd\mone
+                                  \lesssim |I|\sn k^2.
+\]
+Apply the first sum to \(k\ind_{2I}\). The rest is bounded pointwise on \(I\) by \(O((L|I|)^{-3}\sn k)\). For the convolved version use \((\eta_L*|D_L k|)^2\lesssim\eta_L*|D_L k|^2\), the arc estimate on \(2I\), and the same tail bound outside. If \(|x-y|\le1/L\) then
+\(|S_{\alpha L}u(x)|\lesssim_\alpha\Mm u(y)\) by summing the kernel on doubled arcs, with \(\Mm\) the arc maximal function. Use the arc estimate on components of \(\{\Mm u>s/C_\alpha\}\) and integrate against \(2s\dd s\). The quadratic maximal inequality yields (31).
+
+Let \(\Delta_L\) have multiplier
+\(\ind_{\{n<0\}}(\chi(n/L)-\chi(2n/L))\). For bounded \(k\), set
+\[
+                    T_k a=\sum_L (S_{2L}a)\Delta_L k .
+\]
+For analytic \(a\) this matches every strictly negative frequency of \(ak\). Indeed the differences telescope on the negative frequencies, and \(|n|\le2L\) on the support of \(\Delta_L\), so only retained frequencies of \(a\) can contribute to negative output.
+
+\head{two}{APPENDIX\quad / \quad ESTIMATING THE OPERATOR}{Low frequencies and the overlapping terms}
+For \(s=1,2\) we have
+\[
+                  \norm{T_k a}_s\lesssim\sn k\norm a_s
+                       \qquad(a\in H^s).                        \tag{32}
+\]
+Work with finite sums first. Put \(A_L=S_{L/32}\),
+\(B_L=S_{4L}\), \(E_L=B_L-A_L\).
+
+\key{The quadratic bound.}
+With \(A_L a\) instead of \(S_{2L}a\), the output has bounded overlap of frequencies. Apply (31). Pair the remaining sum bilinearly with \(g\in L^2\). Only \(S_{8L}g\) is needed since the absolute output frequencies are at most \(6L\). Apply Cauchy--Schwarz to
+\((S_{2L}-A_L)a\) and \((S_{8L}g)\Delta_L k\), using both estimates in (31).
+
+\key{The first-moment bound.}
+Write \(a=bc\) by disk factorization, \(\norm b_2\norm c_2=\norm a_1\). Nonnegative frequencies give the exact identity
+\[
+   S_{2L}(bc)=(A_L b)(A_L c)
+       +S_{2L}\big((E_L b)(B_L c)+(A_L b)(E_L c)\big).
+\]
+Indeed \(B_L\) is one through \(4L\), and the two low factors already have product frequencies below \(2L\).
+
+Pair the first term times \(\Delta_L k\) against \(g\in L^\infty\).
+Only frequencies of \(g\) in \([3L/8,2L]\) occur. Insert a smooth cutoff
+\(\wrt D_L\) equal to one there, supported on \([L/4,3L]\).
+Apply Cauchy--Schwarz and (31) to the two factors
+\((A_L b)\Delta_L k\) and \((A_L c)\wrt D_L g\).
+
+For the term with \(E_L b\) the sum of absolute integrals is at most
+\[
+   C\sum_L\int |E_L b|\,|B_L c|\,(\eta_L*|\Delta_L k|)\dd\mone
+                       \lesssim\norm b_2\norm c_2\sn k
+\]
+by (31). The last term uses the same argument with \(A_L b\) and \(E_L c\). This proves the uniform bounds. For polynomial \(a\) the late terms telescope in \(L^2\), so density gives convergence and (32) on both spaces. The two operators agree on \(H^2\).
+
+\head{one}{APPENDIX\quad / \quad THE TRUNCATION}{One estimate between the two exponents}
+Take \(a\in H^2\) and \(t>0\). Let \(H\) be analytic with real part the Poisson extension of \(\max(1,|a|/t)\), with real value at zero. Write \(\phi=1/H\). Then \(|\phi|\le1\) and \(|a\phi|\le\min(|a|,t)\) on the boundary. Moreover,
+\[
+ \norm{1-\phi}_2^2\le2(1-\phi(0))
+                       \le(2/t)\int_{\{|a|>t\}} |a|\dd\mone.
+\]
+Thus \(a_2=a\phi,\ a_1=a(1-\phi)\) satisfy
+\[
+                 \norm{a_1}_1+t^{-1}\norm{a_2}_2^2
+                           \lesssim \int \tth_t(a)\dd\mone .     \tag{33}
+\]
+For the first norm use the trivial bound on \(|a|>t\). On the rest use Cauchy--Schwarz with the preceding inequality, followed by the arithmetic-geometric mean inequality. For the second norm use the pointwise bound.
+
+Since \(\tth_t(u+v)\le4(\tth_t(u)+\tth_t(v))\), (32) at the two exponents gives, for \(\sn k\le C\),
+\[
+ \int\tth_t(T_k a)\dd\mone
+   \le4\big(\norm{T_k a_1}_1+t^{-1}\norm{T_k a_2}_2^2\big)
+                  \lesssim_C \int\tth_t(a)\dd\mone .             \tag{34}
+\]
+At \(t=0\) this is just the first-moment bound in (32).
+
+For (15) apply (34) to the first-variable slices of \(d_0\) with \(k=W\). The partial sums converge in \(L^2\) of the product torus by the uniform quadratic bounds and density. Indeed for analytic polynomial input the late first-variable frequencies telescope, and the quadratic norm of the resulting tail tends to zero also in the product. This justifies the frequency support arguments on \pg{split}. Integration of (34) gives the required bound.
+
+\aside{The splitting (33) is one-dimensional. The distinct interpolation input on \pg{truncate} acts in two variables and uses an exponent below one. The proof uses each in its stated range.}
+
+\head{limits}{SCOPE AND SOURCES\quad / \quad DECEMBER 2026}{What the separation proves}
+Let \(g,\rho,L\) be the finite tests in (21) with fixed sampling bounds. For a gapped row in (3) let \(d_\A\) be uniform distance of a continuous row on the torus from analytic algebra rows. Then
+\[
+ \begin{split}
+  2d_\A(gF)&\ge\left|\int gF(\rho-1)\dd m\right|\\
+           &\ge L|F(0)|-\int (L-g)\rho\dd m-\int g\dd m\\
+           &\ge (\delta-o(1))L-1 .
+ \end{split}                                                     \tag{35}
+\]
+The signed density annihilates the algebra and has first norm at most two. The other inequalities use \(0\le g\le L\), the origin moments and (21). In particular, these separating tests retain large distance even after multiplication by any gapped row. They do not themselves give a counterexample to corona division.
+
+The issue for the bidisk is to obtain a uniform bound in (30). The weaker question of uniform quadratic approximation for the origin laws is exactly the large-budget limit in (1) after the supremum over the relevant rows. A zero limit for the quadratic error alone does not supply the strict inequality needed by the slice argument.
+
+\key{References and provenance.}
+The interpolation input is [B] V. Borovitskiy,
+\href{https://arxiv.org/pdf/1707.05239\#page=5}{\emph{K-closedness of weighted Hardy spaces on the two-dimensional torus}}, arXiv:1707.05239v2, Theorem 4, p.~5. We use the unweighted instance with exponents \(1/2,2\). Other standard tools used here include disk Hardy factorization, Green's formula, the maximal inequality and Hilbert space duality.
+
+The following project notes are in the collection of 24 December 2026. The relevant calculations have been included above.
+
+\key{[62]} \emph{Bounded solutions with analytic moments}, \S\S1,3,5,7. Process definition, circle splitting, and the signed decomposition question.
+
+\key{[75]} \emph{One representing measure for the bidisk corona problem}, \S\S2--4. Two-sign tests and the earlier essential minimum modulus identity. The present measure also satisfies (5) and (24). We impose no Fourier decay.
+
+\key{[56]} \emph{Analytic disks and bounded Levi control}, \S3. The multiplier check in (35) follows the same test principle.
+\end{document}
+

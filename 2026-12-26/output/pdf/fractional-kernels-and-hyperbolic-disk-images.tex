@@ -1,0 +1,1148 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Fractional kernels and hyperbolic disk images},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{empty}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\TT}{\T^2}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\dA}{\dd A}
+\newcommand{\dm}{\dd m}
+\newcommand{\HH}{H^\infty(\D^2)}
+\newcommand{\Car}{\mathfrak C}
+\newcommand{\pt}{\partial}
+\newcommand{\dep}{\mathfrak d}
+\newcommand{\Lmb}{\Lambda}
+\newcommand{\bb}{\mathbb B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\tg}{\theta}
+\newcommand{\Ca}{\mathcal D}
+\newcommand{\sH}{H^2}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dop}{\operatorname{diag}}
+\begin{document}
+\pdfbookmark[0]{The dichotomy}{cover}
+{\sffamily\color{sea}\bfseries SEVERAL COMPLEX VARIABLES\hfill 24 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Fractional kernels and\\[2pt] hyperbolic disk images\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{9pt}
+Let \(p=z,w\) or \(zw\) on the bidisk.
+Let \(\FF\) be a nonempty family of analytic maps \(\Phi\)
+of the disk to open Hilbert balls. We allow different
+target dimensions, including infinite dimension. Think
+of \(\Phi\) as a row. In the usual finite kernel tests
+for the corona problem, insert the factor
+\[
+       \left(1-\Phi(p_i)\Phi(p_j)^*\right)^{-\alpha},
+              \qquad p_i=p(\lambda_i),\quad\alpha>0 .             \tag{1}
+\]
+Use the analytic branch with value one at zero inner
+product. There is a dichotomy for this modification.
+
+\lbl{Uniform movement.}
+If the images of all source disks of some fixed hyperbolic
+radius have hyperbolic diameters uniformly bounded below,
+the modified tests hold with quantitative bounds for
+all bidisk rows bounded away from zero. This includes
+the identity map used in notes 092 and 093.
+
+\lbl{Collapse.}
+Otherwise the family of modified tests recovers the
+full bidisk inverse cost after a single change of the row.
+The same change works for every \(\alpha>0\).
+Even one map can have this property.
+
+The proof uses a division estimate with a second row
+depending on \(p\). Its coefficient has a uniform bound
+independent of the number of components and of the size
+of the sublevel set. The other coefficient retains a
+power of a Carleson embedding constant. This distinction
+is needed to sum the fractional series.
+
+The second case is a reduction in the sense of Theorem D.
+We have no uniform estimate for it in general.
+
+\newpage
+\pdfbookmark[0]{Kernel tests}{tests}
+\sect{01\quad THE CONSTANT}{The two coordinates of the kernel}
+Take an analytic row \(F\) of finite length with
+\(\delta\le |F|\le1\) on \(\sq\), \(0<\delta<1\).
+Let \(M(F)\) be the least uniform norm of a bounded
+analytic solution of \(FG=1\), with value \(+\infty\)
+if none exists. Use Euclidean and operator norms.
+
+For a finite list \(\lambda_i=(z_i,w_i)\in\sq\), call a
+positive semidefinite matrix \(K\) admissible if
+\[
+        [(1-z_i\bar z_j)K_{ij}]\ge0,\qquad
+        [(1-w_i\bar w_j)K_{ij}]\ge0.
+\]
+Let \(C_{\Phi,\alpha}(F)\) be the infimum of \(C>0\) for
+which all such tests satisfy
+\[
+ \boxed{\quad
+ \left[(F(\lambda_i)F(\lambda_j)^*-C^{-2})
+         \frac{K_{ij}}{(1-\Phi(p_i)\Phi(p_j)^*)^\alpha}\right]
+                                    \ge0 .\quad}                 \tag{2}
+\]
+Set the infimum to infinity if necessary. The factor (1)
+is positive semidefinite by the binomial series and the
+Schur product theorem. It therefore preserves admissibility.
+
+We use the ordinary bidisk interpolation test, with
+the argument recalled in Section 11. The cost for (2)
+with factor one is \(M(F)\). In particular
+\[
+                  C_{\Phi,\alpha}(F)\le M(F).
+\]
+For fixed \(\Phi\) the left side is nonincreasing in
+\(\alpha\), since extra positive powers of the reciprocal
+denominator preserve positivity. Any bound independent
+of \(\alpha\downarrow0\) would give the same bound for
+\(M(F)\) by taking limits of finite matrices.
+
+\newpage
+\pdfbookmark[0]{Quantitative statement}{statement}
+\sect{02\quad THEOREM 1}{Movement on a fixed disk}
+Write \(\rho\) for pseudohyperbolic distance, using
+\[
+    1-\rho(v,w)^2=
+          \frac{(1-|v|^2)(1-|w|^2)}{|1-vw^*|^2}
+\]
+in the open Hilbert ball and the scalar formula in the
+disk. Put \(u(t)=1-|t|^2\) and use normalized area \(dA\).
+Let \(\Car(g)\) be the least constant in
+\(\int |f|^2g\dd A\le\Car(g)\n f_{H^2}^2\), \(g\ge0\).
+For a fixed absolute \(r_0<1\) chosen in Section 5 put
+\[
+ \Lmb=1+\sup_{\Phi\in\FF,\ v\in\bb}
+      \Car\left(\frac{\ind_{\{\rho(\Phi(t),v)<r_0\}}}{u(t)}\right).
+                                                                    \tag{3}
+\]
+Here and below \(v\) ranges over the ball for the
+corresponding map. Then \(\Lmb<\infty\) if and only if
+there are \(r<1,\ c>0\) with
+\[
+      \sup_{\rho(t,a)<r}\rho(\Phi(t),\Phi(a))\ge c
+                       \qquad(\Phi\in\FF,\ a\in\D).             \tag{4}
+\]
+
+\lbl{Theorem 1.}
+If (4) holds, there is \(0<\gamma<1\) depending only
+on \(\delta\) such that
+\[
+           \sup_{\Phi\in\FF} C_{\Phi,\alpha}(F)
+                 \le C_\delta(\Lmb/\alpha)^\gamma,
+                                      \qquad 0<\alpha\le1.       \tag{5}
+\]
+If (4) fails, there is a holomorphic self-map \(\Psi\)
+of the bidisk, independent of the row, such that for
+every admissible row \(R\) and every \(\alpha>0\),
+\[
+             \sup_{\Phi\in\FF} C_{\Phi,\alpha}(R\circ\Psi)
+                        =M(R\circ\Psi)=M(R).                    \tag{6}
+\]
+The proofs of the two alternatives are independent.
+
+\newpage
+\pdfbookmark[0]{An embedding criterion}{embed}
+\sect{03\quad DISK GEOMETRY}{Small images and large preimages}
+For an arc \(I\) of normalized length \(|I|\), let \(Q_I\)
+be the set over it of depth \(d(t)=1-|t|\le |I|\).
+We use the disk Carleson embedding theorem in its box
+form. For a positive measure \(\nu\) its squared embedding
+norm is comparable to each of
+\[
+    \sup_I\frac{\nu(Q_I)}{|I|},\qquad
+    \sup_{a\in\D}\int \frac{1-|a|^2}{|1-\bar a t|^2}\dd\nu(t).
+                                                                    \tag{7}
+\]
+The second expression uses normalized Szeg\H o kernels,
+which give the box lower bounds by taking \(a\) at the
+midpoint at depth \(|I|\). For the upper bound in the
+box criterion, use the nontangential maximal function
+of \(f\) with a fixed wide aperture. Where \(|f(t)|>s\),
+a boundary interval of length \(d(t)\) under \(t\)
+belongs to the level set of this maximal function at
+\(s\). The corresponding component boxes cover the
+interior level set. Integrate in \(s\) and use the \(L^2\)
+maximal inequality, since the Poisson majorant of \(|f|\)
+bounds the nontangential maximal function by a constant
+times the boundary Hardy--Littlewood maximal function.
+
+If (4) fails, there are maps and centers for which the
+preimage in (3), with \(v=\Phi(a)\), contains disks
+\(\rho(t,a)<r\) with \(r\uparrow1\). Testing (7) at \(a\)
+and changing variables by the disk automorphism taking
+zero to \(a\) gives the lower bound
+\[
+            \int_{|t|<r}\frac{\dA(t)}{u(t)}
+                              =\log\frac1{1-r^2}.
+\]
+Indeed the kernel density times \(dA/u\) is transformed
+to \(dA/u\). Hence \(\Lmb=\infty\).
+
+\newpage
+\pdfbookmark[1]{The derivative estimate}{movement}
+\sect{03\quad THE CONVERSE}{An oscillation estimate}
+A ball automorphism sending \(v\) to zero is
+\[
+   L_v(y)=\frac{v-P_v y-\sqrt{1-|v|^2}\,(I-P_v)y}{1-yv^*},
+\]
+where \(P_v\) is orthogonal projection onto \(\C v\).
+Take \(P_0=0\). Direct expansion gives
+\[
+  1-L_v(y)L_v(x)^*
+     =\frac{(1-|v|^2)(1-yx^*)}{(1-yv^*)(1-vx^*)}.              \tag{8}
+\]
+Thus it preserves \(\rho\) and \(|L_v(y)|=\rho(y,v)\).
+If \(|x|\le r_0\), the formula and \(L_x(x)=0\) give
+\(\rho(x,y)\le |x-y|/(1-r_0)\).
+
+Assume (4) and put \(f=L_v\circ\Phi\).
+At every \(a\) with \(|f(a)|<r_0\) its oscillation from
+\(f(a)\) on \(\rho(t,a)<r\) is at least \(c(1-r_0)\).
+For \(r'=(1+r)/2\) we have
+\[
+        \int_{\rho(t,a)<r'} |f'(t)|^2\dd A(t)\ge c'>0 .
+\]
+Move \(a\) to zero, use the derivative along a radius
+to a witnessing point, and the submean inequality there.
+The derivative area is invariant under the change of
+variable. The bound is independent of dimension.
+
+For every disk map to a Hilbert ball, \(|f'|^2d(t)\dd A\)
+has absolute box bound. Indeed the integral with weight
+\(u\) is at most one by Taylor coefficients. Precompose
+by the automorphism centered under each box as in (7),
+using \(1-\rho(t,a)^2\gtrsim d(t)/|I|\) in that box.
+
+\newpage
+\pdfbookmark[0]{Packing the stops}{packing}
+\sect{04\quad A STOPPING ESTIMATE}{A positive harmonic function}
+Integrate the derivative lower bound over \(a\) in one
+box with \(|f(a)|<r_0\), against \(dA(a)/u(a)\).
+For each \(t\), the possible \(a\)'s are within
+\(C_{r'}d(t)\) of \(t\) and have comparable depth. They
+cost at most \(C_{r'}d(t)\). All \(t\)'s lie in an enlarged
+box, so the preceding derivative upper bound gives
+\(C_{r,c,r_0}|I|\). This proves (3) from (4).
+
+To pass from balls to annuli, write \(W_I\) for the
+part of \(Q_I\) with \(d(t)>|I|/2\). Subdivide any test
+arc into its own dyadic tree. Suppose \(U\) is nonnegative
+harmonic, \(a_I\in W_I\), and a disjoint family of subarcs
+\(J\) has \(a_J\in W_J\) with \(U(a_J)\ge1/2\). Then
+\[
+                        \sum_J |J|\le C_* |I|\,U(a_I)            \tag{9}
+\]
+for an absolute constant \(C_*\).
+
+Here is a proof as in note 010, Section 3. Use a finite
+family. Harnack's inequality gives \(U\ge1/6\) in the
+closed disks of pseudohyperbolic radius \(1/2\) about
+\(a_J\). Outside their interiors,
+\[
+   -\log\rho(t,a_J)\le C\frac{u(t)|J|}{|1-\bar a_J t|^2}
+             \le C'\int_J\frac{u(t)}{|1-\bar\zeta t|^2}\dm(\zeta).
+\]
+The last inequality uses \(|1-\bar\zeta t|\le
+C|1-\bar a_J t|\) for \(\zeta\in J\).
+Thus the sum of the Green functions is bounded there.
+The minimum principle bounds it by \(C U\) on the same
+set. At \(a_I\) each term is at least \(c|J|/|I|\)
+by the distance formula. If \(a_I\) is in one of the disks,
+use disjointness and \(U(a_I)\ge1/6\) directly.
+
+\newpage
+\pdfbookmark[0]{From balls to annuli}{annuli}
+\sect{05\quad SHELLS}{A bound independent of target dimension}
+Take \(L>2C_*+10\) and fix \(r_0<1\) large enough that
+\[
+      1-r_0^2<\min\{1/(2L),\ 1/[4(4L+1)^2]\}.
+\]
+For every \(0<h\le1\) we claim
+\[
+       \Car\left(\frac{\ind_{\{h/2<1-|\Phi|^2\le h\}}}{u}\right)
+                                                     \le C\Lmb . \tag{10}
+\]
+For \(h\ge1/(2L)\) enlarge \(r_0\), if needed, so that
+\(1-r_0^2<1/(4L)\), and use the ball about zero.
+
+For smaller \(h\) start with the first boxes \(W_I\)
+in the testing tree hitting the shell. In each choose a
+witness \(a_I\) and write \(V=\Phi(a_I)\), \(\xi=V/|V|\).
+Restart at the first descendant boxes \(W_J\) containing
+a shell point \(a_J\) such that
+\[
+                    |1-\Phi(a_J)\xi^*|>4Lh .
+\]
+Use the new witness at that restart. Put \(s=Lh<1/2\).
+The function
+\[
+       U(t)=\re\left(1-\frac{s}{1-(1-s)\Phi(t)\xi^*}\right)
+\]
+is nonnegative harmonic. At the starting point
+\(U(a_I)\le (1-|V|)/s\le1/L\). At every restart
+it is at least \(1/2\), by the triangle inequality.
+By (9) the total length of the next stops is at most
+\(|I|/2\).
+
+For shell points with this reference and before the
+restarts, \(|1-\Phi(t)V^*|\le(4L+1)h\).
+Both target defects are at least \(h/2\). Thus
+\(\rho(\Phi(t),V)<r_0\). By (3) and (7) this part costs
+at most \(C\Lmb |I|\). Sum the geometric series across
+restarts and the disjoint initial intervals. This proves
+(10), with no covering number for the ball.
+
+\newpage
+\pdfbookmark[0]{Rational inner rows}{rational}
+\sect{06\quad EXAMPLES}{A logarithm of the degree}
+Suppose \(\Phi=P/q\) has common denominator free of
+zeros on \(\bd\), degrees at most \(d\ge1\), and
+\(|\Phi|=1\) on \(\T\). The vector \(P\) takes values in a
+finite-dimensional subspace. These conditions are preserved
+by source and target automorphisms, after clearing
+denominators. We claim
+\[
+                          \Lmb\le C\log(2d)                      \tag{11}
+\]
+for the family of all such maps.
+
+For a scalar polynomial \(g\), use
+\(g^\#(t)=t^d\overline{g(1/\bar t)}\) and reflect \(P\)
+componentwise in orthonormal coordinates. Put
+\(\widetilde\Phi=P^\#/q,\ b=q^\#/q\). On the circle
+\(\widetilde\Phi=b\,\overline\Phi\).
+For a rational analytic vector \(f=\sum f_k t^k\)
+regular on \(\bd\) write
+\[
+       D(f)=\int_\T \zeta f'(\zeta)f(\zeta)^*\dm(\zeta)
+                                =\sum_{k\ge0} k |f_k|^2 .
+\]
+Angular differentiation gives
+\(D(\widetilde\Phi)=D(b)-D(\Phi)\).
+The argument principle gives \(D(b)=d\), so \(D(\Phi)\le d\).
+
+Consequently the circular mean at radius \(r\) of
+\(1-|\Phi|^2\) is at most \(d(1-r^2)\) by Taylor
+coefficients. To test (3) in (7), precompose at the
+testing point and use (8) in the target. For the resulting
+map the fraction of angles with modulus below \(r_0\)
+is at most \(\min(1,Cd(1-r^2))\). Integrating against
+\(2r\,dr/(1-r^2)\) proves (11). For \(t^d\) the ball at
+zero and the constant test give
+\(\log(1/(1-r_0^{2/d}))\), of the same order.
+
+\newpage
+\pdfbookmark[0]{Division by two rows}{two}
+\sect{07\quad THEOREM 2}{The second row has a uniform coefficient}
+Let \(b\) be an analytic row on the disk with \(|b|\le1\),
+\(0<\eta<1\), and put \(E=\{t:|b(t)|<\eta\}\).
+Let \(F,\Theta\) be analytic rows on the bidisk of norm
+at most one, with
+\[
+        |F|\ge d>0\quad\text{where }p\in E.
+\]
+The row lengths can all be different. Set
+\[
+ q(t)=\sup_{p=t}|\Theta|,\qquad
+              N=1+\Car(q\ind_E/u).
+\]
+If \(N<\infty\), then there are bounded analytic matrices
+with
+\[
+  \boxed{\quad FG+b(p)H=\Theta,\qquad
+        \supnorm G\le C_{d,\eta}N^\gamma,\qquad
+                       \supnorm H\le C_{d,\eta}.\quad}           \tag{12}
+\]
+Here \(0<\gamma<1\) depends only on \(d\). All constants
+are independent of the three row lengths. For the kernel
+theorem we use a fixed \(\eta\), for example \(1/2\).
+
+For a scalar \(b\), (12) removes the factor \(J^\gamma\)
+in note 093, (17). The vector version allows all tensor
+powers of a row. Two ingredients are needed in addition
+to the disk complex estimates of notes 087 and 093.
+First choose a cutoff with a Carleson bound on the
+absolute gradient. Second use an exterior product in the
+coordinates of \(b\) to control derivatives of its inverse
+outside the small-value set.
+
+We prove the estimate first for finite rows. As before,
+the disk and bidisk multipliers act on vector-valued
+spaces, with inner products linear in the first argument.
+
+\newpage
+\pdfbookmark[0]{A scalar cutoff for a vector}{cut}
+\sect{08\quad THE CUTOFF}{A bound on the absolute gradient}
+There is a smooth \(W:\D\to[0,1]\) and \(a_\eta>0\)
+depending only on \(\eta\), such that
+\[
+ \begin{aligned}
+   W&=1\text{ on }\{|b|\le a_\eta\},&
+   W&=0\text{ on }\{|b|\ge\eta/2\},\\
+   u|\nabla W|&\le C_\eta,&
+   \Car(|\nabla W|)&\le C_\eta .
+ \end{aligned}                                                    \tag{13}
+\]
+For scalar examples this is the type of separation given by
+\link{https://library.slmath.org/books/Book33/files/nik.pdf\#page=53}
+{Carleson contours, as in Nikolski and Vasyunin, pp.\ 263--264}.
+Here is the construction for the Hilbert norm.
+
+Apply note 010, Lemma 4, to the nonnegative superharmonic
+function \(-\log|b|\), with threshold \(\log(4/\eta)\).
+The zero row is handled by \(W=1\). The lemma gives a
+smooth \(\theta\) between zero and one, vanishing where
+\(|b|>\eta/4\), with both gradient bounds in (13) and
+\[
+     \theta(t)<1\ \Longrightarrow\
+        \sup_{\rho(v,t)<r}|b(v)|>(\eta/4)^{A_0}
+\]
+for absolute \(r<1,\ A_0>1\). The pointwise gradient
+bound follows from smoothing at radius \(u/100\) in that
+proof. To recall the lemma, label a dyadic box by one
+when the infimum of the superharmonic function on its
+enlarged disk exceeds \(A_0\) times the threshold, and
+zero below the threshold. In between retain the parent's
+label. From a zero stop to the next one stops the total
+length falls by a factor two, using the Green function
+argument of Section 4 on the enlarged disks. The reverse
+step costs at most the starting length. Thus the boundaries
+of changed boxes have Carleson length, also after smoothing.
+
+\newpage
+\pdfbookmark[1]{The shallow zeros}{shallow}
+\sect{08\quad COMPLETING THE CUTOFF}{Zeros on smaller disks}
+Take \(a_\eta=(\eta/4)^{A_0}/8\). Let \(\chi\) be smooth
+between zero and one, equal to one through \(a_\eta^2\)
+and zero from \(4a_\eta^2\) on. Set
+\[
+               W=\theta+(1-\theta)\chi(|b|^2).
+\]
+Where the derivative of \(\chi(|b|^2)\) contributes,
+\(|b|\le2a_\eta\) and \(\theta<1\). Thus \(b\) oscillates
+by at least \(6a_\eta\) on the indicated disk of radius
+\(r\). The derivative argument in Sections 3 and 4 shows
+that the indicator of this set divided by \(u\) has
+Carleson constant \(C_\eta\). Since \(u|b'|\le C\) by
+Cauchy's estimate, (13) follows.
+
+Put \(\ell=\log(1/|t|^2)\). The cutoff has radial
+limits almost everywhere since its gradient is integrable.
+For analytic or anti-analytic vectors \(Y\),
+\[
+   \int_\D \ell\,(|\nabla W|^2+|b'|^2)|Y|^2\dA
+                                          \le C_\eta\n Y_2^2.   \tag{14}
+\]
+For \(W\) use \(\ell\le C u\) near the boundary, (13)
+and a compact disk estimate near zero. For \(b\) use the
+derivative bound on boxes in Section 3, with the same
+compact disk argument. The scalar embedding applies
+componentwise.
+
+We next prove the analogue of note 093, (16), with
+\(b\) vector valued and without a derivative loss
+multiplying the \(b\) term.
+
+\newpage
+\pdfbookmark[0]{The identity on the complex}{complex}
+\sect{09\quad THE DISK MODEL}{One term involving both rows}
+Use the setup of note 093, Section 10. Let \(\Ca\)
+be a bounded analytic differential lowering degree on
+a finite graded Hilbert space, \(\Ca^2=0\), and put
+\[
+       K_0=\Ca+\Ca^*,\qquad K_0^2\le I,\qquad
+                                  K_0^2\ge\kappa^2 I\text{ on }E .
+\]
+Write \(A,D_2\) for its first two maps down, and put
+\(a=[K_0^{-1}]_{10}\) on \(E\). Then
+\[
+    Aa=I,\qquad \db a=D_2 e,\qquad
+              e=-[K_0^{-2}(\db K_0)K_0^{-1}]_{20} .
+\]
+These are the block identities proved in note 093,
+Section 10. For \(Z=Qg,\ \n{Q(t)}\le q(t)\), with \(Q\)
+analytic and \(g,x\) analytic polynomial vectors, set
+\[
+ \begin{array}{ll}
+ y=M_A^*x,& R=A^*x-y,\\
+ y_j=M_{b_j}^*x,& R_j=\bar b_j x-y_j,\qquad y_b=(y_j)_j .
+ \end{array}
+\]
+Here \(M\) denotes multiplication on Hardy space.
+The \(R\)'s have strictly negative boundary frequencies.
+So do the functions
+\[
+ \begin{aligned}
+   V&=D_2^*y=-D_2^*R,\\
+   U_j&=A^*R_j-\bar b_j R=\bar b_j y-A^*y_j,\\
+   T&=\bar b\wedge(R_j)_j=-\bar b\wedge y_b .
+ \end{aligned}
+\]
+View \(\bar b\) as a column in the wedge. Thus
+\(\n V_2\le\n y_2,\ \n U_2\le\n y_2+\n{y_b}_2,\ 
+\n T_2\le\n{y_b}_2\), with no length factor.
+
+\newpage
+\pdfbookmark[1]{Stokes formula}{stokes}
+\sect{09\quad CANCELLATION}{Separating the two derivatives}
+For a negative function \(R\) write
+\(R^\#(t)=\sum_{k\ge1}\widehat R(-k)\bar t^{k-1}\).
+It has the same \(L^2\) norm, and the operation commutes
+with anti-analytic multiplication. Put
+\[
+              v=b^*/|b|^2,\qquad L=v\wedge\db v
+\]
+where \(1-W\) is supported, using zero products elsewhere.
+Contraction by the row \(b\) sends \(L\) to \(\db v\)
+since \(bv=1\). Insert the smooth columns
+\(aWZ,\ (1-W)v\otimes Z\) into the pairing of \(Z,x\).
+The two boundary terms involving \(y,y_b\) cost at most
+\(C_{\kappa,\eta}\n g_2(\n y_2+\n{y_b}_2)\).
+
+For the other terms use Stokes in the form
+\(\int_\T\la f,R\ra\dm=\int_\D\la\db f,R^\#\ra\dA\).
+The three area terms are
+\[
+ \begin{split}
+     &-\int_\D\la e W Z,V^\#\ra\dA,\\
+     &-\int_\D\sum_j\la v_j a(\db W) Z,U_j^\#\ra\dA,\\
+     &\phantom{-}\int_\D\la (1-W)L\otimes Z,T^\#\ra\dA .
+ \end{split}                                                      \tag{15}
+\]
+For the middle identity use \(Aa=I\) and \(bv=1\)
+where the derivative is present. This is crucial because
+the negative parts \(R_j,R\) individually have no bound
+in terms of \(y,y_b\). For the last identity the adjoint
+of contraction by \(b\) is exterior multiplication by
+\(\bar b\). Work first on disks of radius \(r<1\) with
+the Stokes boundary differential \(dt/(2\pi i)\);
+take the limit after combining the terms. All boundary
+products have bounded radial limits almost everywhere.
+
+\newpage
+\pdfbookmark[0]{Estimating the terms}{terms}
+\sect{10\quad THE ESTIMATES}{Keeping the second coefficient bounded}
+For the first integral in (15), use note 093, (10).
+It requires \(|W|\le1\), support in the gap region,
+and its derivative estimate (8), supplied by (14).
+With \(\gamma=2\arccos(\kappa)/\pi\), reducing \(\kappa\)
+if necessary to lie strictly between zero and one, this
+gives
+\[
+         C_{\kappa,\eta} N^\gamma\n g_2\n V_2 .
+\]
+The estimate there uses two independent real resolvents
+of \(K_0\) and the analytic input \(Q\). In particular
+no commutation of \(Q\) with the complex is assumed.
+Absolute convergence here follows from \(N<\infty\),
+\(\n e\le C_\kappa/u\) on \(E\), and bounded tests.
+
+For the middle integral use \(|v|\le1/a_\eta\),
+\(\n a\le1/\kappa\) and the absolute gradient bound
+in (13). The cost is at most
+\(C_{\kappa,\eta}\n g_2\n U_2\) by Cauchy--Schwarz
+in this Carleson measure.
+
+For the last integral write \(D=(1-W)L\).
+The explicit expression \(L=b^*\wedge(b')^*/|b|^4\)
+shows that
+\[
+       |D|\le C_\eta |b'|,\qquad
+       |\pt D|\le C_\eta(|b'|^2+|\nabla W|\,|b'|).
+\]
+With \(f=\la D\otimes Z,T^\#\ra\), integrate by parts to obtain
+\[
+ \int_{|t|<r} f\dA
+     =\int_{|t|<r}\log(r^2/|t|^2)\,\pt(tf)\dA .
+\]
+The weight vanishes on \(|t|=r\). Its derivative gives
+the left side, with zero contribution from the origin
+by deleting a small disk and passing to the limit.
+
+\newpage
+\pdfbookmark[1]{The disk bound}{diskbound}
+\sect{10\quad THE RESULT ON THE DISK}{Green estimates in the last term}
+A derivative on \(D\) costs at most
+\(C_\eta\n Z_2\n T_2\) by (14) and Cauchy--Schwarz.
+For a derivative on \(tZ\), use
+\(\int_\D\ell|(tZ)'|^2\dA\le\n Z_2^2\)
+from the Hardy coefficient identity, and (14)
+on \(T^\#\). For a derivative on the conjugate of
+\(T^\#\), reverse the roles. These integrable bounds
+also justify taking \(r\uparrow1\) on the integrated
+side. The last term in (15) thus costs at most
+\(C_\eta\n g_2\n{y_b}_2\).
+
+Combining the estimates and taking a supremum over
+polynomial \(g\) proves
+\[
+   \boxed{\quad
+   \n{M_Q^*x}\le C_{\kappa,\eta}
+         \left(N^\gamma\n{M_A^*x}+\n{M_b^*x}\right).
+                      \quad}                                   \tag{16}
+\]
+Here \(b\) acts componentwise on copies of the degree
+zero space, so \(M_b^*x=y_b\). Density gives (16) for
+all \(x\) in the Hardy space. This step uses no bidisk
+structure.
+
+\lbl{A further version.}
+If \(Q=\theta^\lambda I\), where \(\theta\) admits
+a logarithm with real part nonpositive and imaginary
+part bounded by \(M\), (16) also holds for
+\(\lambda\ge\gamma\) with \(q=|\theta|\) in \(N\).
+Indeed the first integral has the estimate in note 093,
+Section 9. Use its regularizing factor there in the entire
+boundary identity. All other estimates above require
+only a contractive input multiplier and (14). Take
+the limit on the polynomial boundary pairings as in
+that note. The constants may also depend on \(M\).
+
+\newpage
+\pdfbookmark[0]{Returning to the bidisk}{transfer}
+\sect{11\quad THE TRANSFER}{The input from the previous disk model}
+We specify the earlier results used in passing from (16)
+to (12). For a finite commuting pair \(S,T\) of contractions
+with spectra in the open disk, use the isometry into
+vector Hardy space in note 087, Sections 13 and 14.
+It intertwines the adjoint of \(p(S,T)\) with the
+backward shift on its image. Sections 15--18 there
+construct a finite complex as in Section 9 above and
+a right-side multiplier \(Q\) with the following properties.
+
+\begin{itemize}\setlength\itemsep{3pt}
+\item The gap \(\kappa\) on \(E\) depends only on \(d\).
+For a coordinate the fibers use disk solutions. For
+\(p=zw\) the two linear pencils have product \(tI\);
+the annulus inverse and its bounded bidisk extension
+supply the gap of the Koszul differential.
+\item \(\n{Q(t)}\le C_0 q(t)\) with absolute \(C_0\).
+Apply (16) after dividing \(Q\) by \(C_0\).
+The adjoint multipliers of \(A,Q\) on the isometric
+image act there as \(F(S,T)^*,\Theta(S,T)^*\), with
+the fixed normalizations of that construction.
+\item For each \(j\), \(M_{b_j}^*\) on the image acts as
+\(b_j(p(S,T))^*\). This follows first for powers and
+then by bounded radial approximation. Squaring and
+summing gives the vector version without changing
+the constant.
+\end{itemize}
+Consequently for positive constants \(C_1=C_{d,\eta}
+N^\gamma,\ C_2=C_{d,\eta}\) we obtain
+\[
+  \n{\Theta(S,T)^*x}^2\le
+       C_1^2\n{F(S,T)^*x}^2+C_2^2\n{b(p(S,T))^*x}^2 .          \tag{17}
+\]
+We have used the bound for the square of a sum by
+twice the sum of the squares.
+
+\newpage
+\pdfbookmark[1]{Finite interpolation}{interpolation}
+\sect{11\quad THE INTERPOLATION STEP}{Separate constants in one column}
+Write \(R=(C_1 F,C_2 b(p))\).
+For a finite list \(\lambda_i\) and admissible \(K\)
+choose Gram vectors with \(K_{ij}=\la v_j,v_i\ra\).
+The assignments
+\(S^*v_i=\bar z_i v_i,\ T^*v_i=\bar w_i v_i\)
+are well-defined commuting contractions by admissibility.
+They have spectra in the open disk. Hence by (17)
+\[
+                         K\circ H\ge0,\qquad
+  H_{ij}=R(\lambda_i)R(\lambda_j)^*-
+                       \Theta(\lambda_i)\Theta(\lambda_j)^* ,
+\]
+where \(\circ\) is entrywise multiplication.
+
+As in note 087, Section 19, this implies
+\[
+     H_{ij}=(1-z_i\bar z_j)P_{ij}+(1-w_i\bar w_j)Q_{ij}
+                              \qquad(P,Q\ge0).
+\]
+Indeed the cone on the right is closed by diagonal
+bounds. Its dual under the pairing \(\sum K_{ij}H_{ij}\)
+is exactly the admissible cone by rank-one tests and
+the Szeg\H o kernel. Evaluate \(K\circ H\) on ones.
+
+Join the Gram vectors of \(P,Q\) into \(u_i\) and put
+\(Z(z,w)=\dop(z I,w I)\). The map sending
+\((R(\lambda_i)^*,Z(\lambda_i)^*u_i)\) to
+\((\Theta(\lambda_i)^*,u_i)\) is isometric on spans.
+Extend it by zero and write its adjoint as
+\(\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)\).
+Then \(g=A+BZ(I-DZ)^{-1}C\) is contractive by applying
+this adjoint to \((v,Z(I-DZ)^{-1}Cv)\).
+Pairing with the displayed vectors gives \(R g=\Theta\)
+on the list. Exhaust a dense set and pass to a normal
+limit. Scaling the two blocks proves (12).
+
+The same argument with \(R=C F,\ \Theta=1\) gives the
+sufficiency in Section 1. Necessity uses the bidisk
+contraction inequality on \(S,T\) for a solution.
+
+\newpage
+\pdfbookmark[1]{Infinite rows}{infinite}
+\sect{11\quad APPROXIMATION}{Keeping the sublevel set under control}
+For (5) it suffices to allow infinite length for \(b\)
+and \(\Theta\), with \(F\) finite. We keep the bidisk row \(F\) finite.
+An analytic row has separable range, so take countably
+many coordinates in fixed orthonormal bases.
+
+Project \(\Theta\) onto its first \(j\) coordinates.
+The function \(q\) in (12) can only decrease.
+Write \(b=(b^{(j)},b_{\rm tail})\) with the first \(j\)
+coordinates first. Append to \(b^{(j)}\) one scalar outer
+function \(a_j\) with boundary modulus
+\(|b_{\rm tail}|\), using zero for the zero tail.
+The logarithm is integrable in the nonzero case since
+a nonzero coordinate is a lower bound in modulus.
+The outer function majorizes the tail norm throughout
+the disk, by the scalar maximum principle for a bounded
+analytic numerator over an outer denominator, applied
+to all constant unit-vector pairings.
+
+The new finite row is contractive by its boundary norm.
+Its sublevel set is contained in \(E\). Thus the gap
+persists and the same \(N\) is valid. Also
+\(\n{a_j}_2=\n{b_{\rm tail}}_2\to0\), so \(a_j\to0\)
+uniformly on compact subsets.
+
+Drop the last output coordinate of the second coefficient
+and extend the finite matrices by zeros. Extract a
+subsequence converging entrywise on compact subsets.
+The uniform operator bounds pass to the limit by testing
+on finitely supported vectors. The dropped product tends
+to zero on compact sets, and the tails of \(b\) tend
+to zero locally in norm. Hence (12) holds with the original
+rows. Bounded weak analyticity gives analytic operator
+functions by Cauchy's formula. \done
+
+\newpage
+\pdfbookmark[0]{Tensor powers}{tensor}
+\sect{12\quad USING THE MOVEMENT}{Two tensor powers of the same row}
+Assume \(\Lmb<\infty\). For an integer \(D\ge1\) and
+\(n\ge0\), take in (12)
+\[
+         b(t)=\Phi(t)^{\otimes D},\quad
+         \Theta=\Phi(p)^{\otimes n},\quad \eta=1/2,
+\]
+using the scalar one for tensor degree zero. The gap
+\(d=\delta\) holds everywhere. Then
+\[
+            N\le C\Lmb
+                    \left(1+\log\left(1+\frac D{n+1}\right)\right).
+                                                                    \tag{18}
+\]
+Indeed \(|\Phi|^D<1/2\) implies
+\(1-|\Phi|^2>1-2^{-2/D}\ge c/D\). Split into shells
+of Section 5 with \(h=2^{-j}\), \(j\ge0\), stopping
+at \(h\ge c/D\). On one such shell
+\(|\Phi|^n\le\exp(-nh/4)\).
+For \(h\le1/(n+1)\) count the shells. The remaining
+exponential factors have bounded sum, by summing along
+a doubling sequence when \(n\ge1\). Use (10) and
+subadditivity of the embedding constant to get (18).
+
+Consequently there are coefficients with
+\[
+  \begin{gathered}
+     F G+\Phi(p)^{\otimes D}H=\Phi(p)^{\otimes n},\\
+     \supnorm H\le C_\delta,\qquad
+     \supnorm G\le C_\delta
+     \left[\Lmb\left(1+\log\left(1+\frac D{n+1}\right)\right)
+     \right]^\gamma .
+  \end{gathered}                                                   \tag{19}
+\]
+The term \(\Lmb\) occurs only for \(G\). A dependence on
+it for \(H\) as well would incur an additional cost
+when absorbing the last term below.
+
+\newpage
+\pdfbookmark[0]{The kernel sum}{sum}
+\sect{13\quad SUMMING THE SHIFTS}{An inequality for each integer}
+Return to the finite list and an admissible \(K\).
+Write \(P_{ij}=\Phi(p_i)\Phi(p_j)^*\),
+\(L_{ij}=F(\lambda_i)F(\lambda_j)^*\) and
+\[
+   K_j=K\circ P^{\circ j},\qquad
+     u_j^2=x^* K_j x,\qquad v_j^2=x^*(K_j\circ L)x
+\]
+for a fixed vector \(x\), with entrywise powers of order
+zero equal to the all-ones matrix. The matrices \(K_j\)
+are admissible by the Schur product theorem.
+Both sequences are nonnegative and nonincreasing since
+multiplication by the contractive row \(\Phi(p)\)
+is a contraction on the finite test. Equivalently,
+\(K_j-K_{j+1}\ge0\) by the bidisk contraction inequality
+on the Gram space. One may also apply the ordinary
+disk inequality to \(p(S,T)\).
+
+Fix an integer \(B\ge2\). For \(j\ge0\) use
+\[
+      k=\lfloor j/2\rfloor,\quad n=j-k,\quad D=B(j+1)-k
+\]
+in (19), and apply that identity on the Gram space
+for \(K_k\), taking adjoints on the vector formed from
+\(x\). The squared output norm of the adjoint of the
+tensor row of degree \(n\) is \(u_{k+n}^2\), since the
+Gram factor for that row is \(P^{\circ n}\).
+The other two rows give \(v_k^2,u_{k+D}^2\). Thus
+\[
+    u_j\le C_\delta[\Lmb(1+\log(1+2B))]^\gamma\,v_k
+                         +C_\delta\,u_{B(j+1)} .                 \tag{20}
+\]
+Here \(D/(n+1)\le2B\). The matrix norms of \(G,H\)
+enter through contractivity of the bidisk calculus.
+Infinite inputs follow by testing finite coordinate
+compressions and taking limits.
+
+\newpage
+\pdfbookmark[1]{Absorption}{absorb}
+\sect{13\quad THE FRACTIONAL POWER}{The uniform coefficient is enough}
+For \(0<\alpha\le1\), put \(c_j=(\alpha)_j/j!\), the
+Taylor coefficients of \((1-t)^{-\alpha}\).
+They decrease, and
+\[
+        b_N=\sum_{j<N}c_j=\prod_{j=1}^{N-1}(1+\alpha/j)
+                          \asymp N^\alpha,\qquad N\ge1 .
+\]
+Use the binomial recursion for the identity and
+\(0\le x-\log(1+x)\le x^2/2\) for the absolute constants.
+We have
+\[
+ \begin{aligned}
+    \sum_j c_j v_{\lfloor j/2\rfloor}^2
+                                  &\le2\sum_j c_j v_j^2,\\
+    \sum_j c_j u_{B(j+1)}^2
+                                  &\le C B^{-\alpha}
+                                              \sum_j c_j u_j^2.
+ \end{aligned}
+\]
+For the second bound it suffices by positive superposition
+to take \(u_j^2=\ind_{\{j<N\}}\). At most \(N/B\)
+terms contribute, so compare the two partial sums.
+For our finite list both sums converge because the
+entries of \(P\) have modulus strictly below one.
+
+Take the weighted square norm in (20) and choose
+\(B=\lceil\exp(C'_\delta/\alpha)\rceil\) with \(C'_\delta\)
+large. The last term costs at most half the norm on the
+left. Absorbing it gives
+\[
+       \sum_j c_j u_j^2
+            \le C_\delta^2(\Lmb/\alpha)^{2\gamma}
+                                               \sum_j c_j v_j^2 .
+\]
+Insert the definitions and sum the binomial series
+at each matrix entry. This is (2) with the bound (5).
+It proves the first alternative of Theorem 1. \done
+
+\newpage
+\pdfbookmark[0]{The converse change of variables}{converse}
+\sect{14\quad SMALL IMAGES}{Removing the kernel factor}
+If (4) fails, choose \(\Phi_j\in\FF,\ a_j\in\D\) and
+\(r_j\uparrow1\) so that
+\[
+              \sup_{\rho(t,a_j)<r_j}
+                  \rho(\Phi_j(t),\Phi_j(a_j))\longrightarrow0 .
+                                                                    \tag{21}
+\]
+We may normalize each target by \(L_{\Phi_j(a_j)}\).
+Indeed (8) multiplies the matrix in (2) on its two sides
+by an invertible diagonal and its adjoint, with entries
+formed from \((1-\Phi_j(p_i)\Phi_j(a_j)^*)^\alpha\)
+and a common positive factor. The identity for the
+branches follows by continuity and agreement at equal
+arguments. Thus each cost is unchanged. Call the
+normalized maps \(\widetilde\Phi_j\).
+
+If the centers stay in a compact disk along a subsequence,
+the normalized maps tend to zero in norm locally uniformly
+by (21). Take \(\Psi\) to be the identity. For every fixed
+finite test the factors (1) tend entrywise to one. Any
+common bound therefore implies the same bound for
+\(M(R)\), proving (6) in this case.
+
+Otherwise pass to a subsequence with \(a_j\to\tau\in\T\).
+Take a coordinatewise automorphism \(A_j\) of the bidisk
+with \(p(A_j(0,0))=a_j\). For a product, both base
+coordinates can be a square root of \(a_j\).
+By Schwarz's lemma,
+\[
+      \rho\big(p(A_j(z,w)),a_j\big)\le\max(|z|,|w|).
+\]
+Apply the scalar lemma on the disk through the origin
+and the indicated point. In particular
+\(\widetilde\Phi_j\circ p\circ A_j\to0\) locally uniformly.
+We need to recover one and the same row on these copies.
+
+\newpage
+\pdfbookmark[1]{One self-map for the family}{one}
+\sect{14\quad RESCALING}{The change of row in Theorem D}
+Put \(l=1-\bar\tau p,\ d_j=|1-\bar\tau a_j|\).
+Thin the subsequence so \(d_j\downarrow0\) and
+\(d_{j+1}/d_j\to0\). Let \(c_0=3,\ c_j=\sqrt{d_jd_{j+1}}\)
+and define, componentwise,
+\[
+   u_j=\frac l{l+c_j}-\frac l{l+c_{j-1}},\qquad
+                     \Psi=\sum_{j\ge1}u_j^2 A_j^{-1}.             \tag{22}
+\]
+Since \(\re l>0\), direct inversion gives
+\(\re(1/u_j)>1\). Hence
+\(\sum |u_j|^2\le\sum\re u_j<1\) by telescoping,
+with tails tending to zero locally uniformly. The map
+is holomorphic with values in the bidisk.
+
+On each compact set, \(|l\circ A_j|\asymp d_j\).
+Indeed the preceding distance bound puts \(p\circ A_j\)
+in a fixed pseudohyperbolic disk about \(a_j\). This
+comparison follows at once by writing its points as
+\((a_j+t)/(1+\bar a_j t)\) with \(|t|\le r<1\).
+Therefore \(u_j\circ A_j\to1\) locally uniformly and
+all the other squared weights together have modulus
+sum tending to zero there. Thus \(\Psi\circ A_j\to\id\),
+where \(\id\) denotes the identity map.
+
+Put \(F=R\circ\Psi\). Test (2) for \(F,\widetilde\Phi_j\)
+at \(A_j(\lambda_i)\) with the original \(K\). It remains
+admissible, since each coordinate defect changes by an
+invertible diagonal congruence. The factors tend to
+one and the rows tend to \(R(\lambda_i)\).
+Taking limits gives \(M(R)\le\sup_{\Phi\in\FF}
+C_{\Phi,\alpha}(F)\). The reverse inequalities follow
+from Section 1 and composition with \(\Psi\). This
+proves (6). \done
+
+\newpage
+\pdfbookmark[0]{An additive degree bound}{additive}
+\sect{15\quad RATIONAL INNER ROWS}{Separating degree from the exponent}
+For \(\Phi\) as in Section 6, there is a refinement of
+(5) and (11). For \(0<\alpha\le1\),
+\[
+     \boxed{\quad C_{\Phi,\alpha}(F)\le C_\delta
+                      \big(\log(2d)+1/\alpha\big)^\gamma .\quad} \tag{23}
+\]
+The two parameters contribute additively inside the
+power. We prove this by sharpening (18) to
+\[
+       N\le C\left(1+\log(2d)+\log\left(1+\frac D{n+1}\right)
+                     \right) .                                  \tag{24}
+\]
+Test \(N\) by (7), moving the testing point to zero.
+Denote the precomposed row by \(f=P/q\), of degree
+at most \(d\) as before.
+
+There is a vector \(g(t)\) of dimension at most \(d\)
+with
+\[
+          1-f(t) f(s)^*=(1-t\bar s)\la g(t),g(s)\ra.
+\]
+Indeed the quotient kernel is positive by contractivity
+of Hardy multiplication by \(f\). Multiplying it by
+\(q(t)\overline{q(s)}\) gives a polynomial of degree at
+most \(d-1\) in each variable. The numerator vanishes
+when \(t\bar s=1\), first on the circle and then by
+Laurent polynomial uniqueness. Thus \(1-t\bar s\)
+divides it in the polynomial ring. Factor the resulting
+positive finite rank kernel and divide back by \(q\).
+
+The vectors \((1,tg(t))\) have the same Gram matrices
+as \((f(t),g(t))\), interpreting the entries of \(f\)
+as a vector. Extend the resulting isometry by zero.
+Its lower blocks give
+\[
+               g(t)=g(0)+tT g(t),\qquad \n T\le1 .
+\]
+The norm of \(g(0)\) may be arbitrarily small.
+
+\newpage
+\pdfbookmark[1]{An angular bound}{angular}
+\sect{15\quad A FINITE RESOLVENT}{Two bounds with the same scale}
+Write \(a=|g(0)|^2=1-|f(0)|^2>0\). The identity
+\(g(t)=(I-tT)^{-1}g(0)\) implies \(|g(t)|\ge\sqrt a/2\).
+Also, uniformly in \(0<r<1\),
+\[
+         \int_\T |g(r\zeta)|^{1/2}\dm(\zeta)\le C d\,a^{1/4}.    \tag{25}
+\]
+For the proof, the matrix \(P(t)=(I-tT)^{-1}\) has
+positive real part by multiplying through by \(I-tT\)
+and its adjoint. For a constant vector \(v\) the
+function \(h=\la P(t)v,v\ra\) therefore satisfies
+\(\int |h(r\zeta)|^{1/2}\dm\le\sqrt2|v|\).
+Use the mean value formula for the real part of the
+principal square root. Polarization bounds the circular
+mean of \(|\la P(t)v,y\ra|^{1/2}\) absolutely for each
+pair of unit vectors. Use \(v=g(0)/\sqrt a\), sum over
+an orthonormal basis for \(y\), and use
+\(|x|^{1/2}\le\sum |x_i|^{1/2}\). This proves (25).
+
+Write \(u=1-r^2\). We have
+\[
+ |f(r\zeta)|^n\le\exp(-n a u/8),\qquad
+ m\{\zeta:|f(r\zeta)|^D<1/2\}\le
+                         \min\{1,Cd(Da u)^{1/4}\}.
+\]
+The first bound uses \(1-|f|^2=u|g|^2\) and the lower
+bound for \(|g|\). For the second, on the relevant set
+\(u|g|^2\ge c/D\), so apply (25). The same small
+number \(a\) occurs in both estimates.
+
+\newpage
+\pdfbookmark[1]{Integrating the bounds}{integrate}
+\sect{15\quad THE LOGARITHM}{Cancelling the initial scale}
+By (7), it remains to integrate
+\[
+     \int_0^1 \exp(-n a u/8)
+                         \min\{1,Cd(Da u)^{1/4}\}\,\frac{du}{u}.
+\]
+Use \(y=a u\) and \(a\le1\). Up to \(1/(D d^4)\)
+the power bound integrates to an absolute constant.
+From \(1/(n+1)\) to one the exponential does the same
+when \(n\ge1\); for \(n=0\) this interval is empty.
+Any gap costs at most
+\[
+                  \max\{0,\log(Dd^4/(n+1))\}.
+\]
+This proves (24). Repeat (19)--(20), replacing the
+product involving \(\Lmb\) by the sum in (24).
+The uniform coefficient of the last shift still gives
+the same \(B\). Since \(D/(n+1)\le2B\) at that step,
+this proves (23). \done
+
+\lbl{What the degree dependence means.}
+Take just \(\Phi_d(t)=t^d\) for \(d\ge1\).
+For every fixed \(\alpha>0\), the family recovers the
+unweighted cost already on the original row:
+\[
+                    \sup_{d\ge1} C_{\Phi_d,\alpha}(F)=M(F).
+\]
+Indeed \(p_i^d\to0\) on every finite list, so take the
+limit in (2). Thus a uniform estimate replacing the right
+side of (23) by a function of \(\delta,\alpha\) alone
+would give the full theorem. This observation is about
+the implication of such an estimate. It supplies no
+lower bound growing with \(d\) for the actual inverse
+cost.
+
+\newpage
+\pdfbookmark[0]{An operator version}{operator}
+\sect{16\quad FINITE PAIRS}{A positive matrix version}
+Let \(S,T\) be commuting strict contractions of finite
+size. Put \(A_i=F_i(S,T)\), \(P=p(S,T)\) and
+\[
+  \mathcal L(X)=\sum_\ell \Phi_\ell(P)X\Phi_\ell(P)^*,\qquad
+                      W_\alpha(Q)=\sum_{j\ge0} c_j\mathcal L^j(Q).
+\]
+The series converges in norm. On a circle of radius
+\(r\) enclosing the spectrum of \(P\) inside the disk,
+\(\sup_{|t|=r}|\Phi(t)|=\tau<1\). Cauchy's matrix
+integral bounds the norm of the row of all tensor
+monomials of degree \(j\) at \(P\) by \(C_{P,r}\tau^j\).
+
+For \(Q\ge0\) with \(SQS^*,TQT^*\le Q\) and
+\(0<\alpha\le1\), (4) yields
+\[
+       W_\alpha(Q)\le C_\delta^2(\Lmb/\alpha)^{2\gamma}
+                         \sum_i A_i W_\alpha(Q)A_i^* .           \tag{26}
+\]
+The improvement of (23) also applies here.
+Indeed for \(Q=I\) apply (19) to the pair and use
+\(u_j^2=\la\mathcal L^j(I)x,x\ra\),
+\(v_j^2=\sum_i\la A_i\mathcal L^j(I)A_i^*x,x\ra\).
+Use (19) on every adjoint tensor word of length \(k\)
+applied to \(x\), then take the square sum. This gives
+(20) by commutation. Repeat Section 13.
+For general \(Q\), conjugate by \((Q+\eps I)^{-1/2}\)
+and its inverse. The transformed pair is strictly
+contractive by the assumptions. Undo the similarity
+and let \(\eps\downarrow0\).
+
+For \(\Phi(t)=t\), (26) is the fractional test in
+notes 092 and 093. The proof here allows nontrivial
+sums of conjugations in place of a single conjugation.
+
+\newpage
+\pdfbookmark[0]{Scope}{scope}
+\sect{17\quad THEOREM D}{What is still missing}
+For \(p=zw\), (22) uses the same rescaling principle
+as the singular generator in Theorem D. If in addition
+the centers in (21) satisfy
+\[
+                 \re\frac{1+a_j}{1-a_j}\longrightarrow\infty ,
+\]
+then \(h(p)=\exp(-(1+p)/(1-p))\) tends to zero after
+composition with \(A_j\), locally uniformly. Indeed the
+positive real part changes by a bounded factor on each
+fixed pseudohyperbolic disk by Harnack's inequality.
+In this case adjoining \(h(p)\) to \(R\circ\Psi\) in
+(6) has no effect on the conclusion. The same proof
+works because the limiting row merely acquires a zero
+entry. The collapse hypothesis alone does not require
+this extra behavior of the centers.
+
+For the uniform estimate the two costs in (12) play
+different roles. The first grows with the embedding
+constant on the sublevel set. The second can be kept
+fixed by (13) and the exterior product in (15). As
+a consequence the latter cost introduces no extra
+dependence on the geometry of \(\Phi\) in the choice
+of \(B\) after (20).
+
+To obtain the full bidisk bound using these tests one
+would still need uniform control in a collapsing family,
+or uniformity as \(\alpha\downarrow0\) for a single map.
+The growth permitted by (5) and (23) leaves both steps
+open. No inverse for unrestricted rows follows by
+taking either limit in these estimates.
+\end{document}

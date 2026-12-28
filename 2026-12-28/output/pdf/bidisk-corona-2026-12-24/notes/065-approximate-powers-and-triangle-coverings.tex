@@ -1,0 +1,732 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Approximate consecutive powers and triangle coverings},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qtr}{\tau_N}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\dA}{\dd A}
+\newcommand{\dW}{\dd W}
+\newcommand{\sps}{S_{p,N}}
+\newcommand{\tps}{S_{p',N}}
+\newcommand{\pstar}{p_{\!*}}
+\newcommand{\bW}{\overline W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ang}{\vartheta}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\ranx}{\operatorname{ran}}
+\newcommand{\sep}{\operatorname{sep}}
+
+\newcommand{\Del}{\Delta}
+\newcommand{\mcU}{\mathcal U}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\prj}{\pi}
+\newcommand{\qk}{q}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\tc}{\mathrm{t}}
+\newcommand{\hdt}{\mathsf H}
+\newcommand{\uc}{\mathsf U}
+\newcommand{\cur}{\mathcal E}
+\newcommand{\wgt}{\omega}
+\newcommand{\Dbs}{\overline{\D}^{\,2}}
+\newcommand{\rat}{\frac{b}{a}}
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Results}{front}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Approximate consecutive powers\\[2pt] and triangle coverings\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{7pt}
+Suppose \(a,b\) are bounded by one and holomorphic on the
+bidisk. For an integer \(k\ge2\) put
+\[
+ h=a^{k+1}-b^k,\qquad \supnorm h\le s,\quad 0<s<1/2,\qquad
+ u_s=\frac{\bar a b}{|a|^2+s^{2/(k+1)}} .
+\]
+Write \(\Delta\) for uniform distance on the open bidisk
+to bounded holomorphic functions.
+
+\lbl{Theorem 1.}
+When \(k=2\) and \(h\) has no zeros,
+\[
+           \boxed{\quad \Delta(u_s)\le C s^{1/6}\log(e/s).\quad}  \tag{1}
+\]
+This allows the modulus of the nonvanishing function \(h\)
+to approach zero arbitrarily fast.
+
+\lbl{Theorem 2.}
+Suppose \(d>k(k+1)\) is an integer and put
+\(\eta=1/d\).
+If \(a,b\) have no common zeros and \(h\) is the \(d\)-th
+power of a holomorphic function, then
+\[
+                    \Delta(u_s)\le C_{k,d}s^\eta .              \tag{2}
+\]
+A more general monodromy hypothesis suffices. In particular
+one may allow a finite group of branch changes. For \(k=2\)
+one can take \(d=7\), giving a bound of order \(s^{1/7}\).
+
+The bounds apply to a restricted part of the scalar approximation
+problem for corona pairs. Section 12 states what remains.
+
+\newpage
+\pdfbookmark[0]{Approximate powers}{powers}
+\sect{01\quad THE APPROXIMATION PROBLEM}{Why the quotient is regularized}
+Write \(r=s^{1/[k(k+1)]}\). Directly from the equation for \(h\),
+\[
+   |b|\le |a|^{1+1/k}+r^{k+1}.
+\]
+In particular \(|u_s|\le C_k r\) on \(|a|\le 2r^k\).
+On \(|a|\ge r^k\),
+\[
+   \abs{\rat}\le2|a|^{1/k},\qquad
+   \abs{u_s-\rat}\le 2 |a|^{1/k}\frac{r^{2k}}{|a|^2}
+                                                        \le2r. \tag{3}
+\]
+If \(h\) vanishes identically then \(b/a\), off the zero
+set of \(a\), extends holomorphically by boundedness.
+This and (3) give an \(O_k(r)\) estimate, with the identically
+zero case immediate.
+
+\lbl{Transfer to continuous functions.}
+Let \(|v|\le1\) and suppose
+\(\supnorm{v^k-a},\supnorm{v^{k+1}-b}\le t\), with \(a,b\)
+bounded by one. Then \(\supnorm h\le (2k+1)t\) by telescoping.
+Take \(s=(2k+1)t<1/2\). Where \(|a|\le 2r^k\), also
+\(|v|\le C_k r\). Else
+\[
+             \abs{v-\rat}\le 2t/|a|\le C_k r .
+\]
+It follows that
+\[
+           \supnorm{v-u_s}\le C_k r .                            \tag{4}
+\]
+If \(v\) extends continuously to the closed bidisk and is
+uniformly approximated on the open bidisk by a bounded
+holomorphic function to within \(L\), the distance to the
+bidisk algebra on the closed bidisk is at most \(L\). Indeed
+dilate both functions and use uniform continuity of \(v\).
+
+\newpage
+\pdfbookmark[0]{A disk estimate}{kernel}
+\sect{02\quad A WEIGHTED DISK EQUATION}{An explicit integral}
+Use \(\db=\partial_{\bar z}\) and normalized area \(\dA\)
+on the disk. If \(0<\alpha\le1\) and a smooth function \(g\)
+satisfies
+\[
+           |g(z)|\le M(1-|z|^2)^{-1-\alpha},
+\]
+there is a solution of \(\db U=g\) satisfying
+\[
+              |U(z)|\le \frac{C M}{\alpha}
+                                    (1-|z|^2)^{-\alpha}.        \tag{5}
+\]
+Take
+\[
+       U(z)=\int_\D\frac{g(\xi)}{z-\xi}
+                  \left(\frac{1-|\xi|^2}{1-\bar\xi z}\right)^3
+                   \dA(\xi).
+\]
+The extra factor is holomorphic in \(z\) and equals one at
+\(z=\xi\). Splitting off a compact neighborhood of each
+point gives the equation by the Cauchy kernel identity.
+
+For the absolute estimate set \(y=(z-\xi)/(1-\bar z\xi)\).
+Using the disk automorphism Jacobian, the majorant for
+\(|U(z)|/M\) becomes
+\[
+   (1-|z|^2)^{-\alpha}
+     \int_\D\frac{(1-|y|^2)^{2-\alpha}}
+            {|y|\,|1-\bar z y|^{4-2\alpha}}\dA(y) .
+\]
+The angular mean of \(|1-Re^{it}|^{-b}\) is at most
+\(C(1-R)^{1-b}\) uniformly for \(2\le b\le4\) and
+\(0\le R<1\). For \(R\ge1/2\) integrate
+\(C(1-R+|t|)^{-b}\) on \([-\pi,\pi]\), and for smaller
+\(R\) use a constant. Thus the remaining integral is at most
+\[
+                 C\int_0^1 (1-u)^{-1+\alpha}\dd u=C/\alpha .
+\]
+This proves (5), including absolute convergence.
+
+\newpage
+\pdfbookmark[0]{An elliptic curve}{ell}
+\sect{03\quad THE ZERO-FREE DEFECT}{Lifting to a punctured elliptic curve}
+For Theorem 1 choose a holomorphic sixth root \(c\) of
+\(h\), possible by simple connectivity and nonvanishing.
+Then
+\[
+               x=a/c^2,\qquad y=b/c^3,\qquad x^3-y^2=1 .
+\]
+The smooth affine curve \(E\) in this equation is a torus
+with a single point \(O\) deleted. Indeed its compactification
+is a double cover of the \(x\)-sphere branched at the three
+cube roots of one and at infinity, of genus one by
+Riemann--Hurwitz. At \(O\), \(x\) has a pole of order two
+and \(y\) of order three. The differential \(\omega=dx/y\)
+extends without zeros or poles. This follows at finite branch
+points from \(3x^2 dx=2y\,dy\) and at \(O\) from the pole orders.
+
+By uniformization \(E\) has universal cover \(\psi:\D\to E\).
+Indeed the fundamental group is free on two generators,
+excluding a sphere or plane cover. In the plane any freely
+acting group of holomorphic automorphisms consists of
+translations. Lift \((x,y)\) from the bidisk to a holomorphic
+map \(\varphi:\D^2\to\D\) with
+\(\psi\circ\varphi=(x,y)\).
+
+Use \(X,Y\) for the two coordinates on this disk cover and
+write \(\psi^*\omega=e(z)\dd z\). The function \(e\) is
+holomorphic and never zero. We need two metric estimates,
+\[
+ \begin{aligned}
+  (1-|z|^2)|e(z)|&\asymp 1 &&(|X(z)|\le 2),\\
+  \frac{1}{(1-|z|^2)|e(z)|}&\le C(1+|X(z)|^{1/2})
+                                    &&(z\in\D).
+ \end{aligned}                                                   \tag{6}
+\]
+
+\newpage
+\pdfbookmark[0]{The weighted correction}{correct}
+\sect{04\quad THE WEIGHT}{A bound at every possible scale}
+The product \((1-|z|^2)|e(z)|\) is invariant under covering
+transformations. It descends to a positive continuous function
+on \(E\), proving the first part of (6) by compactness.
+Near \(O\), in a local coordinate \(t\) vanishing there,
+\(\omega=g(t)\dd t\) with \(|g(t)|\asymp1\).
+The coordinate disk of radius \(|t|/2\) centered at \(t\)
+lifts to \(\D\) with center \(z\). Schwarz--Pick applied
+to the lift gives
+\[
+                  (1-|z|^2)|e(z)|\ge c_1|t|.
+\]
+Since \(|x|\asymp|t|^{-2}\), this proves (6) throughout.
+
+Let \(\chi\) be a smooth cutoff, zero on \([0,1]\)
+and one on \([2,\infty)\), with \(0\le\chi\le1\).
+On the cover set
+\[
+                   W=\chi(|X|)\frac{Y}{X}
+\]
+with value zero near the zeros of \(X\).
+The derivative \(\db W\) is supported on \(1\le|X|\le 2\).
+There \(|Y|\) is bounded and \(X'=Y e\).
+It follows that for \(0<\alpha\le1\),
+\[
+              |e^\alpha\db W|\le C(1-|z|^2)^{-1-\alpha} .
+\]
+Use any holomorphic power on the simply connected disk.
+Solve \(\db U=e^\alpha\db W\) by (5). The function
+\(G=W-e^{-\alpha}U\) is holomorphic and (6) yields
+\[
+            |G-W|\le \frac C\alpha(1+|X|^{1/2})^\alpha .        \tag{7}
+\]
+Here \(e^{-\alpha}\) denotes the reciprocal power of the
+function \(e(z)\). The function \(G\) on the cover is allowed
+to grow near the missing point.
+
+\newpage
+\pdfbookmark[0]{Completion of Theorem 1}{endone}
+\sect{05\quad RETURN TO THE BIDISK}{No lower bound on the defect}
+Define the holomorphic function \(g=c\,(G\circ\varphi)\).
+This uses only the lifted input, with no choice of branches
+as the point varies. Here \(r=s^{1/6}\). At each point of
+the bidisk, (7) gives
+\[
+ \begin{aligned}
+  \abs{g-c\,(W\circ\varphi)}
+    &\le\frac C\alpha\,|c|\big(1+|a|^{1/2}/|c|\big)^\alpha\\
+    &\le\frac{2C}{\alpha}|c|^{1-\alpha}
+     \le\frac{2C}{\alpha}r^{1-\alpha}.
+ \end{aligned}
+\]
+Choose \(\alpha=1/\log(e/r)\). The last quantity is at most
+\(C' r\log(e/r)\). We check the cutoff against \(u_s\).
+
+Where \(|a|\ge2r^2\), we have \(|x|\ge2\), so
+\(c\,(W\circ\varphi)=b/a\). Estimate (3) applies.
+Where \(|a|<2r^2\), we already have \(|u_s|\le C r\).
+If the cutoff is nonzero there, \(|x|\ge1\) and
+\[
+           |c\,(W\circ\varphi)|
+                   \le |c|\frac{|y|}{|x|}
+                   \le 2 |c| |x|^{1/2}
+                   = 2 |a|^{1/2}\le C r .
+\]
+This proves (1), and also proves boundedness of \(g\). \done
+
+\lbl{Why use a weight?}
+The same \(G\) works for the full range of nonzero values
+of \(c\). The estimate for \(\db W\) on a compact part of
+the curve by itself does not give a uniform bounded correction
+on its entire universal cover. The differential in (6)
+supplies the weight which can then be absorbed by \(c\).
+
+\newpage
+\pdfbookmark[0]{A triangle map}{triangle}
+\sect{06\quad A BRANCHED COVERING}{Three prescribed local degrees}
+For Theorem 2 use the holomorphic map to the Riemann sphere
+\[
+              \pi:\D\longrightarrow\mathbb P^1,\qquad
+             \text{local degrees }(k+1,k,d)
+                         \text{ over }(0,1,\infty).
+\]
+There is no other branching. Recall its construction.
+A hyperbolic triangle with angles
+\(\pi_{\rm num}/(k+1),\pi_{\rm num}/k,\pi_{\rm num}/d\)
+exists since \(1/(k+1)+1/k+1/d<1\), where
+\(\pi_{\rm num}\) denotes the circle constant.
+Reflections in its sides tile the disk.
+The orientation-preserving subgroup has compact quotient
+a sphere with three cone points. See
+\link{https://web.math.ucsb.edu/~long/pubpdf/slnr_submitted.pdf\#page=2}
+{Long and Thistlethwaite, pp.~1--2}.
+Choosing the three quotient values as indicated gives the map.
+Equivalently reflect a conformal map of the first triangle to
+a half-plane. The local powers at the vertices are exactly
+the stated degrees.
+
+For \(z\) away from preimages of the three special values put
+\[
+       L(z)=\frac{|\pi(z)|}{(1-|z|^2)|\pi'(z)|}.
+\]
+It is invariant under the orientation-preserving group,
+since \(\pi\circ\gamma=\pi\) and disk automorphisms preserve
+the hyperbolic metric. Writing \(\lambda=\pi(z)\), we have
+\[
+ L(z)\asymp_{k,d}
+  \begin{cases}
+    |\lambda|^{1/(k+1)} & \lambda\ \text{near }0,\\
+    |\lambda-1|^{1/k-1} & \lambda\ \text{near }1,\\
+    |\lambda|^{-1/d} & \lambda\ \text{near }\infty .
+  \end{cases}                                                     \tag{8}
+\]
+These follow by taking local coordinates at the vertices.
+Off those neighborhoods \(L\) is bounded by compactness.
+
+\newpage
+\pdfbookmark[0]{Prescribing zeros}{vanish}
+\sect{07\quad A WEIGHT ON THE COVER}{The zeros needed over one}
+The ratio \(\pi/\pi'\) has a pole of order \(k-1\) at
+each preimage of one. The factor \(b/a\) will cancel
+one order. We must supply the other \(k-2\) orders.
+Put
+\[
+    A_0=1-\frac1{k+1}-\frac1k-\frac1d,\qquad
+    \nu=\frac{k-2}{k A_0},\qquad 0\le\nu<1 .
+\]
+The last inequality is precisely \(1/d<1/[k(k+1)]\).
+Use the holomorphic factor on the disk
+\[
+        D=(\pi')^\nu\,\pi^{-\nu k/(k+1)}
+               (\pi-1)^{(k-2)/k-\nu(k-1)/k}.                    \tag{9}
+\]
+To justify the rational powers, first take the product
+raised to a common denominator. The order of the formal
+product in (9) is zero over zero, and \(k-2\) over one.
+At each pole of \(\pi\) the order is
+\[
+   -(d+1)\nu+\frac{dk\nu}{k+1}
+             +\frac{d(k-1)\nu}{k}-\frac{d(k-2)}{k}
+            =d\left(A_0\nu-\frac{k-2}{k}\right)=0 .
+\]
+There are no other zeros or poles. A holomorphic root
+therefore exists, by continuing the root along paths in the
+simply connected disk, with integral local orders at the zeros.
+
+Under covering transformations the modulus of the product
+transforms as the \(\nu\)-th power of a differential. Thus
+\[
+       (1-|z|^2)^\nu |D(z)|
+          \asymp_{k,d}\min\big(1,|\pi(z)-1|^{(k-2)/k}\big) .    \tag{10}
+\]
+This follows again by compactness and the computed orders.
+For \(k=2\) use \(D=1\) and the right side equal to one.
+
+\newpage
+\pdfbookmark[0]{Meromorphic correction}{meromorphic}
+\sect{08\quad A MEROMORPHIC FUNCTION}{Canceling the leading term at every pole}
+Keep the cutoff of Section 4 with its transition moved to
+\(2\le|\lambda|\le4\). Thus it vanishes for
+\(|\lambda|\le2\) and equals one for \(|\lambda|\ge4\).
+Off the poles of \(\pi\), set
+\[
+                 J(z)=\chi(|\pi(z)|)\frac{\pi'(z)}{\pi(z)} .
+\]
+Take its ordinary barred derivative there and extend that
+derivative by zero near the poles. The resulting smooth
+function \(f\) is supported on \(2\le|\pi|\le4\), where
+\((1-|z|^2)|\pi'(z)|\) is bounded. The derivative hits only
+the cutoff. Thus (10) yields
+\[
+    |f|\le C_{k,d}(1-|z|^2)^{-2},\qquad
+    |f/D|\le C_{k,d}(1-|z|^2)^{-2+\nu} .
+\]
+Use zero for \(f/D\) near zeros of \(D\). Apply (5) with
+\(\alpha=1-\nu\) to solve \(\db V=f/D\) and put
+\(U=DV\). Thus \(\db U=f\) and
+\[
+    |U(z)|\le\frac{C_{k,d}}{1-|z|^2}
+             \min\big(1,|\pi(z)-1|^{(k-2)/k}\big) .
+\]
+Then \(H=J-U\) is meromorphic on the disk. At every pole
+of \(\pi\) it has precisely the principal part of
+\(\pi'/\pi\), since \(U\) is holomorphic nearby.
+
+We will use the function
+\[
+                       B(z)=\frac{\pi(z)}{\pi'(z)} H(z).
+\]
+It is holomorphic off the fibers over the three special
+values, and has a removable singularity of value one at
+each pole of \(\pi\). Directly,
+\[
+ |B(z)-\chi(|\pi(z)|)|\le C_{k,d} L(z)
+             \min\big(1,|\pi(z)-1|^{(k-2)/k}\big).               \tag{11}
+\]
+No invariance of \(B\) has been imposed. The estimate is
+uniform at every lift of a given point. The two remaining
+types of branch values will be controlled by the factors
+in the input.
+
+\newpage
+\pdfbookmark[0]{Local approximants}{branches}
+\sect{09\quad THE LOCAL BOUND}{Uniformity over all inverse branches}
+Suppose \(a,b,h\) are not identically zero. Work on
+\(\Omega=\D^2\setminus\{abh=0\}\), where
+\[
+    \lambda=\frac{a^{k+1}}h,\qquad
+    \lambda-1=\frac{b^k}h,\qquad
+    \abs{\rat}=|h|^\beta
+       \frac{|\lambda-1|^{1/k}}{|\lambda|^{1/(k+1)}},\qquad
+                     \beta=\frac1{k(k+1)} .
+\]
+Use any local holomorphic lift \(\varphi\) through \(\pi\)
+and put \(G_\varphi=(b/a) B(\varphi)\). We claim
+\[
+                    |G_\varphi-u_s|\le C_{k,d}s^\eta.           \tag{12}
+\]
+Indeed (8) and (11) show that where \(|\lambda|\le 4\),
+\(|G_\varphi|\le C_{k,d}|h|^\beta\).
+The powers cancel at zero. At one the net power of
+\(|\lambda-1|\) is \(1/k+(1/k-1)+(k-2)/k=0\).
+Also \(|a|\le 4^{1/(k+1)}r^k\) there, so \(|u_s|\le C_k r\).
+
+For \(|\lambda|>4\), (8) and (11) imply
+\[
+ \begin{aligned}
+    |G_\varphi-b/a|
+       &\le C_{k,d}|h|^\beta |\lambda|^{\beta-1/d}\\
+       &= C_{k,d}|h|^{1/d}|a|^{(k+1)(\beta-1/d)}
+          \le C_{k,d}s^{1/d}.
+ \end{aligned}
+\]
+If \(|a|\ge r^k\), (3) finishes the proof.
+Otherwise \(|b/a|\le C_k|a|^{1/k}\) by
+\(|h|<|a|^{k+1}/4\), so both \(b/a\) and \(u_s\) are
+\(O_k(r)\). Since \(r\le s^\eta\), (12) follows.
+
+The estimate is independent of the local lift. The
+remaining issue is making one holomorphic choice on the
+full domain.
+
+\newpage
+\pdfbookmark[0]{The lift}{lift}
+\sect{10\quad PROOF OF THEOREM 2}{Removing the branch changes}
+Assume first that \(a,b\) have no common zeros and
+\(h=c^d\) holomorphically. On the whole bidisk,
+\(\lambda=a^{k+1}/h\) is a holomorphic map to the sphere.
+Near any point mapping to a special value, its corresponding
+local coordinate has the specified root. Explicitly,
+\[
+ \begin{array}{c|c|c}
+    \text{value} &\text{coordinate}&\text{local root}\\ \hline
+    0 &\lambda & a/h^{1/(k+1)}\\
+    1 &\lambda-1 & b/h^{1/k}\\
+    \infty &1/\lambda &c/a^{(k+1)/d}
+ \end{array}
+\]
+Each denominator is a power of a nonvanishing function on
+the chosen neighborhood.
+
+Since \(\pi\) is in local coordinates a power of the
+corresponding order, every local inverse branch along the
+input continues across that neighborhood. More precisely,
+a small target disk about the special value has disjoint
+lifted disks with these power maps. In one such lifted disk,
+match the root on the last column by a constant root of
+unity at a regular point and use it throughout the neighborhood.
+Off the three values there is the ordinary covering property.
+Simple connectivity and analytic continuation give a global
+lift on \(\D^2\).
+
+Thus \(G_\varphi\) from Section 9 is single-valued and
+bounded on \(\Omega\). It extends holomorphically across
+the deleted analytic set by the removable singularities
+theorem. The bound (12) persists by continuity and proves (2).
+If \(a\) or \(b\) vanishes identically then \(u_s=0\).
+The case \(h\equiv0\) was covered on page 2. \done
+
+\lbl{Local variant.}
+It suffices that \(\lambda\) be a holomorphic sphere-valued
+map on the bidisk with these local roots, regardless of how
+the three roots are obtained.
+
+\newpage
+\pdfbookmark[0]{An averaging extension}{average}
+\sect{11\quad ALLOWING MONODROMY}{An invariant mean suffices}
+For arbitrary nontrivial \(a,b,h\) use the open connected
+set \(\Omega\) from Section 9. Choose a local lift of
+\(\lambda\) at one point. Continuing it around loops produces
+a subgroup \(\Gamma\) of the orientation-preserving triangle
+group, well defined up to conjugation. This follows from
+the regular covering off the three special values.
+
+\lbl{Proposition.}
+The conclusion (2) holds whenever \(\Gamma\) admits a
+right-invariant mean. In particular it holds when the
+image is finite or cyclic. There is no restriction here
+on common zeros of \(a,b\).
+
+On a simply connected patch choose a continuation \(\varphi\)
+of the initial lift and define
+\[
+         g(x)=\mathfrak m_\gamma
+             \left[\frac{b(x)}{a(x)} B(\gamma\varphi(x))\right],
+                          \qquad\gamma\in\Gamma.
+\]
+Here \(\mathfrak m\) is a positive norm-one functional on
+bounded functions of \(\gamma\), invariant under right
+translations and taking one to one. Different choices
+of continuation differ by an element of \(\Gamma\), giving
+the same function by invariance. For finite groups use
+ordinary averaging. For an infinite cyclic group take a
+weak-star cluster point of means on symmetric intervals.
+
+All functions being averaged are uniformly bounded by
+(12) and Section 1. The mean is holomorphic, since on
+smaller polydisks their Taylor series converge uniformly
+in the index by the Cauchy estimates. The mean preserves
+(12). Extend by boundedness as in Section 10. \done
+
+This argument needs no bounds on the number of lifted
+patches. It leaves open the case in which the image has
+no invariant mean. Uniform small differences between
+branches alone do not produce a single-valued holomorphic
+choice by this argument.
+
+\newpage
+\pdfbookmark[0]{Corona application}{application}
+\sect{12\quad CORONA PAIRS}{The restriction on a possible obstruction}
+For the square and cube criterion use \(k=2,\ d=7\).
+Suppose \(|v|\le1\) on the closed bidisk, \(v\) is continuous
+and \(v^2,v^3\) admit holomorphic approximants \(a,b\)
+bounded by one with errors at most \(t<1/10\).
+If the monodromy in Section 11 has an invariant mean, then
+\[
+    \dist_{C(\Dbs)}(v,A(\D^2))\le C t^{1/7} .                  \tag{13}
+\]
+Here \(A(\D^2)\) is the bidisk algebra. This follows by (4)
+and (2) with \(s=5t\), and then radial approximation.
+When \(a^3-b^2\) is zero-free the bound improves to
+\(C t^{1/6}\log(e/t)\) by (1).
+If approximants initially have norms at most \(1+t\),
+dividing them by \((1+t)^2,(1+t)^3\) preserves the ratio
+\(\lambda\) and increases the errors by only a constant factor.
+
+The note \emph{Approximate squares and cubes in the bidisk
+corona problem}, Sections 2--3, shows that an integrable
+modulus for the approximation distance, with measure
+\(\dd t/t\) near zero, would give the uniform corona theorem
+for pairs. Both bounds here are integrable in that sense.
+
+Consequently, if that corona theorem fails, the unbounded
+ratios of the approximation distance to \(t^{1/7}\)
+in the restricted criterion must eventually avoid all the
+cases just treated. In particular every sufficiently accurate
+choice of approximants for such a sequence must have
+nonamenable monodromy in the stated triangle covering, when
+the error is bounded by a fixed constant times \(t\).
+The argument does not exclude that possibility. It supplies
+no conclusion for general rows in Theorem D.
+\end{document}

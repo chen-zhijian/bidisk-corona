@@ -1,0 +1,1063 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Removing the rank-one term in a bidisk corona test},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qtr}{\tau_N}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\dA}{\dd A}
+\newcommand{\dW}{\dd W}
+\newcommand{\sps}{S_{p,N}}
+\newcommand{\tps}{S_{p',N}}
+\newcommand{\pstar}{p_{\!*}}
+\newcommand{\bW}{\overline W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ang}{\vartheta}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\ranx}{\operatorname{ran}}
+\newcommand{\sep}{\operatorname{sep}}
+
+\newcommand{\Jt}{\mathfrak J}
+\newcommand{\Xn}{\mathfrak X}
+\newcommand{\Yh}{\mathcal Y}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Mat}{\mathbb M}
+\newcommand{\stp}{\sigma}
+\newcommand{\trN}{\tau}
+\newcommand{\uss}{\mathfrak u}
+\newcommand{\nnu}{\nu^\circ}
+\newcommand{\dualn}{\Jt^\circ}
+\newcommand{\On}{\mathrm{op}}
+\newcommand{\Hinf}{H^\infty}
+\newcommand{\Upp}{\Upsilon}
+
+\newcommand{\qX}{\mathfrak q}
+\newcommand{\Qn}{\mathfrak Q}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Xb}{\mathcal X}
+\newcommand{\PS}{\Psi}
+\newcommand{\psig}{\mathfrak e}
+\newcommand{\wH}{\mathcal H}
+\newcommand{\WT}{\Theta}
+\newcommand{\kkk}{\mathcal I}
+\newcommand{\smx}{\mathsf M}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\Hdisc}{H^2(\D)}
+
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Nh}{\mathcal N}
+\newcommand{\Cmu}{\mathcal C_\mu}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\bQ}{\mathbf Q}
+\newcommand{\cat}{\mathsf c}
+\newcommand{\coM}{\mathcal I}
+\newcommand{\ess}{\operatorname*{ess\,sup}}
+\newcommand{\cTT}{\mathcal T}
+\newcommand{\cpw}{\mathfrak b}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\eu}{\mathrm e}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cg}{\mathrel{\equiv}}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\BO}{\mathsf B}
+\newcommand{\KL}{\mathsf K}
+\newcommand{\Hmu}{\mathcal H_\mu}
+\newcommand{\gess}{\gamma_{\rm ess}}
+\newcommand{\ho}{H^2(\sq)}
+\newcommand{\nmu}[1]{\n{#1}_{\mu}}
+\newcommand{\ntwo}[1]{\n{#1}_{2}}
+\newcommand{\ma}{m_2}
+\newcommand{\Nrm}{\mathfrak b}
+\newcommand{\WE}{\mathcal E}
+\newcommand{\UP}{\mathsf U}
+\newcommand{\Tmu}{\mathcal T_\mu}
+\newcommand{\prj}{\mathsf P}
+\newcommand{\vac}{\mathbf 1}
+\newcommand{\mmu}{\mathsf M}
+\newcommand{\rperp}{\mathsf R}
+\newcommand{\ccj}{\mathfrak c}
+
+\newcommand{\gm}{\gamma}
+\newcommand{\ct}{\mathfrak e}
+\newcommand{\hov}{H^2(\D_v)}
+\newcommand{\hoz}{H^2(\D_z)}
+\newcommand{\how}{H^2(\D_w)}
+\newcommand{\LK}{\mathcal K}
+\newcommand{\hhat}[1]{\dot{#1}}
+\newcommand{\maj}{\mathfrak b}
+\newcommand{\ol}{\overline}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\ninf}{\mathcal I}
+\newcommand{\lcl}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ul}{\mathfrak u}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Zc}{\mathcal Z}
+\newcommand{\Wc}{\mathcal W}
+\newcommand{\Zp}{\mathsf Z}
+\newcommand{\Wp}{\mathsf W}
+\newcommand{\VcR}{\mathcal R}
+\newcommand{\bez}{\mathfrak m}
+\newcommand{\rM}{\mathsf M}
+\newcommand{\ep}{\mathbf e}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{A backward shift test}{first}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Removing the rank-one term\\[2pt] in a bidisk corona test\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Use the ordinary Hardy space in \(z,v\). Write \(S\) for
+multiplication by \(z\) and \(R_0\) for the backward shift
+in \(v\). For an inner function \(a(z,v)\) define
+\[
+   \calL_a=\overline{\Span}\{ S^i R_0^j a:i,j\ge0\},\qquad
+              Z=S|_{\calL_a},\qquad R=R_0|_{\calL_a}.
+\]
+For a polynomial row \(F\) with \(0<\delta\le |F|\le1\)
+on \(\sq\), let \(\cm(F)\) denote the infimum of uniform
+Euclidean norms of holomorphic solutions of \(FG=1\).
+Let
+\[
+        L_z(F)=\sup_{\zeta\in\T}\cm_\D(F(\zeta,\cdot)),
+\]
+using the corresponding disk cost. The disk corona
+theorem bounds \(L_z(F)\) in terms of row length and
+\(\delta\).
+
+\lbl{Theorem 1.}
+There is one scalar inner function \(a\), independent
+of the row and its length, such that
+\[
+ \boxed{\displaystyle
+      \cm(F)=\max\left\{ L_z(F),\
+           \frac1{\gess(F(Z,R)^*)}\right\}.}                    \tag{1}
+\]
+Each Taylor coefficient function of \(a\) in one variable
+is a polynomial in the other. The essential minimum
+modulus in (1) is defined on page 2.
+
+This gives a test using two ordinary shifts restricted
+to one common cyclic subspace. The second operator
+in the preceding note had an extra term of rank one
+on each slice. We prove that the part affected by that
+term in the essential estimate is controlled by disk
+division. A second result locates the remaining part
+by a Hankel operator between two Fourier subspaces.
+
+\newpage
+\pdfbookmark[0]{The input}{input}
+\sect{01\quad THE PRECEDING TEST}{The exact input and the cost on the edge}
+For any \(T\) with infinite-dimensional Hilbert domain put
+\[
+  \gess(T)=\sup_{\dim E<\infty}\ \inf_{x\perp E,\ \n x=1}\n{T x},
+         \qquad \gamma(T)=\inf_{\n x=1}\n{T x}.
+\]
+By \emph{One representing measure for the bidisk corona
+problem}, Theorem 1 and (21), a single \(a\) as above gives
+\[
+ \begin{gathered}
+       U:\hoz\to\calL_a,\quad U q=a q,\qquad
+       E:\calL_a\to\hoz,\quad E y=y(z,0),\\
+       V=R+UE,\qquad
+                    \gess(F(Z,V)^*)=1/\cm(F).                   \tag{2}
+ \end{gathered}
+\]
+Here \(Z,V\) are commuting isometries and \(Z\) is pure,
+meaning \(\bigcap_{n\ge0} Z^n\calL_a=0\).
+We recall the elementary relations in the model,
+\[
+   U^*U=1,\qquad U^*R=0,\qquad V^*U=E^*,\qquad
+          ZU=U S_z,\qquad EZ=S_z E,                             \tag{3}
+\]
+where \(S_z\) is the scalar disk shift.
+In fact \(a(\zeta,\cdot)\) is inner for almost every
+\(\zeta\), so it is orthogonal to each of its positive-order
+backward shifts. This gives \(U^*R=0\). The other
+identities follow from the definitions and inner multiplication.
+
+\lbl{The slice bound.}
+For polynomial rows one has \(L_z(F)\le\cm(F)\) by
+restricting a bounded solution to \(z=r\zeta\) and
+taking a normal limit.
+For any commuting pair \(Z_1,V_1\) with \(Z_1\) unitary
+and \(V_1\) contractive,
+\[
+             \gamma(F(Z_1,V_1)^*)\ge1/L_z(F).                  \tag{4}
+\]
+Indeed use finite spectral partitions of \(Z_1\),
+whose projections commute with \(V_1\), and approximate
+\(Z_1\) in norm by the corresponding finite-spectrum
+operators. The disk assertion on each summand is
+justified on the next page.
+
+\newpage
+\pdfbookmark[1]{The disk assertion}{disk}
+\sect{01\quad THE DISK}{The bound at a contraction}
+Let \(f\) be a polynomial row on the disk and
+\(f g=1\) with a bounded holomorphic column \(g\).
+For a contraction \(B\), the disk inequality for columns
+gives \(\n{g(rB)}\le\supnorm g\) for \(0<r<1\).
+Thus \(f(rB)^*\) is bounded below by \(1/\supnorm g\),
+which passes to \(f(B)^*\) by norm convergence.
+Taking the optimal constant proves the disk input to (4).
+
+For completeness the column inequality for polynomials
+of degree at most \(n\) follows from a common unitary
+power dilation. On \(n+1\) copies of the Hilbert space
+extend the isometry
+\[
+  (x_0,\ldots,x_{n-1},0)\longmapsto
+       (Bx_0,(I-B^*B)^{1/2}x_0,x_1,\ldots,x_{n-1})
+\]
+to a unitary. The complementary first column in the two
+output slots can be supplied by
+\(((I-BB^*)^{1/2}y,-B^* y)\), using
+\(B(I-B^*B)^{1/2}=(I-BB^*)^{1/2}B\).
+Compress its first \(n\) powers to the first copy.
+The spectral theorem applied to the single unitary
+bounds the column norm by its circle supremum.
+Uniform approximation applies to \(g(r\,\cdot)\).
+
+\lbl{When a general polynomial is evaluated.}
+For \(R,Z\) as on page 1 one also has
+\[
+                   \gamma(F(Z,R)^*)\ge1/\cm(F) .                \tag{5}
+\]
+On the ambient Hardy space the two operators \(S,R_0\)
+give the compression of multiplication by the symbols
+\(g(rz,r\bar v)\). Analytic polynomials in these two
+operators multiply exactly and preserve \(\calL_a\).
+Hence a bounded solution for \(F\) gives a right inverse
+of \(F(rZ,rR)\) with the same upper bound, by uniform
+polynomial approximation. Let \(r\uparrow1\).
+This also proves (5) for every scalar inner choice
+of the cyclic generator.
+
+\newpage
+\pdfbookmark[0]{Weakly null sequences}{null}
+\sect{02\quad A HILBERT SPACE FOR THE ESSENTIAL BOUND}{Keeping the weakly null part}
+We give details to distinguish norm convergence of
+vectors from weak convergence in the original space.
+Fix a free ultrafilter on the positive integers.
+For a separable Hilbert space \(H\), use the space
+\(\dot H\) obtained from bounded weakly null sequences
+\((x_j)\) in \(H\), using
+\[
+      \la [x_j],[y_j]\ra=\lim_{\ul}\la x_j,y_j\ra.
+\]
+Quotient out zero length and complete.
+Each bounded operator \(B:H\to G\) acts by
+\(\dot B[x_j]=[Bx_j]\). Products, adjoints and finite
+orthogonal sums are preserved. Compact operators
+give zero.
+
+When \(H\) is infinite dimensional we have
+\[
+                           \gamma(\dot B)=\gess(B).              \tag{6}
+\]
+In fact projection to a fixed finite-dimensional
+subspace tends to zero for every weakly null sequence,
+which gives \(\ge\).
+To obtain the reverse inequality take an increasing
+sequence of finite-dimensional subspaces with dense
+union. Outside the \(j\)-th space, choose a unit vector
+with image norm at most \(\gess(B)+1/j\).
+This sequence is weakly null and has unit length
+in \(\dot H\). \done
+
+An isometry remains isometric. For the scalar disk
+shift \(S_z\), \(\dot S_z\) is unitary since the range
+has codimension one. In contrast, the isometry \(Z\)
+in (2) need not have finite multiplicity.
+
+\lbl{Notation.}
+All dots in Sections 3--4 denote these induced operators.
+When using coefficient spaces such as \(\hoz\), the
+weakly null condition concerns the entire sequence of
+Hardy functions, without any pointwise estimates.
+
+\newpage
+\pdfbookmark[0]{An intertwining lemma}{lemma}
+\sect{03\quad SCALAR OUTPUT}{A finite square sum in the wandering space}
+Let \(Z\) be any pure isometry on \(H\), and let
+\(T:H\to\hoz\) intertwine it with \(S_z\).
+Then
+\[
+       Z T^*-T^* S_z\ \text{is compact},\qquad
+                       Z^* T^*=T^* S_z^* .                     \tag{7}
+\]
+For the first assertion, write \(D=\ker Z^*\)
+and \(P_D=I-ZZ^*\). The mutually orthogonal \(Z^kD\)
+span \(H\) by purity. For \(b_n=T^*z^n\), put \(d_n=P_D b_n\).
+Since \(Z^* b_n=b_{n-1}\) with \(b_{-1}=0\),
+\[
+        b_n=\sum_{i=0}^n Z^{n-i} d_i,\qquad
+        \sum_{i=0}^n\n{d_i}^2=\n{b_n}^2\le\n T^2 .
+\]
+The first difference in (7) sends \(z^n\) to \(-d_{n+1}\).
+It is Hilbert--Schmidt. The second identity follows
+by taking the adjoint of the original intertwining. \done
+
+\lbl{The other direction.}
+Suppose \(J:\hoz\to H\) has \(Z J=J S_z\).
+Then \(Z^*J-J S_z^*\) vanishes on \(z\hoz\) and
+has rank at most one.
+Thus in either case, after passing to the spaces
+of Section 2, we obtain an operator from the scalar
+space intertwining both shifts and their adjoints.
+
+For use below it is enough to have
+\(Z J-J S_z\) compact in this last direction.
+Indeed \(\dot Z\dot J=\dot J\dot S_z\) and \(\dot S_z\)
+is unitary. Multiplying on the left by \(\dot Z^*\)
+and on the right by \(\dot S_z^*\) gives
+\(\dot Z^*\dot J=\dot J\dot S_z^*\).
+This implication uses the isometry of \(Z\).
+
+\newpage
+\pdfbookmark[1]{A reducing part}{reduce}
+\sect{03\quad THE ORBIT OF THE SCALAR INPUT}{Where the first coordinate is unitary}
+On \(\dot{\calL}_a\) set
+\[
+   \Zc_0=\overline{\Span}\{
+      \dot V^k\dot V^{*l}\dot U x:
+           k,l\ge0,\ x\in\dot H^2(\D_z)\},
+\]
+where \(\dot H^2(\D_z)\) denotes the construction of
+Section 2 on \(\hoz\). This subspace reduces
+\(\dot V\), since \(\dot V\) is an isometry.
+
+For every \(l\ge1\) use (3) to write
+\[
+                 V^{*l}U=(E V^{l-1})^* .
+\]
+The map \(E V^{l-1}\) intertwines \(Z\) with the
+scalar disk shift by commutation. Thus (7) gives
+\[
+           \dot Z\dot V^{*l}\dot U
+                   =\dot V^{*l}\dot U\dot S_z
+                          \qquad(l\ge0),
+\]
+where \(l=0\) uses (3) directly.
+Commuting through \(\dot V^k\) gives the same intertwining
+for each generator of \(\Zc_0\). The last argument on
+page 5 applies to the adjoints of the shifts as well.
+In particular \(\Zc_0\) reduces \(\dot Z\), and \(\dot Z\)
+is unitary on it, since the range contains every generator.
+
+Also \(\rg\dot U,\rg\dot E^*\subset\Zc_0\).
+Thus the difference
+\[
+                  \dot V-\dot R=\dot U\dot E
+\]
+and its adjoint are supported on \(\Zc_0\), meaning they
+have range in this space and vanish on its orthogonal
+complement. It follows that \(\Zc_0\) reduces \(\dot R\)
+and that on \(\Zc_0^\perp\) we have
+\[
+                     \dot R=\dot V,\qquad
+                     \dot R^*=\dot V^* .                        \tag{8}
+\]
+This proves the structural assertion needed in Theorem 1.
+
+\newpage
+\pdfbookmark[0]{Proof of the first theorem}{proof}
+\sect{04\quad THE EXACT COST}{The term can be removed}
+On \(\Zc_0\), estimate (4) applies to both
+\((\dot Z,\dot V)\) and \((\dot Z,\dot R)\).
+On the orthogonal complement their evaluations agree
+by (8). The minimum modulus on an orthogonal sum
+is the smaller of the two minimum moduli, using infinity
+for a zero summand. Therefore
+\[
+ \begin{aligned}
+   &\min\{L_z(F)^{-1},\gess(F(Z,V)^*)\}\\
+   &\hspace{40pt}=\min\{L_z(F)^{-1},\gess(F(Z,R)^*)\} .
+ \end{aligned}                                                   \tag{9}
+\]
+Here we used (6), which applies to the polynomial
+operators since taking dots respects sums, products
+and adjoints. Equation (2) and \(L_z(F)\le\cm(F)\)
+give (1). \done
+
+\lbl{All scalar phases.}
+In (9) either second operator can be replaced by
+\[
+                    V_\lambda=R+\lambda U E,\qquad |\lambda|\le1 .
+\]
+It commutes with \(Z\) and is contractive since
+\(R^*R=I-E^*E\), \(U^*R=0\), and \(U\) is isometric.
+The equalities off \(\Zc_0\) and the estimate on
+\(\Zc_0\) still apply. In particular if
+\(\cm(F)>L_z(F)\), then for every such \(\lambda\)
+\[
+                     \gess(F(Z,V_\lambda)^*)=1/\cm(F).          \tag{10}
+\]
+The term removed in (8) need not be compact.
+Equation (9) derives from its location in a reducing
+subspace of the induced pair.
+
+\lbl{Scope.}
+Equations (9)--(10) also hold for bidisk algebra rows
+with a positive lower bound, by uniform polynomial
+approximation. The passage to dots alone does not
+give these equations for arbitrary \(H^\infty\) symbols.
+
+\newpage
+\pdfbookmark[0]{Longer backward shifts}{long}
+\sect{05\quad ABSORBING THE SLICE TERM}{Adding successively longer finite shifts}
+One may include the cost \(L_z(F)\) in a limit of the
+backward shift tests themselves. Set \(a_n=v^n a\)
+and let \(Z_n,R_n\) denote the restrictions of the
+same two ordinary shifts to \(\calL_{a_n}\). We have
+\[
+ \boxed{\displaystyle
+         \cm(F)=\lim_{n\to\infty}
+             \frac{1}{\gess(F(Z_n,R_n)^*)}.}                    \tag{11}
+\]
+For the proof use the orthogonal sum
+\[
+   \calL_{a_n}=\calL_a\oplus\bigoplus_{j=1}^n v^j a\,\hoz .
+\]
+Indeed the added terms are exactly the first \(n\)
+backward steps including the starting term, with all
+their \(z\) shifts. Orthogonality follows fiberwise
+from inner multiplication in \(v\).
+On the new summands \(R_n\) maps the copy at \(j\)
+to the copy at \(j-1\), using \(U\) for the copy at zero.
+The first operator preserves every summand and is
+the disk shift on each added copy.
+
+Consequently the induced subspace \(\Zc_0^\perp\)
+of the original summand still reduces both operators
+after taking dots. The only connection to the new copies
+uses \(\dot U\), with range in \(\Zc_0\).
+If \(\cm(F)>L_z(F)\), the cost on this reducing part is
+already \(\cm(F)\) by the proof of (9), so (5) proves
+(11) with equality at every \(n\) in this case.
+
+For the remaining case the sum of added copies is invariant
+under both adjoints. In reverse order these adjoints act
+as the disk backward shift in \(z\) and the adjoint of the
+finite forward shift \(J_n\) in the other index.
+The next page shows the cost in the limit is at least
+\(L_z(F)\). Together with (5) this proves (11).
+
+\newpage
+\pdfbookmark[1]{The disk cost}{costdisk}
+\sect{05\quad THE SLICE LIMIT}{Why the constant is exact}
+Fix \(\zeta\in\T\). In the new copies take a unit vector
+in \(\C^n\) times the normalized disk Hardy kernel at
+\(r\zeta\). These vectors tend weakly to zero as
+\(r\uparrow1\). The disk backward shift acts on the kernel
+by the scalar \(r\bar\zeta\), so
+\[
+         \gess(F(Z_n,R_n)^*)\le\gamma(F(\zeta,J_n)^*).
+\]
+On increasing \(n\) the right side decreases to the
+minimum modulus of the adjoint of disk multiplication
+by \(F(\zeta,\cdot)\), since ordinary polynomials are dense
+and the finite spaces are invariant under the adjoint.
+
+\lbl{The disk identity.}
+For a disk row \(f\), this last minimum modulus equals
+\(1/\cm_\D(f)\). We include the short lifting argument.
+A bounded column gives a Hardy operator right inverse.
+Conversely, suppose the least Hardy right inverse norm is
+\(K<\infty\). It is attained by choosing solutions
+orthogonal to the kernel. On each \(t^k H^2(\D)\)
+one has the same bound by the shift isometry.
+
+For a finite chain of these subspaces take a norm
+\(\le K\) right inverse preserving the chain as in
+(15) of \emph{Division with prescribed congruences on
+the bidisk}. To recall the extension from a smaller
+space to a larger one, let \(B\) be the minimum norm
+inverse on the larger space. The difference of the
+old inverse and \(B\) takes values in the kernel with
+norm at \(x\) bounded by \(\n{(K^2 I-B^*B)^{1/2} x}\)
+by orthogonality. Factor through that square root
+with a contraction and extend the contraction by zero.
+Adding back \(B\) proves the extension.
+
+Weak operator compactness gives a right inverse
+preserving the entire chain. The averages of its
+translates \(S^{*k} T S^k\) have a weak operator
+cluster point commuting with the shift, as in (17)
+of the same note. It is multiplication by its column
+at one, bounded by \(K\) by evaluation on kernels.
+This proves the identity and finishes (11). \done
+
+\newpage
+\pdfbookmark[0]{Both unitary parts}{max}
+\sect{06\quad THE SECOND RESULT}{Removing both unitary parts}
+Return to \(Z,V\) from (2). Let \(\Zc\) be the closed span
+of all common reducing subspaces of \(\dot Z,\dot V\)
+on which \(\dot Z\) is unitary. Define \(\Wc\) analogously
+using \(\dot V\), and put
+\[
+                 \LK=(\Zc+\Wc)^\perp .
+\]
+These definitions use only the pair. The subspaces
+\(\Zc,\Wc\) reduce both operators, with the designated
+operator unitary on each by surjectivity on the generating
+parts and closed range. The projections onto the two
+subspaces commute. Indeed any projection reducing the pair
+preserves each of these maximal spaces. The closed span
+of its image of a generating part is again reducing, with
+the specified operator onto there. Use the same argument
+for the complementary projection.
+
+In particular \(\Zc+\Wc\) is the orthogonal sum of
+\(\Zc\) and \(\Wc\cap\Zc^\perp\). Since
+\(\Zc_0\subset\Zc\), on \(\LK\) we have \(\dot V=\dot R\)
+with equality of adjoints too. Let \(L_w(F)\) be the
+slice cost with the coordinates interchanged.
+Equations (2), (4), (6) give
+\[
+ \cm(F)=\max\left\{L_z(F),L_w(F),
+       \ \gamma\big(F(\dot Z,\dot V)^*|_{\LK}\big)^{-1}\right\}. \tag{12}
+\]
+Use zero for the last cost if \(\LK=0\).
+For this identity we only need the two slice lower
+bounds, since each slice cost is at most \(\cm(F)\).
+
+\lbl{Theorem 2, in brief.}
+In a mixed Fourier realization, every vector of
+\(\LK\) belongs to the isometric part of a specific
+Hankel operator after passage to weakly null sequences.
+This operator gives a unitary equivalence with the
+corresponding space for the model reflected in the
+two coordinates.
+
+\newpage
+\pdfbookmark[0]{The four quadrants}{mixed}
+\sect{07\quad ON THE TWO CIRCLES}{The reflected realization}
+We use normalized Haar measure on \(\TT\) and the following
+subspaces of \(L^2\), specified by their Fourier indices:
+\[
+ \begin{array}{c|cc}
+      &z&w\\ \hline
+    H &\ge0&\ge0\\
+    \X&\ge0&<0\\
+    \Y&<0&\ge0
+ \end{array}
+\]
+Identify the space in \(z,v\) with \(\X\) via
+\(z^i v^j\mapsto z^i w^{-1-j}\).
+From Section 11 of the preceding measure note,
+\(\theta(z,v)=v a(z,v)\) is inner with the expansion
+\[
+ \frac{1+\theta(z,v)}{1-\theta(z,v)}
+          =1+2\sum_{k,l\ge1}\ft\mu(k,-l)z^k v^l .              \tag{13}
+\]
+Write \(T\) for unitary multiplication by \(\theta(z,\bar w)\)
+on the torus. Then \(T H\subset H\oplus\X\) and
+\(T^*H\subset H\oplus\Y\). Put
+\[
+       C=P_H T|_H,\qquad D=P_{\X}T|_H,\qquad
+                         D'=P_{\Y}T^*|_H .
+\]
+We have \(\calL_a=\overline{\rg D}\) in this realization.
+Indeed \(D(z^i w^j)=Z^i R^j a\) after the stated
+identification. In particular
+\[
+           D S_z=Z D,\qquad D S_w=R D                           \tag{14}
+\]
+for ordinary forward shifts on \(H\).
+
+Use primes for the other model \(\calL'=\overline{\rg D'}\).
+It comes from interchanging the two variables of the measure.
+The corresponding inner symbol in the mixed realization
+is \(\overline{\theta(z,\bar w)}\). The second coordinate
+\(W'\) acts by multiplication by \(w\) there. The first
+is \(V'=R'+U'E'\), with \(R'=P_{\Y}z|_{\calL'}\)
+and \(U',E'\) defined by interchanging the coordinates.
+
+\newpage
+\pdfbookmark[1]{Hankel relations}{hankel}
+\sect{07\quad THE HANKEL OPERATOR}{From one mixed quadrant to the other}
+Define \(B=P_{\Y}T^*|_{\calL_a}\).
+For \(q\in H\) we have \(T^* D q=q-T^* C q\).
+Consequently \(T^*\calL_a\subset H\oplus\Y\) and
+\[
+       BD=-D'C,\qquad \rg B\subset\calL',\qquad
+         B^* B+D D^*=I_{\calL_a}.                               \tag{15}
+\]
+The last identity follows by taking norms since the
+\(H\)-component of \(T^*|_{\calL_a}\) is \(D^*\).
+Interchange the variables to see that
+\(B^*=P_{\X}T|_{\calL'}\), with
+\(B B^*+D'D'^*=I_{\calL'}\).
+On the full quadrants the entries of
+\(P_{\Y}T^*|_{\X}\) between
+\(z^i w^{-1-j}\) and \(z^{-1-k}w^l\) are
+\[
+                      \ol{\ft\theta(i+k+1,j+l+1)} .
+\]
+Thus this is a Hankel matrix in both indices.
+
+We will need the relations
+\[
+ \begin{array}{ll}
+       B Z=R' B, & B V=W'B-D'E,\\
+       B^*W'=R B^*, &B^* V'=Z B^*-D E'.
+ \end{array}                                                      \tag{16}
+\]
+For the first, multiply \(T^* y\) by \(z\) and project
+on \(\Y\). For the second, in the mixed realization
+\[
+                     V y=w y-E y+T(E y).
+\]
+Here \(E y\) is the coefficient at \(w^{-1}\).
+After multiplying by \(T^*\), the last term belongs
+to \(H\), the middle term contributes \(-D'E y\),
+and the first gives \(W' B y\).
+The other two identities are obtained by using \(T\)
+in place of \(T^*\) with the two coordinates interchanged.
+
+\newpage
+\pdfbookmark[0]{A choice in the construction}{conditional}
+\sect{08\quad A PROPERTY OF THE FIXED MEASURE}{Every conditional measure is singular}
+We verify an additional feature of the construction
+in the preceding note. At every stage impose also
+\(\epsilon_j\supnorm{W_j}\le2^{-j}\), allowed in (9) there.
+The quantities \(W_j\) are fixed before choosing
+\(\epsilon_j\).
+The densities \(A_j\) in that construction have Haar
+marginals. In the difference \(A_j-A_{j-1}\) both
+absolute frequency indices tend to infinity with \(j\).
+
+For each fixed \(w\in\T\) the probability
+\(A_j(z,w)\dd m_\T(z)\) therefore has a weak limit
+\(\nu_w\). Each fixed Fourier coefficient becomes a
+polynomial in \(w,\bar w\) independent of all later stages.
+These weakly continuous probabilities disintegrate \(\mu\)
+by testing on trigonometric polynomials.
+Write \(Q_j=b_j(z)-b_j(w)\) as before. We claim
+\[
+           \sup_{w\in\T}\int |Q_j|^2\dd\nu_w
+               \le 2\epsilon_j\supnorm{W_j}+O(\epsilon_j^2).
+                                                                    \tag{17}
+\]
+Indeed the gaps let us use the density at step \(j\)
+in this integral. Recall its form, with \(b=b_j(z)\),
+\(c=b_j(w)\), \(A=A_{j-1}\):
+\[
+ A_j=A+2\re\sum_{k=1}^{K}C_k (b\bar c)^k,\qquad
+                         C_1=A-\epsilon_j W_j .
+\]
+Expand \(|b-c|^2\) and replace \(|b|^2,|c|^2\) by one
+also after combining factors of opposite signs. The
+pointwise multiplier errors are at most \(O(\epsilon_j^2)\)
+by the choice of \(\tau\) in (12) there. Every remaining
+nonzero power of \(b\bar c\) or its conjugate integrates
+to zero in \(z\) alone since \(N_j\) exceeds all coefficient
+degrees. The result integrates \(2(A-C_1)\), proving (17).
+
+\newpage
+\pdfbookmark[1]{The two variable continuity statement}{compact}
+\sect{08\quad THE RESULTING COMPACTNESS}{Restriction of the Hankel map}
+For fixed \(w\), \(|Q_j(\cdot,w)|^2\) tends weak-star to
+two in \(L^\infty(\T)\), by the high frequencies of
+\(b_j\) and its modulus tending uniformly to one.
+Thus (17) implies that \(\nu_w\) is singular for every
+\(w\). The identical assertion holds for the other
+conditional measures.
+
+For fixed \(k\), only finitely many \(\ft\mu(k,-l)\)
+are nonzero, and likewise for fixed \(l\).
+The same finite support on each axis-parallel line
+holds for \(\theta\) by expanding the inverse Cayley
+transform in (13). Indeed both degrees in the nonconstant
+terms on the right there are at least one.
+In particular the series in \(z\) on the right of
+(13) at \(v=\bar w\) is precisely the Herglotz transform
+of \(\nu_w\). This follows from
+\(\int \bar z^k\dd\nu_w(z)=\sum_l\ft\mu(k,-l)\bar w^l\).
+The one-variable version of Section 11 in the preceding
+note gives inner functions \(\theta(\cdot,\bar w)\)
+for every \(w\).
+
+Consequently \(v\mapsto\theta(\cdot,v)\) is continuous
+on the closed disk with values in \(\hoz\).
+It is weakly continuous by the polynomial coefficient
+functions and the unit ball bound. At every boundary point
+the norm of the value is one, giving strong continuity
+there. In the interior use analyticity.
+Thus \(\theta\) can be approximated uniformly in \(v\)
+in this Hilbert space norm by polynomials in \(z,v\),
+using Fej\'er means in \(v\).
+
+It follows that
+\[
+              D|_{\how}\ \text{and}\ D'|_{\hoz}
+                                 \ \text{are compact}.           \tag{18}
+\]
+In fact a polynomial symbol gives a finite rank map
+on \(q(w)\). The norm of the error is bounded by
+\(\sup_{v\in\T}\n{\theta(\cdot,v)-p(\cdot,v)}_{\hoz}\)
+by integrating first in \(z\). The other case reverses
+the variables.
+
+\newpage
+\pdfbookmark[0]{The isometric part}{isometric}
+\sect{09\quad A VANISHING ADJOINT}{What ordinary Hardy vectors can reach}
+We claim
+\[
+                     \dot D^*|_{\LK}=0 .                        \tag{19}
+\]
+Put \(J=P_{\LK}\dot D\).
+By (14) and (8), this intertwines the two ordinary
+forward shifts after passing to weakly null sequences
+with the isometries \((\dot Z,\dot V)|_\LK\).
+
+On \(\dot H\) the two ordinary shifts after passage
+to dots are doubly commuting isometries.
+Their joint defect, the product of the projections
+to the two adjoint kernels, is zero because the original
+product had rank one. Use the Wold decomposition in
+the first shift. Its pure part is the closed span of
+the shifts of the kernel of its adjoint. This kernel
+consists of classes of functions depending on \(w\)
+alone and their limits, by taking the induced projection.
+Thus \(J\) vanishes there by (18) and on the whole
+pure part by intertwining.
+
+The same conclusion for the pure part of the second
+shift uses \(D q(z)=U q\) and \(\rg\dot U\subset\Zc\).
+Both Wold decompositions reduce both shifts, and their
+projections commute by double commutation.
+It remains to consider the simultaneous unitary part.
+On that part the range of \(J\) is contained in
+\[
+                \bigcap_{k\ge0}(\dot Z\dot V)^k\LK
+\]
+by the intertwining. This intersection is zero.
+Indeed for two commuting isometries the intersection of
+the ranges of powers of the product is invariant under
+both factors. The product is onto there, so both
+isometries are onto there, and it reduces both.
+The definition of \(\LK\) excludes such a nonzero
+reducing subspace. Hence \(J=0\), proving (19).
+\done
+
+We use the same argument in the reflected model
+to get \(\dot D'^*|_{\LK'}=0\), with \(\LK'\)
+defined using \(V',W'\).
+
+\newpage
+\pdfbookmark[1]{The unitary identification}{dual}
+\sect{09\quad THEOREM 2}{The two models agree on the remaining part}
+With the single inner function of Section 8,
+\[
+ \boxed{\begin{gathered}
+     \dot B:\LK\longrightarrow\LK'\text{ is unitary},\\
+     \dot B\,\dot Z|_\LK=\dot V'\dot B|_\LK,\qquad
+     \dot B\,\dot V|_\LK=\dot W'\dot B|_\LK .
+ \end{gathered}}                                                 \tag{20}
+\]
+Moreover on \(\LK\) this map agrees with multiplication
+by \(\ol{\theta(z,\bar w)}\) in the induced ambient
+\(L^2\) spaces, by (19) and the two components of
+\(T^*|_{\calL_a}\) in (15).
+
+\lbl{Proof.}
+Equation (19) and (15) give isometry on \(\LK\).
+In (16) we have \(\dot B\dot Z=\dot R'\dot B\).
+Since \(\LK\) is invariant under \(\dot Z\), equality
+of the two norms in this formula gives
+\(\dot E'\dot B|_\LK=0\) by \(R'^*R'=I-E'^*E'\).
+Hence \(\dot R'\) can be replaced there by \(\dot V'\).
+Also \(\dot E|_\LK=0\) by Section 3, giving the
+second equality of (20).
+
+For the adjoints, take adjoints of the last two
+relations of (16):
+\[
+  \dot W'^* \dot B=\dot B\dot R^*,\qquad
+  \dot V'^*\dot B=\dot B\dot Z^*-\dot E'^*\dot D^* .
+\]
+On \(\LK\) use (8), (19).
+Therefore the image reduces both primed operators.
+It lies in \(\LK'\) since it has no nonzero common
+reducing part on which either coordinate is unitary.
+Here we use the commuting projection observation on
+page 10, applied to the image.
+
+The same proof in the reverse direction shows that
+\(\dot B^*\) maps \(\LK'\) isometrically into \(\LK\).
+By (15) with primes reversed, \(\dot B\dot B^*=I\)
+on \(\LK'\), giving surjectivity. \done
+
+\newpage
+\pdfbookmark[0]{Constrained test vectors}{sequences}
+\sect{10\quad AN ORDINARY SEQUENCE FORM}{A necessary condition on expensive rows}
+No ultrafilter is needed in the next statement.
+Suppose \(F\) is a polynomial row as on page 1 and
+\[
+                    \cm(F)>\max\{L_z(F),L_w(F)\}.
+\]
+Then there are weakly null unit vectors \(y_j\in\calL_a\)
+such that
+\[
+ \begin{aligned}
+    &\n{F(Z,R)^* y_j}\to 1/\cm(F),\qquad
+      \n{F(Z,V)^* y_j}\to 1/\cm(F),\\
+    &\n{D^* y_j}\to0,\qquad \n{B y_j}\to1 .
+ \end{aligned}                                                   \tag{21}
+\]
+For each fixed \(n\) their projections to \(z\)-degree
+at most \(n\) and to \(v\)-degree at most \(n\) tend
+to zero in norm.
+
+Indeed choose a weakly null sequence approaching
+the essential minimum in (2), as on page 4.
+For every free ultrafilter its class belongs to \(\LK\)
+because both reducing parts in Section 6 have a strict
+gap above the attained minimum, by (4) in each order.
+Equations (8), (15), (19) give the asserted limits along
+each ultrafilter and hence along the sequence.
+
+For the \(v\) projection, use that
+\(\dot E\dot R^k=0\) on \(\LK\) for every \(k\).
+For the \(z\) projection, the description on page 1
+shows that the first \(n+1\) coefficient functions in \(z\)
+of members of \(\calL_a\) have a common finite bound
+on their \(v\)-degrees. Indeed one may take the maximum
+degree among the corresponding first coefficients of
+\(a\), since \(R_0\) can only lower these degrees.
+Thus that projection on the subspace is finite rank.
+
+We may also replace \(V\) by any \(V_\lambda\) of
+Section 4 in (21), uniformly for \(|\lambda|\le1\)
+by the bounded polynomial dependence for a fixed row.
+
+\newpage
+\pdfbookmark[0]{Theorem D}{theoremd}
+\sect{11\quad APPLICATION TO THEOREM D}{The estimate that would suffice}
+For the one fixed \(a\) above it suffices to bound below
+the essential minimum modulus of \(F(Z,R)^*\) uniformly
+for polynomial rows with a prescribed length and
+pointwise bounds. Indeed (1) and the
+\link{https://doi.org/10.2307/1970375}{disk corona theorem}
+then give the uniform bidisk bound. Polynomial approximation
+of dilates and a normal limit give the full assertion.
+
+Equivalently one may just rule out sequences of polynomial
+rows \(F_j\) with those same bounds and unit vectors
+\(y_j\in\calL_a\) for which
+\[
+ \begin{gathered}
+      y_j\rightharpoonup0,\qquad \n{F_j(Z,R)^*y_j}\to0,\qquad
+           \n{B y_j}\to1,\\
+      \n{P_{z\le n} y_j}+\n{P_{v\le n} y_j}\to0
+                                       \qquad(n\text{ fixed}).
+ \end{gathered}                                                   \tag{22}
+\]
+If the uniform bound fails, apply (21) to each sufficiently
+expensive row, choosing a term with both low-degree
+projections through \(j\) and all norm errors below \(1/j\).
+Vanishing of those projections already implies weak
+convergence by polynomial density. Conversely (5) shows
+that (22) forces unbounded costs.
+
+\lbl{The fixed singular entry.}
+For any fixed bounded analytic corona row \(f\), use
+\(A=(\exp(-(1+zw)/(1-zw)),f\circ\Phi)\) from Section 14
+of the preceding note. Take \(F_j\) polynomial approximations
+to dilates of \(A\) with errors tending uniformly to zero
+and radii increasing to one, using a fixed normalization
+if needed. A positive lower bound in (1) for the essential
+minimum moduli of that sequence suffices for \(f\).
+This follows by the disk bound, normal limits and the
+rescaling in Theorem D.
+
+The argument removes the scalar correction and locates
+the remaining obstruction in (22). It does not exclude
+the simultaneous limits there.
+\end{document}

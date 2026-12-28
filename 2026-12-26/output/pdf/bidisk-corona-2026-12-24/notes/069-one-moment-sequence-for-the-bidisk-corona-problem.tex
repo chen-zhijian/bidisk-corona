@@ -1,0 +1,966 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={A single moment sequence for the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qtr}{\tau_N}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\dA}{\dd A}
+\newcommand{\dW}{\dd W}
+\newcommand{\sps}{S_{p,N}}
+\newcommand{\tps}{S_{p',N}}
+\newcommand{\pstar}{p_{\!*}}
+\newcommand{\bW}{\overline W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ang}{\vartheta}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\ranx}{\operatorname{ran}}
+\newcommand{\sep}{\operatorname{sep}}
+
+\newcommand{\Jt}{\mathfrak J}
+\newcommand{\Xn}{\mathfrak X}
+\newcommand{\Yh}{\mathcal Y}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Mat}{\mathbb M}
+\newcommand{\stp}{\sigma}
+\newcommand{\trN}{\tau}
+\newcommand{\uss}{\mathfrak u}
+\newcommand{\nnu}{\nu^\circ}
+\newcommand{\dualn}{\Jt^\circ}
+\newcommand{\On}{\mathrm{op}}
+\newcommand{\Hinf}{H^\infty}
+\newcommand{\Upp}{\Upsilon}
+
+\newcommand{\qX}{\mathfrak q}
+\newcommand{\Qn}{\mathfrak Q}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Xb}{\mathcal X}
+\newcommand{\PS}{\Psi}
+\newcommand{\psig}{\mathfrak e}
+\newcommand{\wH}{\mathcal H}
+\newcommand{\WT}{\Theta}
+\newcommand{\kkk}{\mathcal I}
+\newcommand{\smx}{\mathsf M}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\Hdisc}{H^2(\D)}
+
+\newcommand{\cN}{\mathcal N}
+\newcommand{\nh}{\mathfrak h}
+\newcommand{\cexp}{\mathfrak d}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\bQ}{\mathbf Q}
+\newcommand{\cat}{\mathsf c}
+\newcommand{\coM}{\mathcal I}
+\newcommand{\ess}{\operatorname*{ess\,sup}}
+\newcommand{\cTT}{\mathcal T}
+\newcommand{\cpw}{\mathfrak b}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\eu}{\mathrm e}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{The main result}{first}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+One moment sequence for the\\[2pt] bidisk corona problem\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+For a bounded holomorphic row \(F\) of any finite length put
+\[
+   \cm(F)=\inf_{FY=1}\supnorm Y,\qquad
+   K_L(F)=\sup_{0\ne u\in L}\ \inf_{\substack{FY=u\\Y\in L^m}}
+                      \frac{\n Y_2}{\n u_2}.
+\]
+Use holomorphic columns, Euclidean norms and \(+\infty\)
+for an empty infimum. Here \(L\) is a closed invariant subspace
+of \(H^2(\D^2)\). Write \(H^2\) for this Hardy space.
+
+\lbl{Theorem 1.}
+For any \(0<\eta<1\) there are positive rational numbers
+\(b_k\), \(k\ge1\), with \(\sum b_k<\eta\) and all moments finite.
+Form the formal power series
+\[
+         \gamma(x)=\sum_{r\ge1}\left(\sum_{k\ge1} b_k k^{r-1}\right)x^r ,
+ \qquad L_n=\{u\in H^2:u(x,\gamma(x))=0\bmod x^n\}.
+\]
+There is a single holomorphic self-map \(\Phi\) of the bidisk
+such that, with \(h(z,w)=\exp(-(1+zw)/(1-zw))\),
+\[
+ \boxed{\displaystyle
+     \cm(F)=\limsup_{n\to\infty} K_{L_n}(F\circ\Phi)
+           =\limsup_{n\to\infty} K_{L_n}\big((h,F\circ\Phi)\big) .} \tag{1}
+\]
+This holds for every bounded holomorphic row, even if the
+cost is infinite. For real Taylor coefficients of \(F\), one
+also has \(\cm(F)=\limsup_n K_{L_n}(F)\).
+
+Each \(L_n\) has codimension \(n\). Section 12 gives the finite
+matrix inequality left to prove. Even its two-entry version
+remains unresolved here.
+
+\newpage
+\pdfbookmark[0]{What is finite}{fin}
+\sect{01\quad TWO ENTRIES}{An inverse matrix of Taylor coefficients}
+Let \(J=J_n\) be the forward shift on \(e_0,\ldots,e_{n-1}\)
+with \(Je_{n-1}=0\), and form
+\[
+         B=\gamma(J),\qquad K=\sum_{j=0}^{n-1}B^j B^{*j},
+         \qquad P=K^{-1}.                                      \tag{2}
+\]
+All evaluations of analytic functions at \(J,B\) below use
+finite Taylor sums. These matrices can have large entries.
+The relevant inner product is \(v^*P u\).
+
+\lbl{Theorem 2.}
+The uniform bidisk corona problem for pairs is equivalent
+to the following assertion. For \(0<\delta\le1\) there is
+\(c_\delta>0\) so that, whenever \(\delta\le |F|\le1\)
+and \(F=(f_1,f_2)\), one has, for all \(n\),
+\[
+  \boxed{\displaystyle
+   \sum_{j=1}^2 f_j(J,B)^* P f_j(J,B)\ \ge\ c_\delta^2 P .}       \tag{3}
+\]
+One may restrict \(F\) in (3) to \(F_0\circ\Phi\) with
+\(\delta\le |F_0|\le1\). Equivalently one may test just
+real polynomials with the displayed pointwise bounds, allowing
+the constant to depend on \(\delta\).
+
+The inequality with the other order and the original Gram
+matrix,
+\[
+             \sum_j f_j(J,B) K f_j(J,B)^*
+                        \ \ge\ C_\delta^{-2} K ,
+\]
+follows from ordinary Hardy space division on the bidisk.
+This is the row estimate. The column estimate (3) involves
+the inverse Gram matrix. Sections 12--14 give the proof and
+the version for any finite number of entries.
+
+An alternative in Section 15 uses values at ordered points
+of one smooth real curve with slope at most \(\eta\).
+No derivative data are needed in that formulation.
+
+\newpage
+\pdfbookmark[0]{Symmetric weights}{symmetric}
+\sect{02\quad WEIGHTED DIVISION}{The part of the problem encoded in the moments}
+Write \(m_2\) for normalized Haar measure on \(\TT\).
+For \(P>0\) continuous on \(\TT\) and a nonzero analytic
+polynomial \(q\) define
+\[
+  \cpw_{P,q}(F)=\inf_{\substack{FY=q\\Y\in(H^2)^m}}
+             \left(\frac{\int P |Y|^2\dd m_2}{\int P |q|^2\dd m_2}\right)^{1/2}.
+\]
+Call \(P\) symmetric if \(P(\bar z,\bar w)=P(z,w)\).
+The main construction, proved in Sections 4--10, is
+\[
+     \boxed{\qquad
+     \limsup_n K_{L_n}(F)\ \ge\ \cpw_{P,q}(F)
+     \quad\text{for all symmetric }P,\ q,\ F .\qquad}             \tag{4}
+\]
+The coefficients of \(F\) and \(q\) may be complex.
+In the other direction, \(K_{L_n}(F)\le\cm(F)\), by multiplying
+a bounded solution by the target. Each jet condition is a
+finite set of continuous linear equations and is preserved
+by scalar bounded analytic multipliers.
+
+\lbl{Unrestricted weights.}
+For every bounded holomorphic row one has
+\[
+                 \sup_{P>0}\cpw_{P,1}(F)=\cm(F).                \tag{5}
+\]
+Here is a short separation proof. Normalize the weights to
+have integral one. If the left side is less than \(C\), take
+any finite list \(P_i\), including 1, of these weights.
+The vectors \((\int P_i|Y|^2)_i\) for \(FY=1\), enlarged
+coordinatewise upwards, form a convex set. It meets the
+open box \(\prod_i(-\infty,C^2)\). Otherwise a separating
+hyperplane with nonnegative coefficients, normalized to sum
+to one, contradicts the strict bound for the corresponding
+convex combination of the \(P_i\).
+
+\newpage
+\pdfbookmark[0]{Exact costs}{costs}
+\sect{03\quad FROM WEIGHTS TO COSTS}{The role of joint reflection}
+The intersections given by the box argument yield closed
+constraints \(\int P_i|Y|^2\le C^2\) with the finite intersection
+property in a weakly compact \(H^2\) ball. There is one solution
+meeting every constraint. Testing by positive continuous
+densities gives \(|Y|\le C\) almost everywhere on \(\TT\),
+hence throughout the bidisk. This proves (5).
+
+For \(A^\#(z,w)=\overline{A(\bar z,\bar w)}\), if \(F^\#=F\)
+we may use only symmetric \(P\) in (5). Indeed, solve with weight
+\(S=(P+P^\#)/2\) and replace \(Y\) by \((Y+Y^\#)/2\).
+This keeps the equation, and the squared norm with weight
+\(P\) of the new column is at most that of \(Y\) with weight
+\(S\). Thus (4) gives the real assertion of Theorem 1.
+
+For general \(F\), the inequality \(P\le 2S\) gives
+\[
+      \cm(F)/\sqrt2\ \le\ \limsup_n K_{L_n}(F)
+                       \ \le\ \cm(F).                          \tag{6}
+\]
+Section 11 will obtain (1) exactly by applying Theorem D's
+rescaling at a boundary point different from its reflection.
+The polynomial target \(q\) in (4) separates the two points.
+
+\lbl{Proof plan for (4).}
+The construction first approximates a weight by the modulus
+squared of a holomorphic factor whose zero set has one local
+branch at the origin. A small deformation turns this into a
+smooth branch. Long Taylor restrictions on such branches force
+division by the original factor in the weak limit.
+The coefficients of the smooth branch can be prescribed as
+moments by adding a finite positive measure far out on the
+positive integers. This last step is responsible for the
+particular series in Theorem 1.
+
+\newpage
+\pdfbookmark[0]{Polynomial factors}{poly}
+\sect{04\quad A POLYNOMIAL CURVE}{A weight with all zeros near the origin in one variable}
+Fix a real polynomial \(H\) with \(H(0)=0\) and set
+\(v=w-H(z)\). Choose \(0<r<1\) with \(|H(z)|<1/8\)
+for \(|z|\le r\). For symmetric \(P\) and arbitrarily small
+\(\alpha>0\), we will arrange
+\[
+ e^{-\alpha}P\le |a p|^2\le e^\alpha P\quad\text{on }\TT ,
+ \qquad p=z^J C(1/z,v)+\tau v^2,                              \tag{7}
+\]
+where \(a\) is an analytic unit on a neighborhood of \(\Bds\),
+\(C(Z,0)=1\), and \(C\) is a real polynomial.
+The odd integer \(J\) may be taken arbitrarily large after
+\(C\) is fixed. Take \(0<\tau\) small after choosing \(J\).
+
+First approximate \(\tfrac12\log P\) uniformly by
+\[
+                 \re\{g(z,w)+R(1/z,w-H(z))\},
+       \qquad R(Z,0)=0 .
+\]
+Indeed symmetric real trigonometric polynomials have real
+Fourier coefficients. Collect mixed terms as real parts
+of \(z^{-l}w^b\), \(l,b>0\). Substitute \(w=v+H(z)\).
+Terms with nonnegative powers of \(z\) go into \(g\).
+Pure negative powers of \(z\) may be reflected.
+All other terms go into \(R\), giving real polynomial
+coefficients throughout.
+
+Put \(a=\exp g\). Approximate \(\exp R(Z,v)\) by a Taylor
+polynomial in \(R\), uniformly on
+\[
+      |Z|\le1/r,\qquad |v|\le 2+\max_{\bd}|H| .
+\]
+Choose the error small enough to give a polynomial \(C\)
+without zeros on this compact set and to leave room in (7)
+for the last perturbation. This proves (7).
+
+\newpage
+\pdfbookmark[0]{All sheets}{sheets}
+\sect{05\quad PROPAGATION}{Why a local equation controls every sheet}
+Write \(d=\deg_Z C\). Require \(J-d\ge3\) and \(J>2d\).
+For fixed \(|w|\le1\), the polynomial \(p(\cdot,w)\)
+has exactly \(J\) roots in \(|z|<r\) and no others in
+\(\bd\), counted with multiplicity. On \(r\le|z|\le1\)
+the first term is bounded away from zero, and its winding
+number on \(|z|=r\) is \(J\). To see the latter, contract the
+second argument of \(C\) to zero. Choose \(\tau\) uniformly
+small. The same conclusions hold with \(v\), instead of \(w\),
+held fixed in \(|v|\le1/2\).
+
+Near the origin in \((z,v)\) coordinates use \(z=t^2\)
+and \(v=t^J y\). After division by \(t^{2J}\) the equation is
+\[
+                  C(t^{-2},t^J y)+\tau y^2=0 .
+\]
+It is analytic at zero since every term of \(C-1\) contains
+\(v\) and \(J>2d\). The two simple roots at zero give two
+analytic solutions for \(y\). The change \(t\mapsto-t\)
+interchanges the two determinations of \(v\), since \(J\)
+is odd. The local curve therefore has one irreducible branch.
+There are only two sheets over small nonzero \(z\) near the
+origin, by the order two of \(p(0,v)\).
+
+Suppose a holomorphic \(u\) on \(\sq\) vanishes on this branch.
+Then \(p\) divides \(u\) locally. At \(v=0\) all \(J\)
+roots coincide at zero. Thus for sufficiently small \(v\)
+it divides \(u(z,H(z)+v)\) at all the roots in \(|z|<r\),
+where the divisor in these coordinates is \(p(z,H(z)+v)\).
+
+\newpage
+\pdfbookmark[0]{The division argument}{divide}
+\sect{05\quad CONTINUED}{Division on the bidisk and in Hardy space}
+This divisibility persists for \(|v|<1/2\).
+For \(|z|<r\), form the Cauchy integral in \(\zeta\) over
+\(|\zeta|=r\) of
+\[
+       \frac{u(\zeta,H(\zeta)+v)}
+            {p(\zeta,H(\zeta)+v)(\zeta-z)}
+            \,\frac{\dd\zeta}{2\pi i}.
+\]
+It is holomorphic in \(z,v\). After multiplication by
+\(p(z,H(z)+v)\) it agrees with \(u(z,H(z)+v)\) for small
+\(v\), hence throughout the indicated range.
+
+In particular the quotient is holomorphic on \(|z|<r\),
+\(|w|<1/4\), since there \(|v|<1/2\).
+Apply the same Cauchy integral argument with \(w\) fixed
+and variable in \(\D\), using the circle \(|\zeta|=r\)
+again. Together with the absence of roots in \(r\le|z|<1\),
+this gives \(u/p\) holomorphic on \(\sq\).
+
+Finally, if \(u\in H^2\), the lower bound on \(|p|\)
+on \(r\le|z|\le1,\ |w|\le1\) gives
+\[
+                        u/p\in H^2.                           \tag{8}
+\]
+Indeed the integral means on circles in \(z\) of radii
+larger than \(r\) suffice to bound the Hardy norm.
+
+\lbl{Why the polynomial \(H\) is free.}
+The argument only needs \(H\) small on the inner disk
+\(|z|\le r\). Its values near \(|z|=1\) can be very large.
+This allows use of an arbitrarily long Taylor polynomial
+from the previous stage in the construction of the measure.
+Choosing the compact set for the exponential approximation
+before choosing \(J\) is important.
+
+\newpage
+\pdfbookmark[0]{Deformed equations}{deform}
+\sect{06\quad A SMOOTH BRANCH}{Long Taylor conditions under a degeneration}
+Fix an integer \(s\ge1\). Increase the odd \(J\) in (7)
+so \(J-d>2(s+1)\) as well. For integers \(T\to\infty\)
+put
+\[
+    p_T=p-\tau T^{-(s+1)}(v-T^{-s}z).
+\]
+At the origin its derivative in \(w\) is nonzero.
+Let \(w=\phi_T(z)\) be the analytic germ there with
+\(p_T(z,\phi_T(z))=0,\ \phi_T(0)=0\). Write \(L(\phi,n)\)
+for the space specified by the first \(n\) Taylor conditions
+along an arbitrary such germ or formal series.
+
+\lbl{Lemma 3.}
+If \(T_j,n_j\to\infty\), \(u_j\in L(\phi_{T_j},n_j)\)
+are bounded in \(H^2\) and converge weakly to \(u\), then
+\(u\in pH^2\).
+
+\lbl{Proof.}
+The convergence is locally uniform. On a small circle
+\(|v|=r_0\) and for \(|z|\) sufficiently small, \(p_T\)
+has no zeros for all large \(T\), and it has two zeros
+inside in the variable \(v\). The same holds for \(p\).
+Form the product of \(u_j(z,H(z)+v)\) over the two roots
+of \(p_{T_j}\), with multiplicities. These products are
+holomorphic in \(z\) on one fixed disk and converge there
+locally uniformly to the analogous product for \(p,u\).
+For example the sums of the values and of their squares
+are contour integrals against
+\((\partial_v p_T)/p_T\) divided by \(2\pi i\).
+
+One root gives the prescribed germ, so the product vanishes
+to order at least \(n_j\) at zero. The limiting product is
+identically zero. On the parametrization in Section 5 the two
+factors are exchanged by \(t\mapsto-t\), so \(u\) vanishes
+on the branch. Now use (8). \done
+
+\newpage
+\pdfbookmark[0]{A positive measure}{catalan}
+\sect{07\quad THE MOMENT CALCULATION}{A fixed positive measure after rescaling}
+Let \(D(z)=\sum_{k\in E}\beta_k z/(1-kz)\), where \(E\)
+is a finite subset of the positive integers and \(\beta_k>0\).
+The empty sum is allowed. In (7) take for \(H\) the Taylor
+polynomial of \(D\) through degree \(s+1\). Write
+\[
+     \psi_T(t)=T^{s+1}\big(\phi_T(t/T)-H(t/T)\big).
+\]
+The equation becomes
+\[
+  \psi_T=t+\psi_T^2+
+   \tau^{-1} T^{2(s+1)}(t/T)^J
+                        C(T/t,T^{-(s+1)}\psi_T).
+\]
+The last term is polynomial in \(t,\psi_T\) with coefficients
+tending to zero. By the analytic implicit function theorem
+or recursion, the Taylor coefficients of \(\psi_T\) tend
+to those of \(\psi=t+\psi^2,\ \psi(0)=0\). The same holds for
+\[
+                   T^{s+1}\big(\phi_T(t/T)-D(t/T)\big)          \tag{9}
+\]
+because the first omitted Taylor term of \(D\) has degree
+at least \(s+2\).
+
+The limiting series has the moment representation
+\[
+ \frac{1-\sqrt{1-4t}}2
+  =\int_0^4 \frac{t}{1-xt}\,
+                \frac{1}{2\pi}\sqrt{\frac{4-x}{x}}\,\dd x .
+                                                               \tag{10}
+\]
+Indeed the substitution \(x=4u\) and the beta integral
+give moment \(j\) equal to \(\binom{2j}{j}/(j+1)\).
+These are the coefficients of \(t^{j+1}\) on the left.
+Only strict positivity of the density on an interval and
+finiteness of its moments are used in the next step.
+
+\newpage
+\pdfbookmark[0]{Integer support}{integer}
+\sect{08\quad POSITIVE ADDITIONS}{Matching an arbitrary finite number of moments}
+Fix \(n\ge2\), with \(T\) still free. The vector of coefficients
+of \(t^1,\ldots,t^n\) in (10) lies in the interior of the
+positive cone generated by
+\[
+                    u(x)=(1,x,\ldots,x^{n-1}),\quad 0<x<4 .
+\]
+Indeed every nonzero linear functional nonnegative on the
+curve has strictly positive integral in (10). Compactness of
+the set of such functionals of norm one gives interior in
+the closed cone. A small simplex around the vector can be
+approximated by points of the cone while still enclosing it.
+
+Consequently a fixed finite list \(x_i\in(0,4)\) suffices
+to contain a neighborhood of the vector in its positive cone.
+This remains true with a smaller neighborhood for small changes
+in the \(x_i\), by using the same combinations for the vertices
+of the simplex. Take \(k_i=\lfloor T x_i\rfloor\) and use
+the vector of (9) for large \(T\). We obtain nonnegative
+\(c_i\) with \(\sum c_i\to1\) and
+\[
+         \phi_T(z)=D(z)+T^{-s}\sum_i c_i
+                       \frac{z}{1-k_i z}\pmod{z^{n+1}} .       \tag{11}
+\]
+In fact \(u(k_i/T)\) are the moment vectors in the scaled
+variable. The nodes \(k_i\) tend to infinity. The changes
+of all coefficients through degree \(s\) tend to zero since
+they are \(O_s(T^{-1})\) or smaller.
+
+For a strict open condition on finitely many coefficients,
+one may approximate the new positive masses by positive
+rationals, and fill any finitely many gaps in the support
+with arbitrarily small positive rational masses. We will
+make this change only after fixing the integer \(n\) and
+verifying an open condition for the exact coefficients.
+
+\newpage
+\pdfbookmark[0]{Compactness}{compact}
+\sect{09\quad UNIFORMITY}{Keeping an open condition for a family of rows}
+In each finite length use the compact metrizable space
+of rows \(\supnorm F\le1\) with compact-open convergence.
+The function \(F\mapsto\cpw_{P,q}(F)\) is lower semicontinuous.
+Indeed a uniform cost bound gives a bounded sequence of
+solutions in ordinary \(H^2\), and a weak limit solves the
+limiting equation, with the same weighted bound.
+
+Fix a compact set \(\mathcal E\) of such rows on which
+\(\cpw_{P,q}(F)>C_0\) for one symmetric \(P\), one \(q\)
+and \(C_0>0\). In (7) take \(\alpha>0\) so small that
+\(\cpw_{P,q}> e^\alpha C_0\) on \(\mathcal E\). This is
+possible by compactness. For any initial \(D,s\) as above,
+construct \(p,p_T,\phi_T\) by Sections 4--7. Then
+\[
+       K_{L(\phi_T,n)}(F)> C_0\quad(F\in\mathcal E)             \tag{12}
+\]
+for all sufficiently large \(n,T\).
+
+Otherwise take \(n_j,T_j\to\infty\) and counterexamples
+\(F_j\to F\in\mathcal E\). Use the convergent targets
+\(u_j=a p_{T_j}q\) belonging to the prescribed spaces.
+There are columns \(Y_j\) there with
+\[
+       F_jY_j=u_j,\qquad \n{Y_j}_2\le (C_0+1/j)\n{u_j}_2 .
+\]
+Pass to a weak limit. Lemma 3 on each component gives
+\(Y=p a V\) with \(V\in(H^2)^m\), using invertibility of \(a\).
+Thus \(FV=q\) and
+\(\n{paV}_2\le C_0\n{paq}_2\).
+By (7), \(\cpw_{P,q}(F)\le e^\alpha C_0\), a contradiction.
+Importantly one can fix \(n\) large and then send \(T\)
+arbitrarily far out in (11).
+
+\newpage
+\pdfbookmark[0]{One sequence}{one}
+\sect{10\quad DIAGONAL SELECTION}{The same coefficients for every row}
+For fixed \(n\), \(K_{L(\phi,n)}(F)\) is lower semicontinuous
+jointly in \(F\) and the first \(n-1\) coefficients of \(\phi\).
+Indeed the jet map to \(\C^n\) depends continuously in norm
+on the coefficients and has a fixed right inverse using
+polynomials in \(z\) alone. Any target in the limiting kernel
+can therefore be approximated in norm by targets in the
+varying kernels. Bounded solutions pass to a weak limit
+as before. Compactness of \(\mathcal E\) now makes (12)
+an open condition on the finite coefficient list.
+
+Use countable dense lists of symmetric positive weights
+and nonzero polynomials \(q\), all positive rational thresholds
+\(C_0\), and all row lengths. For each, exhaust the open set
+\(\{\cpw_{P,q}>C_0\}\) by compact subsets. Enumerate these
+tasks with repetitions so each occurs infinitely often.
+
+At stage \(j\), start with the finite measure already chosen.
+Take \(s\ge j\) large enough to include all earlier coefficient
+conditions. Choose a new \(n\) larger than all previous ones
+by Section 9, then \(T\) by Section 8. Impose (12) and
+choose positive rational masses, filling every gap up to the
+new largest node. Never alter a mass already chosen.
+Require all changes through degree \(s\) to be less than
+\(\eta 2^{-j-1}\) and small enough to stay inside all previous
+open conditions. More precisely, after each step reserve a
+closed coefficient box around the current vector inside the
+new open condition. At each later step \(\ell>j\) spend less
+than \(2^{j-\ell-1}\) of its radius in the indicated coordinates.
+
+This gives finite moments of all orders and total mass less
+than \(\eta\). Every reserved condition survives. This proves
+(4) for the lists. Approximation of \(P,q\) extends it to
+all \(P,q\) by weak compactness of bounded solutions.
+Scaling handles any bounded \(F\).
+
+\newpage
+\pdfbookmark[0]{Theorem D}{theoremd}
+\sect{11\quad THEOREM D}{A rescaling at two different angles}
+Here are the maps in (1). Put \(A_r(x)=(r+x)/(1+rx)\).
+Choose \(r_j\uparrow1\) so that
+\(\rho_j=(1-r_j)/(1+r_j)\) satisfies
+\(\rho_{j+1}/\rho_j\to0\).
+Write
+\[
+       U_j(z,w)=(iA_{r_j}(z),-iA_{r_j}(w)),\qquad q_*=(i,-i).
+\]
+Then \(U_j\to q_*\) locally uniformly and \(h\circ U_j\to0\).
+Indeed on compact sets \(|1-A_{r_j}(z)A_{r_j}(w)|=O(1-r_j)\)
+and \(1-|A_{r_j}(z)A_{r_j}(w)|^2\gtrsim1-r_j\).
+These bounds give divergence of the real part in the exponent
+before the minus sign.
+
+Write \(s=(1+iz)/(1-iz)\) and let \(d_j=\sqrt{\rho_j\rho_{j+1}}\),
+\(d_0>d_1\). With
+\[
+     Y_j=\frac{s}{s+d_j}-\frac{s}{s+d_{j-1}},
+      \qquad
+     \Phi(x)=\sum_{j\ge1}Y_j(x)^2 U_j^{-1}(x)
+\]
+we have \(\re(1/Y_j)\ge1\), since its numerator after
+division is \(s+d_j+d_{j-1}+d_jd_{j-1}/s\) and the
+denominator is \(d_{j-1}-d_j\).
+Consequently \(\sum |Y_j|^2\le\sum\re Y_j\le1\),
+with locally uniform tail control by telescoping.
+This gives a self-map of the open bidisk.
+
+Since \(s(U_j(x))=\rho_j(1-z)/(1+z)\),
+\(Y_j\circ U_j\to1\) locally uniformly. The sum of the
+absolute values of the other coefficients tends to zero
+there. We conclude that
+\[
+                         \Phi\circ U_j\longrightarrow\id .        \tag{13}
+\]
+
+\newpage
+\pdfbookmark[0]{Separating the weights}{separate}
+\sect{11\quad EXACT RECOVERY}{A linear polynomial separates the two limits}
+Let \(G\) be either row in (1), and suppose
+\(\limsup_n K_{L_n}(G)<C<\infty\). Take any positive continuous
+probability density \(P\) on \(\TT\). Let \(P_j\) be its
+pushforward density by \(U_j\). This is again continuous and
+strictly positive, since \(U_j\) acts by circle diffeomorphisms.
+
+Take \(q(z,w)=(1-iz)/2\), so \(q(q_*)=1\) and
+\(q(\overline{q_*})=0\). By (4) with \(S_j=P_j+P_j^\#\)
+there exist \(Y_j\) with \(G Y_j=q\) and
+\[
+ \int |Y_j\circ U_j|^2 P\dd m_2
+ \le\int |Y_j|^2 S_j\dd m_2
+ \le C^2\int |q|^2 S_j\dd m_2\longrightarrow C^2,              \tag{14}
+\]
+where the last limit concerns the rightmost expression.
+Indeed \(U_j\to q_*\) almost everywhere on \(\TT\).
+For each fixed \(j\) the automorphisms induce bounded
+composition on \(H^2\), by the bounded boundary change of
+density and polynomial approximation.
+
+The columns in the first integral are bounded in \(H^2\).
+Pass to a weak limit. By (13) and \(h\circ U_j\to0\),
+the coordinates corresponding to \(F\) give a solution of
+\(FV=1\) of weighted norm at most \(C\).
+Thus (5) gives \(\cm(F)\le C\).
+The reverse bounds follow by composing a bounded solution
+with \(\Phi\) and, if needed, adding a zero first component.
+This proves (1). \done
+
+The point \(q_*\) is chosen on \(zw=1\) so that the singular
+entry disappears, while reflection takes it to another point.
+This is how a single real moment sequence gives the exact
+complex cost after one fixed rescaling.
+
+\newpage
+\pdfbookmark[0]{The finite tests}{matrices}
+\sect{12\quad QUOTIENT NORMS}{A finite complex for any row length}
+Let \(R_n:H^2\to\C^n\) extract the coefficients through
+degree \(n-1\) of \(u(x,\gamma(x))\).
+Then \(R_n(z^a w^b)=B^b e_a\) for \(a<n\), and zero
+for \(a\ge n\), with \(B\) as in (2).
+Summing outer products over the monomial basis gives
+\(R_nR_n^*=K\). Thus the quotient norm of \(d\) is
+\[
+                  |d|_P^2=d^*P d .
+\]
+In fact \(R_n^*P d\) is its least norm lift.
+Multiplication by any bounded holomorphic \(f\) acts
+on the quotient as \(f(J,B)\).
+
+For a row \(F\), let \(D_j\) denote Koszul contraction by
+the row on degree \(j\) exterior powers of \(\C^m\), acting
+on functions or on the jet quotient. Explicitly,
+\[
+   D_j(v_1\wedge\cdots\wedge v_j)
+      =\sum_{\ell=1}^j(-1)^{\ell-1}(Fv_\ell)
+                    v_1\wedge\cdots\widehat v_\ell\cdots\wedge v_j .
+\]
+Thus \(D_1=F\), \(D_1D_2=0\), and the quotient operators
+use the commuting matrices \(f_i(J,B)\).
+Use standard orthonormal exterior bases and sum the squared
+\(P\)-norms of the components.
+
+Define \(E_n(F)\) to be the smallest constant for the
+following finite problem, allowing \(+\infty\):
+\[
+   D_1 u=0\quad\Longrightarrow\quad
+     \exists v\quad D_2v=u,\quad |v|_P\le E_n(F)|u|_P .           \tag{15}
+\]
+For a row with \(F(0)\ne0\), one entry is a unit in the
+truncated polynomial algebra, so each finite problem
+is solvable. Uniformity in \(n\) is the issue.
+
+\newpage
+\pdfbookmark[0]{Lifting a cycle}{cycles}
+\sect{13\quad THE LIFT}{How the second differential enters}
+For any \(\delta\le |F|\le1\) we have
+\[
+    E_n(F)\le\cm(F),\qquad
+    K_{L_n}(F)\le K_{H^2}(F)(1+E_n(F)).                        \tag{16}
+\]
+For the first bound, a bounded analytic solution \(Z\)
+gives \(v=Z\wedge u\) in the quotient. Wedging has norm
+at most \(\supnorm Z\), by applying it to least norm lifts.
+The identity \(D_2(Z\wedge u)=(FZ)u-ZD_1u\) proves the claim.
+
+For the second, solve \(F Y=x\in L_n\) first in ordinary
+Hardy space. The image \(u\) of \(Y\) in the quotient
+satisfies \(D_1u=0\). Choose \(v\) as in (15), and let
+\(V\) be its least norm lift. Then \(Y-D_2V\in L_n^m\)
+still solves the equation and has norm at most
+\((1+E_n(F))\n Y_2\), since \(\n{D_2}\le1\) on the Hardy
+spaces. This proves (16).
+
+Here we use the ordinary Hardy bound \(K_{H^2}(F)\le C_\delta\).
+See \link{https://doi.org/10.1016/S0024-3795(03)00505-6}
+{Trent's bidisk \(H^2\) corona theorem}.
+The separate note \emph{Fourier subspaces and the bidisk
+corona problem}, Sections 2--4, also gives the Hardy bound
+by a boundary argument.
+
+Combining (6) and (16), a uniform bound in (15) over all
+normalized rows of length \(m\) and all \(n\) is equivalent
+to the uniform corona assertion for that same length.
+By (1) it suffices to use the rows \(F\circ\Phi\).
+One may alternatively use \((h,F\circ\Phi)\) since the upper
+norm is then at most \(\sqrt2\) and the inequality in (16)
+uses \(1+\sqrt2 E_n\) in place of \(1+E_n\).
+
+\newpage
+\pdfbookmark[0]{Two generators}{pair}
+\sect{14\quad THE COLUMN INEQUALITY}{A positive matrix of order \(n\)}
+When \(m=2\), the map \(D_2\) is
+\[
+           d\ \longmapsto\
+        \begin{pmatrix}-f_2(J,B)d\\ f_1(J,B)d\end{pmatrix}.
+\]
+It maps onto the kernel of \(D_1\) and is injective, since
+some \(f_j(J,B)\) is invertible. Thus (15) with \(E_n\le 1/c\)
+is exactly (3). This proves the first two assertions of
+Theorem 2. For comparison, ordinary Hardy division for a
+lift of an arbitrary target descends to the quotient with
+the same bound. Duality in that quotient gives the row
+inequality stated in Section 1.
+
+\lbl{Restricting the coefficients.}
+Here is a reduction valid at every row length.
+We may assume \(F(0)=(a,0,\ldots,0)\), \(a>0\), after a
+constant unitary. Set
+\[
+  b(z)=((1-iz)/2)^d,\qquad
+  Q_r(z,w)=F\big(b(z)A_{-r}(-iz),b(z)w\big),
+  \qquad W_r=Q_r+Q_r^\#-F(0).
+\]
+At each \(z\) one of \(|b(z)|,|b^\#(z)|\) is at most
+\(2^{-d/2}\). The corresponding term differs from \(F(0)\)
+by at most \(2\cdot 2^{-d/2}\), by Schwarz's lemma applied
+on radial disks. Taking \(d\) large gives
+\(\delta/2\le|W_r|\le2\) and \(W_r^\#=W_r\).
+
+A uniform bound for normalized real polynomial data gives
+one for \(W_r\) by dilation, uniform polynomial approximation
+on \(\Bds\), normalization and normal limits. The constants
+may use a smaller fixed lower bound, for instance \(\delta/8\).
+Finally \(W_r(iA_r(z),w)\to F(z,w)\) locally uniformly as
+\(r\uparrow1\). Another normal limit proves the assertion.
+For real polynomial rows (4) and Section 3 give the needed
+cost from (16) directly. \done
+
+\newpage
+\pdfbookmark[0]{Ordinary points}{points}
+\sect{15\quad EVALUATIONS}{One increasing curve and arbitrarily small samples}
+On \(-1<x\le0\) set
+\[
+                  g(x)=\sum_{k\ge1} b_k\frac{x}{1-kx}.
+\]
+This function is smooth from the left at zero and satisfies
+\(g(0)=0\).
+More explicitly, for \(j\ge1\),
+\[
+     g^{(j)}(x)=j!\sum_k \frac{b_k k^{j-1}}{(1-kx)^{j+1}}>0,
+            \qquad 0<g'(x)<\eta .
+\]
+The convergence up to zero follows from the finite moments.
+Its Taylor series there is \(\gamma\), of radius zero since
+the support of the positive masses is unbounded.
+It also extends to a Pick function on the upper half-plane,
+as each real fractional linear summand preserves that
+half-plane and the series converges locally uniformly.
+
+Fix \(n\) and use points \(x_l=-l t\), \(1\le l\le n\),
+where \(0<t<1/n\). Write \(E=\{(x_l,g(x_l))\}\) and let
+\(L_E\) consist of the functions vanishing at \(E\).
+Then
+\[
+                   K_{L_n}(F)\le\liminf_{t\downarrow0}K_{L_E}(F).
+                                                               \tag{17}
+\]
+Indeed, take the successive divided differences of
+\(u(x,g(x))\) at the first \(j+1\) points, \(0\le j<n\).
+These functionals converge in operator norm to the
+components of \(R_n\). For fixed \(n\), Taylor remainders
+are uniform on the Hardy unit ball by interior Cauchy
+estimates and the derivative bounds for \(g\).
+The limiting map is surjective, so any target in its kernel
+has norm-convergent approximations in the varying kernels.
+Bounded solutions along a minimizing subsequence pass to
+a weak limit. This proves (17).
+
+\newpage
+\pdfbookmark[0]{The value matrix}{values}
+\sect{15\quad CONTINUED}{What remains for ordered real points}
+In the formulation using distinct points, replace \(K\) in
+(2) by
+\[
+          K_{lr}=\frac{1}{(1-x_l x_r)(1-g(x_l)g(x_r))}.
+\]
+Replace \(f_i(J,B)\) by the diagonal matrix
+\(A_i=\diag(f_i(x_l,g(x_l)))\).
+Evaluation is onto by univariate interpolation, and the
+Gram matrix of the evaluation functionals is \(K\).
+Thus the same quotient and lifting arguments apply.
+
+For example, a full proof for pairs would follow from
+\[
+          \sum_i A_i^* K^{-1} A_i\ge c_\delta^2 K^{-1}
+                                                               \tag{18}
+\]
+for \(\delta\le|F|\le1\), all \(n\) and arbitrarily small
+\(t>0\) for each fixed \(F,n\). Necessity follows by wedging
+with a bounded solution. Sufficiency follows by (17), (16)
+for the value quotient, and (6). In (18) all first coordinates
+and all second coordinates have the same strict ordering,
+and all the sample points may lie in any prescribed
+neighborhood of the origin. The corresponding criterion
+for longer rows is (15) with these substitutions.
+
+\lbl{Why a pointwise approximation is insufficient.}
+For fixed \(F,n\), every diagonal entry of \(A_i\) tends to
+\(f_i(0,0)\). But \(K\) tends to a rank-one matrix.
+After passing to divided differences, the action converges
+to the full triangular matrix \(f_i(J,B)\), retaining its
+higher Taylor coefficients. Replacing each diagonal matrix
+by its limit before measuring the error in the quotient
+norm would discard precisely these terms.
+
+The construction proves equivalences and an exact recovery
+of the cost. The unresolved step is a dimension-independent
+bound in (15), or (18) in the two-entry case.
+
+\end{document}

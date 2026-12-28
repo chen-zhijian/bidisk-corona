@@ -1,0 +1,1000 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Approximate squares and cubes in the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\aF}{\mathcal F}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\bx}[1]{\mathcal C(#1)}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\lay}{\mathsf L}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cost}{\mathfrak m}
+
+\newcommand{\Ar}{A(\bd^2)}
+\newcommand{\Adi}{A(\bd)}
+\newcommand{\X}{\mathcal X}
+\newcommand{\A}{A}
+\newcommand{\Ko}{\iota}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Et}{\mathcal E}
+\newcommand{\row}{\mathsf F}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\DD}{\Delta}
+\newcommand{\dtau}{\,d\tau}
+\newcommand{\sumi}{\sum_{i=1}^m}
+\newcommand{\ov}{\overline}
+\newcommand{\eone}{\mathbf e}
+\newcommand{\disk}{\mathsf d}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{A scalar sufficient condition}{main}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 18 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Approximate squares and cubes\\[2pt] in the bidisk corona problem\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Let \(K=\bd^2\) and \(A=\Ar\), the algebra of functions
+continuous on \(K\) and holomorphic in \(\D^2\). For a
+continuous function \(v\) set
+\[
+  \Delta(v)=\dist_{C(K)}(v,A),\quad
+  \Delta_\partial(v)=\dist_{C(\T^2)}(v|_{\T^2},A|_{\T^2}).
+\]
+Define the following modulus for \(0<t\le 1\)
+\[
+  \R(t)=\sup\left\{\Delta_\partial(v):
+     v\in C(K),\ \supnorm v\le1,\
+                \Delta(v^2),\,\Delta(v^3)\le t\right\}.
+\]
+Here the two small errors are measured on the entire closed
+bidisk. We prove the implication
+\[
+ \boxed{\qquad\int_0^1\R(t)\,\frac{dt}{t}<\infty
+             \quad\Longrightarrow\quad
+       \text{the bidisk corona theorem for pairs.}\qquad}          \tag{1}
+\]
+For instance, any bound \(C(1+\log(1/t))^{-1-\gamma}\) with
+\(\gamma>0\) would suffice. Section 3 gives a restricted modulus
+for which the implication is an equivalence.
+
+\lbl{Key calculation.}
+A holomorphic family of solutions for constant shifts of a
+row gives a trace-free matrix \(B\). Its square is scalar.
+Its entries are combinations of the two generators with
+controlled coefficients. These two facts give the square
+and the cube estimates, respectively.
+
+\lbl{Scope.}
+The finiteness of the integral in (1) is open in this argument.
+Section 6 treats analytic shifts for arbitrary row lengths,
+with an extra constant for lifting relations. Section 7
+explains the connection to Theorem D. No solution of the
+general corona problem is claimed.
+
+\newpage
+\pdfbookmark[0]{Shift estimates for pairs}{pairs}
+\sect{01\quad CONSTANT SHIFTS}{A jointly holomorphic solution for a pair}
+For a row \(F\in A^m\) write
+\[
+              M(F)=\inf\{\supnorm Y:Y\in A^m,\ FY=1\}.
+\]
+Rows multiply columns without conjugation. Norms on vectors
+are Euclidean and matrix norms are operator norms.
+The characters of \(A\) are evaluations on \(K\), by
+polynomial density and the coordinate values. Hence \(M(F)\)
+is finite if \(|F|>0\) on \(K\). Its value is unchanged if
+one uses bounded analytic solutions on the open bidisk.
+Indeed dilate such a solution by \(s<1\), then divide by
+its pairing with \(F\), which tends uniformly to one as
+\(s\uparrow1\).
+
+\lbl{Lemma 1.}
+Let \(m=2\), \(0<\delta\le1\) and \(\delta\le |F|\le2\) on
+\(K\). Suppose
+\[
+     0<r\le\delta/8,\qquad
+          \sup_{|\lambda|_\infty\le r} M(F+\lambda)\le M_0 .      \tag{2}
+\]
+Here \(|\lambda|_\infty\) denotes the maximum coordinate
+modulus of a constant row. There is a holomorphic map
+\(Y:\{|\lambda|_\infty<r\}\to A^2\) satisfying
+\[
+       (F+\lambda)Y(\lambda)=1,\qquad
+       \sup_{|\lambda|_\infty\le r/2}\supnorm{Y(\lambda)}
+                                             \le C_\delta M_0.  \tag{3}
+\]
+One may prescribe \(Y(0)\) to be any solution of norm
+at most \(C_0 M_0\), increasing the constant in (3) by a
+factor depending on \(C_0\).
+
+\lbl{The scalar class.}
+Write \(F_\lambda=F+\lambda\), \(J_\lambda=(-f_2-\lambda_2,
+f_1+\lambda_1)^{\mathsf T}\), and
+\[
+            p=F^*/|F|^2,\qquad
+               p_\lambda=\frac p{1+\lambda p}\in C(K)^2 .
+\]
+Then \(F_\lambda p_\lambda=1\) and
+\(\supnorm{p_\lambda}\le2/\delta\). For any algebra
+solution \(Z\) at \(\lambda\), we have
+\[
+  Z=p_\lambda+J_\lambda b_\lambda,\qquad
+                   b_\lambda=\det(p_\lambda,Z).
+\]
+The determinant here has the indicated columns.
+
+\newpage
+\pdfbookmark[1]{Lifting Taylor coefficients}{tay}
+\sect{01\quad PROOF OF LEMMA 1}{Lifting the Taylor coefficients separately}
+Two solutions differ by \(J_\lambda a\) for \(a\in A\).
+Indeed the scalar \(a\) is their determinant, taken in the
+appropriate order. Thus
+\[
+        u(\lambda)=[b_\lambda]\in\X=C(K)/A
+\]
+is independent of the solution and \(\n{u(\lambda)}\le2M_0/\delta\).
+It is holomorphic. Locally one may use a fixed column \(Z_0\)
+solving at a point \(\lambda_0\) and divide it by
+\(1+(\lambda-\lambda_0)Z_0\) via a geometric series in \(A\).
+
+The Taylor coefficients \(u_\alpha\) at zero satisfy
+\(\n{u_\alpha}\le(2M_0/\delta)\, r^{-|\alpha|}\).
+Choose continuous representatives \(b_\alpha\) bounded by twice
+these bounds. At zero, if a column has been prescribed,
+take its determinant with \(p\) as \(b_0\). Now
+\[
+       b(\lambda)=\sum_{\alpha\ge0} b_\alpha\lambda^\alpha,
+       \qquad Y(\lambda)=p_\lambda+J_\lambda b(\lambda).
+\]
+The series is normally convergent in \(C(K)\), with norm at
+most \(C_\delta(1+C_0)M_0\) on the smaller polydisk.
+Since \(b(\lambda)\) represents \(u(\lambda)\), the column
+\(Y(\lambda)\) lies in \(A^2\). Holomorphy there follows by
+closedness. This proves (3), using \(M_0\ge1/2\). \done
+
+\lbl{Analytic shifts.}
+For \(V\in A^2\) with \(\supnorm V\le r/4\), evaluate
+\(Y(\lambda)(x)\) at \(\lambda=V(x)\). This gives a column
+\(Y_V\in A^2\) solving the perturbed equation, and Cauchy's
+estimate gives
+\[
+    \supnorm{Y_V-Y(0)}\le C_\delta(1+C_0)M_0\supnorm V/r .
+\]
+Prescribing a near-minimizer at zero bounds \(M(F+V)-M(F)\)
+from above. For the reverse inequality take a near-minimizer
+\(Z\) at \(V\). Write \(Z-Y_V=J_V a\), where
+\(\supnorm a\le C_\delta M_0\) by the pointwise lower bound
+on \(|J_V|\). Use \(Y(0)+J_0a\) at zero. This proves
+\[
+           |M(F+V)-M(F)|\le C_\delta M_0\supnorm V/r .            \tag{4}
+\]
+The algebra-valued substitution is justified by the uniformly
+convergent Taylor series on the smaller polydisk.
+
+\newpage
+\pdfbookmark[0]{The trace-free matrix}{matrix}
+\sect{02\quad THE LOCAL ESTIMATE}{The two simultaneous approximation errors}
+Suppose \(\delta\le |F|\le2\) on \(K\), \(m=2\), and (2)
+holds with \(M_0=2M\), where \(M=M(F)\) is sufficiently large
+in terms of \(\delta\). Constants in Sections 2--4 can depend
+on \(\delta\). For continuous \(u\) on \(K\) set
+\[
+ \disk(u)=\sup_{\psi}\dist_{C(\T)}
+                \big((u\circ\psi)|_{\T},\Adi|_\T\big),
+\]
+over pairs \(\psi\) of disk algebra functions with values
+in \(K\) on the closed disk. Constants are allowed.
+
+\lbl{Proposition 2.}
+There are a function \(v\in C(K)\) and \(P_0,Q_0\in A\)
+such that
+\[
+\begin{split}
+  &\supnorm v\le1/2,\qquad \Delta_\partial(v)\ge c r,\\
+  &\boxed{\quad\supnorm{v^2-P_0}\le C r/M,\qquad
+          \supnorm{v^3-Q_0}\le C/M,\quad}\\
+  &\disk(v)+\max_{i=1,2}\Delta(f_i v)\le C r/M .
+\end{split}                                                       \tag{5}
+\]
+In particular \(\supnorm{Q_0^2-P_0^3}\le C'/M\).
+All powers \(v^j\), \(j\ge2\), have distance at most \(C'/M\)
+from \(A\), with the same constant. For large \(M\) this follows
+by taking powers of \(P_0\) and using \(Q_0\) once for odd \(j\).
+The approximation errors form a bounded geometric sum since
+\(\supnorm{P_0}\le1/2\).
+
+\lbl{Starting point.}
+Choose a solution \(Y_*\) with \(\supnorm{Y_*}\le2M\).
+Rotate its entries to form a row
+\(L=(-Y_{*,2},Y_{*,1})/M\). For rows \(u,w\) of length two
+write \(u\wedge w=u_1 w_2-u_2 w_1\). Then
+\[
+ F\wedge L=1/M,\qquad h=L p,\qquad R=L-hF,\qquad
+          \supnorm h\le2/\delta,\quad\supnorm R\le1/(\delta M).
+                                                                    \tag{6}
+\]
+The last inequality is the formula for the norm of the
+orthogonal component of \(L\) relative to \(F\).
+
+\newpage
+\pdfbookmark[1]{Distance and disks}{base}
+\sect{02\quad THE INITIAL FUNCTION}{Why the distance is large}
+For \(a\in A\) the row \(L-a F\) has determinant \(1/M\)
+with \(F\). Rotating its entries back and multiplying by \(M\)
+gives an algebra solution. Hence \(\supnorm{L-aF}\ge1\).
+By the maximum principle for this row and (6),
+\[
+         1\le 2\n{h-a}_{C(\T^2)}+1/(\delta M),\qquad
+                             \Delta_\partial(h)\ge1/4 .          \tag{7}
+\]
+Here and below a norm marked by a set is restricted to that set.
+
+We also have \(\disk(h)\le C/M\). For a disk \(\psi\)
+in the definition, \(F\circ\psi\) has a disk algebra solution
+\(Z\) of norm at most \(C(\delta)\) by
+\link{https://doi.org/10.2307/1970375}{Carleson's theorem}.
+As on page 2, use a dilation and division to obtain a continuous
+solution on the closed disk. The analytic function \((L\circ\psi)Z\)
+differs from \(h\circ\psi\) by \((R\circ\psi)Z\) on the whole
+disk. This gives the assertion and also gives the same error for
+maps into the open bidisk when bounded analytic approximants
+are used throughout the open disk.
+
+\lbl{Differentiating the shifted solutions.}
+Prescribe \(Y(0)=Y_*\) in Lemma 1. For
+\(L(\lambda)=(-Y_2(\lambda),Y_1(\lambda))/M\),
+\[
+            (F+\lambda)\wedge L(\lambda)=1/M .
+\]
+Use \(L=L(0)\) and denote the first and second derivative
+rows at zero by \(L_i,L_{ij}\), respectively. Let \(D\)
+be the matrix with rows \(L_1,L_2\). Cauchy's estimates give
+\[
+       \supnorm{D}\le C/r,\qquad \supnorm{L_{ij}}\le C/r^2 .
+\]
+With \(e_i\) the coordinate rows, differentiation yields
+\[
+  e_i\wedge L+F\wedge L_i=0,\qquad
+   e_i\wedge L_j+e_j\wedge L_i+F\wedge L_{ij}=0 .               \tag{8}
+\]
+These identities hold in \(A\). We use no derivative of a
+minimizing column.
+
+\newpage
+\pdfbookmark[1]{The square and the cube}{square}
+\sect{02\quad THE CALCULATION}{Using both orders of differentiation}
+The first identity in (8), entry by entry, gives
+\[
+             L=F\adj D,\qquad T=\tfrac12\tr D,\qquad
+                B=T I-D,\qquad \adj D=T I+B.
+\]
+The trace of \(B\) is zero. Put \(u=h-T\).
+Then
+\[
+        FB=uF+R,\qquad
+        B^2=P I,\qquad
+            P=(D_{11}-D_{22})^2/4+D_{12}D_{21}.                 \tag{9}
+\]
+Multiplying again by \(B\) gives
+\[
+        (P-u^2)F=uR+RB,\qquad
+             \supnorm{P-u^2}\le C/(M r).
+\]
+This proves the square estimate before normalization.
+
+By the second identity in (8), the three expressions
+\(2D_{12},-2D_{21},D_{22}-D_{11}\) equal
+\(-F\wedge L_{ij}\) for \((i,j)=(1,1),(2,2),(1,2)\),
+respectively. Each is \(F\) times an algebra column of norm
+at most \(C/r^2\). Using this for one factor of each term in
+\(P\), we get
+\[
+             P=F C_1,\qquad \supnorm{C_1}\le C/r^3.
+\]
+With \(Q=FB C_1\), it follows that
+\[
+          Q-u^3=R C_1+u(P-u^2),\qquad
+                         \supnorm{Q-u^3}\le C/(M r^3).
+\]
+Taking \(v=c_0 r u,\ P_0=(c_0r)^2P,\ Q_0=(c_0r)^3Q\) with
+\(c_0>0\) sufficiently small gives the bounds on the powers
+and on \(\supnorm v\). Since \(T\in A\), (7) gives the lower
+bound on \(\Delta_\partial(v)\). Equation (9) bounds the
+two products \(f_i v\) modulo \(A\), and the disk estimate
+follows from that for \(h\). This proves Proposition 2. \done
+
+\lbl{An exact identity.}
+Taking determinants in the product of the matrix with rows
+\(F,FB\) and the matrix with columns \(C_1,BC_1\) gives
+\(P^3-Q^2=M^{-1}\det(C_1,BC_1)\). No choice of a branch of
+a square root occurs in the calculation.
+
+\newpage
+\pdfbookmark[0]{The Dini criterion}{dini}
+\sect{03\quad AN INTEGRAL CRITERION}{From a scalar modulus to the pair theorem}
+Define \(\R_\delta(t)\) by the same supremum as \(\R(t)\),
+requiring in addition that some \(F\in A^2\) with
+\(\delta\le |F|\le 2\) on \(K\) satisfy
+\[
+                \disk(v)+\max_i\Delta(f_i v)\le t .              \tag{10}
+\]
+The constants in Proposition 2 can be fixed so that whenever
+its hypotheses hold,
+\[
+                c r\le\R_\delta(C/M)
+                            \le\R(C/M).                          \tag{11}
+\]
+
+\lbl{Theorem 3.}
+The uniform bidisk corona estimate for pairs is equivalent
+to
+\[
+                 \int_0^1\R_\delta(t)\,\frac{dt}{t}<\infty
+                                 \quad\text{for every }\delta>0,
+                                                                    \tag{12}
+\]
+where it suffices to test \(0<\delta\le1\).
+The uniform estimate means that all rows of length two and
+norm at most one bounded below by \(\delta\) admit bounded
+analytic solution columns of norm at most \(C(\delta)\).
+
+\lbl{Necessity.}
+A uniform estimate gives the same on the closed bidisk in
+\(A\), with an arbitrarily small loss, by page 2 and scaling.
+If \(F Y=1\) then \(v=\sum_i Y_i f_i v\). Approximate the two
+products by algebra functions. This gives
+\(\Delta(v)\le C(\delta)t\), so even the restricted modulus
+with the condition on the powers deleted is \(O_\delta(t)\).
+
+\lbl{Sufficiency.}
+If the pair estimate fails, for some fixed \(\delta>0\) there
+are starting rows \(F_0\in A^2\) with
+\[
+        2\delta\le |F_0|\le1,\qquad M(F_0)\ \text{arbitrarily large}.
+\]
+Indeed uniform estimates for closed bidisk data give estimates
+on the open bidisk by dilation and normal families. Arbitrarily
+large costs on the open bidisk imply arbitrarily large costs
+of some dilations by the same argument.
+
+Use (12) at \(\delta\). We now change each starting row only
+by constant rows. This ensures a compact family at each fixed
+starting row, even if the starting rows have unbounded degrees.
+
+\newpage
+\pdfbookmark[1]{Summing the displacements}{sum}
+\sect{03\quad PROOF OF THEOREM 3}{Choosing the shifts by their cost}
+For large \(x\) use the decreasing radius
+\[
+                r(x)=\frac2c\R_\delta(C/x)+1/x ,
+\]
+where \(c,C\) are the constants of (11), decreased and increased
+as needed. By monotonicity and (12),
+\[
+           \sum_{j=0}^{\infty} r(2^j x)\ \longrightarrow 0
+                                              \quad(x\to\infty).
+                                                                    \tag{13}
+\]
+Indeed the terms for \(j\ge1\) involving the modulus are bounded
+in sum by \(2/(c\log2)\) times its integral from zero to \(C/x\)
+with measure \(dt/t\). The first term tends to zero by monotonicity
+and integrability.
+
+Choose \(M(F_0)\) large enough that the sum is less than
+\(\delta/8\). Whenever the current row is \(F\) of cost \(M\),
+try all constant shifts \(|\lambda|_\infty\le r(M)\). If
+one has \(M(F+\lambda)>2M\), move to that row and repeat.
+The sum of all displacements, including any next trial, is
+bounded in maximum coordinate norm by (13) at \(x=M(F_0)\).
+Thus \(\delta\le|F|\le2\) throughout. The process terminates
+because \(M\) is bounded on this compact set of shifts
+of the fixed starting row. For the latter fact, a column at
+each shift remains a solution after division by its pairing
+with all sufficiently nearby rows, with a bounded norm there.
+
+At termination Proposition 2 applies with \(r=r(M)\).
+But (11) would give
+\[
+              c\,r(M)\le \R_\delta(C/M)<c\,r(M),
+\]
+a contradiction. This proves (12) implies the pair theorem.
+Since \(\R_\delta\le\R\), it proves (1) as well. \done
+
+\lbl{What the argument needs.}
+The actual cost of an individual shift can grow very rapidly.
+Summability over the successive doublings is the reason for
+the integral in (1). Merely knowing \(\R(t)\to0\) does not
+give (13) by this calculation.
+
+\newpage
+\pdfbookmark[1]{A formulation with an analytic equation}{analytic}
+\sect{03\quad THE CUSP}{A formulation using only two analytic inputs}
+For \(0<s<1\) define
+\[
+   \Et(s)=\sup_{\substack{P,Q\in A,\ \supnorm P,\supnorm Q\le1\\
+                                \supnorm{Q^2-P^3}\le s}}
+                       \Delta_\partial\left(
+                    \frac{\bar P Q}{|P|^2+s^{2/3}}\right).        \tag{14}
+\]
+Thus the input is an analytic map into a neighborhood of
+the plane curve \(y^2=x^3\). The expression in parentheses
+is continuous everywhere on \(K\). For small \(t,s>0\),
+with absolute constants,
+\[
+\begin{split}
+     \R(t)&\le C t^{1/6}+C\Et(Ct),\\
+     \Et(s)&\le C\R(C s^{1/3}).
+\end{split}                                                       \tag{15}
+\]
+Consequently (1) can equivalently use \(\Et\) as its hypothesis.
+
+\lbl{Proof of the comparison.}
+Put \(\tau=s^{1/3}\) and \(u=\bar P Q/(|P|^2+\tau^2)\).
+We have \(|Q|\le |P|^{3/2}+\tau^{3/2}\),
+so \(\supnorm u\le2\). On \(|P|\le\tau\), \(|u|\le2\sqrt\tau\).
+On \(|P|>\tau\), write \(u=(Q/P)\,b\) with
+\(b=|P|^2/(|P|^2+\tau^2)\). Then
+\[
+  |(Q/P)^2-P|\le\tau^3/|P|^2,\qquad
+           |1-b|\le \tau^2/|P|^2,\qquad |Q/P|\le2\sqrt{|P|}.
+\]
+These inequalities give \(|u^2-P|\le C\tau\) on both sets.
+Also \(|Pu-Q|\le C\tau^{3/2}\). Hence
+\(|u^3-Q|\le C\tau\), giving the second estimate by scaling.
+
+For the first one take \(v\) as on page 1 and choose analytic
+approximants to its powers with errors at most \(2t\).
+Use \(v'=v/2\) and divide the approximants by 4 and 8 to
+obtain \(P,Q\) of norm at most one and defect at most \(s=Ct\).
+When \(|P|\le\tau\), both \(v'\) and \(u\) are \(O(\sqrt\tau)\).
+Otherwise \(|Pv'-Q|\le Ct\) gives
+\(|v'-Q/P|\le Ct/\tau\), and \(|Q/P-u|\le2\sqrt\tau\).
+This proves the first estimate. A power change of variable
+preserves finiteness of the integral at zero. \done
+
+\newpage
+\pdfbookmark[0]{Powers before centering}{higher}
+\sect{04\quad THE ORIGINAL FUNCTION}{One symbol for a growing range of powers}
+The centering by \(T\) in (9) gives an approximate square
+and cube. There is also information before centering.
+
+\lbl{Theorem 4.}
+If the pair estimate fails, there are a fixed \(\delta>0\),
+rows \(F\in A^2\) with \(\delta\le|F|\le2\), and continuous
+\(h\) on \(K\) along a sequence \(M=M(F)\to\infty\), such that
+\[
+ \begin{split}
+     &\supnorm h\le1,\qquad \Delta_\partial(h)\ge1-C/M,
+                 \qquad \disk(h)\le C/M,\\
+     &\max_i\Delta(f_i h^j)
+             \ \le\ \frac{C}{M}
+                    \big[C\mathcal L(M)\big]^{j-1}\quad(j\ge1),\\
+     &\mathcal L(x)=(1+\log x)(1+\log(1+\log x))^2 .
+ \end{split}                                                       \tag{16}
+\]
+In particular the errors are at most \(M^{-1+b+o(1)}\)
+uniformly for \(1\le j\le b\log M/\log\log M\) with any
+fixed \(0<b<1\). At the same rows, Proposition 2 applies with
+\(r=1/\mathcal L(M)\).
+
+\lbl{Choice of rows.}
+Repeat the shift procedure on page 8 using the last radius.
+The convergence in (13) holds by the integral test, so
+we get rows satisfying (2) with \(M_0=2M\).
+The construction controls constant shifts only, and Lemma 1
+supplies a joint solution.
+
+\lbl{Centering the initial column.}
+Start with \(h_0=Lp\) from (6).
+Its distance \(D=\Delta_\partial(h_0)\) lies between \(1/4\)
+and \(2/\delta\). Choose \(a\in A\) with
+\(\n{h_0-a}_{C(\T^2)}\le D+1/M\). Then
+\(\supnorm a\le 4/\delta+1\) by the maximum principle.
+We need an upper bound for \(h_0-a\) on all of \(K\), even
+though this last choice was made on \(\T^2\).
+This follows from the disk estimate on page 5.
+
+\newpage
+\pdfbookmark[1]{Keeping the full normalization}{recur}
+\sect{04\quad PROOF OF THEOREM 4}{The matrix produces all powers}
+Indeed on a disk \(\psi(t)=(\phi_z(t),\phi_w(t))\) through
+\((z,w)\in\D^2\), with both \(\phi\)'s disk automorphisms
+taking zero to the indicated points, \(h_0\circ\psi\) is
+within \(C/M\) of an analytic function on the closed disk.
+Apply the maximum principle after subtracting \(a\circ\psi\)
+and use continuity. It follows that
+\[
+                   \supnorm{h_0-a}\le D+C_2/M .
+\]
+Put \(d=D+C_2/M\), \(h=(h_0-a)/d\). The first line of (16)
+holds by construction. With \(D_1=\adj D_{\rm mat}\), where
+\(D_{\rm mat}\) is the matrix denoted by \(D\) on page 5,
+let \(H=(D_1-a I)/d\). Then
+\[
+      H\in A^{2\times2},\qquad \supnorm H\le C/r,\qquad
+          FH=hF+R/d .
+\]
+By expanding the difference successively,
+\[
+      F H^j-h^j F
+          =\sum_{\ell=0}^{j-1} h^{j-1-\ell}(R/d)\,H^\ell .
+\]
+The norm is at most \((C/M)(C'/r)^{j-1}\) by a geometric
+sum with \(C'/r\ge2\). Since \(FH^j\) is analytic, this
+proves (16). Taking logarithms gives the stated growing
+range. \done
+
+\lbl{A finite list is enough.}
+It would suffice, for each \(\delta\), to find \(k<\infty\)
+and \(\eta>0\) such that for every \(F\) as here and
+\(\supnorm h\le1,\ \Delta_\partial(h)\ge1-\eta\), one has
+\[
+          \max\left\{\disk(h),\ 
+                  \max_{i,\ 1\le j\le k}\Delta(f_i h^j)\right\}
+                          \ge\eta .
+\]
+Conversely, a uniform bound for \(M(F)\) gives this statement
+with \(k=1\), as on page 7. The question with finitely many
+powers is a different sufficient condition from (1).
+
+The matrix argument works directly on the closed bidisk.
+The related constrained disk argument appears in
+\emph{Powers and measures in the bidisk corona problem}.
+
+\newpage
+\pdfbookmark[0]{When the square has connected fibers}{fiber}
+\sect{05\quad A POSITIVE CASE}{When opposite signs cannot occur}
+The square estimate has a geometric consequence which needs
+no estimate on the cube.
+
+\lbl{Theorem 5.}
+Let \(v\in C(K)\), \(\supnorm v\le1\), \(P\in A\), and
+\(\supnorm{v^2-P}\le t\) with \(0<t<1/32\).
+For \(x\in\D^2\) with \(|P(x)|>2t\), choose the square root
+\(H(x)\) of \(P(x)\) closest to \(v(x)\). If \(H\) is constant
+on each fiber \(P^{-1}(y)\cap\D^2\) with \(|y|>2t\), then
+\[
+                  \boxed{\quad
+                 \Delta(v)\le C\sqrt t\,(1+\log(1/t)).
+                          \quad}                               \tag{17}
+\]
+In particular connectedness of every such fiber suffices.
+The estimate applies in any polydisk of fixed finite dimension.
+
+\lbl{Why the sign is well defined.}
+For \(a^2=P(x)\),
+\[
+             |v(x)-a|\,|v(x)+a|\le t,\qquad
+       \max\{|v(x)-a|,|v(x)+a|\}\ge\sqrt{|P(x)|}.
+\]
+Thus one of the distances is at most \(t/\sqrt{|P(x)|}\) and
+the other is larger. The chosen root is locally a holomorphic
+branch. On each connected component of a fiber it is constant.
+
+\lbl{Passage to one variable.}
+The constant case of \(P\) follows immediately from the preceding
+inequalities or the smallness of \(v\).
+Otherwise \(\Omega=P(\D^2)\) is a bounded plane domain by
+the open mapping theorem. Under the hypothesis, \(H=h\circ P\)
+for a holomorphic square root \(h\) on
+\(\Omega\cap\{|y|>2t\}\). Indeed the restriction of \(P\)
+is an open surjection there, so \(h\) is continuous, and
+locally it is one of the two analytic square roots.
+There is no requirement that \(\Omega\) be simply connected.
+
+\newpage
+\pdfbookmark[1]{Uniformization and the disk estimate}{unif}
+\sect{05\quad THE LIFT}{An approximation on an ordinary disk}
+By uniformization \(\Omega\) has a holomorphic universal
+cover \(\pi:\D\to\Omega\). The cover cannot be the plane
+or sphere since \(\Omega\) is bounded. Lift \(P\) to
+\(\phi:\D^2\to\D\), possible by simple connectivity of the
+bidisk. We have \(\pi\circ\phi=P\) and \(\supnorm\pi\le2\).
+
+Take a smooth cutoff \(\chi\) equal to zero on \([0,3]\)
+and one on \([4,\infty)\), with values in \([0,1]\).
+The smooth disk function
+\[
+                         U=\chi(|\pi|/t)\,h(\pi)
+\]
+is defined by zero where the cutoff vanishes. We have
+\[
+                        \supnorm{v-U\circ\phi}\le C\sqrt t
+\]
+on the open bidisk. This follows from the sign estimate on
+\(|P|\ge4t\) and the bounds for both terms elsewhere.
+
+\lbl{A derivative estimate.}
+Write \(\partial,\db\) for the scalar Wirtinger derivatives
+on the disk and \(g=\db U\).
+They give, on the support of \(g\) and its derivatives,
+\[
+  3t\le|\pi|\le4t,\quad |g|\le C|\pi'|/\sqrt t,\qquad
+                      |\partial g|\le C|\pi'|^2/t^{3/2}.
+\]
+Use \(|h'(\pi)|=1/(2\sqrt{|\pi|})\) and
+\(\partial\overline{\pi'}=0\).
+Let \(L=\log(5/t^2)\) and put
+\[
+       \Phi=L^{-1}\log\frac{t^2+|\pi|^2}{t^2}\in[0,1],\qquad
+       \partial\db\Phi=
+                 \frac{t^2|\pi'|^2}{L(t^2+|\pi|^2)^2}.
+\]
+It follows everywhere that
+\[
+       |g|^2\le C t L\,\partial\db\Phi,\qquad
+       |\partial g|\le C\sqrt t L\,\partial\db\Phi .             \tag{18}
+\]
+The next page proves the needed disk estimate. It yields a
+bounded analytic \(G\) with \(\supnorm{U-G}\le C\sqrt t L\).
+Thus \(G\circ\phi\) approximates \(v\) with this order of error.
+Dilation into the open bidisk and continuity of \(v\) up to
+the boundary then give (17).
+
+\newpage
+\pdfbookmark[1]{A disk proof by the Green formula}{disk}
+\sect{05\quad THE DISK ESTIMATE}{Controlling the boundary and the interior}
+First dilate \(U,\Phi\) slightly, so they are smooth on the
+closed disk. Inequalities (18) are preserved under this change,
+with \(g\) the barred derivative of the dilated function.
+Write \(\ell=\log(1/|z|^2)\), use area divided by \(\pi\)
+and arc length divided by \(2\pi\). By the Green formula,
+for \(a\in H^2\),
+\[
+ \int_\D (|a|^2+|a'|^2+|a|^2\partial\db\Phi)\ell\,dA
+                                                    \le C\n a_2^2.
+\]
+For the last term use
+\(\partial\db(\e^\Phi|a|^2)=
+ \e^\Phi(|a'+a\partial\Phi|^2+|a|^2\partial\db\Phi)\).
+The other terms use radial means and the formula for \(|a|^2\).
+One may first use smaller disks and pass to the limit.
+
+For an analytic polynomial \(b\), Stokes and integration by
+parts using \(\partial\ell=-1/z\) give
+\[
+   \int_\T z b U\,dm=\int_\D b g\,dA
+                         =\int_\D\partial(z b g)\ell\,dA.
+\]
+Factor \(b=a_1a_2\) with \(\n{a_1}_2\n{a_2}_2=\n b_1\),
+using the square root of the outer factor and assigning any
+inner factor to \(a_1\). The terms with \(g\) are bounded by
+\(C\sqrt{t L}\n b_1\) by Cauchy--Schwarz and the estimate
+above applied to the two factors. The term with \(\partial g\)
+is bounded by \(C\sqrt t L\n b_1\) using (18).
+
+Hahn--Banach supplies an \(L^\infty\) function on the circle
+with these same pairings and norm at most \(C\sqrt t L\).
+Subtract it from the boundary values of \(U\). The result
+has no negative coefficients, so its Poisson extension
+is a bounded holomorphic function \(G\).
+The harmonic extension of the subtracted term has the
+stated small norm. The difference between \(U\) and the
+harmonic extension of its own values is bounded by
+\(C\sqrt t L\) by the Green formula at each point, since
+\(|\partial\db U|\le C\sqrt t L\,\partial\db\Phi\)
+and \(0\le\Phi\le1\). This proves the disk estimate.
+Remove dilation by a normal limit. \done
+
+\newpage
+\pdfbookmark[1]{A restriction on every factoring map}{signs}
+\sect{05\quad A NECESSARY SEPARATION}{How much variation a fiber must carry}
+More generally, let \(\pi_0:\D^2\to\Omega\) be a holomorphic
+surjection onto a bounded plane domain with connected fibers.
+Suppose \(a\) is holomorphic on \(\Omega\) and
+\[
+                         |v^2-a\circ\pi_0|\le t\quad\text{on }\D^2.
+\]
+Then (17) still holds. Indeed the sign is constant on each
+fiber of \(\pi_0\) over \(|a|>2t\). It gives a holomorphic
+square root of \(a\) on this portion of \(\Omega\).
+Use a universal covering of \(\Omega\), lift \(\pi_0\),
+and use \(a\) composed with the covering map in (18).
+This proof also works with a Riemann surface having a disk
+as its universal cover.
+
+\lbl{Application to a hypothetical failure.}
+For the rows of Theorem 4, take \(v,P_0\) from Proposition 2
+and \(r=1/\mathcal L(M)\). There is a fixed \(c_1>0\)
+such that for all sufficiently large \(M\),
+\[
+       \inf_{\pi_0,a}\supnorm{v^2-a\circ\pi_0}
+                   \ \ge\ \frac{c_1 r^2}{(1+\log(1/r))^2}.       \tag{19}
+\]
+Indeed, taking \(t\) equal to the right side, (17) would
+give less than \(cr\) for small enough \(c_1\), contrary to
+(5). The square \(P_0\) has distance at least half this
+bound from all such factorizations by (5).
+
+Also, there are two points \(x,x'\in\D^2\) with
+\[
+       P_0(x)=P_0(x')=y,\qquad
+       |y|>2t,\qquad |v(x)-v(x')|\ge\sqrt{|y|}.
+\]
+Indeed apply Theorem 5 with the same \(t\). Its sign condition
+has to fail since \(C r/M<t\) at large \(M\).
+At points with opposite signs the two errors are at most
+\(t/\sqrt{|y|}\) each. Thus the displayed separation follows.
+
+\lbl{Limitation.}
+A holomorphic square can have disconnected fibers. For example
+\(P_0=z^2\) has opposite choices for \(v=z\). The more general
+factorization deals with that example using \(\pi_0=z\).
+The existence of a suitable factorization at the scale of
+(19) has not been proved in general.
+
+\newpage
+\pdfbookmark[0]{More than two generators}{general}
+\sect{06\quad ARBITRARY ROWS}{How the cost of lifting relations enters}
+Here \(A\) may denote the bidisk algebra or \(\Hi(\D^2)\).
+For a solvable row \(R\in A^m\), \(m\ge2\), define
+\[
+ \kappa_2(R)=
+    \sup_{\substack{v\in A^m,\ Rv=0\\ \supnorm v\le1}}
+         \inf_{\substack{Z\in A\otimes\bigwedge^2\C^m\\
+                                \Ko_R Z=v}}\supnorm Z ,
+\]
+where \(\Ko_R(a\wedge b)=(Ra)b-(Rb)a\), with Euclidean
+exterior norms. Thus \(\n{\Ko_R}\le\supnorm R\) and
+\(\kappa_2(R)\le M(R)\), by taking \(Z=Y\wedge v\) when
+\(RY=1\). For two entries and \(|R|\ge\delta\), one has
+\(\kappa_2(R)\le1/\delta\) by division in the one-dimensional
+kernel, as on page 3.
+
+\lbl{Theorem 6.}
+For a row \(F\in A^m\) suppose that
+\[
+   M(F+\lambda)\le M_0,\qquad \kappa_2(F+\lambda)\le K_0
+                                      \quad(|\lambda|_\infty\le r)
+                                                                    \tag{20}
+\]
+where \(M_0<\infty,\ K_0\ge1,\ 0<r\le1\).
+Put \(s=\min\{r,c_m/K_0\}\). There is a holomorphic solution
+\(Y(\lambda)\in A^m\) of \((F+\lambda)Y(\lambda)=1\) on
+\(|\lambda|_\infty<s\) with
+\[
+             \sup_{|\lambda|_\infty\le s/2}\supnorm{Y(\lambda)}
+                                                   \le C_m M_0.
+                                                                    \tag{21}
+\]
+For \(V\in A^m\), the bound
+\(M(F+V)-M(F)\le C_m M_0\supnorm V/s\) holds on
+\(\supnorm V\le s/4\). If also \(\kappa_3(F)\le K_0\), then
+\[
+           |M(F+V)-M(F)|\le C_m M_0\supnorm V/s
+                          \qquad(\supnorm V\le s/4).              \tag{22}
+\]
+All constants here depend only on \(m\).
+For pairs, Lemma 1 obtains a joint solution throughout the
+original parameter polydisk. Define \(\kappa_3\) by lifting relations of degree two
+to degree three, using contraction on exterior powers,
+and take zero for \(m=2\).
+
+\newpage
+\pdfbookmark[1]{Weighted projection}{proj}
+\sect{06\quad PROOF OF THEOREM 6}{A bounded projection in parameter space}
+Use parameters \(\lambda=st\), \(t\in\D^m\), and \(R(t)=F+st\).
+For continuous functions on the open polydisk with values
+in any of our Banach spaces put
+\[
+           \n U_*=\sup_{t\in\D^m}\omega(t)\n{U(t)},\qquad
+              \omega(t)=\prod_{j=1}^m(1-|t_j|^2)^{1/2}.
+\]
+With normalized area in each variable, the Bergman projection
+\[
+             \mathcal P U(t)=
+              \int_{\D^m} U(u)
+                   \prod_{j=1}^m(1-t_j\bar u_j)^{-2}\,dV(u)
+\]
+satisfies \(\n{\mathcal P U}_*\le C_m\n U_*\).
+Indeed angular integration in one disk gives
+\[
+  \int_\D\frac{(1-|u|^2)^{-1/2}}{|1-t\bar u|^2}\,dA(u)
+       =\int_0^1\frac{(1-x)^{-1/2}}{1-|t|^2 x}\,dx
+       \le C(1-|t|^2)^{-1/2}.
+\]
+For the last inequality substitute \(1-x=y^2\), separating
+\(|t|<1/2\) if necessary. The integral is holomorphic in \(t\)
+and fixes holomorphic \(U\), first by the power series on
+dilates and then by dominated convergence using \(1/\omega\).
+
+\lbl{An initial finite bound.}
+A joint solution with some finite norm exists. In the algebra
+of \(A\)-valued functions continuous on \(\bd^m\) and holomorphic
+inside, characters evaluate at a parameter and then at a
+character of \(A\). This follows from the restrictions to
+the constant algebra and the parameter coordinates, since
+polynomials with coefficients in \(A\) are dense by dilation.
+By (20) the entries of \(R\) cannot vanish at a single such
+character. The maximal ideal theorem gives the assertion.
+
+Let \(W\) be the infimum of \(\n Y_*\) over holomorphic
+solutions on \(\D^m\). It is finite by this argument.
+Take any such solution with \(\n Y_*\le W+M_0\).
+
+\newpage
+\pdfbookmark[1]{Recovering a bounded holomorphic solution}{hol}
+\sect{06\quad A COMMUTATOR}{Paying only for the change in the row}
+Choose a continuous solution \(V_0(t)\) on \(\bd^m\)
+with norm at most \(2M_0\). At each point take a solution
+of norm at most \(3M_0/2\), divide by its pairing with the
+nearby rows and use a finite partition of unity.
+The difference \(D=V_0-Y\) is a relation for \(R(t)\).
+There is a continuous two-vector \(Z(t)\) on \(\D^m\) with
+\[
+            \Ko_{R(t)}Z(t)=D(t),\qquad
+             \n Z_*\le C K_0(M_0+W).                            \tag{23}
+\]
+To see this, at \(t_0\) choose a lift \(Z_0\) of norm at most
+\(2K_0\n{D(t_0)}\), using zero when \(D(t_0)=0\).
+In a neighborhood use
+\[
+              Z_0+Y(t)\wedge\big(D(t)-\Ko_{R(t)}Z_0\big).
+\]
+It is an exact lift, because the expression in parentheses
+is a relation. The correction vanishes at \(t_0\).
+Continuity gives the asserted weighted bound on a small
+neighborhood with a common numerical constant. A locally
+finite partition of unity gives (23).
+
+Now \(Y_1=Y+\Ko_R\mathcal P Z\) is a holomorphic solution.
+Since \(\mathcal P\) fixes \(Y\),
+\[
+     Y_1=\mathcal P V_0+
+              (\Ko_R\mathcal P-\mathcal P\Ko_R)Z .
+\]
+The commutator of the constant part \(\Ko_F\) vanishes.
+Multiplication by \(\Ko_{st}\) has weighted operator norm
+at most \(s\sqrt m\), hence
+\[
+        W\le\n{Y_1}_*
+             \le C_m M_0+C_m s K_0(M_0+W).
+\]
+Choose \(c_m\) in the definition of \(s\) so that
+\(C_m s K_0\le1/2\). This bounds \(W\) and \(\n{Y_1}_*\)
+by \(C'_m M_0\). The weight is bounded below on
+\(|t|_\infty\le1/2\), proving (21) after rescaling.
+
+\newpage
+\pdfbookmark[1]{Analytic substitution and powers}{power}
+\sect{06\quad CONSEQUENCES}{Analytic shifts and powers of the row}
+Substitute \(\lambda=V\) as on page 3. By (21) and Cauchy's
+estimate, the resulting solution \(Y_V\) satisfies
+\[
+               \supnorm{Y_V-Y(0)}\le C_m M_0\supnorm V/s.
+\]
+A near-minimizing column \(Z_0\) at zero has
+\(Z_0-Y(0)=\Ko_F B\) for some \(B\) of norm at most
+\(C_m K_0 M_0\). The column \(Y_V+\Ko_{F+V} B\) solves
+the perturbed equation, and its difference from \(Z_0\)
+has norm at most \(C'_m M_0\supnorm V/s\).
+
+For the reverse estimate assume \(\kappa_3(F)\le K_0\).
+Recall that \(\Ko_F\) acts by the alternating sum applying
+\(F\) to each factor and deleting that factor. Thus
+\(\Ko_F^2=0\), \(\Ko_V\Ko_F=-\Ko_F\Ko_V\).
+The norm of contraction is at most the norm of the row,
+by unitary change of coordinates.
+
+\lbl{A relation on a moving row.}
+Write \(\eta=\supnorm V\), and take any \(D\in\ker(F+V)\)
+with norm one. There is a lift \(B\) with
+\(\Ko_{F+V} B=D\) and
+\(\supnorm B\le2\kappa_2(F+V)\), finite by (21) and
+substitution. The relation \(\Ko_F B\) has a lift \(B_1\)
+at \(F\) of norm at most \(2K_0(1+\eta\supnorm B)\).
+Now \(B-B_1=\Ko_F C_1\), with
+\(\supnorm{C_1}\le2K_0(\supnorm B+\supnorm{B_1})\).
+Consequently
+\[
+           D=\Ko_{F+V}(B_1-\Ko_V C_1).
+\]
+For \(\eta K_0\le1/4\) this lift has norm at most
+\(3K_0+5K_0\eta\supnorm B\). Take a supremum and reduce
+\(c_m\) so that \(10K_0\eta\le1/2\). It follows that
+\(\kappa_2(F+V)\le6K_0\). Transfer a near-minimizer at
+\(V\) back to zero exactly as in the forward direction.
+This proves (22). \done
+
+\lbl{Powers.}
+A separate consequence of (21) follows by expanding
+\(Y(\lambda)=\sum Y_\alpha\lambda^\alpha\).
+Writing \(A_j=\sum_{|\alpha|=j}Y_\alpha F^\alpha\) gives
+\[
+        FA_0=1,\qquad FA_j=-FA_{j-1},\qquad
+                    \supnorm{Y_\alpha}\le C_m M_0(2/s)^{|\alpha|}.
+\]
+Thus \(1=(-1)^{k-1}F A_{k-1}\) is a combination of degree
+\(k\) monomials in the entries with the indicated coefficient
+bounds, before collecting equal monomials.
+
+\newpage
+\pdfbookmark[0]{Relation to Theorem D}{last}
+\sect{07\quad THE SINGULAR GENERATOR}{Which conclusions would settle the problem?}
+For the rescaling in Theorem D, one may use the fixed inner
+function \(S(z)=\exp(-(1+z)/(1-z))\).
+There is a disk self-map \(P\) and a sequence of automorphisms
+\(\phi_k\) with
+\[
+                    S\circ\phi_k\to0,\qquad
+                      P\circ\phi_k\to\operatorname{id}
+\]
+locally uniformly. Here is a short proof. Take
+\(r_k=2^{-2^k}\), \(d_0=1,\ d_k=\sqrt{r_k r_{k+1}}\),
+\(a_k=(1-r_k)/(1+r_k)\),
+\(\phi_k(u)=(a_k+u)/(1+a_k u)\), and \(q=(1+z)/(1-z)\).
+With \(v=1/q\) put
+\[
+ X_k=\frac v{v+d_k}-\frac v{v+d_{k-1}},\qquad
+             P(z)=\sum_k X_k(z)^2\phi_k^{-1}(z).
+\]
+Since \(\re(1/X_k)\ge1\) by expansion of the reciprocal,
+\(\sum_k|X_k|^2\le\sum_k\re X_k\le1\) by telescoping.
+The tails tend to zero on compact sets. At \(a_k\) we have
+\(v=r_k,\ X_k\to1\). The maximum principle and normal
+families give \(X_k\circ\phi_k\to1\) locally uniformly,
+and the square sum handles the other terms.
+Also \(q(\phi_k(u))=q(u)/r_k\), proving the first limit.
+
+If a row \(F\) with positive lower bound has no bounded analytic
+solution, then \((S(z),F(P(z),w))\) has none. A solution there
+could be pulled back by \(\phi_k\) in \(z\) and a normal limit
+would solve the original equation. Thus it suffices to treat
+the augmented rows of this form for each length.
+
+For the original length two, (1) would exclude such failure.
+For the original length three, the extra hypothesis on
+\(\kappa_3\) in (22) is automatic after enlarging \(K_0\)
+to at least \(1/\inf |F|\). Indeed contraction on the top
+exterior power multiplies the pointwise norm by \(|F|\),
+and exactness follows by wedging with any solution.
+The needed bounds on the lower degrees are still missing.
+Neither (1) nor (21) supplies a proof for arbitrary lengths.
+\end{document}

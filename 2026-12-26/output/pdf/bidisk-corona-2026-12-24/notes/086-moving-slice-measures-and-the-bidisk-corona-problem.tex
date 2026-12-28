@@ -1,0 +1,1073 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Moving slice measures and the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\qtr}{\tau_N}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\dA}{\dd A}
+\newcommand{\dW}{\dd W}
+\newcommand{\sps}{S_{p,N}}
+\newcommand{\tps}{S_{p',N}}
+\newcommand{\pstar}{p_{\!*}}
+\newcommand{\bW}{\overline W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ang}{\vartheta}
+\newcommand{\grd}{\operatorname{gr}}
+\newcommand{\ranx}{\operatorname{ran}}
+\newcommand{\sep}{\operatorname{sep}}
+
+\newcommand{\Jt}{\mathfrak J}
+\newcommand{\Xn}{\mathfrak X}
+\newcommand{\Yh}{\mathcal Y}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Mat}{\mathbb M}
+\newcommand{\stp}{\sigma}
+\newcommand{\trN}{\tau}
+\newcommand{\uss}{\mathfrak u}
+\newcommand{\nnu}{\nu^\circ}
+\newcommand{\dualn}{\Jt^\circ}
+\newcommand{\On}{\mathrm{op}}
+\newcommand{\Hinf}{H^\infty}
+\newcommand{\Upp}{\Upsilon}
+
+\newcommand{\qX}{\mathfrak q}
+\newcommand{\Qn}{\mathfrak Q}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Xb}{\mathcal X}
+\newcommand{\PS}{\Psi}
+\newcommand{\psig}{\mathfrak e}
+\newcommand{\wH}{\mathcal H}
+\newcommand{\WT}{\Theta}
+\newcommand{\kkk}{\mathcal I}
+\newcommand{\smx}{\mathsf M}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\Hdisc}{H^2(\D)}
+
+\newcommand{\ol}{\overline}
+\newcommand{\dir}{\mathfrak d}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\sch}{\mathrm{HS}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ctl}{\mathrm{col}}
+\newcommand{\refn}{\natural}
+\newcommand{\pt}{\partial}
+\newcommand{\GS}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\opb}{\mathrm b}
+
+\newcommand{\cpj}{\mathbb{CP}^{j-1}}
+\newcommand{\Rg}{\mathcal R}
+\newcommand{\en}{\mathcal E}
+\newcommand{\MG}{\Gamma}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\ssL}{\mathcal S}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\BF}{\mathfrak F}
+\newcommand{\Hh}{\mathscr H}
+\newcommand{\Spn}{\mathcal P}
+\newcommand{\Bop}{\mathsf B}
+\newcommand{\Iext}{\iota}
+\newcommand{\jerr}{\mathfrak E}
+
+\newcommand{\Ka}{\mathsf a}
+\newcommand{\Kb}{\mathsf b}
+\newcommand{\srk}{\mathcal S}
+\newcommand{\csn}{\mathfrak c}
+\newcommand{\gxp}{\Gamma}
+\newcommand{\term}{\mathcal J}
+\newcommand{\epsm}{\varepsilon}
+\newcommand{\Axx}{\mathcal X}
+\newcommand{\blf}{\mathcal L}
+\newcommand{\args}{\varphi}
+\newcommand{\nsi}{\Sigma}
+\newcommand{\ww}{\mathsf w}
+\newcommand{\Rr}{\mathsf R}
+\newcommand{\Xd}{\mathsf X}
+\newcommand{\Vd}{\mathsf V}
+\newcommand{\Uh}{\mathsf U}
+\newcommand{\osum}{\mathop{\bigoplus}}
+\newcommand{\lhs}{\ell}
+
+\newcommand{\ctest}{\mathcal C}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\slH}{\mathcal H}
+\newcommand{\bM}{\mathsf M}
+\newcommand{\aR}{\mathsf R}
+\newcommand{\bD}{\mathbf D}
+\newcommand{\bG}{\mathbf G}
+\newcommand{\Qz}{\mathfrak Q}
+\newcommand{\smeasure}{\sigma}
+\newcommand{\Logp}{\log^+}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\dest}{\mathfrak D}
+\newcommand{\Bnf}{\mathfrak B}
+\newcommand{\ait}{\mathfrak a}
+\newcommand{\adj}{\mathrm{adj}}
+\newcommand{\evv}{\operatorname{ev}}
+\newcommand{\Ehk}{\mathfrak e}
+\newcommand{\wh}{\widehat}
+\newcommand{\mxr}{\operatorname*{ess\,sup}}
+\begin{document}
+\pdfbookmark[0]{Moving slice measures}{start}
+{\color{sea}\sffamily\bfseries RESEARCH NOTE\quad / \quad SEVERAL COMPLEX VARIABLES\par}
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Moving slice measures and\\[2pt]the bidisk corona problem\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Let \(A=\A\) be the bidisk algebra. Let \(F\in A^{1\times m}\)
+satisfy \(\delta\le |F|\le1\) on the closed bidisk, in
+Euclidean norm. For a probability \(\mu\) on \(\TT\) put
+\[
+    \ctest_F(\mu)=\sup_{\substack{G\in A^{m\times1}\\\supnorm G\le1}}
+                    \abs{\int_{\TT}FG\,d\mu}.
+\]
+This is the norm of one linear functional. Its infimum over
+all \(\mu\) is the reciprocal of the optimal corona cost.
+
+\lbl{Theorem 1.}
+Suppose that conditionally on the first coordinate \(\zeta\),
+the law of the second coordinate is supported on at most
+\(d\) points almost surely, where \(d\ge1\).
+Then
+\[
+       \boxed{\qquad
+                \ctest_F(\mu)\ge\frac{c_\delta}{d\log(2d)} .
+                   \qquad}                                      \tag{1}
+\]
+The first marginal is arbitrary. The locations of the points
+and their weights may depend measurably on \(\zeta\).
+One may replace each point mass by the Poisson probability
+of an arbitrary point of the open disk. There is no dependence
+on \(m\).
+
+For a single graph this gives a uniform positive lower bound
+even when the graph has no regularity. It concerns the
+integrated test written above. It does not prescribe a
+solution taking chosen values on the graph.
+
+We prove a more general condition on conditional Hankel
+forms, then give the connection with the fixed generator
+of Theorem D. The unrestricted infimum over probabilities
+remains unresolved.
+
+\newpage
+\pdfbookmark[0]{The conditional Hankel forms}{hankel}
+\sect{01\quad A MORE GENERAL ESTIMATE}{Counting singular values on each slice}
+Write \(\mu(d\zeta,dw)=\lambda(d\zeta)\mu_\zeta(dw)\)
+using conditional probabilities, and let \(m_\T\) denote
+Haar probability. Write \(H_\zeta\) for the closure of the
+disk algebra in \(L^2(\mu_\zeta)\). The symmetric bilinear
+form
+\[
+   \slH_\zeta(g,h)=\int g(w)h(w)\,d\mu_\zeta(w),
+                         \qquad g,h\in H_\zeta                 \tag{2}
+\]
+is a contraction into the complex linear dual.
+Let \(\sigma_j(\zeta)\) be its decreasing approximation
+numbers, the distances in operator norm to maps of rank
+less than \(j\). In finite dimension append zeros.
+
+For \(0<t<1\), put
+\[
+     L_\mu(t)=1+\mxr_{\zeta\ [\lambda]}
+                \sum_{j\ge1}\Logp\!\left(\frac{\sigma_j(\zeta)}t\right).
+                                                                  \tag{3}
+\]
+Use \(\Logp 0=0\). These data are measurable. For instance
+compress the form to the spans of \(1,w,\ldots,w^n\);
+the matrices in orthonormal bases are measurable by
+Gram--Schmidt with zero vectors skipped. Their approximation
+numbers increase to those of the form. The latter assertion
+follows by testing the Hilbert space minimax formula on
+finite-dimensional subspaces and using density on both sides.
+
+\lbl{Theorem 2.}
+There is \(c_\delta>0\) such that for \(0<s<1/4\),
+\[
+        s L_\mu(s/2)\le c_\delta
+              \quad\Longrightarrow\quad \ctest_F(\mu)\ge s/8 .  \tag{4}
+\]
+Only the absolutely continuous part of \(\lambda\) relative
+to Haar measure is needed in the essential supremum.
+For zero absolutely continuous part take \(L=1\).
+
+For the measures in Theorem 1 the rank of (2) is at most
+\(d\), by evaluation and the Poisson formula. Hence
+\(L_\mu(s/2)\le 1+d\log(2/s)\). Choose
+\(s=c'_\delta/(d\log(2d))\) sufficiently small to get (1).
+
+\newpage
+\pdfbookmark[0]{An analytic quotient lemma}{quotient}
+\sect{02\quad A SCALAR LEMMA}{Making local quotients agree in the mean}
+Let \(D=(D_i)\), \(G=(G_i)\) be bounded analytic
+vector functions in the disk, with coordinates in a
+compact index set, continuous in the index and locally
+jointly continuous. Suppose
+\[
+      1\le M(z)=\max_i |D_i(z)|\le e^L,\qquad L\ge1,
+\]
+and \(x\) is a bounded continuous scalar function with
+\[
+                |G_i(z)-x(z)D_i(z)|\le b\,M(z)                 \tag{5}
+\]
+for every index. Assume \(x\) has radial limits a.e.
+For every scalar \(p\in H^1\) we have
+\[
+      \boxed{\quad\abs{\int_\T p x\,dm_\T-p(0)x(0)}
+                              \le C b L\n p_{H^1} .\quad}        \tag{6}
+\]
+Neither the dimension of the vectors nor the number of
+coordinates occurs.
+
+\lbl{Proof.}
+A finite set of indices suffices on each closed subdisk
+to attain at least \(3M/4\) at every point, by continuity.
+On that subdisk consider the maximum, over these indices
+with \(|D_i|\ge M/2\), of
+\[
+    H_i(z)=\re\left(p(z)\frac{G_i(z)}{D_i(z)}\right)
+                     +32 b L\, |p(z)|\,|D_i(z)|^{1/L}.           \tag{7}
+\]
+Each expression is subharmonic wherever its denominator
+does not vanish. The quotient differs from \(x\) by at most
+\(2b\) at admissible indices. For a maximizing candidate on
+the cutoff \(|D_i|=M/2\), comparison with an index of size
+at least \(3M/4\) improves the second term by at least
+\[
+        32b|p|\,L\big((3/4)^{1/L}-(1/2)^{1/L}\big)
+                         \ \ge\ 8 b |p|.
+\]
+Use the derivative of \(t^{1/L}\) on \([1/2,3/4]\).
+This exceeds any possible drop in the first term when
+\(b|p|>0\).
+
+\newpage
+\pdfbookmark[0]{The subharmonic envelope}{envelope}
+\sect{03\quad LOCALIZATION}{Why the cutoff causes no boundary term}
+Suppose \(b>0\). Away from the zeros of \(p\), a maximizing
+index has \(|D_i|>M/2\) by the comparison on the preceding
+page. At any given point the finitely many indices that
+are excluded strictly stay excluded nearby. Those on the
+cutoff are strictly inferior, also in a neighborhood when
+they become admissible. The other admissible indices stay
+admissible. Thus the indicated maximum is locally the maximum
+of finitely many subharmonic functions. At zeros of \(p\)
+it extends continuously with value zero by the uniform
+bounds. Removability then gives subharmonicity everywhere
+in the subdisk. For \(p=0\) the conclusion is immediate.
+
+Write \(H\) for the maximum. At every point,
+\[
+  \re(p x)-2b|p|\le H
+      \le \re(p x)+(2+32 e L)b |p|.
+\]
+Use the submean inequality at zero on any circle of radius
+\(r<1\), choosing the finite set on a slightly larger disk.
+This gives
+\[
+       \re\left(p(0)x(0)-\int_\T p(r\zeta)x(r\zeta)
+                                        \,dm_\T(\zeta)\right)
+                     \le C b L \n p_{H^1}.
+\]
+Pass to the limit by \(H^1\) convergence for \(p\), using
+bounded convergence against its boundary modulus for \(x\).
+Rotate \(p\) by constants to obtain (6). When \(b=0\),
+apply the conclusion with arbitrarily small positive \(b\).
+\done
+
+\lbl{The plan for applying (6).}
+We shall use all the minors of one analytic matrix for
+the coordinates of \(D\), divided by a power of \(s\)
+depending on their order. A bordered minor gives the
+corresponding coordinate of \(G\). An outer factor will
+let us choose \(p\) so that the left side of (6) is close
+to one. Small test norms will force the right side to
+be small.
+
+\newpage
+\pdfbookmark[0]{The analytic matrix lemma}{matrixlemma}
+\sect{04\quad BORDERED MINORS}{A nearly factored row and column}
+Suppose \(B\) is an analytic bilinear form on a finite
+Hilbert space \(E\) of dimension \(n\), and \(a\) an
+analytic linear functional, both bounded on \(\D\).
+Let \(\Delta_k(B)\) denote the product of the first \(k\)
+singular values, with \(\Delta_0=1\) and \(\Delta_{n+1}=0\).
+For \(0<s<1\) suppose that on \(\D\)
+\[
+        M=\max_{0\le k\le n}s^{-k}\Delta_k(B)\le e^L,\quad L\ge1.
+                                                                    \tag{8}
+\]
+Suppose that at each point there is a vector \(v\) with
+\[
+  \n v\le K_0,\qquad
+       \n{a-B(v,\cdot)}+\n{a-B(\cdot,v)}\le K_0 s .             \tag{9}
+\]
+Let \(x=B(v,v)\) be continuous with radial limits a.e.
+Then for \(p\in H^1\),
+\[
+   \abs{\int_\T p x\,dm_\T-p(0)x(0)}
+                      \le C K_0^2 s L \n p_{H^1}.              \tag{10}
+\]
+
+\lbl{The coordinates.}
+For each \(k\) choose any two orthonormal lists \(h_i,g_j\)
+of length \(k\), and put \(B_0=(B(h_i,g_j))_{ij}\).
+Use the two analytic coordinates
+\[
+       D=s^{-k}\det B_0,\qquad
+       G=-s^{-k}\det
+        \begin{pmatrix}0&(a(g_j))_j\\(a(h_i))_i&B_0\end{pmatrix}.
+                                                                    \tag{11}
+\]
+For empty lists they are \(1,0\). The index set is a
+finite union of compact spaces. The maximum of \(|D|\)
+is exactly \(M\) by the singular value decomposition
+on exterior powers. In particular (8) follows from the
+corresponding a.e.\ boundary bound, by the maximum principle
+for each coordinate separately.
+
+\newpage
+\pdfbookmark[0]{The two errors in a minor}{minor}
+\sect{05\quad THE ERROR IN ONE MINOR}{Only one row and one column change}
+Up to sign, \(s^k(G-xD)\) is the determinant in (11)
+with \(x\) placed in the top left corner.
+With \(B(v,g_j)\), \(B(h_i,v)\) in place of \(a(g_j)\),
+\(a(h_i)\), the resulting determinant has modulus at most
+\[
+                         K_0^2\Delta_{k+1}(B).
+\]
+Indeed the two extended lists have exterior volumes at most
+\(K_0\), even if they have dependent entries. The upper left
+entry is exactly \(B(v,v)\).
+
+For \(k\ge1\), the two errors in the added row and column
+have Euclidean norm at most \(K_0 s\) by (9). Rotate the two
+orthonormal lists independently so that each error has only
+its first entry possibly nonzero. This preserves the modulus
+of the determinant and keeps the lists orthonormal.
+Expand in these two entries. Each linear contribution costs
+at most \(K_0^2 s\Delta_k(B)\), since the remaining minor
+has one extended list. The quadratic contribution costs
+at most \(K_0^2s^2\Delta_{k-1}(B)\).
+It follows for every coordinate that
+\[
+                 |G-xD|\le 4 K_0^2 s M .                        \tag{12}
+\]
+This also holds when \(k=0\) by the term \(\Delta_1\).
+Now (6) gives (10). \done
+
+\lbl{Equivalent expression for the height.}
+At each point
+\[
+              \log M=\sum_{j=1}^n\Logp(\sigma_j(B)/s).
+\]
+Multiplying successive singular values divided by \(s\)
+increases the product up to the last value greater than
+\(s\). This is why the estimate can ignore arbitrarily
+many singular values at or below the cutoff.
+
+\newpage
+\pdfbookmark[0]{Separating the test}{separation}
+\sect{06\quad THE BIDISK FUNCTIONAL}{Passing to analytic functionals on the disk}
+We prove Theorem 2 by contradiction.
+Write \(F_z(w)=F(z,w)\), and put
+\(X=\Ad^{m\times1}\) with supremum Euclidean norm.
+Let \(K\ge2\) be such that for every \(z\in\bd\)
+the slice \(F_z\) has a right inverse in \(X\)
+of norm at most \(K\). One may take \(K\) depending only
+on \(\delta\). The disk argument in the appendix explains
+this input. Suppose \(\ctest_F(\mu)<s/8\), and let
+\(\rho=s/2\).
+
+Extend the functional \(G\mapsto\int FG\,d\mu\) by
+Hahn--Banach to continuous columns on \(\TT\) with the same
+norm. Represent it by a row measure \(\nu\) of variation
+\(\epsilon<s/8\). Then
+\[
+          \int_{\TT} FG\,d\mu=\int_{\TT}d\nu\,G
+                                \qquad(G\in A^{m\times1}).      \tag{13}
+\]
+Disintegrate the variation of \(\nu\) over the first circle
+as \(\tau(d\zeta)\eta_\zeta(dw)\) and write
+\(d\nu=b\,d|\nu|\) with \(|b|=1\) almost everywhere.
+Choose arbitrary conditional probabilities where a
+marginal is zero, with \(|b|\le1\) throughout.
+
+For \(h\in X\) let \(\Lambda_h\) be the scalar measure
+on the first circle
+\[
+ \Lambda_h(d\zeta)=\left(\int F_\zeta h\,d\mu_\zeta\right)d\lambda
+                         -\left(\int b h\,d\eta_\zeta\right)d\tau .
+\]
+By (13) its integrals against all nonnegative powers of
+\(\zeta\) vanish. By the F.\ and M.\ Riesz theorem it
+has a density in \(H^1_0\), the analytic Hardy space with
+zero constant coefficient. This assertion includes the
+case of an arbitrary singular part of the first marginal.
+
+\newpage
+\pdfbookmark[0]{The outer normalization}{normalization}
+\sect{07\quad THE BOUNDARY WEIGHT}{An outer factor for the first marginal}
+Write
+\(\lambda=W m_\T+\lambda_s,\ \tau=e m_\T+\tau_s\)
+with singular parts indicated by subscripts. The singular
+part of \(\Lambda_h\) is zero for all \(h\). Use a countable
+dense subset of \(X\), with reference measure
+\(\lambda_s+\tau_s\), to get this equality of conditional
+functionals simultaneously almost everywhere.
+Test at each such point with a slice inverse. This gives
+\[
+                     \lambda_s(\T)\le K\tau_s(\T)\le K\epsilon .
+                                                                    \tag{14}
+\]
+On the absolutely continuous part set
+\[
+     P=W+e/\rho+\rho,\qquad
+                  R_\zeta(h)= W\int F_\zeta h\,d\mu_\zeta
+                                 -e\int b h\,d\eta_\zeta .
+\]
+Then \(R_\zeta(h)\) is the density of \(\Lambda_h\) and
+\(|R_\zeta(h)|\le P\n h_X\).
+Let \(p\) be the outer function with \(|p|=P\) on \(\T\).
+Here \(P\ge\rho\) and \(\int P\,dm_\T\le1+\epsilon/\rho+\rho<2\).
+Thus \(p\in H^1\) and \(1/p\) is bounded.
+
+Divide the analytic function with boundary values
+\(R_\zeta(h)\) by \(p\), and denote the result by \(a_z(h)\).
+It lies in \(H^1\) with bounded boundary values. Consequently
+\[
+       \n{a_z}_{X^*}\le1,\quad a_0=0,\qquad
+                          p(\zeta)a_\zeta(h)=R_\zeta(h).          \tag{15}
+\]
+Analyticity holds also in norm by the Cauchy formula on
+each scalar pairing with the uniform norm bound.
+The boundary formulas can be used on a common set of full
+measure by separability and the norm bounds. In particular
+they hold on norm-continuous families of arguments \(h\)
+up to the boundary.
+
+\newpage
+\pdfbookmark[0]{The Hilbert norms}{hilbert}
+\sect{08\quad A FINITE FAMILY OF COLUMNS}{Choosing a Hilbert norm for each slice}
+Choose a finite-dimensional subspace \(E\subset X\) and a
+continuous map \(z\mapsto u_z\in E\) on \(\bd\) with
+\[
+                 \n{u_z}_X\le K,\qquad
+                         \supnorm{F_z u_z-1}\le\rho.             \tag{16}
+\]
+Indeed each slice inverse works to this accuracy in a
+neighborhood of its point in the closed disk.
+Take a finite subcover and a continuous partition of unity.
+We only need the displayed approximate identities, with
+no analyticity of these choices.
+
+Choose coordinates on \(E\) in which its Hilbert norm
+\(|\cdot|_0\) is bounded by \(\n{\cdot}_X\).
+Use the measurable positive definite weights
+\[
+          |h|_\zeta^2=|h|_0^2+\int |h|^2\,d\mu_\zeta
+                              +\int |h|^2\,d\eta_\zeta .
+\]
+They are bounded above and below by positive multiples of
+the fixed Hilbert norm squared, by finite dimensionality.
+By the matrix factorization proved on the next page
+there is a bounded analytic matrix \(J\) with bounded analytic
+inverse and
+\[
+       |J(\zeta)h|_0=|h|_\zeta\quad\text{a.e.},\qquad
+                    |J(z)h|_0\le\sqrt3\n h_X .                  \tag{17}
+\]
+The second bound follows by the maximum principle.
+
+For \(h,g\in E\), define
+\[
+  \widehat h_z=J(z)^{-1}h,\qquad
+  A_z(h)=a_z(\widehat h_z),\qquad
+  B_z(h,g)=a_z\big(\widehat h_z(F_z\widehat g_z)\big).
+                                                                    \tag{18}
+\]
+These are bounded analytic forms. In the matrix lemma
+we use \(A_z\) as the functional called \(a\) there.
+For the vector \(v_z=J(z)u_z\) one has
+\(|v_z|_0\le\sqrt3 K\), with radial limits almost everywhere.
+
+\newpage
+\pdfbookmark[0]{Matrix factorization}{outer}
+\sect{09\quad MATRIX FACTORIZATION}{The matrix weight can depend on the test}
+We record the form of matrix spectral factorization used
+in the proof. All circle integrals use normalized arc length
+\(m\). Let \(B\) be a measurable \(N\times N\) positive
+matrix on \(\T\) with \(aI\le B\le bI\) for some
+\(0<a\le b<\infty\). There is an analytic matrix \(A\)
+in the disk with \(A,A^{-1}\) bounded and
+\[
+                         A^* A=B\qquad\text{a.e. on }\T .
+\]
+
+\lbl{Proof.}
+Equip \(H^2(\C^N)\) with the equivalent norm from
+\(\int u^* B u\dd m\). The shift by \(z\) is an isometry,
+and its range has codimension \(N\). Its wandering space
+is the orthogonal complement of \(zH^2\) in this norm.
+Choose an orthonormal basis of the wandering space and
+form a matrix \(V\) whose columns are those basis functions.
+For each nonzero integer \(k\), the Fourier coefficient at
+\(k\) of \(V^* B V\) is zero, by orthogonality to positive
+shifts and conjugation. The mean is \(I\). Thus
+\(V^* B V=I\) almost everywhere by \(L^1\) uniqueness,
+and \(V\) has bounded entries.
+
+The shifts of the basis functions span the whole space.
+Indeed a vector orthogonal to them lies in \(zH^2\), and
+removing the shift preserves the orthogonality. Iteration
+puts it in every \(z^j H^2\), hence it is zero.
+Multiplication by \(V\) is therefore an isometry from the
+ordinary vector \(H^2\) onto the weighted space.
+In particular each constant coordinate vector is \(V\)
+times an \(H^2\) column. These columns form an analytic
+matrix \(A\) with \(VA=I\) throughout \(\D\).
+On the boundary \(A=V^{-1}\) almost everywhere, so (2)
+holds there. The \(H^2\) entries of \(A\) are bounded by
+their boundary bound, completing the proof. \done
+
+The lower bound \(a\) is allowed to be very small.
+It ensures boundedness of the inverse for each individual
+test. A uniform estimate on that inverse will not be needed.
+
+\newpage
+\pdfbookmark[0]{The singular value bound}{singular}
+\sect{10\quad THE HEIGHT OF THE MINORS}{The conditional form controls the matrix}
+By (15), (17) and (18), the boundary bilinear form \(B\)
+is the sum of two terms. Suppressing \(\zeta\) in the formulas,
+these are
+\[
+   \frac{W}{p}\int(F\widehat h)(F\widehat g)\,d\mu_\zeta ,
+       \qquad -\frac{e}{p}\int(b\widehat h)(F\widehat g)\,d\eta_\zeta.
+                                                                    \tag{19}
+\]
+The first term is the form (2) pulled back on both sides by
+the contraction \(h\mapsto F\widehat h\) into \(H_\zeta\),
+and multiplied by a scalar of modulus at most one.
+The second has norm at most \(\rho\) by Cauchy--Schwarz
+and \(e/|p|\le\rho\).
+
+It follows that for almost every \(\zeta\) with \(W>0\)
+one has
+\[
+              \sigma_j(B_\zeta)\le\sigma_j(\zeta)+\rho .
+\]
+Indeed pull back any rank less than \(j\) approximation.
+Where \(W=0\), all the singular values are at most \(\rho\).
+Since \(\rho=s/2\), whenever \(\sigma_j(B)>s\) one has
+\(\sigma_j(\zeta)>s/2\) and
+\(\sigma_j(B)\le2\sigma_j(\zeta)\).
+Consequently
+\[
+        \sum_j\Logp(\sigma_j(B_\zeta)/s)\le L_\mu(s/2).
+\]
+By Section 4, (8) holds inside with \(L=L_\mu(s/2)\).
+
+This use of the full product of singular values above
+a threshold is important. Estimating one fixed determinant
+by replacing each of its entries with an approximation
+could introduce constants growing rapidly with its size.
+In (19) a perturbation of norm \(\rho\) may have arbitrary
+rank. The height still satisfies the displayed bound.
+
+\newpage
+\pdfbookmark[0]{Checking both sides}{twosides}
+\sect{11\quad BOTH APPROXIMATIONS}{Freezing one value before taking the maximum}
+For \(z\) in the disk the forms in (18) satisfy
+\[
+       \n{B_z-B_z^{\mathsf T}}\le2\rho,\qquad
+       \n{h\mapsto a_z(\widehat h_z b_0)}\le(1+\rho)\supnorm{b_0}
+                       \quad (b_0\in\Ad).                       \tag{20}
+\]
+The first bound follows at the boundary by the symmetry
+of the first term in (19). The second follows at the boundary
+by Cauchy--Schwarz applied to the two measures in (15).
+Use (17) in both cases, then the maximum principle
+on each fixed test. The second inequality holds for
+every \(b_0\) with no requirement of a common choice across
+different interior points.
+
+At a fixed \(z\) take \(b_0=1-F_z u_z\).
+Since \(\widehat{(v_z)}_z=u_z\), (16) and (20) imply
+\[
+ \begin{split}
+           \n{A_z-B_z(\cdot,v_z)}&\le (1+\rho)\rho,\\
+           \n{A_z-B_z(v_z,\cdot)}&\le (1+\rho)\rho+2\sqrt3 K\rho .
+ \end{split}
+\]
+Thus (9) holds with \(K_0=5K\).
+
+\lbl{The scalar function.}
+The matrix factors cancel in
+\[
+             x(z)=B_z(v_z,v_z)=a_z(u_z(F_z u_z)).
+\]
+This function is continuous and bounded on the disk,
+has radial limits almost everywhere, and \(x(0)=0\) by (15).
+We can therefore use (10), which gives
+\[
+             \abs{\int_\T p x\,dm_\T}\le C K^2 s L_\mu(s/2).
+                                                                    \tag{21}
+\]
+All constants here are absolute apart from the explicit
+\(K\) and the indicated height. No norm of \(J^{-1}\)
+enters (21).
+
+\newpage
+\pdfbookmark[0]{Proof of the conditional estimate}{endproof}
+\sect{12\quad PROOF OF THEOREM 2}{Recovering the original measure}
+On the circle we have
+\[
+ \begin{split}
+    p x={}&W\int(F_\zeta u_\zeta)^2\,d\mu_\zeta\\
+             &-e\int (b u_\zeta)(F_\zeta u_\zeta)\,d\eta_\zeta .
+ \end{split}
+\]
+By (16) the integrand in the first term differs from one
+by at most \(3\rho\). The absolute value of the integrand
+in the second term is at most \(2K\).
+It follows from (14) that
+\[
+            \abs{1-\int_\T p x\,dm_\T}
+                   \le 3\rho+3K\epsilon .                       \tag{22}
+\]
+Under the assumption \(sL_\mu(s/2)\le c_\delta\), (21) and
+(22) contradict one another if \(c_\delta\) is small enough.
+For example, one may use \(c_\delta=c/K^2\) with an
+absolute \(c>0\) sufficiently small. This proves (4).
+\done
+
+\lbl{A consequence for approximate rank.}
+For a sufficiently small \(c'_\delta>0\) put
+\(s_d=c'_\delta/(d\log(2d))\).
+The conclusion \(\ctest_F(\mu)\ge s_d/8\) holds if
+\[
+         \sigma_{d+1}(\zeta)\le s_d/2
+\]
+almost everywhere with respect to the absolutely continuous
+part of the first marginal. This follows from (3), since
+only the first \(d\) terms can contribute. Thus in a
+sequence with \(\ctest_F(\mu)\to0\) and a common pointwise
+lower bound, for each fixed \(d\) the stated inequality must
+eventually fail on a set of positive marginal measure.
+The same conclusion holds with coordinates interchanged.
+
+One can discard a set of first-coordinate values of
+\(\lambda\)-measure \(a<1\), normalize the rest and apply
+the result to the new probability. Restoring the discarded
+part costs at most \(a\) in the test. In particular the lower
+bound becomes \((1-a)s_d/8-a\).
+
+\newpage
+\pdfbookmark[0]{Which rows are detected}{full}
+\sect{13\quad WHAT THE MEASURES TEST}{The unrestricted infimum}
+Let \(M(F)\) be the infimum of \(\supnorm G\) over
+\(G\in A^{m\times1}\) with \(FG=1\), allowing infinity.
+Then
+\[
+              \frac1{M(F)}
+                   =\inf_{\mu\ \text{probability on }\TT}
+                                      \ctest_F(\mu) .            \tag{23}
+\]
+Testing with a normalized solution gives one inequality.
+Conversely let \(a>0\) lie strictly below the right side.
+Some column \(G\) of norm at most one has
+\(\re(FG)>a\) on the torus. Indeed otherwise the convex
+set of such real parts can be separated from the open
+convex set of continuous functions strictly above \(a\).
+The separating functional is positive, by unboundedness
+in each positive direction on the open side.
+Normalize to a probability and rotate the columns by
+constant phases. This gives \(\ctest_F(\mu)\le a\), a
+contradiction. The real-part inequality propagates inside
+by the minimum principle. Divide \(G\) by \(FG\) to get a
+solution of norm at most \(1/a\). This proves (23).
+
+\lbl{Why arbitrary rank matters.}
+It suffices in (23) to use trigonometric polynomial densities.
+Convolve a given measure with positive product Fej\'er
+kernels. In testing the convolution, move the rotations to
+\(F G\). Replacing the rotated \(F\) by \(F\) costs
+\(o(1)\) uniformly in \(G\) by uniform continuity of \(F\).
+Average the rotated columns to obtain a column of norm
+at most one. Thus the new test norm is at most the old one
+plus \(o(1)\).
+
+With degree at most \(d-1\) in the second variable in
+absolute value, the conditional Hankel forms have rank at
+most \(d\). Indeed all moments of orders at least \(d\)
+vanish, so only the initial \(d\) coefficients of the
+two test polynomials enter, and one passes to the closure.
+Formula (1) still deteriorates as this degree increases.
+
+\newpage
+\pdfbookmark[0]{The singular generator}{D}
+\sect{14\quad THEOREM D}{The remaining uniform estimate}
+Consider the fixed generator
+\[
+                  h(z,w)=\exp\left(-\frac{1+zw}{1-zw}\right).
+\]
+If the infimum in (23) had a positive lower bound for
+the normalized radial dilations of each row \((h,F)\)
+with positive pointwise lower bound, independent of the
+dilation, normal families would give a bounded holomorphic
+inverse for each such row on the open bidisk. Theorem D
+then gives the full problem.
+
+Here is the reduction for this generator. Let
+\(1=d_0>d_1>\cdots>0\), \(d_k/d_{k-1}\to0\), and choose
+\(r_k\in(0,1)\) by \((1-r_k)/(1+r_k)=\sqrt{d_kd_{k-1}}\).
+Use the simultaneous automorphism \(A_k\) acting in both
+coordinates by \(u\mapsto(r_k-u)/(1-r_k u)\).
+Put \(\sigma=(2-z-w)/(2+z+w)\) and
+\[
+       Y_k=\frac{\sigma}{\sigma+d_k}
+                     -\frac{\sigma}{\sigma+d_{k-1}},\qquad
+       \Phi=\sum_k Y_k^2 A_k^{-1}.
+\]
+Since \(\re(1/Y_k)\ge1\), telescoping gives
+\(\sum |Y_k|^2\le1\) with locally uniformly small tails.
+Thus \(\Phi\) maps the bidisk holomorphically into itself.
+The values \(Y_k(A_k(0))\to1\) imply \(Y_k\circ A_k\to1\)
+locally uniformly by normal families and the maximum principle.
+The other summands have total norm bounded by
+\(1-|Y_k\circ A_k|^2\), so \(\Phi\circ A_k\to\id\).
+Also \(h\circ A_k\to0\) locally uniformly by Harnack applied
+to \(-\log|h\circ A_k|\).
+
+For any corona row \(F\), solve for \((h,F\circ\Phi)\).
+Compose with \(A_k\) and take a normal family limit to solve
+for \(F\). Thus (4) isolates a restriction on possible
+witnesses to failure for this fixed generator. We have
+no uniform bound covering all the measures in (23).
+
+\newpage
+\pdfbookmark[0]{Disk identities}{green}
+\sect{15\quad APPENDIX}{Two formulas on the disk}
+Use \(dm\) for normalized circle measure, \(dA\) for area
+divided by \(\pi\), \(\ell=\log(1/|z|^2)\),
+\(\pt=\partial_z,\ \db=\partial_{\bar z}\).
+For a smooth scalar function \(g\) on the closed disk,
+\[
+       \int_\D \ell\,\pt\db g\,dA=\int_\T g\,dm-g(0),\qquad
+       \int_\D g\,dA=\int_\D \ell\,\pt(zg)\,dA.
+\]
+The first is Green's identity. For the second, integrate
+by parts on the punctured disk and shrink the inner circle.
+
+For a smooth strictly negative Fourier vector \(v\) set
+\[
+            v^\refn(z)=\sum_{k\ge1}\ft v(-k)\bar z^{k-1}.
+\]
+It has boundary values \(\zeta v(\zeta)\). Inner products
+are linear in the first variable. For a smooth vector \(u\)
+Stokes' formula gives
+\[
+          \int_\T\la u,v\ra\,dm
+               =\int_\D\la\db u,v^\refn\ra\,dA .               \tag{24}
+\]
+For an analytic multiplier \(L\) one has
+\((L^*v)^\refn=L^*v^\refn\) whenever the boundary products
+are smooth, by their Fourier series.
+
+We will use contraction \(\iota_f\) by a scalar row
+\(f=(f_i)\) on the exterior algebra of \(\C^m\), with the
+standard orthonormal wedge basis. On the first exterior
+power this is \(f\), and
+\[
+             \iota_f(u\wedge v)=(fu)v-(fv)u .
+\]
+Its norm on every degree is at most \(|f|\) by a unitary
+change of basis, and \(\iota_f^2=0\).
+All \(2\)-norms of functions below are boundary norms.
+
+\newpage
+\pdfbookmark[0]{The disk bound}{diskestimate}
+\sect{16\quad APPENDIX}{A disk estimate independent of the row length}
+Take a holomorphic row \(f\) smooth on the closed disk
+with \(\delta\le |f|\le1\). For every analytic or
+anti-analytic vector \(Y\),
+\[
+      \int_\D \ell |f'|^2 |Y|^2\,dA
+                   \le e(1-\delta^2)\n Y_2^2 .                 \tag{25}
+\]
+Indeed let \(\psi=(|f|^2-1)/(1-\delta^2)\).
+For analytic \(Y\) the mixed derivative of \(e^\psi|Y|^2\)
+is \(e^\psi\) times
+\(\n{Y'+(\pt\psi)Y}^2+(\pt\db\psi)|Y|^2\).
+Use Green and conjugate \(Y\) in the other case.
+
+Put \(p=f^*/|f|^2,\ G=p\wedge\db p\). Then
+\[
+       \iota_f G=\db p,\quad |G|\le C_\delta |f'|,\qquad
+                            |\pt G|\le C_\delta |f'|^2 .
+\]
+
+Use \(fp=1,\ f\db p=0\) for the first identity and
+\(G=(f^*\wedge(f')^*)/|f|^4\) for the bounds.
+For an analytic scalar polynomial \(y\) and a negative
+Fourier polynomial \(v\) with values in the second exterior
+power we get
+\[
+             \abs{\int_\D\la G y,v^\refn\ra\,dA}
+                          \le C_\delta\n y_2\n v_2.              \tag{26}
+\]
+Use \(\int g=\int\ell\,\pt(zg)\) as in Section 15.
+The term with \(\pt G\) uses (25) on both sides and
+Cauchy--Schwarz. The term with \((zy)'\) uses Green on
+\(zy\) and (25) on \(v^\refn\). For the derivative on
+the conjugate of \(v^\refn\), use Green on \(v^\refn\)
+and (25) on \(y\).
+
+Represent the functional in (26) by a negative Fourier
+vector \(b\) of norm at most \(C_\delta\n y_2\).
+Then \(g=py-\iota_f b\) has no negative modes by (24),
+testing against any negative polynomial \(v_1\) and using
+\((\iota_f^* v_1)^\refn=\iota_f^*v_1^\refn\) in (26)
+by density. Thus \(fg=y,\ \n g_2\le C_\delta\n y_2\).
+
+\newpage
+\pdfbookmark[0]{From Hardy space to bounded solutions}{disklift}
+\sect{17\quad APPENDIX}{Returning to the disk algebra}
+Testing the preceding \(fg=y\) against \(y\) itself
+and using density gives
+\(M_f M_f^*\ge\kappa^2 I\) with \(\kappa=c_\delta>0\).
+On Szeg\H o kernels this implies positivity of
+\[
+             \frac{f(z)f(w)^*-\kappa^2}{1-z\bar w}.
+\]
+On any finite set denote its Gram vectors by \(v_w\)
+with inner products \(\la v_w,v_z\ra\).
+Then \((f(w)^*,\bar w v_w)\mapsto(\kappa,v_w)\) preserves
+Gram matrices, hence extends by zero on the orthogonal
+complement to a contraction
+\(U=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)\).
+Set
+\[
+         g(z)=A^*+z C^*(I-zD^*)^{-1}B^* .
+\]
+The equations of \(U\) give \(f(z)g(z)=\kappa\)
+on the set. Applying \(U^*\) to \((1,zx)\), where
+\(x=(I-zD^*)^{-1}B^*\), gives \((g(z),x)\).
+Thus \(|g|\le1\) everywhere. Use increasing finite subsets
+with dense union and normal families, then dilate and pass
+to the limit for general data on the disk.
+
+\lbl{Uniform disk algebra inverses.}
+For \(f\) continuous on the closed disk the argument gives
+a bounded analytic solution \(G\) of \(fG=1\) with cost
+at most \(1/\kappa\). Take \(r<1\) close enough to one
+that
+\[
+      \supnorm{f(z)G(rz)-1}
+                   \le\supnorm{f(z)-f(rz)}/\kappa<1/2 .
+\]
+Divide by this pairing. The result belongs to the disk
+algebra and has norm at most \(2/\kappa\).
+The radius may depend on the slice. Only the norm of the
+resulting inverse is used in Section 6. \done
+
+\lbl{Scope of the estimates.}
+This disk input has no dependence on \(m\). The constants
+in (1) and (4) inherit that property. The proof of (4)
+uses both the bilinear form and its symmetry before
+perturbation, which follow from scalar multiplication
+in the second disk.
+\end{document}

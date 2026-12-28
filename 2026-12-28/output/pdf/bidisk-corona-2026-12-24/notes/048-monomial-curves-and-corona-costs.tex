@@ -1,0 +1,881 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Monomial curves and the inverse radius in the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Results}{main}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Monomial curves and the inverse radius\\[2pt] in the bidisk corona problem\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+For positive integers \(a,b\) and \(0<|u|=r<1\), put
+\[
+               V_{a,b}(u)=\{(z,w)\in\D^2:z^a w^b=u\}.
+\]
+The integers need not be relatively prime.
+
+\lbl{Theorem 1.}
+There is a linear extension from \(\Hi(V_{a,b}(u))\)
+to \(\Hi(\D^2)\) of norm at most \(C/r\), with an absolute
+constant. This works also for finite-dimensional normed
+space values with the same bound. The supremum of the
+optimal scalar extension costs over \(a,b\) is at least \(1/r\).
+This improves the upper bound \(C/r^2\) from Section 10 of
+\emph{A singular generator in the bidisk corona problem}.
+
+\lbl{Theorem 2.}
+Let \(F\) be a holomorphic row of length \(m\) with
+\(\delta\le |F|\le1\) on the bidisk. Write \(M(F)\) for
+the infimum of supremum norms of analytic solution columns
+for \(FY=1\), and \(M_{a,b}(u;F)\) for the corresponding
+cost when equality is required just on \(V_{a,b}(u)\)
+but the column must still be bounded on the entire bidisk.
+For fixed real \(0<r<1\),
+\[
+ \boxed{\quad
+ \frac{M(F)}{\sqrt{1-r^2+r^2M(F)^2}}
+    \le\liminf_{a+b\to\infty} M_{a,b}(r;F)
+    \le\sup_{a,b}M_{a,b}(r;F)\le\frac{C_\delta}{r} .\quad}     \tag{1}
+\]
+The left side means \(1/r\) at infinity.
+For bidisk algebra rows satisfying \(|F|=1\) on \(\T^2\)
+the left side is the exact limit as \(\min(a,b)\to\infty\).
+Thus the full estimate for such rows is equivalent to a
+uniform gap below \(1/r\) in those limits at any one fixed
+radius.
+
+\newpage
+\pdfbookmark[0]{The two boundary traces}{traces}
+\sect{01\quad THE CURVE}{All components at once}
+By a rotation assume \(u=r\). Put \(T=-\log r>0\).
+The compact group
+\[
+           K=\{(\zeta,\omega)\in\T^2:\zeta^a\omega^b=1\}
+\]
+has characters \(\zeta^i\omega^j\) indexed by
+\((i,j)\in\mathbb Z^2/\mathbb Z(a,b)\). Indeed the
+annihilator of \(K\) consists of multiples of \((a,b)\).
+To see this directly first vary a root of unity in each
+coordinate. A trivial character must have \(i/a,j/b\)
+integral, and varying the common phase then gives
+\(i/a=j/b\). Restricted trigonometric polynomials are dense
+in the continuous functions by Stone--Weierstrass.
+Use normalized Haar measure on \(K\). It is obtained by
+integrating in \(\zeta\) on the circle and averaging over
+the \(b\) roots of \(\omega^b=\zeta^{-a}\).
+
+For \(h\in\Hi(V_{a,b}(r))\), \(\supnorm h\le1\), let
+\[
+     h_s(\zeta,\omega)=h(e^{-s/a}\zeta,e^{-(T-s)/b}\omega),
+                                     \qquad 0<s<T .
+\]
+Each character has the well-defined real frequency
+\(\lambda=i/a-j/b\). Holomorphy gives
+\[
+              \widehat h_s(i,j)=e^{-(s-v)\lambda}
+                         \widehat h_v(i,j),\qquad 0<v,s<T .      \tag{2}
+\]
+Indeed the flow \((\zeta,\omega)\mapsto
+(e^{it/a}\zeta,e^{-it/b}\omega)\) has frequency \(\lambda\)
+on that character, and the extension in \(t+is\) is
+holomorphic. Integrate the Cauchy--Riemann equation against
+the character. Smoothness on each compact substrip justifies
+differentiation.
+
+There are weak-star traces \(h_0,h_T\in L^\infty(K)\)
+of norm at most one. Take limits along subnets and use (2)
+for uniqueness and for its extension to the endpoints.
+This argument includes the case when there are several
+components of \(K\).
+
+\newpage
+\pdfbookmark[1]{Splitting frequencies}{splitmc}
+\sect{01\quad AN OVERLAP}{Separating the two ends of the strip}
+Take a fixed smooth real function \(\chi\) with
+\[
+  \chi(x)=0\quad(x\le-1/4),\qquad
+  \chi(x)=1\quad(x\ge1/4),\qquad
+                         \chi(x)+\chi(-x)=1 .
+\]
+We use data on the first end with Fourier coefficients
+\(\chi(T\lambda)\widehat h_0(i,j)\) and on the other end with
+\(\chi(-T\lambda)\widehat h_T(i,j)\).
+Denote these functions by \(g_0,g_T\). Then
+\[
+              \n{g_0}_{L^\infty(K)}+\n{g_T}_{L^\infty(K)}
+                                                            \le C. \tag{3}
+\]
+The uniform bound uses both traces.
+
+In fact \(h_0-g_0\) is obtained from \(h_T\)
+by the multiplier
+\(m(T\lambda)\), \(m(x)=(1-\chi(x))e^x\), by (2).
+The smooth function \(m\) and its first two derivatives
+are integrable. Its inverse Fourier kernel \(k\) is
+integrable by two integrations by parts. Use the convention
+\(m(x)=\int_{\mathbb R} k(t)e^{itx}\dd t\).
+The desired multiplier is the average
+\[
+        \int_{\mathbb R} k(t)\,
+          h_T(e^{iTt/a}\zeta,e^{-iTt/b}\omega)\dd t .
+\]
+Its norm is at most \(\n k_1\), as can be seen also
+by pairing against \(L^1(K)\). The same argument under
+the exchange of coordinates bounds \(g_T\). This proves (3).
+
+\lbl{Why the overlap matters.}
+The first data have no frequencies below \(-1/(4T)\).
+The second data have none above \(1/(4T)\).
+In the next step we allow a small positive shift of the
+chosen representative \(j\) of a residue class modulo \(b\).
+This makes both exponents nonnegative even across the
+overlap. A sharp projection at frequency zero would
+require an additional estimate.
+
+\newpage
+\pdfbookmark[0]{A polynomial on the roots}{roots}
+\sect{02\quad INTERPOLATION IN ONE COORDINATE}{Placing the Fourier support in the quadrant}
+For the first end define
+\[
+  J=\lceil b/(4T)\rceil,\quad
+  k=\max(1,\min(b,\lfloor b/T\rfloor)),\quad R=e^{T/b}.
+\]
+Use the polynomial
+\[
+ L(x)=\frac1k (Rx)^J
+        \left(\sum_{l=0}^{b-1}(Rx)^l\right)
+        \left(\sum_{l=0}^{k-1}(Rx)^l\right)
+                 =\sum_{j\ge J} L_j x^j .
+\]
+For each residue class \(l\bmod b\),
+\[
+       \sum_{j\equiv l\bmod b} L_j e^{-Tj/b}=1 .                 \tag{4}
+\]
+Indeed for each of the \(k\) choices in the last sum,
+exactly one of the \(b\) choices in the middle sum gives
+the required residue.
+
+On \(\T^2\) put
+\[
+       H_0(\zeta,\eta)=\frac1b
+                 \sum_{\omega^b=\zeta^{-a}}g_0(\zeta,\omega)
+                                                    L(\eta/\omega).
+                                                                    \tag{5}
+\]
+This is well defined up to null sets by the Haar description
+on page 2. It is bounded since \(L\) is a polynomial.
+Integration in both circle variables gives
+\[
+             \widehat H_0(i,j)= L_j\widehat g_0(i,j)
+\]
+with missing \(L_j\)'s read as zero. On the right the index
+is a class in the character group of \(K\).
+If this is nonzero, then \(j\ge J\), and
+\[
+          i/a=(i/a-j/b)+j/b\ge -1/(4T)+J/b\ge0 .
+\]
+Therefore \(H_0\) is the trace of a bounded holomorphic
+function on the bidisk with the same norm, by product
+Poisson extension. It is polynomial in its second
+coordinate. This particular polynomial interpolation is
+what avoids paying for two independent radii in (5).
+
+\newpage
+\pdfbookmark[1]{The inverse radius}{bound}
+\sect{02\quad THE NORM}{A single inverse power of the radius}
+The absolute average of \(L(\eta/\omega)\) over the \(b\)
+roots in (5) is at most
+\[
+        \frac{R^J}{k}\left(\sum_{l=0}^{b-1}R^{2l}\right)^{1/2}
+                        \left(\sum_{l=0}^{k-1}R^{2l}\right)^{1/2},
+                                                                    \tag{6}
+\]
+by Cauchy--Schwarz and orthogonality of the powers of the
+roots up to degree \(b-1\). We claim (6) is at most
+\(C e^T\), uniformly in \(b,T\).
+
+If \(T\ge b\), then \(J=k=1\). The right-hand side is at
+most \(R^b(1-R^{-2})^{-1/2}\le C e^T\).
+If \(1<T<b\), then \(b/(2T)\le k\le b/T\), and
+\(R^J\le e^{1/4+T/b}\le e^{5/4}\).
+The first square root is bounded by
+\[
+         \frac{e^T}{(e^{2T/b}-1)^{1/2}}\le e^T\sqrt{b/(2T)}
+\]
+and the second by \(e\sqrt{k}\). These give the claim.
+Finally if \(0<T\le1\), then \(k=b\), \(R^J\le e^{5/4}\),
+and both square roots are at most \(e\sqrt b\).
+Thus by (3),
+\[
+                          \supnorm{H_0}\le C/r .                \tag{7}
+\]
+
+Exchange the coordinates and use \(g_T\) for a function
+\(H_T\) on the bidisk with the same bound. The frequency
+in the exchanged coordinates is \(-\lambda\).
+We claim \(H_0+H_T\) is the required extension.
+
+For a fixed character of \(K\), the coefficient of the trace
+of \(H_0\) on the interior circle group at parameter \(s\)
+is the sum over its representatives of
+\(\widehat H_0(i,j)e^{-s i/a-(T-s)j/b}\).
+The sum is finite since \(j\) ranges over a finite set and
+\(i\) is fixed by \(\lambda\) once \(j\) has been chosen.
+
+\newpage
+\pdfbookmark[1]{The extension identity and sharpness}{sharp}
+\sect{02\quad COMPLETION OF THEOREM 1}{The interpolation identity and a lower bound}
+By (4) the last sum equals
+\[
+        e^{-s\lambda}\widehat g_0(i,j)
+                         =\chi(T\lambda)\widehat h_s(i,j).
+\]
+For classes with \(\widehat g_0=0\) the sum vanishes.
+Otherwise every contributing representative has
+nonnegative indices, as checked on page 4. The second
+extension contributes \(\chi(-T\lambda)\widehat h_s(i,j)\).
+The two add to the coefficient of \(h_s\).
+The restrictions to these interior groups are continuous,
+so equality of Fourier coefficients proves equality everywhere
+on \(V_{a,b}(r)\). All operations are linear. For a
+finite-dimensional normed target use the same construction
+componentwise, testing with constant linear functionals of
+norm one to retain the bounds. This proves the upper bound.
+
+\lbl{Lower bound.}
+For each \(a,b\) the function
+\(h(z,w)=r^{1/a}/z\) has norm one on \(V_{a,b}(r)\).
+Every extension \(H\) satisfies
+\[
+                          \supnorm H\ge r^{1/a-1} .              \tag{8}
+\]
+Indeed put \(l=a+b\) and \(f(t)=H(t,t)\).
+At each \(l\)-th root of \(r\), \(f(t)=r^{1/a}/t\).
+Project onto degrees congruent to \(l-1\) modulo \(l\),
+by averaging the rotations of \(f\) through \(l\)-th roots
+of unity with the matching phases. The projection has
+norm at most \(\supnorm H\), and is \(t^{l-1}g(t^l)\)
+where \(\supnorm g\le\supnorm H\) by the maximum principle.
+The projection has the same values at the roots, so
+\(g(r)=r^{1/a-1}\), proving (8).
+
+Equality is attained for this function by
+\(H=r^{1/a-1}z^{a-1}w^b\). Letting \(a\to\infty\)
+establishes sharpness of the order in Theorem 1. \done
+
+The example concerns the extension of a prescribed function.
+A corona solution on the curve may be chosen afresh.
+Consequently (8) gives no lower bound on that choice
+for a general corona row.
+
+\newpage
+\pdfbookmark[0]{The curve corona problem}{coronacurve}
+\sect{03\quad SOLVING ALONG THE CURVE}{The upper bound in Theorem 2}
+On each component of \(V_{a,b}(u)\) pull \(F\) back to a
+strip. After rotation to \(u=r\) the parametrization is
+\[
+            \tau\longmapsto
+            \left(e^{i\tau/a}\zeta,\ e^{-T/b-i\tau/b}\omega\right),
+          \qquad 0<\operatorname{Im}\tau<T,\quad
+                                     (\zeta,\omega)\in K .
+\]
+It covers the component, with period \(2\pi\operatorname{lcm}(a,b)\).
+Indeed the real flow covers the identity component of
+\(K\) and translation covers each of its cosets.
+Equivalently write \(a=g a', b=g b'\), \(g=\gcd(a,b)\).
+The \(g\) components correspond to the \(g\) choices of
+\(\zeta^{a'}\omega^{b'}\).
+
+The strip is conformally a disk. Use the Hilbert disk
+corona theorem to get a column of norm \(C_\delta\) there.
+Average over \(n\) successive translates by the period.
+The equation is unchanged, the norm does not increase,
+and translation of the average by the period changes it
+by at most \(2C_\delta/n\).
+A normal limit is periodic and hence descends to the
+component. Combining all components and using Theorem 1
+gives a column of norm at most \(C'_\delta/r\) on the
+bidisk, solving on the curve. This proves the last
+inequality in (1), uniformly in the row length.
+
+\lbl{Division by the defining inner function.}
+Set \(p=z^a w^b\) and
+\(\beta_r(t)=(t-r)/(1-rt)\).
+If \(H\in\Hi(\D^2)\) vanishes on \(V_{a,b}(r)\), then
+\[
+          H=\beta_r(p)L,\qquad \supnorm L=\supnorm H .           \tag{9}
+\]
+The quotient is holomorphic by simple vanishing of
+\(p-r\) in the transverse coordinate. On \(|z|=|w|=s\)
+the minimum of \(|\beta_r(p)|\) tends to one as \(s\uparrow1\).
+Use the maximum principle on these closed bidisks.
+This also proves boundedness before using any boundary
+trace of the quotient.
+
+\newpage
+\pdfbookmark[0]{Separating the rapid character}{limit}
+\sect{04\quad A LIMIT ON THREE CIRCLES}{Separating a rapidly varying character}
+Write \(x=(z,w)\) on the torus, and let \(p_n(x)=z^{a_n}w^{b_n}\)
+with \(a_n+b_n\to\infty\).
+We use normalized Haar measure on all tori.
+The probability distributions of
+\((x,p_n(x))\) tend weakly to Haar measure on \(\T^3\).
+Indeed each fixed nonconstant character has integral zero
+eventually, by orthogonality. Use uniform approximation
+by trigonometric polynomials.
+
+If \(Y_n\) are analytic bidisk columns of norm at most
+\(C\), pass to a subsequence so there is a measurable column
+\(Y(x,t)\) on \(\T^3\) of norm at most \(C\) with
+\[
+    \int_{\T^2} \psi(x,p_n(x)) Y_n(x)\dd x
+             \longrightarrow\int_{\T^3}\psi(x,t)Y(x,t)\dd x\dd t
+                                                                    \tag{10}
+\]
+for every continuous scalar test and, by linearity, for
+row tests paired with the columns. Use the boundary values
+of bounded analytic functions here.
+For a proof, take weak-star limits of the pushed-forward
+vector measures on the compact metric space \(\T^3\).
+Pairing with continuous row functions gives the upper
+bound \(C\int_{\T^3}|\psi|\) for the norm of the limiting
+action, by the probability convergence. Thus the limit
+has the stated bounded density, including the Euclidean
+bound. This proves (10). Equation (10) continues to hold
+for tests multiplied by a fixed bounded measurable
+function of \(x\), by \(L^1(\T^2)\) approximation since
+the marginal in \(x\) is fixed.
+
+In (10) take Fourier characters. A coefficient of \(Y\)
+with index \((i,j,k)\) is the limit of coefficients with
+indices \((i+a_n k,j+b_n k)\) in \(Y_n\).
+Thus all coefficients with \(k<0\) vanish and at \(k=0\)
+both \(i,j\) must be nonnegative for a nonzero coefficient.
+In particular, for almost every \(x\), \(Y(x,\cdot)\)
+extends to the disk analytically with norm at most \(C\).
+
+\newpage
+\pdfbookmark[1]{Two prescribed values}{values}
+\sect{04\quad THE LIMIT EQUATION}{An analytic disk above almost every point}
+Use \(Y(x,t)\) also for this analytic extension to \(t\in\D\).
+The value \(Y(x,0)\) is the boundary function of a column
+\(y\in\Hi(\D^2)^m\) with norm at most \(C\) by the
+coefficient property just proved.
+
+Assume \(FY_n=1\) on \(V_{a_n,b_n}(r)\).
+By (9) there are bounded analytic functions \(L_n\) with
+\[
+           FY_n-1=\beta_r(p_n)L_n,\qquad \supnorm{L_n}\le1+C .
+\]
+Take a further limit of these \(L_n\) as on page 8.
+Then (10), using the allowed boundary multiplier \(F(x)\),
+gives
+\[
+         F(x)Y(x,t)-1=\beta_r(t)L(x,t)
+                        \quad\text{for a.e. }(x,t)\in\T^3.
+\]
+For almost every \(x\), both sides are boundary functions
+of bounded analytic disk functions of \(t\). In particular
+\[
+                Y(x,0)=y(x),\qquad F(x)Y(x,r)=1
+                                  \quad\text{for a.e. }x.        \tag{11}
+\]
+
+Define \(C_r(F)\) to be the infimum of bounds \(C\)
+for a measurable column of analytic disks \(Y(x,t)\)
+satisfying (11), with \(y\in\Hi(\D^2)^m\).
+Equivalently one may use bounded measurable boundary
+functions on \(\T^3\) with precisely the Fourier support
+conditions on page 8 and with the equation at \(t=r\).
+The two descriptions agree by radial limits in \(t\).
+No analyticity in \(x\) is required except at \(t=0\).
+By taking near minimizers along a subsequence, (11) gives
+\[
+          C_r(F)\le\liminf_{a+b\to\infty}M_{a,b}(r;F).            \tag{12}
+\]
+Here boundedness along the chosen subsequence suffices,
+and the bound in (10) may approach its limit from above.
+
+Always \(C_r(F)\le1/(r\delta)\), by using the disk
+\(Y(x,t)=(t/r)F(x)^*/|F(x)|^2\) with center zero.
+This is a statement about the limit problem.
+
+\newpage
+\pdfbookmark[0]{The disk interpolation formula}{ball}
+\sect{05\quad TWO POINTS IN A BALL}{Interpolation with one free component}
+Fix \(x\), write \(f=F(x)\), and use \(C\) strictly larger
+than the bound of a candidate disk in (11). Then
+\(|y(x)|<C\) and \(C|f|>1\).
+The following inequality is necessary, and under these
+strict preliminary bounds sufficient, for a disk of norm
+at most \(C\) with the indicated center and constraint.
+\[
+ \boxed{\quad
+      (1-r^2)|1-fy|^2
+          \le r^2(C^2|f|^2-1)(1-|y|^2/C^2) .\quad}              \tag{13}
+\]
+We suppress \(x\) from \(y\).
+
+\lbl{Proof.}
+Work in the unit ball after dividing by \(C\), using first
+coordinate \(s= f y/(C|f|)\) and orthogonal component \(v\)
+of \(y/C\). The condition at \(r\) prescribes the first
+coordinate \(\lambda=1/(C|f|)\). Apply the ball automorphism
+\[
+            (s,v)\longmapsto
+      (s',v')=\left(\frac{s-\lambda}{1-\lambda s},
+                     \frac{\sqrt{1-\lambda^2}\,v}{1-\lambda s}\right).
+\]
+It sends the target hyperplane to the plane with first
+coordinate zero. Next apply the automorphism sending
+\((0,v')\) to zero which preserves that plane. It sends
+\((s',v')\) to \((s'/\sqrt{1-|v'|^2},0)\).
+This is the same formula in the direction \(v'/|v'|\),
+or the identity for \(v'=0\). Both automorphisms and
+their inverses preserve the ball by direct substitution.
+
+By the disk Schwarz lemma after a disk automorphism,
+the new first coordinate at zero must have modulus
+at most \(r\). This also suffices. With \(c=s'/\sqrt{1-|v'|^2}\)
+take the first coordinate \(c(r-t)/(r(1-rt))\),
+all other entries zero, and undo the two automorphisms.
+Each operation is measurable in the given vectors, using
+orthogonal projections and the two indicated directions.
+No choice of a varying orthonormal basis is needed.
+
+\newpage
+\pdfbookmark[1]{The lower bound on cost}{low}
+\sect{05\quad PROOF OF THEOREM 2}{The lower bound keeps the orthogonal component}
+The inequality for the first coordinate is
+\[
+        |s-\lambda|^2\le
+              r^2\big(|1-\lambda s|^2-(1-\lambda^2)|v|^2\big).
+\]
+Since
+\(|1-\lambda s|^2-|s-\lambda|^2
+=(1-\lambda^2)(1-|s|^2)\)
+and \(|s|^2+|v|^2=|y|^2/C^2\), this is (13). \done
+
+Suppose \(C_r(F)<1/r\) and choose
+\(C_r(F)<C<1/r\), so \(C>1\) since \(|F|\le1\).
+There is a column \(y\) as in (11) satisfying (13).
+With \(h=Fy\), put \(k=r^2(C^2-1)/(1-r^2)\in(0,1)\).
+By \(|F|\le1\), almost everywhere on \(\T^2\),
+\[
+                       |1-h|^2\le k(1-|y|^2/C^2).
+\]
+Hence \(h\) has bounded analytic inverse since
+\(\supnorm{1-h}\le\sqrt{k}<1\).
+The elementary identity
+\[
+          k |h|^2-(1-k)(k-|1-h|^2)=|h-(1-k)|^2
+\]
+gives \(|y/h|^2\le C^2/(1-k)\) on the boundary.
+The column \(y/h\) solves the full equation and has
+the same bound in the open bidisk. Thus
+\[
+          M(F)\le C\sqrt{\frac{1-r^2}{1-r^2 C^2}},\qquad
+              C_r(F)\ge\frac{M(F)}{\sqrt{1-r^2+r^2 M(F)^2}} .   \tag{14}
+\]
+For the second estimate rearrange and let \(C\downarrow C_r(F)\).
+If \(C_r(F)\ge1/r\), the second estimate is automatic.
+Combining (12), (14) and the upper bound on page 7 proves
+Theorem 2, including \(M(F)=\infty\). \done
+
+In particular a uniform upper bound \(C<1/r\) on the
+liminf gives an explicit uniform bidisk bound by the first
+formula of (14), interpreted by continuity at the endpoints.
+
+\newpage
+\pdfbookmark[0]{The exact limit}{exact}
+\sect{06\quad CONTINUOUS DATA}{Transferring the disk family back to the curve}
+Assume \(F\in\A^m\) and keep \(r\in(0,1)\) fixed. Then
+\[
+        \boxed{\quad \lim_{\min(a,b)\to\infty}
+                                 M_{a,b}(r;F)=C_r(F) .\quad}   \tag{15}
+\]
+In contrast to (12) the upper bound here uses both exponents
+tending to infinity.
+
+Take a disk family as in (11) of norm at most \(C\).
+Use product Fej\'er means in the three boundary variables
+of \(Y\) to get polynomials \(Y_l(x,t)\) of norm at most
+\(C\) on \(\T^3\). These are analytic in \(t\), Laurent
+in the coordinates of \(x\), and at \(t=0\) only nonnegative
+powers of the coordinates of \(x\) occur.
+For these polynomials
+\[
+        \epsilon_l=\max_{x\in\T^2}|F(x)Y_l(x,r)-1|
+                                                 \longrightarrow0.
+\]
+Indeed Fej\'er averaging in \(t\) changes the value at \(r\)
+by at most \(C\sum_{k\ge0}\min(1,k/(l+1))r^k=o(1)\)
+uniformly outside a null set of \(x\).
+In the remaining averages one can commute multiplication
+by \(F\) through the two approximate identities up to an
+error tending uniformly to zero, by uniform continuity.
+Equation (11) gives the assertion.
+
+Fix \(l\). Once \(a,b\ge l\),
+\(U(z,w)=Y_l((z,w),z^a w^b)\) is an analytic polynomial
+of norm at most \(C\), by the Fourier support and the
+maximum principle. On the curve it equals \(Y_l((z,w),r)\).
+Since \(|z|\ge r^{1/a},\ |w|\ge r^{1/b}\) there, continuity
+of \(F\) and of the fixed Laurent polynomial near the torus
+gives
+\[
+                   \sup_{V_{a,b}(r)}|FU-1|
+                                 \le\epsilon_l+o_{a,b}(1).
+\]
+Use the column from page 7, of norm at most \(C'_\delta/r\),
+multiplied by the extension from Theorem 1 of this scalar
+error, and subtract. Its cost is at most
+\(C''_\delta r^{-2}(\epsilon_l+o_{a,b}(1))\).
+Taking the two limits in order proves (15). \done
+
+\newpage
+\pdfbookmark[1]{Constant boundary length}{inner}
+\sect{06\quad AN EXACT FORMULA}{When the boundary row has constant length}
+Assume \(|F(x)|=1\) almost everywhere on \(\T^2\).
+Writing \(M=M(F)\) we have
+\[
+            C_r(F)=\frac{M}{\sqrt{1-r^2+r^2M^2}} .              \tag{16}
+\]
+The lower bound is (14). At \(M=\infty\), use
+\(Y(x,t)=t F(x)^*/r\) for the matching upper bound.
+Suppose \(M<\infty\) and take \(M_0>M\), \(M_0>1\).
+Choose an analytic column \(G\) with \(FG=1\),
+\(\supnorm G\le M_0\). Set
+\[
+ C=\frac{M_0}{\sqrt{1-r^2+r^2 M_0^2}},\qquad
+       \theta=C^2/M_0^2,\qquad y=\theta G .
+\]
+Then \(1<C<M_0\), \(|y|\le\theta M_0<C\), and
+\(r^2(C^2-1)/(1-r^2)=1-\theta\).
+Since \(Fy=\theta\),
+\[
+        |1-Fy|^2=(1-\theta)^2\le
+                         (1-\theta)(1-|y|^2/C^2).
+\]
+By (13) the pointwise disk construction gives the required
+measurable family of norm at most \(C\).
+Letting \(M_0\downarrow M\) gives (16). \done
+
+For \(F\in\A^m\) with \(|F|=1\) on the torus, (15)--(16)
+give the announced limit. If \(L\) denotes this limit then
+the gap has the exact form
+\[
+      \boxed{\quad
+         1-r^2L^2=\frac{1-r^2}{1-r^2+r^2M^2} .\quad}           \tag{17}
+\]
+Even for arbitrary bounded analytic rows of constant boundary
+length, (16) computes the auxiliary quantity \(C_r(F)\).
+The proof of (15) uses continuity of the given row twice.
+No equality of the curve limit with the auxiliary quantity
+for discontinuous data is assumed here.
+
+\newpage
+\pdfbookmark[1]{Relation to the full problem}{relation}
+\sect{06\quad RELATION TO THEOREM D}{Which gap would settle the question?}
+Theorem D of \emph{Corona estimates} tests the qualitative
+problem on tuples with a specified factor \(b(zw)\) and
+arbitrarily many other entries, when \(b\) lies outside
+the class of invertible functions times finite products
+of interpolating Blaschke products.
+The present limit gives a quantitative test on continuous
+rows. It can be used on dilations of those tuples,
+with the bound uniform as the dilation parameter tends
+to one.
+
+There is also a direct restriction to the case of (17).
+By Theorem 2 of \emph{Inner functions and the bidisk
+corona problem}, a polynomial row \(F\) of length \(m\ge2\),
+\(\delta\le|F|\le1\), can be replaced by a row \(U\) of
+rational inner functions, holomorphic past the closed
+bidisk, with a joint positive lower bound and comparable
+corona cost. The constants depend only on \(m,\delta\)
+when the approximation tolerance there is fixed.
+For \(\widetilde F=U/\sqrt m\) this gives
+\[
+      |\widetilde F|=1\ \text{ on }\T^2,\qquad
+      \inf|\widetilde F|\ge c(m,\delta),\qquad
+                   M(F)\le C(m,\delta) M(\widetilde F).
+\]
+Consequently fix, for example, \(r=1/2\). The full uniform
+estimate is equivalent to the following assertion for every
+\(m,\delta\). There is \(\epsilon(m,\delta)>0\) such that
+for every normalized row of rational inner functions as
+above, bounded below by \(\delta\),
+\[
+             \lim_{n\to\infty}M_{n,n}(1/2;\widetilde F)
+                                         \le 2-\epsilon(m,\delta).
+\]
+Indeed (17) gives both implications using the stated
+comparison and the sufficiency of polynomial data by
+dilation and normal families. No uniform rate of convergence
+in \(n\) is required in this assertion.
+
+Thus even though the limit is strictly below two for
+each individual continuous row, the needed gap is uniform
+over its degrees. This gap has not been proved here.
+
+\newpage
+\pdfbookmark[0]{Conditional averages}{states}
+\sect{07\quad POSITIVE AVERAGES}{One column for a full disk of linear tests}
+Let \(p=z^a w^b\). Consider a family of linear functionals
+\(T_u\) on \(\A\), \(u\in\bd\), of norm at most one,
+such that
+\[
+  T_u(1)=1,\qquad T_u(pH)=uT_u(H),\qquad
+                    u\longmapsto T_u(H)\in\Ad\quad(H\in\A).
+                                                                    \tag{18}
+\]
+In the last condition the scalar function of \(u\)
+belongs to the disk algebra.
+Let \(F\in\A^m,\ \delta\le|F|\le1\), and suppose
+\[
+        \sup_{\substack{G\in\A^m\\\supnorm G\le1}}
+                              |T_0(FG)|\ge\gamma>0 .             \tag{19}
+\]
+
+\lbl{Theorem 3.}
+There is \(Y\in\A^m\), \(\supnorm Y\le C(m,\delta,\gamma)\),
+with
+\[
+                       T_u(FY)=1\qquad(u\in\bd) .                \tag{20}
+\]
+The bound is independent of \(a,b\) and of the family.
+Conversely such a column gives (19) with
+\(\gamma=1/\supnorm Y\).
+
+\lbl{Uniform lower bound.}
+For \(|u|\) sufficiently small in terms of \(\gamma\),
+use one test from (19) with value at least \(3\gamma/4\)
+in modulus. The disk function \(T_u(FG)\) has norm at
+most one, so its change is at most \(2|u|\) for
+\(|u|\le1/2\), by Taylor coefficients.
+For \(0<|u|<1\), page 7 gives a bounded analytic column
+\(Z\) of norm at most \(C_\delta/|u|\) with \(FZ=1\)
+on \(V_{a,b}(u)\). Using (9) after rotation, the residual
+\(FZ-1\) is the product of a bounded analytic function
+and the disk Blaschke factor vanishing at \(u\), applied
+to \(p\). We use (18) on its dilations.
+
+\newpage
+\pdfbookmark[1]{Proof of the average theorem}{avgproof}
+\sect{07\quad PROOF OF THEOREM 3}{Combining finitely many columns}
+By (18) and polynomial approximation,
+\[
+              T_u(h(p)H)=h(u)T_u(H)
+                      \qquad(h\in\Ad,\ H\in\A).                \tag{21}
+\]
+Apply this to the dilated residual. Its Blaschke factor
+is evaluated at \(s^{a+b}u\), and tends to zero as
+\(s\uparrow1\), for fixed \(u,a,b\).
+Using uniform continuity to replace \(F(s\,\cdot)\) by
+\(F\), we obtain \(T_u(F Z(s\,\cdot))\to1\).
+This gives a lower bound \(c_\delta |u|\) on the supremum
+in (19) with \(T_u\) in place of \(T_0\).
+
+For \(|u|=1\), approximate the continuous inverse column
+\(F^*/|F|^2\) on \(\T^2\) by a Laurent polynomial \(L\)
+of norm at most \(2/\delta\), with
+\(\n{FL-1}_{C(\T^2)}<1/4\), writing the norm here
+on the torus. Multiplication by \((p/u)^l\) with \(l\)
+large makes \(G=(p/u)^l L\) analytic, of norm at most
+\(2/\delta\). Then \(\supnorm{FG-(p/u)^l}<1/4\)
+by the maximum principle, and \(T_u((p/u)^l)=1\).
+
+Combining the three ranges gives a positive uniform lower
+bound on the whole closed disk. By continuity and compactness
+choose finitely many unit-ball columns \(G_j\) with
+\(\max_j|T_u(FG_j)|\ge c(m,\delta,\gamma)\) there.
+Apply Theorem 1 of \emph{Scalar corona equations for Banach
+space data and bidisk averages} with data space \(\ell^\infty\)
+on this finite list. Obtain analytic \(g_j\) with
+\(\sum_j g_j(u) T_u(FG_j)=1\) and
+\(\sup_u\sum_j|g_j(u)|\le C\).
+Dilate the coefficients and divide by the new pairing
+to put them in the disk algebra at cost at most \(2C\).
+Now \(Y=\sum_j g_j(p)G_j\) works by (21). \done
+
+\newpage
+\pdfbookmark[1]{Arbitrary marginal laws}{product}
+\sect{07\quad AN APPLICATION}{An arbitrary probability in each of two coordinates}
+Fix any probability \(\sigma\) on \(\T\). With the original
+monomial \(p=z^a w^b\), let
+\[
+       T_u(H)=\int_\T\frac1b
+                  \sum_{v^b=u\bar t^a} H(t,v)\dd\sigma(t),
+                                  \qquad u\in\bd,               \tag{22}
+\]
+counting multiplicities. Then (18) holds. Check this first
+on monomials. The \(w^j\) average vanishes unless \(j=bl\),
+in which case it equals \(u^l\bar t^{al}\). Uniform
+approximation gives the result on \(\A\).
+At \(u=0\), only the slice \(w=0\) occurs. That slice
+has a disk algebra solution of norm bounded only in terms
+of \(\delta\) by the disk theorem and dilation.
+Thus (19) holds with \(\gamma=c_\delta>0\).
+
+The same algebra column \(Y\) of norm \(C(m,\delta)\)
+therefore satisfies
+\[
+        \boxed{\quad
+          \int_\T\frac1b\sum_{v^b=u\bar t^a}
+                   F(t,v)Y(t,v)\dd\sigma(t)=1
+                                 \qquad\text{for every }u\in\bd .\quad}
+\]
+In particular we can integrate this identity against any
+probability in \(u\), including singular ones.
+Equivalently take \(t,u\) independently with arbitrary
+probability laws on \(\T\), then choose \(w\) uniformly among
+the \(b\) roots of \(u\bar t^a\). For the joint law of
+\((t,w)\), the full error has mean zero.
+
+This provides a uniform estimate for the linear test in
+the positive-measure formula (13) of \emph{Scalar corona
+equations for Banach space data and bidisk averages}.
+The independence restriction is relevant. An arbitrary
+coupling of the two original coordinates does not in general
+have the form just used. The following observation explains
+the difficulty in extending the proof by increasing the powers.
+
+\newpage
+\pdfbookmark[1]{The obstruction at zero}{center}
+\sect{07\quad AN ARBITRARY DENSITY}{What increasing the powers does at zero}
+Let \(P\) be a nonnegative trigonometric polynomial on
+\(\T^2\) of integral one and of absolute degrees at most
+\(d_1,d_2\). Take \(a>d_1,\ b>d_2\).
+For \(|u|=1\) let \(T_u(H)\) be the average of \(PH\)
+on \(p=u\) with its translated Haar probability.
+For a Laurent monomial \(z^i w^j\) this group averaging
+is zero unless \((i,j)=(la,lb)\), in which case the
+average is \(u^l\). In particular the average of \(P\)
+alone is one.
+
+For analytic polynomials \(H\), the product \(PH\)
+cannot have a frequency \((la,lb)\) with \(l<0\).
+Thus \(T_u(H)\) extends analytically to the disk.
+The circle norm is at most \(\supnorm H\) by positivity.
+Pass to uniform limits to obtain (18) for all \(H\in\A\).
+The value at zero is exactly
+\[
+                T_0(H)=\int_{\T^2}P(x)H(x)\dd x .               \tag{23}
+\]
+Consequently Theorem 3 applies to all such densities if
+one can establish (19) uniformly for their centers.
+The lower bound obtained from the nonzero levels on
+page 16 decays linearly with the radius and gives no
+positive bound at zero.
+
+The general positive-measure norm formula shows that (19)
+for all these \(P\), uniformly in their degrees, is already
+equivalent to a full corona estimate. To see the sufficiency
+of polynomial densities, convolve an arbitrary probability
+with product Fej\'er kernels, then move the rotations to
+an average of the test columns. Uniform continuity of \(F\)
+bounds the error independently of the columns, as in
+Section 6 of the note cited on page 17.
+Thus the passage to high powers gives an analytic family
+but leaves a specific value of that family uncontrolled.
+
+\end{document}

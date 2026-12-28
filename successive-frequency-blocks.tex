@@ -1,0 +1,769 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Successive frequency blocks in the bidisk corona problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cost}{\mathfrak m}
+\newcommand{\Logt}{\mathcal T}
+\newcommand{\mcH}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Psiop}{\mathcal C_F}
+\newcommand{\Al}{\mathcal A}
+\newcommand{\nuN}{\mathcal N}
+\newcommand{\Logc}{\mathcal L}
+\newcommand{\Ko}{\iota_P}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\MC}{\mathfrak C}
+\newcommand{\Hp}{\{q\in\C:\re q>0\}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\Laq}{\lambda\cdot q}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\pol}{\operatorname{pole}}
+\newcommand{\MCL}{\mathcal M}
+\newcommand{\Tv}{\mathcal T}
+\newcommand{\xj}{\mathbf x}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{A uniform estimate}{first}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 17 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Successive frequency blocks in the\\[1pt] bidisk corona problem\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+A row \(F\) of \(m\) holomorphic functions on \(\D^2\) is
+normalized here if \(0<\delta\le |F|\le1\), with the Euclidean
+norm. The full problem asks for a column \(G\) satisfying
+\[
+             FG=1,\qquad \supnorm G\le C(m,\delta).
+\]
+This note gives an estimate for rows built out of arbitrarily many
+blocks. It uses the power estimates developed for Theorem D in
+\emph{A singular generator in the bidisk corona problem}.
+
+\lbl{Theorem 1.}
+Let \(H\ge1\). There is \(L=L(m,\delta)>1\) with the
+following property. Suppose the nonconstant Taylor terms
+of a normalized row are supported in the union of rectangles
+\[
+       [a_j,A_j]\times[b_j,B_j],\qquad j=1,2,\ldots,
+\]
+with positive integer endpoints, finitely or countably many.
+Suppose
+\[
+ \begin{split}
+       &a_{j+1}\ge L A_j,\qquad b_{j+1}\ge L B_j,\\
+       &\min(A_j/a_j,B_j/b_j)\le H .
+ \end{split}                                                     \tag{1}
+\]
+Then \(FG=1\) has a solution with
+\[
+                     \boxed{\supnorm G\le C(m,\delta,H).}
+\]
+The number of blocks, their positions and the larger of the
+two ratios in each block are unrestricted. The coordinate
+with the smaller ratio can change from block to block.
+
+There is no assumption on the sum of the sizes of the blocks
+or their variation on the torus. The proof uses an estimate
+on the second exterior power to carry a solution forward while
+keeping its norm bounded. The two frequency gaps in (1) are
+substantial restrictions. No claim for overlapping blocks in
+general is made here.
+
+\newpage
+\pdfbookmark[0]{A version with prescribed prefixes}{pref}
+\sect{01\quad A STRONGER FORM}{Smaller gaps and a precise hypothesis}
+Let \(F_0\) be a constant row, \(F_j=F_{j-1}+\Delta_j\),
+with the Taylor support of \(\Delta_j\) in the \(j\)-th rectangle.
+For the next statement replace the first line of (1) by
+\[
+       a_{j+1}\ge (1+\eta)A_j,\qquad
+       b_{j+1}\ge (1+\eta)B_j, \qquad \eta>0.                      \tag{2}
+\]
+Assume, for fixed \(d,D\), that
+\[
+         0<d\le |F_j|\le D\quad\text{on }\bd^2,\qquad j\ge0.       \tag{3}
+\]
+We may assume \(D\ge1\).
+
+\lbl{Theorem 2.}
+Under (2), (3) and the ratio condition in (1), all prefixes admit
+solutions \(F_jY_j=1\) of norm at most \(C(m,d,D,\eta,H)\).
+The same bound holds for a locally uniform limit.
+
+\lbl{Why this gives Theorem 1.}
+For \(L\ge 2\) a de la Vall\'ee Poussin multiplier in the
+first coordinate, equal to one through degree \(A_j\) and zero
+from degree \(2A_j\), extracts \(F_j\) from \(F\).
+Its norm is at most 3 by writing it as a difference of two
+multiples of Fej\'er means. Thus \(\supnorm{F_j}\le3\).
+Set \(r=\exp(-c/A_j)\) for \(c>0\). By Bernstein's inequality
+and the zero of order \(a_{j+1}\) in the tail,
+\[
+    |F_j(z,w)-F(rz,w)|\le 3c+4\exp(-cL)\quad ((z,w)\in\D^2).
+\]
+For the last prefix the tail is zero. Bernstein for vectors
+follows by using scalar linear functionals.
+First take \(c\) small and then \(L\) large to make the bound
+at most \(\delta/2\). Also \(|F_0|=|F(0,0)|\ge\delta\).
+This proves (3) by continuity of the polynomials. With
+\(\eta=1\), Theorem 2 applies and the conclusion follows
+by normal families since the Taylor prefixes converge on compact sets.
+\done
+
+\newpage
+\pdfbookmark[0]{A bounded inverse after a shift}{shift}
+\sect{02\quad THE INPUT FROM THEOREM D}{A small number of negative powers}
+On \(\T^2\), use the boundary values of \(A=\Hi(\D^2)\).
+For a scalar, vector or tensor \(u\) write
+\[
+    \pol(u)\le (k,l) \quad\text{if}\quad z^k w^l u\in A .
+\]
+In this notation fractions in upper bounds on \(k,l\) are
+rounded down. The pole bounds add under products and take
+their coordinatewise maximum under sums. A bounded expression
+with no negative powers belongs to \(A\). These assertions
+follow directly by shifting the Fourier indices, or by Poisson
+extension.
+
+\lbl{A shifted inverse.}
+For any fixed \(0<\tau<1\), for each \(j\ge1\) there is a
+column \(u_j\) on the torus satisfying
+\[
+       F_j u_j=1,\qquad \supnorm{u_j}\le C_\tau,\qquad
+                    \pol(u_j)\le \tau(a_j,b_j).                  \tag{4}
+\]
+Here and until the end of Theorem 2, constants may depend on
+\(m,d,D,\eta,H\). Suppose \(A_j\le H a_j\).
+For \(k=\lfloor\tau a_j\rfloor\ge1\), the derivative
+\(\partial_z F_j\) is bounded by \(D H a_j\le 2 D H k/\tau\).
+Equation (166) in Section 65 of the longer note gives
+\(F_j U=z^k\) with a bounded analytic column of uniform norm.
+Use \(u_j=z^{-k}U\).
+If \(k=0\), the degree in \(z\) is bounded by \(H/\tau\).
+Apply (166) with exponent one. To remove that exponent, solve
+\(F_j(0,w)y(w)=1\) by the
+\link{https://doi.org/10.2307/1970375}{disk corona theorem}
+and use \(y+U(1-F_j y)/z\). The boundedness follows by
+monomial division. The other ratio in (1) uses \(w\) instead.
+
+In (166) the first step solves for a high power by using disk
+solutions on caps of width comparable to the reciprocal derivative
+bound. The delayed equations (44) and (52) of the longer note
+reduce the power to the chosen fraction. The proof below
+needs (4) for only one sufficiently small fixed \(\tau\).
+One may substitute (4) as a hypothesis in place of the ratio bound.
+
+\newpage
+\pdfbookmark[0]{Approximations with few negative terms}{memory}
+\sect{03\quad APPROXIMATING THE CONJUGATES}{An error controlled by recent changes}
+Throughout the proof take
+\[
+      0<\tau<\min(1/100,\eta/(100(1+\eta))),\qquad
+                0<c<1/(2D^2).
+\]
+For a row \(f\) in the range \(d\le |f|\le D\) define
+\[
+ s_f=|f|^2,\qquad p_f=f^*/s_f,\qquad
+       \gamma_f=\exp(-c s_f)/s_f^2 .
+\]
+For brevity use \(s_j,p_j,\gamma_j\) for these functions
+of \(F_j\) on \(\T^2\), and put
+\[
+          d_j=|\Delta_j|,\qquad
+       P_j=\sum_{i=1}^j r^{j-i}d_i^2,\qquad P_0=0                 \tag{5}
+\]
+with \(0<r<1\) to be fixed. Thus \(P_j\le4D^2/(1-r)\).
+
+\lbl{Approximation lemma.}
+For some fixed \(r<1\) there are Laurent polynomials
+\(\widetilde p_j,\widetilde\gamma_j\), with pole bounds
+\(\tau(a_j,b_j)\) for \(j\ge1\), such that pointwise
+\[
+      |\widetilde p_j-p_j|+|\widetilde\gamma_j-\gamma_j|
+                                   \le C\sqrt{P_j}.              \tag{6}
+\]
+At \(j=0\) take the exact constants. In particular all approximants
+are uniformly bounded.
+
+\lbl{Polynomials in the values of the row.}
+For \(T(f)=p_f\) or \(T(f)=\gamma_f\) there are polynomials
+\(T_k(f,\bar f)\) of degree at most \(C_0(k+1)\) in the conjugates
+such that, for \(d\le |f|,|g|\le D\),
+\[
+       |(T-T_k)(f)-(T-T_k)(g)|\le C \theta^k |f-g|              \tag{7}
+\]
+for fixed \(\theta<1\). Taylor expansion of the scalar functions
+of \(s_f\) at \(D^2\) gives geometric convergence with their first
+derivatives on \([d^2,D^2]\), since the interval lies inside the
+disk of convergence. Use \(|s_f-s_g|\le 2D|f-g|\) and multiply
+by \(f^*\) for \(p_f\).
+
+\newpage
+\pdfbookmark[1]{Controlling the poles}{poles}
+\sect{03\quad THE GAP IN THE DEGREES}{How to keep the pole bounds small}
+Choose \(k_0\ge1\) so large that
+\[
+            C_0(k+1)(1+\eta)^{-k}\le\tau
+                                  \qquad(k\ge k_0).
+\]
+For \(T\) on the preceding page put
+\[
+  \widetilde T_j=T(F_0)+
+       \sum_{i=1}^{j-k_0}
+         \big(T_{j-i}(F_i,\overline{F_i})
+                -T_{j-i}(F_{i-1},\overline{F_{i-1}})\big).
+\]
+An empty sum is zero. Each summand has pole bounds
+\(C_0(j-i+1)(A_i,B_i)\). By (2) these are at most
+\(\tau(a_j,b_j)\). This choice uses a more accurate polynomial for
+changes further in the past.
+
+For \(k<k_0\) the omitted differences are bounded by
+\(C\theta^k d_i\) on enlarging the constant, by the Lipschitz
+bounds on \(T\). Telescoping and (7) give
+\[
+     |\widetilde T_j-T(F_j)|\le C\sum_{i=1}^j\theta^{j-i} d_i
+                                 \le C'\sqrt{P_j},
+\]
+where \(\theta^2<r<1\). The last step uses Cauchy--Schwarz
+and a geometric series. This proves (6). \done
+
+\lbl{Restoring the equation exactly.}
+Define
+\[
+       q_j=\widetilde p_j+(1-F_j\widetilde p_j)u_j,\qquad
+                           q_0=p_0 .
+\]
+Then
+\[
+  F_jq_j=1,\qquad \pol(q_j)\le2\tau(a_j,b_j)\quad(j\ge1),
+      \qquad |q_j-p_j|\le C\sqrt{P_j}.                            \tag{8}
+\]
+In particular \(|q_j|\le C\).
+These columns may have negative powers. The next construction
+uses them only in combinations for which the negative powers
+cancel.
+
+\newpage
+\pdfbookmark[0]{The exterior power recursion}{rec}
+\sect{04\quad MOVING TO THE NEXT ROW}{An update on the exterior square}
+Use column bivectors with Euclidean norm in the basis
+\(e_i\wedge e_j\), \(i<j\). For a row \(f\), contraction means
+\[
+       \iota_f(u\wedge v)=(fu)v-(fv)u .
+\]
+A row bivector acts on a column bivector by the bilinear
+coordinate pairing. The operator norm of \(\iota_f\) is at most
+\(|f|\).
+
+Keep a column bivector \(W_j\) on the torus, starting with \(W_0=0\).
+The proposed analytic solution is
+\[
+                  Y_j=q_j+\iota_{F_j} W_j .                      \tag{9}
+\]
+It satisfies \(F_jY_j=1\) since a second contraction by the same
+row gives zero. At a step \(j\to j+1\) write \(f=F_j\),
+\(g=F_{j+1}\), \(\Delta=g-f\) and use a prime for the new values
+of indexed quantities. Put \(W=W_j,\ q=q_j,\ p=p_j,\ s=s_j\).
+For a large fixed \(M\ge1\) set
+\[
+ \begin{split}
+         \ell&=1+c\Delta f^*,\\
+         k&=-M^{-2}\widetilde\gamma_j\,(\Delta\wedge f) W,\\
+         W'&=(\ell+k) W+q'\wedge q .                             
+ \end{split}\tag{10}
+\]
+There are no conjugates of \(W\) in the formulas. The factor
+\(\ell\) will provide a decrease proportional to \(|\Delta|^2\)
+after a change of scale. The much smaller \(k\) cancels a term
+of first order in \(\Delta\).
+
+\lbl{The cancellation of negative powers.}
+Contracting the last line of (10) by \(g\) gives the exact identity
+\[
+     Y'=Y-(\Delta q)q'+\iota_\Delta W
+                         +(\ell-1+k)\iota_g W .                  \tag{11}
+\]
+In particular the term \(q'\) alone has disappeared.
+Only terms with a factor of \(\Delta\) have to be checked.
+
+\newpage
+\pdfbookmark[1]{Checking analyticity}{analytic}
+\sect{04\quad THE SUPPORT CHECK}{Every solution column is analytic}
+We prove by induction that
+\[
+       \pol(W_j)\le 4\tau(a_j,b_j)\quad (j\ge1),
+                       \qquad Y_j\in A^m.                        \tag{12}
+\]
+For the first step take the bounds on all previous degrees and
+poles to be zero. In general write \(n=(a_{j+1},b_{j+1})\).
+Before the step the bounds for \(q,W,\widetilde\gamma_j\)
+are at most \(2\tau n,4\tau n,\tau n\), respectively.
+The new \(q'\) has bound at most \(2\tau n\) by (8).
+In both coordinates the starting powers of \(\Delta\) are at
+least the corresponding components of \(n\).
+
+For \(\ell-1\) we lose at most the degrees \((A_j,B_j)\)
+from the conjugated row. Thus its two initial powers are at least
+\[
+                    \frac{\eta}{1+\eta} n \ \ge\  100\tau n .
+\]
+For \(k\) the total pole cost against \(\Delta\) is at most
+\(5\tau n\). Consequently \(\ell,k\in A\), and (10) gives the
+claimed bound on \(W'\) since \(q'\wedge q\) costs at most
+\(4\tau n\). All the terms added to \(Y\) in (11) are in \(A^m\)
+by the same inequalities. The starting column \(p_0\) is constant.
+This proves (12). \done
+
+\lbl{The remaining estimate.}
+Set
+\[
+    R_j=W_j+p_j\wedge q_j,\quad
+    m_j=M\exp(c s_j/2),\quad X_j=R_j/m_j .                       \tag{13}
+\]
+The bivector \(R_j\) is only used for estimates. Formula (9) gives
+\[
+                       Y_j=p_j+\iota_{F_j}R_j.
+\]
+Thus \(|X_j|\le1\) at every step will suffice. Starting with
+\(R_0=0\), we will in fact maintain a small reserve depending
+on \(P_j\).
+
+\newpage
+\pdfbookmark[0]{The size estimate}{size}
+\sect{05\quad THE CHANGE OF CENTER}{The errors from the two inverses}
+Continue to use the notation of a single step, with
+\(a=q-p,\ a'=q'-p'\), \(D_1=|\Delta|\) and \(P=P_j\).
+All the following estimates are pointwise on the torus.
+Assume \(|X_j|\le1\), so that \(|W|\le C M\) and
+\(|k|\le C D_1/M\). The constants will be independent of \(M\).
+
+Expanding (10), (13) yields
+\[
+ \begin{split}
+ R'={}&(\ell+k)R+p'\wedge p
+               +(p'-(\ell+k)p)\wedge a\\
+       &\hspace{28mm} + a'\wedge(p-p')+a'\wedge a .
+ \end{split}                                                     \tag{14}
+\]
+Indeed the change of center subtracts
+\((\ell+k)p\wedge q\) and adds \(p'\wedge q'\) to the
+recursion for \(W\). By (8) and (5),
+\[
+ |a|\le C\sqrt P,\qquad |a'|\le C(\sqrt P+D_1),\qquad
+                         |p'-p|\le C D_1 .
+\]
+Consequently the last three terms in (14) together have size
+at most \(C(D_1^2+P)\). The absence of an error of order
+\(\sqrt P\) alone is essential here.
+
+Use the Euclidean inner product linear in the first argument
+on bivectors. Let \(X=X_j\), and put
+\[
+        A_1=\frac{\overline{\Delta\wedge f}}{s^2 m_j},\qquad
+           \beta=\ell\exp(c(s-s')/2).
+\]
+In particular \(|A_1|\le C D_1/M\).
+Since \(p'\wedge p=\overline{\Delta\wedge f}/(s's)\) and
+\(|s'-s|\le C D_1\), we have
+\[
+                (p'\wedge p)/m_{j+1}
+                       =A_1+O(D_1^2/M).
+\]
+
+\newpage
+\pdfbookmark[1]{The term of first order}{firstorder}
+\sect{05\quad THE SIZE ESTIMATE}{Cancellation of the first order term}
+The scalar \(k\) in (10) satisfies
+\[
+       k=-\la X,A_1\ra + O\big((D_1^2+P)/M\big).
+\]
+In fact replacing \(W\) by \(R\) costs at most
+\(C D_1\sqrt P/M^2\), since \(p\wedge q=p\wedge a\).
+Replacing \(\widetilde\gamma_j\) by \(\gamma_j\) costs at most
+\(C D_1\sqrt P/M\), by (6). Finally
+\(\gamma_j/M^2=1/(s^2 m_j^2)\).
+Dividing (14) by \(m_{j+1}\) gives
+\[
+ X'=\beta X + A_1-\la X,A_1\ra X+E,\qquad
+                 |E|\le C(D_1^2+P)/M ,                           \tag{15}
+\]
+where the ratio \(m_j/m_{j+1}=1+O(D_1)\) has been absorbed
+in the estimate on the small term involving \(k\).
+
+\lbl{The main decrease.}
+Since \(s'-s=2\re(\Delta f^*)+D_1^2\), we obtain
+\[
+ \begin{split}
+ |\beta|^2
+  &\le\exp(2c\re(\Delta f^*)+c^2D^2 D_1^2+c(s-s'))\\
+  &\le\exp(-c D_1^2/2)\le 1-c_1 D_1^2
+ \end{split}                                                      \tag{16}
+\]
+for a fixed \(c_1>0\). Also \(|\beta-1|\le C D_1\).
+There is an exact real inner product identity
+\[
+   \re\la A_1-\la X,A_1\ra X,X\ra
+                     =(1-|X|^2)\re\la A_1,X\ra .
+\]
+Writing \(U=1-|X|^2\ge0\), squaring (15) now gives
+\[
+ U'\ge U+c_1 D_1^2(1-U)
+                 -\frac C M (D_1 U+D_1^2+P).                     \tag{17}
+\]
+The change of \(\beta\) from 1 in the cross term costs at most
+\(C D_1^2/M\). The square of the error is also covered by (17),
+since \(P,D_1\) are bounded by fixed constants.
+
+\newpage
+\pdfbookmark[1]{Closing the estimate}{endest}
+\sect{05\quad THE INDUCTION}{Keeping a reserve for the next step}
+Decrease \(c_1\) in (17) so that
+\(4D^2 c_1\le(1-r)/4\), and increase \(M\) to arrange
+\[
+            2D C/M\le (1-r)/4,\qquad C/M\le c_1/2 .
+\]
+Then
+\[
+          U'\ge \frac{1+r}{2}U + (c_1/2)D_1^2-(C/M)P .
+\]
+Take \(\kappa>0\) at most \(c_1/2\), small enough that
+\(\kappa P_j\le 1/2\) for every \(j\). Finally take \(M\)
+large enough that \(C/M\le (1-r)\kappa/2\).
+If \(U\ge\kappa P\), then
+\[
+                 U'\ge\kappa(rP+D_1^2)=\kappa P'.
+\]
+Since \(U_0=1\), \(P_0=0\), induction proves
+\(1-|X_j|^2\ge\kappa P_j\) for every \(j\).
+By (12), (13) and the norm of the contraction,
+\[
+        \supnorm{Y_j}\le d^{-1}+D M \exp(cD^2/2).
+\]
+This proves Theorem 2. \done
+
+\lbl{What the two gaps did.}
+The frequency hypotheses allowed the unbounded number of
+steps to be treated simultaneously. Each solution may use
+all positive frequencies. Only the poles of the auxiliary
+bivectors in (10) had to be counted. The main multiplier
+\(1+c\Delta f^*\) was analytic because every new frequency
+dominated every previous one in both coordinates. The correction
+to it used conjugates of older functions and a memory of their
+variation. These were needed only to bounded accuracy as in (6).
+
+The inclusion of both gaps causes difficulty in trying to
+apply this construction to an arbitrary row, even after dilation.
+For example a term of high degree in \(z\) can have degree zero
+in \(w\). Multiplication by a previously conjugated row may then
+introduce negative powers of \(w\). The next result needs only
+one coordinate for a weaker bound when \(m=2\).
+
+\newpage
+\pdfbookmark[0]{A comparison for two generators}{trans}
+\sect{06\quad TWO GENERATORS}{A matrix of determinant one}
+For the rest of the note use \(A=A(\D^2)\), the bidisk algebra
+continuous on the closed bidisk. Suppose rows \(f,g\in A^2\)
+have lengths in \([d,D]\). Use \(p_f=f^*/|f|^2\) as before,
+and \(J_f=(-f_2,f_1)^{\mathsf T}\). For a column \(u\) let
+\(L_u=(-u_2,u_1)\), so \(L_u y=\det(u,y)\).
+Suppose for an integer \(n\ge1\) that
+\[
+       f-g\in z^{2n}A^2,\qquad
+          f u=g v=1,\qquad z^n u,z^n v\in A^2 ,
+          \qquad |u|\le K,\quad |v|\le K'                         \tag{18}
+\]
+on the torus. Take \(K,K'\ge1\). The following matrix lies in
+\(A^{2\times2}\), with \(D_0=f-g\):
+\[
+                   T=I+v D_0-J_g(D_0 v)L_u .                    \tag{19}
+\]
+Indeed the two negative powers together cost at most \(2n\).
+
+Directly \(gT=f\). Also \(L_u J_f=1\), and
+\(v D_0 J_f-J_g(D_0v)=J_g-J_f\).
+For the latter identity use \(D_0J_f=-gJ_f\), or expand
+the two components using \(gv=1\).
+Thus \(T J_f=J_g\). Since \(\det(y,J_f)=fy\) for every column
+\(y\), it follows that \(\det T=1\).
+
+For a solution \(fY=1\) put \(b_f=\det(p_f,Y)\).
+On the torus \(Y=p_f+J_f b_f\). Using \(TY\) for the new
+solution gives exactly
+\[
+              b_g=b_f+\det(p_g,Tp_f),\qquad
+      |\det(p_g,Tp_f)|\le C(d,D)KK' |g-f| .                      \tag{20}
+\]
+Indeed use (19) and \(|p_g-p_f|\le C|g-f|\).
+A change to any other solution in \(A^2\) only adds an element
+of \(A\) to \(b_g\), by taking the determinant of the two solutions.
+
+\newpage
+\pdfbookmark[1]{Path bounds}{paths}
+\sect{06\quad THE PATH OF ROWS}{Two estimates with a choice of intervals}
+Let \(f_0,\ldots,f_N\in A^2\) have lengths in \([d,D]\)
+on the closed bidisk. Suppose \(f_0\) has a solution of norm
+at most \(B\). Let \(1\le n_0\le\ldots\le n_N\) be integers,
+and suppose
+\[
+   f_{i+1}-f_i\in z^{2n_i} A^2,\qquad
+                      \supnorm{\partial_z f_i}\le H n_i .        \tag{21}
+\]
+The derivative condition includes \(i=N\).
+Write \(M(f)\) for the minimum cost in the sense of an infimum
+over bounded holomorphic solutions.
+
+\lbl{Theorem 3.}
+For some \(\alpha,\sigma\in(0,1)\) set
+\[
+        L_{ij}=(1+\log(n_j/n_i))^\sigma\quad(i<j).
+\]
+For \(p=1,2\) define
+\[
+ u_{ij,p}=L_{ij}\n{f_j-f_i}_{L^p(\mu)},\qquad
+ V_p=\sup_\mu\ \min_{\mathcal P}
+          \sum_{[i,j]\in\mathcal P}\phi_p(u_{ij,p}),           \tag{22}
+\]
+where \(\phi_1(t)=t\) and \(\phi_2(t)=t+t^2\).
+Here \(\mu\) ranges over probabilities on \(\T^2\) and
+\(\mathcal P\) over partitions of the integer interval
+\([0,N]\) with integer endpoints. The intervals in the sum are
+between consecutive partition points. Then
+\[
+ M(f_N)\le C\left(1+B+
+                  \min\{ V_1,(1+V_2)^\alpha\}\right).            \tag{23}
+\]
+The constants and exponents depend only on \(d,D,H\).
+
+The choice of partition may depend on the measure. The direct
+choice of all the consecutive intervals, for \(n_i=2^i\), gives
+in particular
+\[
+    M(f_N)\le C\left(1+B+
+             \max_{\T^2}\sum_{i<N}|f_{i+1}-f_i|\right).
+\]
+Here the variation is that of the rows themselves. The exponential
+estimate in Section 65 of the longer note uses the variation of
+their directions, which can be much smaller.
+
+\newpage
+\pdfbookmark[1]{Using a single measure}{mu}
+\sect{07\quad PROOF OF THEOREM 3}{Cost of one interval}
+For every \(i\le j\) there is \(v_{ij}\) with
+\[
+      f_j v_{ij}=1,\qquad z^{n_i}v_{ij}\in A^2,\qquad
+                      |v_{ij}|\le C L_{ij}                       \tag{24}
+\]
+on the torus, taking \(L_{ii}=1\).
+Indeed use (166) of the longer note for \(z^{n_j}\).
+For \(n_i\ge2\), take \(k=\lfloor n_i/2\rfloor\) and use
+(44) there:
+\[
+       E_k=1-z^{8k}U_k,\qquad f_j V_k=z^{2k} E_k
+\]
+with bounded columns and scalars. Lift \(z^{n_i}E_k\) using
+\(V_k\). Double \(k\) until \(8k\ge n_j\). The difference of
+the first and last \(E\)'s has a lift with norm at most \(C\)
+times one plus the number of steps to the power \(\sigma<1\),
+by (152) of the longer note. Use the solution for \(z^{n_j}\)
+to lift \(1-E\) at the last step. When \(n_i=1\), start at
+\(k=1\) with the bounded lift of \(E_1\) in Section 26 there.
+
+The bounded analytic lifts of \(z^{n_i}\) can be taken in the
+bidisk algebra at a factor of two in the bound. Indeed each
+\(f_j\) has a solution \(Y^0\in A^2\) for 1 by the maximal
+ideal theorem, since the characters are evaluations by
+polynomial density. Dilate the bounded lift to radius \(r<1\)
+and add \(Y^0\) times the discrepancy, which tends uniformly to
+zero as \(r\uparrow1\).
+
+For every \(j\) choose a solution in \(A^2\), and let \(b_j\)
+be the scalar on \(\T^2\) from (20). Its class modulo \(A\) is
+intrinsic. Use \(u=v_{ii},\ v=v_{ij}\) in (20). Thus
+\(b_j-b_i\), modulo \(A\), has a representative bounded
+pointwise by \(C L_{ij}|f_j-f_i|\).
+
+\newpage
+\pdfbookmark[1]{Separating prefixes}{sep}
+\sect{07\quad USING THE COORDINATE SHIFT}{A multiplier at a cut}
+For a norm-one complex measure \(\nu\) annihilating \(A\),
+take \(\mu=|\nu|\). Summing the last estimate on a partition
+minimizing (22) for \(p=1\) bounds
+\(\abs{\int b_N\,d\nu}\) by \(C(B+V_1)\).
+By Hahn--Banach this bounds the distance to \(A\). Subtract
+an analytic column \(J_{f_N}a\) from the final solution so that
+the scalar becomes \(b_N-a\). Its norm bound on the torus
+gives the first estimate of (23).
+
+For \(p=2\), fix any probability \(\mu\) on the torus, put
+\(\mathcal H=\overline A^{L^2(\mu)}\), and work on
+\(\mathcal X=L^2(\mu)/\mathcal H\).
+This is a Hilbert space and multiplication by any \(h\in A\)
+acts with norm at most \(\supnorm h\). Write \(x_i=[b_i]\).
+For \(i<j\), let \(u=v_{ii}\) and set
+\[
+                     h=f_j u=1+(f_j-f_i)u\in A .
+\]
+The norm of \(h\) is uniformly bounded. We claim
+\[
+        \n{h x_j-x_i}\le C,\qquad
+                      \n{(1-h)x_l}\le C\quad(l\le i).            \tag{25}
+\]
+For the first assertion choose a solution \(Y_i\) for \(f_i\)
+and take \(Y_j=Y_i+Y_j^0(1-f_jY_i)\) where \(f_jY_j^0=1\).
+Then \(\det(u,Y_j-Y_i)\in A\) by (21).
+Expanding the two determinants shows that
+\(h b_j-b_i\) is congruent to \(\det(u,p_i-p_j)\) modulo \(A\),
+where \(p_i=p_{f_i}\). This proves the bound.
+For the second use \(1-h\in z^{n_i} A\) and
+\[
+           z^{n_l} b_l\equiv -z^{n_l}\det(v_{ll},p_l)
+                                             \pmod A ,
+\]
+obtained from \(\det(z^{n_l}v_{ll},Y_l)\in A\).
+All the bounds in (25) are independent of the interval length.
+
+\newpage
+\pdfbookmark[1]{A power gain in the Hilbert space}{gain}
+\sect{07\quad THE POWER GAIN}{Grouping the intervals}
+For three partition points \(r<i<j\) put
+\[
+          x=x_i-x_r,\qquad y=x_j-x_i .
+\]
+With the multiplier \(h=f_j v_{ii}\), (25) gives
+\(\n{(1-h)x}+\n{h y}\le C\). In particular for a fixed \(K\ge1\)
+\[
+                   \n x\le K\n{x-y}+K .                          \tag{26}
+\]
+Suppose \(\n x,\n y\le R\) with \(R\ge 8K\).
+If \(\n x\le3R/4\), then \(\n{x+y}\le7R/4\).
+Otherwise \(\n{x-y}\ge R/(2K)\) by (26), giving
+\[
+                   \n{x+y}\le\sqrt{4-1/(4K^2)}\,R=2^\alpha R
+\]
+by the parallelogram law. This bound also covers the first case.
+
+\lbl{A possibly large step.}
+Take a minimizing partition for \(p=2\) in (22). For each step
+of this partition write \(u=u_{ij,2}\), so that the change has
+norm at most \(C u\) by (20), (24). Assign the step the
+cost \(u+u^2\). Consider any string of steps with total cost
+at most \(2^k\). For \(k=0\) its total change is bounded by
+an absolute multiple of the constant in the step estimate.
+
+For \(k\ge1\) split at the first step reaching at least half the
+total cost, assigning this step to the left. A string of zero cost
+has zero change. Apart from the selected step the two sides
+have cost at most \(2^{k-1}\), and the selected step has
+change at most \(C2^{k/2}\). Thus if \(R_k\) bounds the change
+at cost up to \(2^k\), one can take \(R_0\ge8K\) and
+\[
+               R_k=2^\alpha\big(R_{k-1}+C2^{k/2}\big)
+\]
+by the two-part estimate. An empty side causes no problem.
+Since \(\alpha>1/2\), the geometric sum gives
+\(R_k\le C'2^{k\alpha}\).
+
+\newpage
+\pdfbookmark[1]{Application to general bidisk data}{apply}
+\sect{07\quad CONCLUSION}{Returning to general rows}
+Consequently \(\n{x_N-x_0}\le C(1+V_2)^\alpha\). Apply this
+to \(\mu=|\nu|\) for each norm-one measure annihilating \(A\)
+as on page 14. Integration against \(\nu\) has norm at most
+one on \(\mathcal X\) by Cauchy--Schwarz. The identical distance
+argument proves the second half of (23). \done
+
+\lbl{A path available for arbitrary data.}
+One may apply Theorem 3 to any normalized two-entry row
+\(F\) in the bidisk algebra. Use the rows (171) from Section 65 of
+the longer note with \(n_j=2^j\). In more detail, for a smooth
+cutoff \(\chi\) equal to one on \([-2,2]\) and zero off
+\([-4,4]\), let
+\[
+ \widehat{f_j}(k,w)=
+    \big[\exp(-a k/n_j)+\chi(k/n_j)(1-\exp(-a k/n_j))\big]
+                                      \widehat F(k,w)
+\]
+in the \(z\) variable, with \(a>0\) small depending only on
+\(\delta\). The second term changes the dilate by \(O(a)\)
+in norm by the smooth kernel estimate (170) there. Thus all
+rows have common upper and lower bounds. The first term
+has derivative \(O(n_j/a)\) in \(z\), and the second has
+derivative \(O(a n_j)\) by Bernstein. The formula preserves
+the coefficients through index \(2n_j\) and gives (21).
+The starting row has a bounded solution by (166) and the
+disk argument on page 3. The rows converge to \(F\) locally
+uniformly, so a bound for (23) along a subsequence passes to
+the limit.
+
+For arbitrary data the partition into individual steps gives
+\(V_2\le C N\), consistent with the earlier power of a logarithm.
+The estimate allows steps to be skipped when far apart rows are
+close in the given measure. We have no bound independent of \(N\)
+in general. For rows with two separated coordinate ranges,
+Theorems 1 and 2 used a different argument that removed the
+dependence on the number of steps.
+\end{document}

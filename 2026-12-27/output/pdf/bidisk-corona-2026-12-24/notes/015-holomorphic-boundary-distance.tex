@@ -1,0 +1,1010 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={A holomorphic function measuring boundary distance},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\al}{\alpha}
+\newcommand{\om}{\omega}
+\newcommand{\ttau}{\tau}
+\newcommand{\avint}{\mathop{\oint}\limits}
+\newcommand{\logplus}{\log^{+}}
+\newcommand{\qnorm}[1]{\n{#1}_{\I}}
+\newcommand{\neglog}{\log^-}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\La}{\Lambda_N}
+\newcommand{\Ar}{\mathcal A_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lfun}{\mathcal L}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cost}{\mathfrak m}
+\newcommand{\Logt}{\mathcal T}
+\newcommand{\mcH}{\mathcal H}
+\newcommand{\mcP}{\mathcal P}
+
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Psiop}{\mathcal C_F}
+\newcommand{\Al}{\mathcal A}
+\newcommand{\nuN}{\mathcal N}
+\newcommand{\Logc}{\mathcal L}
+\newcommand{\Ko}{\iota_P}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\MC}{\mathfrak C}
+\newcommand{\Hp}{\{q\in\C:\re q>0\}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\Laq}{\lambda\cdot q}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\pol}{\operatorname{pole}}
+\newcommand{\MCL}{\mathcal M}
+\newcommand{\Tv}{\mathcal T}
+\newcommand{\xj}{\mathbf x}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\defe}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\Tail}{\mathcal M}
+\newcommand{\Balg}{\mathcal B}
+\newcommand{\ilim}{\mathop{\rm ess\,sup}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\suppchi}{\mathcal K}
+\newcommand{\Tgt}{\mathcal C}
+\newcommand{\rr}{\mathsf r}
+\newcommand{\ssm}{\mathsf s}
+
+\newcommand{\LX}{\mathcal L}
+\newcommand{\alfa}{\alpha}
+\newcommand{\ck}{\vphantom{\bigg|}}
+\newcommand{\phit}{\varphi}
+
+\newcommand{\Eab}{\mathcal E}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\YY}{\mathsf Y}
+\newcommand{\QQ}{\mathcal Q}
+
+\newcommand{\rad}{\mathsf P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\wtc}{\widetilde\chi}
+\newcommand{\Aa}{\mathfrak A}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\yy}{\mathsf y}
+\newcommand{\slo}{\mathsf L}
+\newcommand{\sqk}{\mathsf J}
+
+\newcommand{\cut}{\mathsf V}
+\newcommand{\opp}{\emph{Oppositely ordered frequency blocks}}
+
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\mm}{\mathsf M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\phii}{\mathsf D}
+\newcommand{\Top}{\mathsf K}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\diagpr}{\operatorname{diag}}
+\newcommand{\ggap}{\mathfrak g}
+
+\newcommand{\dr}{d}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Ub}{\mathcal U}
+\newcommand{\dg}{\partial_{\bar t}}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\sbs}{\mathcal S}
+\newcommand{\mainnote}{\emph{A singular generator in the bidisk corona problem}}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Results}{results}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 18 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+A holomorphic function measuring\\[2pt] distance to the boundary\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Let \(F=(f,f_2,\ldots,f_m)\) be a bounded analytic row on
+\(\D^2\) with \(\delta\le |F|\le1\), using Euclidean norms.
+Write \(d(t)=1-|t|\). The following sufficient condition involves
+only one entry. There is no restriction on the other functions
+beyond the row bounds.
+
+\lbl{Theorem 1.}
+Let \(0<r<\delta/4\), and suppose \(P\) is holomorphic on the
+bidisk with positive real part. Assume
+\[
+        \boxed{\quad c\, d(t)\le\re P(z,t)\le |P(z,t)|
+                        \le C\,d(t) \quad}                         \tag{1}
+\]
+for some \(c,C>0\), on the indicated set.
+\begin{itemize}
+\item For \(m=2\) it suffices to assume (1) on the band
+\[
+                           r<|f(z,t)|<2r .
+\]
+\item For any finite \(m\) it suffices to assume (1) on
+\[
+                                |f(z,t)|<3r .
+\]
+\end{itemize}
+Then \(FG=1\) for a bounded analytic column \(G\), with
+\[
+                        \supnorm G\le K(m,\delta,r,c,C).
+\]
+The estimate allows moving zeros, multiple zeros and
+arbitrarily many boundary scales. No norm bound on \(P\) is
+required off the indicated set.
+
+For a pair, the main step is a Cauchy integral whose kernel is
+holomorphic in the parameter \(z\) and in the integration variable
+near the support of a derivative. For longer rows we also use a
+division estimate from the proof of Theorem D and its power variants.
+The last pages give examples and a limitation of (1).
+
+\newpage
+\pdfbookmark[0]{Interpolation with a remainder}{interpolate}
+\sect{01\quad THE MAIN CONSTRUCTION}{Interpolating a bounded function modulo \(f\)}
+Let \(O\subset\D_z\) be open. Fix \(r<a<b<2r\), with \(b-a\)
+bounded below by a fixed multiple of \(r\). Assume (1) on
+\[
+           \Tr=\{(z,t)\in O\times\D:a<|f(z,t)|<b\}.
+\]
+Suppose also that \(|t|\ge s>0\) there. We remove this last
+restriction by using two choices of band.
+
+\lbl{Lemma 2.}
+For any bounded holomorphic \(h\) on
+\(\{(z,t)\in O\times\D:|f(z,t)|<b\}\) there is
+\(H\in\Hi(O\times\D)\) with
+\[
+       \supnorm H\le K\supnorm h,\qquad
+              H=h-f U\quad\text{where }|f|\le a,                \tag{2}
+\]
+with \(U\) bounded by \(K\supnorm h\) on \(O\times\D\) and
+holomorphic where \(|f|<a\).
+In particular this interpolates at zeros with multiplicities.
+Here \(K\) depends only on \(r,c,C,s\) and the relative band width.
+The construction is linear in \(h\).
+
+\lbl{Cutoff.} Choose a smooth function \(\chi\) of a complex
+number, one on a neighborhood of \(\{|v|\le a\}\) and zero
+on a neighborhood of \(\{|v|\ge b\}\), with gradient bounded
+by \(K/r\). Set \(A=\chi(f) h\), extended by zero. Consider
+\[
+       h_1=\frac{\partial_{\bar z}A}{f},\qquad
+       h_2=\frac{\partial_{\bar t}A}{f}
+\]
+with both defined as zero off the band. These functions are
+smooth, supported in the band relative to \(O\times\D\), and
+\[
+    \partial_{\bar z} h_2=\partial_{\bar t}h_1,\qquad
+    |h_1|\le\frac{K\supnorm h}{1-|z|},\qquad
+    |h_2|\le\frac{K\supnorm h}{d(t)} .                           \tag{3}
+\]
+Indeed the estimates use only derivatives of the bounded
+bidisk function \(f\) and the cutoff. A bounded solution of
+\(\db U=h_1\,d\bar z+h_2\,d\bar t\) gives \(H=A-fU\).
+
+\newpage
+\pdfbookmark[1]{The kernel}{kernel}
+\sect{01\quad TWO FACTORS}{An angular estimate and a sum over scales}
+For \((z,t)\in\Tr,\ w\in\D\), write \(p=P(z,t)\), \(q=P(z,w)\).
+Choose \(L\) so large that \(s L c\ge 3\) and set
+\[
+   R=t(1+L p),\qquad
+   k(z,t,w)=
+         \frac{R-t}{R-w}
+           \frac{4\sqrt p\,\sqrt q}{(\sqrt p+\sqrt q)^2}.         \tag{4}
+\]
+Both square roots are principal. All three complex variables
+enter holomorphically on this open set. In fact
+\[
+       |R|\ge |t|(1+L c\,d(t))\ge 1+2d(t),\qquad
+                    |R-t|\le LC\,d(t).
+\]
+Thus the first denominator has no zero there, and the angles
+of the roots lie in \((-\pi/4,\pi/4)\). In particular
+\(k(z,w,w)=1\) when \((z,w)\in\Tr\).
+
+We have \(|R-w|\ge2d(t)\) and
+\(|w-t|\le |R-w|+LC\,d(t)\). Also
+\(|\sqrt p+\sqrt q|\ge (|\sqrt p|+|\sqrt q|)/\sqrt2\).
+Consequently
+\[
+  |k(z,t,w)|\le K\frac{d(t)}{d(t)+|w-t|}
+       \min\left\{\sqrt{\frac{|q|}{d(t)}},
+                        \sqrt{\frac{d(t)}{|q|}}\right\}.         \tag{5}
+\]
+For fixed \(w\), the minimum in (5) is summable over the
+dyadic scales of \(d(t)\) with an absolute bound, regardless
+of how small or large \(|q|>0\) is.
+
+The first factor in (5) is needed even when there is just one
+scale. It makes the angular integral summable far from \(w\).
+In particular we have not assumed that the projection of the
+band onto the \(t\)-disk has small angular measure.
+
+\lbl{Where (4) is used.}
+Only points of the band in the integration variable will enter
+the integral. A pole as a function of \(t\) elsewhere is harmless.
+This is important, for instance, when a component of
+\(\{|f|<a\}\) contains \(t=0\).
+
+\newpage
+\pdfbookmark[1]{The integral estimate}{integral}
+\sect{01\quad A BOUNDED SOLUTION}{Estimating the area integral}
+Use ordinary planar area \(dA(t)\) and put
+\[
+        U(z,w)=\frac1\pi\int_{\D}
+                    \frac{k(z,t,w)\,h_2(z,t)}{w-t}\,dA(t),       \tag{6}
+\]
+where the numerator is zero outside the band.
+For \(d_0=2^{-j}\), \(j\ge0\), let \(S\) be the annulus
+\(d_0/2<d(t)\le d_0\).
+By (3) and (5), on this annulus the absolute integrand is
+bounded by
+\[
+      K\supnorm h\,
+       \min\left\{\sqrt{|q|/d_0},\sqrt{d_0/|q|}\right\}
+       \frac{1}{|w-t|(d_0+|w-t|)} .
+\]
+The last fraction has integral at most an absolute constant
+on \(S\), uniformly in \(w\). Indeed, for \(|w-t|\le d_0\)
+use the planar integral of \(1/(d_0|w-t|)\). For \(D\ge d_0\),
+\[
+       \operatorname{area}\{t\in S: |w-t|\le 2D\}\le K D d_0 .
+\]
+Each centered circle in the annulus has intersection of arc
+length at most \(K D\) with the disk of radius \(2D\).
+Integrate in the radius. The contribution of
+\(D<|w-t|\le2D\) is therefore at most \(K d_0/D\).
+Take \(D=2^k d_0,\ k\ge0\), and sum.
+
+The two geometric sums over \(d_0\) on either side of \(|q|\)
+now give
+\[
+                         \supnorm U\le K\supnorm h .              \tag{7}
+\]
+This bound uses no derivatives of \(P\).
+
+It remains to check both components of the equation for \(U\).
+An ordinary choice of Cauchy kernel depending on the geometry
+of each individual slice could give the wrong derivative in
+\(z\). Formula (4) will allow integration by parts in \(t\)
+without introducing any extra term from that dependence.
+
+\newpage
+\pdfbookmark[1]{The two derivatives}{derivatives}
+\sect{01\quad FINISHING LEMMA 2}{No boundary term or extra residue}
+For \(0<\epsilon<1/8\), multiply the integrand in (6) by
+a smooth radial cutoff \(\rho_\epsilon(t)\) which vanishes for
+\(d(t)\le\epsilon\), equals one for \(d(t)\ge2\epsilon\),
+and has gradient at most \(K/\epsilon\). Call the result
+\(U_\epsilon\).
+By the fundamental solution \(1/(\pi(w-t))\) of
+\(\partial_{\bar w}\), and since the diagonal kernel equals
+one on the support of \(h_2\), we have
+\[
+               \partial_{\bar w}U_\epsilon
+                              =\rho_\epsilon(w) h_2(z,w).
+\]
+These identities may all be read in distributions. The
+integrands with the cutoff have compact support in \(t\), and
+the kernel singularity is locally integrable.
+
+For the other derivative use (3) and holomorphy in \(z\) to
+replace \(\partial_{\bar z} h_2\) by \(\partial_{\bar t} h_1\).
+Integrate by parts in \(t\). This gives
+\[
+ \partial_{\bar z} U_\epsilon
+     =\rho_\epsilon(w)h_1(z,w)
+       -\frac1\pi\int_{\D}
+         \frac{(\partial_{\bar t}\rho_\epsilon) k(z,t,w)h_1(z,t)}
+                    {w-t}\,dA(t) .                              \tag{8}
+\]
+The sign in the first term comes from
+\(\partial_{\bar t}(1/(\pi(w-t)))=-\delta_w(t)\).
+There is no derivative of \(k\) on the support, by (4). Products
+with \(h_j\) can be extended by zero, since the cutoff defining
+them has its derivative supported strictly inside the band.
+
+On compact subsets of \(O\times\D\) the last integral tends to
+zero. In its support \(|w-t|\) is bounded below for small
+\(\epsilon\), \(h_1\) is bounded there by (3), and
+\(|k|\le K' d(t)\) by (5). The area is \(O(\epsilon)\).
+The same bounds and (3) show that \(U_\epsilon\to U\) locally
+uniformly. We obtain both derivative identities for \(U\).
+Thus \(H=A-fU\) is holomorphic and (7) proves (2). \done
+
+\newpage
+\pdfbookmark[0]{Local to global}{global}
+\sect{02\quad REMOVING THE CENTRAL RESTRICTION}{Two cutoffs and one disk partition}
+Suppose first that a bounded analytic column \(Y\) solving
+\(FY=1\) is available on \(\{|f|<2r\}\), with a uniform bound.
+It is enough to have such columns separately over the open
+sets \(O\) in the \(z\)-disk used below.
+For \(m=2\) use \(Y=(0,1/f_2)^t\), with norm at most \(2/\delta\)
+since \(|f|<2r<\delta/2\).
+
+Use two choices of closed intervals \([a,b]\) in the range
+\((r,2r)\), namely
+\[
+              [9r/8,10r/8],\qquad [14r/8,15r/8].
+\]
+On a set where \(|f(z,0)|\) has oscillation less than \(r/32\),
+one of these intervals has distance more than \(r/8\) from
+the range there. The same choice gives distance more than
+\(r/10\) on an open neighborhood \(O\) of the set.
+For \((z,t)\in\Tr\) we then have \(|t|\ge r/20\),
+since \(|f(z,t)-f(z,0)|\le2|t|\) by Schwarz's lemma.
+
+Apply Lemma 2 to the entries of \(Y\). Its extension \(H\)
+satisfies \(1-FH=f F U\) where \(|f|<a\). Hence
+\[
+                 D=(1-FH)/f
+\]
+is holomorphic on \(O\times\D\), using \(F U\) where needed,
+and uniformly bounded by (2) there and by division where
+\(|f|\ge a\). If \(f\) is identically zero on a component,
+use \(D=0\) on that component. Thus \(H+e_1 D\) is the desired
+local solution, where \(e_1\) is the first coordinate column.
+
+Take a smooth partition of unity in \(z\) on whose supports
+\(f(z,0)\) has oscillation less than \(r/32\), as in the disk
+partition lemma of Section 9 of \mainnote. The partition can
+have any smaller fixed oscillation bound needed below.
+The next page recalls why these local solutions suffice.
+
+\newpage
+\pdfbookmark[1]{The final correction}{glue}
+\sect{02\quad A SINGLE DISK CORRECTION}{Joining the local solutions}
+For precision the disk fact used here is the following consequence
+of (19), (20), (22) of \mainnote. For the chosen oscillation,
+one has a locally finite smooth partition \((\omega_\lambda)\) such
+that
+\[
+ \sum_\lambda |\nabla\omega_\lambda(z)|\le\sigma(z),\qquad
+ (1-|z|)\sigma(z)\le K,\qquad \int_{Q_I}\sigma\,dA\le K |I|,
+\]
+where \(Q_I\) is the boundary square over an arc \(I\) of
+normalized length \(|I|\), of radial depth \(|I|\).
+For data bounded by \(\sigma\) there is a bounded linear disk
+solution of the \(\partial_{\bar z}\) equation with norm bound
+depending only on \(K\), preserving holomorphic dependence on
+\(w\). The kernel may be chosen for the common density \(\sigma\).
+
+Let \(Y^\lambda\) denote the local solutions just obtained, on
+open neighborhoods of the supports times \(\D\), and form
+\[
+            A=\sum_\lambda\omega_\lambda Y^\lambda,\qquad
+                     b=\partial_{\bar z} A .
+\]
+Then \(F A=1,\ F b=0\), and \(|b|\le K'\sigma\).
+In particular
+\[
+          h_{ij}=A_i b_j-A_j b_i,\qquad
+                        \sum_i f_i h_{ij}=b_j
+\]
+are controlled by a fixed multiple of the same density. Here
+\(f_1=f\). Apply the linear construction to obtain a bounded
+skew-symmetric matrix \(V\), holomorphic in \(w\), such that
+\(\partial_{\bar z}V_{ij}=h_{ij}\). Then
+\[
+                       G_j=A_j-\sum_i f_i V_{ij}
+\]
+satisfies \(FG=1\) by skew symmetry, and has zero
+\(\partial_{\bar z}\) derivative. This proves the desired
+uniform estimate on the bidisk.
+
+This finishes the proof of Theorem 1 for a pair. For longer
+rows we have reduced the assertion to constructing \(Y\)
+on the indicated sublevel sets. We will use the full strength
+of (1) there.
+
+\newpage
+\pdfbookmark[0]{More generators}{long}
+\sect{03\quad ARBITRARY FINITE ROWS}{Equations for successive powers}
+We use the following fact for the full row \(F\) without
+any condition on \(P\). For each \(n\ge1\) there exist
+\(E_n\) and a column \(V_n\) on the bidisk with
+\[
+        |1-E_n|\le C_0 |w|^{8n},\qquad
+        F V_n=w^{2n} E_n,\qquad
+        \supnorm{V_n}\le C_0,                                   \tag{9}
+\]
+where \(C_0\) depends only on \(m,\delta\).
+This is (44) in Sections 22 and 25 of \mainnote,
+with coordinates interchanged. It follows from the interpolation
+on \(w^n=\beta\) with bound \(1/|\beta|\) and the contour
+argument for Theorem D.
+
+For every fixed power of two \(J\ge1\) we may consequently take
+bounded analytic columns \(X_0\), \(X_n\) for \(n\ge1\), with
+\[
+                 FX_0=E_J,\qquad FX_n=w^{2n}E_{J n},\qquad
+                       \sup_{n\ge0}\supnorm{X_n}\le C_J .       \tag{10}
+\]
+Indeed at each doubling use
+\[
+ \begin{split}
+    E_{2l}-E_l&=F D_l,\\
+    D_l&=w^{4l} U_l V_{2l}-w^{14l} U_{2l}V_l,\qquad
+                              U_l=(1-E_l)/w^{8l}.
+ \end{split}
+\]
+This follows by expanding \(E_{2l}(1-E_l)-E_l(1-E_{2l})\).
+All \(U_l\) are uniformly bounded. For \(n\ge1\) start with
+\(V_n\) and add \(w^{2n}D_l\) at \(l=n,2n,\ldots,J n/2\).
+For \(n=0\) first take a bounded disk corona column \(B(z)\)
+at \(w=0\). Write \(1-F B=w b\) with \(b\) bounded. Then
+\[
+                F\big(E_1(1+w b)B+b^2 V_1\big)=E_1 .
+\]
+Add the corrections from \(l=1\) to \(J/2\).
+Empty sums are understood when \(J=1\).
+
+The important independence in (10) is that the error constant
+\(C_0\) in (9) does not grow with \(J\), although the column
+bounds may do so.
+
+\newpage
+\pdfbookmark[1]{A holomorphic substitute for the conjugate variable}{b}
+\sect{03\quad USING THE SUBLEVEL ASSUMPTION}{A bounded substitute for \(1/w\)}
+For each partition support on page 6 shrink \(O\) if necessary
+so that the oscillation of \(|f(z,0)|\) there is less than \(r/16\).
+Thus either
+\[
+            |f(z,0)|>9r/4\text{ on }O
+                 \quad\text{or}\quad |f(z,0)|< 5r/2\text{ on }O .
+\]
+We work on
+\[
+                  \Ub=\{(z,w)\in O\times\D: |f(z,w)|<2r\}.
+\]
+There is a holomorphic scalar \(b\) on \(\Ub\) such that
+\[
+                    |b|\le1,\qquad |1-wb|\le K d(w) .            \tag{11}
+\]
+
+In the first case \(|w|\ge r/8\) on \(\Ub\).
+Take \(B=1/w\). In the second case (1) at zero gives
+\(|P(z,0)|\ge c\) and we take
+\[
+                B=\frac{1-P(z,w)/P(z,0)}{w}.
+\]
+The numerator vanishes at \(w=0\), giving a removable singularity.
+On \(|w|\le 1/2\), the disk map
+\[
+               \frac{P(z,w)-P(z,0)}
+                    {P(z,w)+\overline{P(z,0)}}
+\]
+has modulus at most \(|w|\) by Schwarz's lemma.
+Thus \(|P(z,w)-P(z,0)|\le4|w|\re P(z,0)\)
+there, so \(|B|\le4\). Away from zero use (1) directly.
+
+In either case \(|1-wB|\le C_1 d(w)\) and
+\(|B|\le1+C_2 d(w)\) on \(\Ub\).
+For the second bound on \(|w|\ge1/2\), divide \(1+C_1d(w)\)
+by \(|w|\). On \(|w|<1/2\) increase \(C_2\) using the uniform
+bound. Now \(b=B/(1+L P)\) with \(L c\ge C_2\) satisfies
+(11), using \(|P|\le C d(w)\) once more. \done
+
+\newpage
+\pdfbookmark[1]{The scale sum}{weights}
+\sect{03\quad THE SCALE SUM}{A holomorphic solution on the sublevel set}
+Choose a large parameter \(A>1\) and let \(n\) run over the
+powers of two starting at \(1\). On \(\Ub\) put
+\[
+       v_0=1-\exp(-A P),\qquad
+              v_n=\exp(-A n P)-\exp(-2A n P).
+\]
+The sum of all weights is one by telescoping. With \(d=d(w)\),
+\[
+     |v_0|\le\min(2,AC d),\qquad
+                |v_n|\le A n C d\exp(-A n c d).                 \tag{12}
+\]
+In particular the sum of the absolute values is uniformly bounded
+by summing a geometric progression for \(A n d\le1\) and an
+exponentially decreasing tail afterwards.
+
+Use \(b\) from (11) and the columns from (10). The column
+\[
+                  Y_0=v_0 X_0+\sum_{n=1,2,4,\ldots}
+                                      v_n b^{2n}X_n
+\]
+is bounded and holomorphic on \(\Ub\), by (12) and convergence
+on compact sets. The error coming from replacing \((w b)^{2n}\)
+by one is bounded by
+\[
+             \sum_{n=1,2,4,\ldots}|v_n|\, 2n Kd\le K_1/A ,
+\]
+using (11), (12) and summability of
+\((A n d)^2\exp(-c A n d)\). The errors from the factors \(E\)
+together cost at most
+\[
+ C_0\left(ACd\exp(-8Jd)+
+      \sum_{n=1,2,4,\ldots} A n C d\exp(-8J n d)\right)
+                                                    \le K_2 A/J .
+\]
+This time use (9), \(|w b|\le1\) and the same dyadic sum.
+Thus \(|1-FY_0|\le K_1/A+K_2 A/J\).
+Taking \(A\) large and then \(J\) a sufficiently large fixed power
+of two gives \(|FY_0|\ge1/2\).
+Use \(Y=Y_0/(FY_0)\) on \(\Ub\). Pages 6 and 7 now give the
+global solution. This proves Theorem 1. \done
+
+\newpage
+\pdfbookmark[0]{Examples}{examples}
+\sect{04\quad EXAMPLES}{Zeros following a moving direction}
+The choice \(P(z,t)=1-a(z)t\) works whenever \(a\) is a disk
+Schur function and
+\[
+                  |1-a(z)t|\le C(1-|t|)
+\]
+on the required set. The lower bound in (1) is automatic.
+Here is a family with uniform constants and motion around
+the entire circle.
+
+For each \(n\ge1\) put
+\[
+ \begin{gathered}
+       \epsilon=2^{-n}/100,\qquad Q(z)=(1+z)/(1-z),\\
+       a(z)=\exp\{-\epsilon(1+(i/2)\log Q(z))\},\\
+       \lambda_j=1-2^{-j},\qquad
+       B_n(u)=\prod_{j=1}^n\frac{\lambda_j-u}{1-\lambda_j u}.
+ \end{gathered}
+\]
+The logarithm is principal. Then
+\(1-2\epsilon\le|a(z)|<1\), and the argument of \(a\)
+on the real diameter has an unbounded continuous lift.
+Consider, for any fixed integer \(l\ge1\),
+\[
+                     f(z,t)=B_n(a(z)t)^l +h(z,t) .              \tag{13}
+\]
+Below we specify an allowed fixed small norm for an arbitrary
+holomorphic perturbation \(h\). Constant rescaling to normalize
+a row is harmless.
+
+For the unperturbed examples the roots are
+\(t=\lambda_j/a(z)\), of multiplicity \(l\).
+They remain in the disk and have distances to the boundary
+comparable to \(2^{-j}\). For each \(j\) their arguments run
+through every angle. In particular, a single fixed cone pointing
+to a fixed boundary point cannot account for these trajectories
+with a constant independent of \(n\).
+
+We verify the estimate on a sublevel of (13) independently
+of both \(n\) and the perturbation. For clarity this does not
+require following or labeling the zeros after perturbation.
+
+\newpage
+\pdfbookmark[1]{Uniformity in the example}{examples2}
+\sect{04\quad EXAMPLES}{A uniform band for all the products}
+Write \(\rho(u,v)=|u-v|/|1-\bar v u|\).
+There is a number \(\kappa>0\), independent of \(n\), such that
+\[
+               |B_n(u)|<\kappa
+                   \quad\Longrightarrow\quad
+              \rho(u,\lambda_j)<1/4\text{ for some }j .         \tag{13a}
+\]
+In fact
+\[
+ 1-\rho(u,\lambda_j)^2
+   =\frac{(1-|u|^2)(1-\lambda_j^2)}{|1-\lambda_j u|^2}
+ \le 4\min\left\{\frac{d(u)}{2^{-j}},\,\frac{2^{-j}}{d(u)}\right\}.
+\]
+The denominator before squaring is at least
+\(\max(d(u),2^{-j})\). Summing gives an absolute bound.
+When all distances are at least \(1/4\), use
+\(-\log x\le K(1-x^2)\) for \(1/4\le x\le1\) to get (13a).
+
+If \(\rho(u,\lambda_j)<1/4\), the lower bound
+\(d(u)\ge(3/5) 2^{-j}\) follows by taking the largest modulus
+on the pseudohyperbolic disk. Also \(|1-u|\le K 2^{-j}\) by
+the formula \(u=(\lambda_j-v)/(1-\lambda_j v)\) for \(|v|<1/4\).
+With \(u=a(z)t\) this gives
+\[
+       d(t)\ge d(u)-2\epsilon\ge \tfrac12 2^{-j},\qquad
+                       |1-a(z)t|\le K' d(t).
+\]
+Thus \(\supnorm h\le\kappa^l/4\) and \(3r\le\kappa^l/2\)
+suffice for (1) on \(|f|<3r\). If the row is normalized by
+a fixed common factor, shrink \(r\) correspondingly.
+Theorem 1 applies to (13) and arbitrary remaining bounded
+entries satisfying the joint lower bound.
+
+For a pair another simple choice is \(P=1/N\) when the
+transition band lies at distances between \(c_1/N\) and
+\(C_1/N\) from the boundary. This includes \(f=t^N\).
+The interior of the sublevel can then contain a disk tending
+to the full unit disk, so requiring (1) only on the band is useful.
+
+\newpage
+\pdfbookmark[0]{Limits of the sufficient condition}{limitations}
+\sect{05\quad HOW THE CRITERION CAN FAIL}{Even allowing linear combinations}
+We show that the special rows from the fixed-monomial
+reduction in \emph{One atomic singular inner function in the
+bidisk corona problem} need not admit (1) with uniform constants.
+This fact continues to hold if one may choose any normalized
+constant linear combination of the two entries for the band.
+
+Fix \(0<\eta<1/10\), \(0<\epsilon<\min(10^{-3},\eta/4)\),
+and an integer \(k\ge\max(10,2/\eta)\).
+For \(M\to\infty\), put \(y=w^M\), \(N=kM\), and
+\[
+ \begin{split}
+   A(w)&=w^2+1/4,\qquad B(w)=w,\\
+   f_M&=y^k+\epsilon^2 A(w),\\
+   g_M&=y^k+\epsilon y+\epsilon^2 B(w).                         \end{split}\tag{14}
+\]
+These entries have exactly the form (3) of that note.
+Their norms are bounded by two.
+For large \(M\) the maximum of their moduli is at least
+\(\epsilon^2/20\). Indeed on \(|w|\le3/4\) use
+\(\max(|A|,|B|)\ge1/8\) and uniform decay of \(y\).
+On \(|w|\ge3/4\), use \(|A|\ge5/16\) if \(|y|<4\epsilon\),
+and otherwise
+\[
+            |g_M-f_M|\ge\epsilon |y|-\tfrac94\epsilon^2.
+\]
+These rows have uniform corona estimates by the disk theorem.
+
+\lbl{Claim.}
+Fix any \(0<r<\epsilon^2/200\).
+For each \(M\) consider any
+\(f^*=\lambda f_M+\mu g_M\) with
+\(|\lambda|^2+|\mu|^2=1\).
+There are no constants \(c,C>0\) and holomorphic functions
+\(P_M\) of positive real part satisfying (1) on
+\(r<|f^*|<2r\) for an unbounded sequence of \(M\).
+The coefficients can change with \(M\).
+Fixing \(z=0\) reduces the claim to \(P_M\) on a single disk.
+
+\newpage
+\pdfbookmark[1]{Two depths in the band}{depths}
+\sect{05\quad PROOF OF THE CLAIM}{A bounded depth and a dense array near an arc}
+Put \(L(w)=\lambda A(w)+\mu B(w)\).
+It has a zero in \(|w|\le1/2\) by the product of its roots if
+\(\lambda\ne0\), and by inspection otherwise.
+On \(|w|\le3/4\) its maximum modulus is at least \(1/3\)
+by the coefficients of \(w,w^2\).
+Since \(f^*-\epsilon^2 L\to0\) uniformly there, the band meets
+\(|w|\le3/4\) for all sufficiently large \(M\).
+
+There is an arc of length at least an absolute constant
+on which \(|L|\ge1/3\), by the same coefficient estimate
+at radius 1 and the uniform derivative bound.
+At each \(M\)-th root of unity \(\xi\) in that arc consider
+\[
+             q(Y)=(\lambda+\mu)Y^k+\epsilon\mu Y+
+                                             \epsilon^2 L(\xi).
+\]
+This polynomial has a root \(Y_0\) with
+\[
+            \epsilon^2/10\le|Y_0|\le a_k:=1-1/(5k)<1 .
+\]
+If \(|\lambda+\mu|\ge3\epsilon|\mu|\), the leading term
+dominates on \(|Y|=a_k\), since \(a_k^k\ge4/5\) and
+\(|\lambda+\mu|\ge\epsilon\) in this case. The latter follows
+immediately if \(|\mu|\ge1/3\), and otherwise by the reverse
+triangle inequality. If \(|\lambda+\mu|<3\epsilon|\mu|\),
+then \(|\mu|>1/2\) and the linear term dominates at radius
+\(1/4\). Apply Rouch\'e's theorem. The lower bound for every
+root in the unit disk follows from \(|L(\xi)|\ge1/3\).
+
+Take a logarithm of \(Y_0\) with imaginary part of modulus at
+most \(\pi\). For \(\epsilon^2/100\le s\le1\), put
+\[
+                w_s=\xi\exp\big((\log s+\log Y_0)/M\big).
+\]
+Then \(f^*(w_s)=q(sY_0)+O_{\epsilon,k}(1/M)\), uniformly.
+At \(s=1\) the first term vanishes, and at the other end its
+modulus exceeds \(\epsilon^2/4\). Hence the band contains
+a point within \(K/M\) of \(\xi\) at depth between
+\(1/(K M)\) and \(K/M\) for some fixed \(K=K(\epsilon,k)\).
+
+\newpage
+\pdfbookmark[1]{Excluding a uniform holomorphic function}{exclusion}
+\sect{05\quad PROOF OF THE CLAIM}{A positive real part cannot do both}
+At every point just obtained the supposed \(P_M\) has
+\(|P_M|\le CK/M\). On a subarc of fixed positive length
+at radius \(1-1/M\) it follows that
+\[
+                            |P_M|\le K'/M .                      \tag{15}
+\]
+Indeed shorten the original arc by a fixed fraction on both
+ends. Every point on the shorter concentric arc at this radius
+is within \(K''/M\) of one of the band points, with both depths
+comparable to \(1/M\).
+Their pseudohyperbolic distance is bounded away from one by
+\[
+       1-\rho(u,v)^2=
+          \frac{(1-|u|^2)(1-|v|^2)}{|1-\bar v u|^2}.
+\]
+The half-plane Schwarz--Pick estimate then compares the two
+moduli up to a fixed factor, proving (15).
+
+The function \(H=P_M/(1+P_M)\) has modulus at most one
+and no zeros. On the shorter arc \(\log |H|\le\log(K'/M)\).
+The Poisson formula on the disk of radius \(1-1/M\) gives
+\[
+              \sup_{|w|\le3/4}|H(w)|\longrightarrow0 ,
+\]
+since the harmonic measure of that arc has a common positive
+lower bound there. Thus \(P_M\) tends uniformly to zero on
+\(|w|\le3/4\). At the first band point of page 14,
+\(\re P_M\ge c/4\), a contradiction. \done
+
+\lbl{Conclusion.}
+The holomorphic estimate (1) gives a direct solution in a
+class allowing branches to move and merge. The obstruction
+in (14) is only to that sufficient condition. In particular
+it would be incorrect to infer (1) just from separation of
+a pair and the common leading monomial.
+The full bidisk corona problem requires a further argument.
+
+\newpage
+\pdfbookmark[0]{Different scales and directions}{many}
+\sect{06\quad A MORE FLEXIBLE TEST}{Two directions and several components}
+Return to a pair \(F=(f,g)\), with the initial hypotheses on
+\(\delta,r\). Fix \(r<a<b<2r\) and put
+\[
+                   \Tr=\{(z,w)\in\D^2:a<|f(z,w)|<b\}.
+\]
+Take \(\chi\) as in Lemma 2. We will use the smooth scalar
+\(A=\chi(f)/g\), extended by zero, and the closed form
+\[
+                      \omega=\db A/f .
+\]
+It vanishes outside the band, and each component is bounded
+by a constant divided by the distance of its own variable to
+the circle. A bounded \(U\) with \(\db U=\omega\) gives the
+solution
+\[
+                        (\, (1-gH)/f,\ H\,)^t,\qquad H=A-fU ,
+\]
+using \(g U\) for the first entry where \(|f|\le a\).
+The constants below may depend on the band width as well.
+
+\lbl{First extension.}
+Partition the band into \(l\) disjoint relatively open sets
+\(T_1,\ldots,T_l\). Each may contain any number of components.
+For each set separately choose the coordinate \(u=z\) or \(w\).
+Suppose on that set one of the following holds, with fixed
+positive constants.
+\begin{enumerate}
+\item \(d(u)\ge s\).
+\item \(|u|\ge s\), and (1) holds with \(t\) replaced by \(u\)
+for a chosen positive-real-part function \(P_j\) on the bidisk.
+\end{enumerate}
+Then the pair is solvable with a uniform estimate which may also
+depend on \(l\) and these constants.
+
+Indeed restrict \(\omega\) to each piece by extension by zero.
+The result is still smooth and closed, since the pieces are
+also relatively closed and the form vanishes near both edges
+of the band. In the first case use the ordinary area Cauchy
+integral in \(u\), with no boundary term by compact support
+in \(u\). In the second use (4)--(8) in that coordinate.
+Sum the bounded primitives.
+
+\newpage
+\pdfbookmark[1]{An overlapping decomposition}{overlap}
+\sect{06\quad AN OVERLAPPING DECOMPOSITION}{An identity with analytic coefficients}
+Here is a version permitting overlap and infinitely many
+indices. For each index \(\nu\) select a coordinate \(u_\nu\)
+equal to \(z\) or \(w\) and an integer \(N_\nu\ge0\).
+Write \(D_\nu=1-|u_\nu|\), \(L_\nu=\max(1,N_\nu)\).
+Suppose there are functions \(p_\nu\) holomorphic on the bidisk
+and \(q_\nu\) holomorphic just on the band, satisfying
+\[
+ \begin{split}
+       &\sup_{\D^2}\sum_\nu |p_\nu|\le M,\qquad
+                    \sum_\nu p_\nu q_\nu=1\quad\text{on }\Tr,\\
+       &|q_\nu|\le M(L_\nu D_\nu)^\alpha
+                       |u_\nu|^{2N_\nu}\quad\text{on }\Tr
+ \end{split}                                                     \tag{16}
+\]
+for some \(M<\infty,\ \alpha>0\). A zeroth power is one.
+
+\lbl{Theorem 3.}
+Under (16), \(F\) has a bounded analytic solution with bound
+depending only on \(\delta,a,b,M,\alpha\).
+The identity in (16) can describe a different choice of scales
+at different points of the band. Its use of holomorphic
+coefficients is essential in the following proof.
+
+\lbl{Proof.}
+The form \(q_\nu\omega\) is closed and extends smoothly
+by zero off the band. We seek \(U_\nu\) with
+\(\db U_\nu=q_\nu\omega\), of norm bounded independently of
+the index. It will then suffice to take \(U=\sum p_\nu U_\nu\).
+The sum converges absolutely and locally uniformly since
+\(\sum|p_\nu|\) does. For the latter fact apply the submean
+inequality to the tails on slightly larger compact subsets and
+use dominated convergence.
+
+Work in \(u=u_\nu\), omit the parameter, and put \(N=N_\nu\).
+Use the area integral (6) with the appropriate component
+of \(q_\nu\omega\) and kernel
+\[
+          k_N(t,u)=\frac{1}{N}\sum_{j=0}^{N-1}(u/t)^j
+                   \quad(N\ge1),\qquad k_0=1.                  \tag{17}
+\]
+At \(t=0\) any singularity in the product with \(q_\nu\)
+is removable by the vanishing in (16).
+
+\newpage
+\pdfbookmark[1]{Controlling the integral}{dyadicproof}
+\sect{06\quad PROOF OF THEOREM 3}{The sum near and far from the chosen scale}
+For \(N\ge1\), the geometric sum and the individual terms of
+(17) give
+\[
+      |q_\nu k_N(t,u)|
+      \le 2 M (N d(t))^\alpha \exp(-N d(t))
+                   \min\{1,(N |u-t|)^{-1}\}.                    \tag{18}
+\]
+For \(N=0\) use \(M d(t)^\alpha\).
+The cutoff argument on page 5 applies to the products with
+both components of \(\omega\). At a point \(t=0\) of the band
+the extended product is holomorphic in the parameter and
+\(t\), as follows by Taylor expansion. Its diagonal value is
+\(q_\nu\), including at zero by continuity. In the error term
+of (8) the factor \(O_\nu(d(t)^\alpha)\) on compact sets of the
+evaluation variables suffices to give convergence to zero.
+
+On \(d_0/2<d(t)\le d_0\), \(d_0=2^{-j}\), the integral of
+\[
+       \frac{1}{d(t)|u-t|}\min\{1,(L |u-t|)^{-1}\},
+                    \qquad L=\max(1,N),
+\]
+is bounded by \(K(1+\log^+(1/(L d_0)))\).
+Use the planar estimate for \(|u-t|\le d_0\) as on page 4.
+Each larger dyadic distance \(R\) contributes at most
+\(K\min(1,1/(L R))\), by the same annular area bound.
+For \(N=0\), dropping this minimum changes the bound by at most
+an absolute factor since \(|u-t|\le2\).
+
+For \(N\ge1\), (18) thus bounds the resulting integral by a
+constant times
+\[
+      M\sum_{j\ge0}
+      (N2^{-j})^\alpha \exp(-N2^{-j}/2)
+                            (1+\log^+(2^j/N)).
+\]
+This is bounded uniformly in \(N\), by a geometric sum with
+one linear factor in the small range and an exponential tail
+in the large range. For \(N=0\) the sum is bounded by
+\(K M\sum_{j\ge0}(1+j)2^{-\alpha j}\).
+This proves the required uniform bound on \(U_\nu\)
+and finishes the proof. \done
+
+\newpage
+\pdfbookmark[1]{Two distinct scales}{twocases}
+\sect{06\quad APPLICATIONS}{How the extended tests differ}
+Take the pair (14) and choose \(f_M\) itself for the band.
+Use \(a,b\) as on page 16 with \(2r<\epsilon^2/100\), allowing
+a fixed normalization of the pair. For large \(M\) the part of
+the band with \(|w|\le3/4\) has \(d(w)\ge1/4\).
+On the rest, \(|A(w)|\ge5/16\), so
+\[
+                   \epsilon^2/4\le |w|^{kM}\le2\epsilon^2 .
+\]
+Thus \(d(w)\) is between fixed positive multiples of \(1/(kM)\).
+In particular the band misses \(|w|=3/4\).
+The two pieces satisfy the first extension with the second
+choice \(P=1/(kM)\). They also satisfy (16) with two constant
+\(p_\nu=1\), the indicators of the two pieces as \(q_\nu\),
+and \(N_\nu=0,kM\) respectively.
+The assertions stay valid with any sufficiently small uniform
+holomorphic perturbation of \(f_M\), now depending on \(z,w\),
+by relaxing the two displayed constants. The second entry can
+be arbitrary subject to the row bounds.
+
+\lbl{Overlapping weights from (1).}
+Suppose on \(\Tr\) that \(|w|\ge s>0\) and (1) holds.
+Use the \(w\) direction. For \(N=1,2,4,\ldots\) set
+\[
+ p_N=\frac{\sqrt{NP}}{1+NP},\qquad
+      q_N=\frac{\exp(-A NP)-\exp(-2A NP)}{p_N},
+                  \quad p_0=1,\quad q_0=1-\exp(-A P).
+\]
+Since \(\re P>0\), \(|p_N|\le\min(\sqrt{N|P|},1/\sqrt{N|P|})\)
+on the whole bidisk. This gives the required absolute sum,
+and the products in (16) telescope.
+On the band, (1) gives
+\[
+       |q_N|\le K_A\sqrt{N d(w)}(1+N d(w))
+                        \exp(-A c N d(w)) .
+\]
+Taking \(A c\ge 2/s+1\) and using
+\(-\log |w|\le d(w)/s\) proves (16) with \(\alpha=1/2\).
+The zeroth term satisfies the estimate by \(|q_0|\le A C d(w)\).
+Thus these weights recover the kernel conclusion without
+partitioning the band into disjoint scales.
+
+\newpage
+\pdfbookmark[1]{An obstruction to the weighted identity}{obstruction}
+\sect{06\quad THE LIMIT OF THE ARGUMENT}{A band containing an entire analytic disk}
+There is a specific obstruction to the analytic identity (16)
+even when one may switch directions. Suppose the band
+contains the image of a disk
+\[
+                          t\longmapsto (B(t),D(t))
+\]
+where \(B,D\) are nonconstant inner functions.
+For every fixed \(\nu\), the function \(q_\nu(B(t),D(t))\)
+is bounded and holomorphic on the disk. Its radial limit is
+zero almost everywhere by (16), since the distance of each
+coordinate to its circle tends to zero. Thus it vanishes
+identically, contradicting the sum in (16).
+
+\lbl{An explicit example.}
+On \(\D\) let \(Q(z)=(1+z)/(1-z)\), with principal square root,
+and put
+\[
+                f(z,w)=\frac{\sqrt{Q(z)}-\sqrt{Q(w)}}
+                              {\sqrt{Q(z)}+\sqrt{Q(w)}} .
+\]
+This is a disk map, as the real part of the product of the
+first square root with the conjugate of the second is positive.
+For every \(0<x<1\) the whole disk
+\[
+              w=t,\qquad z=Q^{-1}
+                         \left(\left(\frac{1+x}{1-x}\right)^2 Q(t)\right)
+\]
+lies in \(f=x\). Both coordinates are automorphisms.
+Consequently no band \(a<|f|<b\), \(0<a<b<1\), admits (16).
+For instance the pair \((f,1)\) has an immediate solution.
+A fixed scalar normalization rescales the admissible bands.
+
+This example concerns choosing \(f\) for the cutoff. It shows
+why the weighted identity cannot simply be asserted for every
+bounded holomorphic function. It does not exclude more general
+ways to split the closed form, nor does it contradict the corona
+assertion. The full problem remains unresolved by these estimates.
+\end{document}

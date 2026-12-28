@@ -1,0 +1,570 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Bounds on cyclic covers and finite interpolation sets},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\phik}{\phi_k}
+\newcommand{\vF}{\mathcal F}
+\newcommand{\Shift}{S_d}
+\newcommand{\EE}{\mathbb E}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Conclusions}{first}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Bounds on cyclic covers and\\[2pt] finite interpolation sets\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+Suppose \(F\) is a bounded holomorphic row of finite length with
+\(0<\delta\le |F|\le1\) on \(\sq\). Use Euclidean norms.
+Let \(q:\D\to\D\) be holomorphic and let \(d\ge1\) be an integer.
+The relation on the cover is \(w^d=q(z)\), with multiplicities.
+
+\lbl{Theorem 1.} For every integer \(0\le s<d\) there is a
+bounded holomorphic column \(G\) on the bidisk such that
+\[
+   \boxed{\quad
+    FG\equiv w^s\pmod{w^d-q(z)},\qquad
+     \supnorm G\le C_\delta\left(1+\log\frac{d}{s+1}\right)^{\alpha_\delta}
+         \quad}                                                    \tag{1}
+\]
+for an exponent \(0<\alpha_\delta<1\). The quotient of the
+difference by the defining equation is holomorphic.
+Its norm is unrestricted.
+
+\lbl{Theorem 2.} Let \(W(z)=\Shift(q(z))\) be the cyclic shift
+on page 2. One can choose an analytic matrix right inverse for
+\(F(z,W(z))\) which commutes with \(W\) at any \(N\ge1\)
+prescribed parameter values, allowing repetitions for derivatives.
+The column norm is bounded by
+\[
+                      C_\delta(1+\log(1+N))^{\alpha_\delta}.       \tag{2}
+\]
+The estimate is independent of the location and spacing of the
+points. With a separation hypothesis between groups, one can use
+the largest group size instead of the total, even for infinitely
+many groups. All constants are independent of the row length.
+
+For the singular map in Theorem D we obtain simultaneous sampling
+on every sufficiently late copy of a fixed finite list. The bound
+still grows with the length of that list. Section 6 specifies the
+remaining uniformity question.
+
+\newpage
+\pdfbookmark[0]{The analytic matrix input}{matrix}
+\sect{01\quad A MATRIX RIGHT INVERSE}{A polynomial lifting a high power}
+On \(\C^d\) with basis \(e_0,\ldots,e_{d-1}\) write
+\[
+           \Shift(t)e_b=e_{b+1}\ (b<d-1),\qquad
+           \Shift(t)e_{d-1}=t e_0 .
+\]
+Write \(A(z)=F(z,W(z))\), acting from \((\C^d)^m\) to \(\C^d\).
+We use Theorem A of the companion note
+\emph{Uniform matrix inverses on branched covers}. It supplies
+an analytic column \(Y^0\) of \(d\)-square matrices with
+\[
+                       AY^0=I,\qquad \supnorm{Y^0}\le K_\delta .   \tag{3}
+\]
+Its bidisk Hardy space input follows independently from (11) of
+\emph{Fourier subspaces and the bidisk corona problem} with \(k=1\).
+In particular (3) uses no commutation assertion for projections
+onto subspaces of the pointwise kernel.
+
+At fixed \(z\), evaluation of analytic functions in \(w\) at \(W\)
+is completely contractive. Indeed, with \(t=q(z)\), the isometry
+\[
+       e_b\longmapsto
+         \frac{\sqrt{1-|t|^2}\,w^b}{1-\bar t w^d},\qquad 0\le b<d,
+\]
+identifies \(W^*\) with the restriction of the backward shift
+to its range. Use compression, first for polynomials and then by
+radial limits. Holomorphic dependence follows by the Cauchy
+formula on circles enclosing the spectrum locally in \(z\).
+
+For \(0\le s<d\) put
+\[
+          V=\frac1{s+1}\sum_{b=0}^s\sum_{a=0}^{d-1}
+                            w^{s+a-b}Y^0_{ab}(z).
+\]
+The entries here are vectors of length \(m\).
+On the circle in \(w\) the input to \(Y^0\) has norm \(\sqrt{s+1}\)
+and the output evaluation row has norm \(\sqrt d\).
+Since \((1,w,\ldots,w^{d-1})W\equiv w(1,w,\ldots,w^{d-1})\),
+\[
+           FV\equiv w^s,\qquad
+             \supnorm V\le K_\delta\sqrt{d/(s+1)} .                \tag{4}
+\]
+For analytic entries the congruence follows by the same Cauchy
+formula, or by local division with remainder by the monic
+polynomial in \(w\). Thus it includes repeated roots.
+
+\newpage
+\pdfbookmark[0]{Separation estimate}{separate}
+\sect{02\quad THE HILBERT SPACE STEP}{How to combine the scales}
+Here is the unweighted version of the estimate in Section 60
+of \emph{A singular generator in the bidisk corona problem}.
+For a bounded analytic row \(R\) write \(h\prec L\) when
+\(h=RU\) with \(U\) analytic and \(\supnorm U\le L\).
+Suppose \(a_0,\ldots,a_l\) are analytic with
+\[
+  \supnorm{a_j}\le K,\qquad a_{j+1}-a_j\prec K,\qquad
+                     a_i(1-a_j)\prec K\quad(i\le j),              \tag{5}
+\]
+where \(K\ge1\). Then
+\[
+         a_l-a_0\prec 32K l^\alpha,\qquad
+             \alpha=\log_2\sqrt{4-1/(4K^2)}<1 .                   \tag{6}
+\]
+The length-zero case is understood directly.
+
+Fix any probability measure with compact support in the open
+bidisk. On the \(L^2\) closure of the bounded analytic functions
+let \(M\) denote multiplication and put
+\(\eta=\n{M_R^*h}\) for any \(h\) in this space.
+If \(b\prec K\) then \(\n{M_b^*h}\le K\eta\).
+For \(r<j<s\) set
+\[
+    x=M_{a_j-a_r}^*h,\qquad y=M_{a_s-a_j}^*h,\qquad P=M_{a_j}^* .
+\]
+Products in (5) give
+\(\n{(I-P)x},\n{Py}\le2K\eta\), hence
+\[
+                       \n x\le K\n{x-y}+4K\eta .
+\]
+If \(\n x,\n y\le L\) with \(L\ge16K\eta\), we have
+\(\n{x+y}\le 2^\alpha L\).
+Indeed for \(\n x\le3L/4\) use the triangle inequality.
+Otherwise \(\n{x-y}\ge L/(2K)\) and the parallelogram identity
+gives the result.
+
+Bisect any interval of length at most \(2^p\) into lengths at
+most \(2^{p-1}\) when needed. Induction from the adjacent bounds
+with \(L=16K\eta\) gives
+\[
+                    \n{M_{a_l-a_0}^*h}\le32K l^\alpha\eta .
+\]
+If \(\eta=0\), use the adjacent bounds alone.
+
+\newpage
+\pdfbookmark[1]{Finishing Theorem 1}{finish}
+\sect{02\quad PROOF OF THEOREM 1}{Returning to one bounded column}
+Write \(a=a_l-a_0\) and \(L=32K l^\alpha\).
+By Hilbert space duality applied to the last inequality,
+\(R u=a\) has a solution of norm at most \(L\) in each of the
+\(L^2\) closures. Indeed the functional pairing \(h\) with \(a\)
+on the range of \(M_R^*\) has norm at most \(L\), by testing
+the multiplier adjoint against 1.
+
+On a compact set in the domain, take majorants of
+\(|U|^2+T|RU-a|^2\) for bounded analytic \(U\), with \(T>0\).
+Their set is convex, and for any probability on the compact
+set their integrals have infimum at most \(L^2\) by approximation.
+Thus some majorant lies strictly below \((L+\eps)^2\).
+Otherwise separation gives a nonzero positive functional, positive
+by upward closure, contradicting the integral estimate after
+normalization. Exhaust the domain, let \(T\to\infty\) and
+\(\eps\to0\), and take a normal limit. This proves (6).
+
+\lbl{The ordered products.}
+Apply (4) with \(q=0\), degree \(5n-1\), and shift \(n-1\) to get
+\[
+       F V_n=w^{n-1}E_n,\qquad E_n=1-w^{4n}U_n,\qquad
+            \supnorm{V_n}+\supnorm{U_n}+\supnorm{E_n}\le C_\delta .
+\]
+Division by a power, when holomorphic, preserves the norm.
+For \(n\le N\) and for the adjacent reverse order we have
+\[
+ E_n(1-E_N)=F w^{4N-n+1} U_N V_n,\qquad
+ E_{2n}(1-E_n)=F w^{2n+1} U_n V_{2n}.
+\]
+Subtract the two orders at adjacent indices to lift their
+difference. Thus (5) holds on every list \(n,2n,\ldots,2^j n\).
+
+Start with \(n=s+1\), end at the first \(N=2^j n\) with
+\(4N\ge d\) and use (6) to get \(F L_0=E_N-E_n\)
+with \(\supnorm{L_0}\le C_\delta j^\alpha\).
+Take \(V\) in (4) for the original \(q,d\) and shift \(d-1\).
+The required column in (1) is
+\[
+                    V_n+w^s L_0+w^{s+4N-d+1}U_N V .
+\]
+Indeed its product with \(F\) is congruent to
+\(w^s E_N+w^{s+4N}U_N=w^s\). This proves Theorem 1. \done
+
+\newpage
+\pdfbookmark[0]{Finite sets and derivatives}{jets}
+\sect{03\quad THEOREM 2}{Imposing commutation modulo a disk function}
+Let \(B\) be a finite Blaschke product of degree \(N\ge1\)
+in \(z\). By Theorem 2 of the companion note
+\emph{The dimension of a nearly singular bidisk corona test}
+there is a bounded analytic column \((R,G)^t\) on the bidisk with
+\[
+    BR+FG=1,\qquad
+    \supnorm R+\supnorm G\le C_\delta(1+\log(1+N))^{\alpha_\delta}
+                        =:L_N .                                   \tag{7}
+\]
+Here only the case where \(F\) already has a lower bound is needed.
+For clarity the next two pages review the argument and the
+independence from the row length. Increase the exponent in (1)
+or (7) to the larger of the two if necessary. It remains below one.
+
+Use the analytic column from (3) to set
+\[
+       Y=G(z,W(z))+B(z)Y^0(z) R(z,W(z)).
+\]
+Then \(AY=I\) by (7). Complete contractivity gives
+\(\supnorm Y\le(1+K_\delta)L_N\). Each entry satisfies
+\[
+                [Y_j,W]=B(z)[Y^0_j R(z,W),W].                    \tag{8}
+\]
+The quotient on the right is bounded by \(2K_\delta L_N\).
+This says exactly that if \(a\) occurs with multiplicity \(p\)
+among the chosen zeros then the commutator and its derivatives
+through order \(p-1\) vanish at \(a\). The statement concerns
+derivatives of the whole commutator, including the varying \(W\).
+
+\lbl{Upper diagonals.}
+At any zero \(a\) of \(B\), the column there is \(G(a,W(a))\).
+The analytic function \(t\mapsto G(a,\Shift(t))\) has norm
+at most \(L_N\) on the disk, and at \(t=0\) is lower triangular
+componentwise. Schwarz's lemma applied after subtracting its value
+at zero, tested against unit vectors, gives
+\[
+        \n{G(a,W(a))-G(a,\Shift(0))}\le2L_N |q(a)| .               \tag{9}
+\]
+In particular every strictly upper entry, as an \(m\)-vector, and
+each normalized sum along an upper diagonal has this bound.
+
+\newpage
+\pdfbookmark[1]{Counting by a potential}{layers}
+\sect{03\quad THE SCALAR INPUT}{A layer estimate independent of the row length}
+Use \(d_z=1-|z|\), normalized arc length and planar area.
+A density \(\sigma\) has size
+\[
+    \sup_z d_z\sigma(z)+\sup_I |I|^{-1}\int_{Q_I}\sigma\,dA ,
+\]
+where \(Q_I\) has angular interval \(I\) and depth \(|I|\).
+We use the disk integral estimate from Section 2 of the note
+cited in (7). For data dominated in norm by \(\sigma(z)\)
+and holomorphic in \(w\), the equation \(\dz u=h\)
+has a solution holomorphic in \(w\) of supremum norm bounded
+by a constant times this size. The estimate integrates the
+absolute value of a scalar kernel times the majorant, so it holds
+unchanged for Hilbert space valued data.
+
+Put \(R_0=(B,F)\). There is a bounded smooth inverse column
+\(a\) in the \(z\) variable, holomorphic in \(w\), with
+\[
+     |a|\le C_\delta,\qquad
+     |\dz a|\le C_\delta d_z^{-1}\ind_{\{|B|\le3/4\}}.
+\]
+For the \(F\) part, on every fixed \(z\) use the disk corona
+theorem in \(w\) with the length-independent bound.
+A column works up to an error \(1/4\) on a neighborhood of
+radius \(c_\delta d_z\) by the vector Cauchy estimate.
+Choose measurably by a countable cover, smooth by averaging at
+a small fixed multiple of \(d_z\) using a smooth radius
+proportional to \(1-|z|^2\), and divide by the pairing.
+Blend with \((1/B,0)^t\) for \(1/2\le|B|\le3/4\).
+
+For the zeros \(a_j\) of \(B\) counted with multiplicity put
+\[
+       H(z)=\sum_{j=1}^N
+                \left(\frac{1-|z|^2}{|1-\bar a_j z|}\right)^{1/2}.
+\]
+We have \(H\le\sqrt2 N\), \(|\nabla H|\le C H/d_z\), and
+\(1-|B|^2\le 2\sqrt2 H\), by summing the individual defects.
+If \(z_I\) is the center angle at depth \(|I|\), then
+\[
+                   \int_{Q_I} H/d_z\,dA\le C|I| H(z_I).
+\]
+For each summand, when \(|1-\bar a_j z_I|>20|I|\) compare the
+denominators directly. Otherwise integrate the angular singularity
+of order \(1/2\) over \(I\), giving \(C\sqrt{|I|}\), and then
+integrate \(d_z^{-1/2}\) in the radial variable.
+
+\newpage
+\pdfbookmark[1]{The lifts through the row}{cutoffs}
+\sect{03\quad PROOF OF (7)}{Uniform corrections at each layer}
+The density \(d_z^{-1}\ind_{\{t\le H\le4t\}}\) has bounded size
+independent of \(t>0\). To see this bisect \(I\) repeatedly.
+On the top half of each box, at depths \(|J|/2\) to \(|J|\),
+\(H\) is comparable to \(H(z_J)\) by its logarithmic derivative.
+Select maximal \(J\) with \(H(z_J)\le C_0 t\) for a sufficiently
+large absolute \(C_0\). Every relevant top half is contained
+in a selected box. Bound the layer density there by \(H/(t d_z)\),
+apply the last estimate on the previous page and sum over the
+disjoint selected intervals.
+
+Use a smooth decreasing function \(\psi\) equal to one up to
+1 and zero from 2 onwards. Set
+\[
+  \chi_0=0,\qquad
+  \chi_j=\psi(H/t_j),\quad t_j=2^{j-1}t_*,\qquad 1\le j\le l.
+\]
+Start so \(H\ge4t_*\) on \(|B|\le3/4\), with \(t_*\) a fixed
+positive number, and end at the first \(t_l\ge\sqrt2 N\).
+Then \(\chi_l=1\). Solve
+\(\dz u_j=a\dz\chi_j\) by the disk estimate with \(u_0=u_l=0\).
+Thus \(b_j=\chi_j-R_0 u_j\) are uniformly bounded analytic
+scalars from 0 to 1.
+
+For an adjacent difference and an ordered product, respectively,
+start with the columns
+\[
+ \begin{split}
+  T&=(\chi_{j+1}-\chi_j)a-u_{j+1}+u_j,\\
+  T&=\chi_i(1-\chi_j)a-(1-\chi_j)u_i+\chi_i u_j-(R_0 u_i)u_j .
+ \end{split}
+\]
+They pair with \(R_0\) to give the required scalar.
+For each, \(\dz T\) is controlled by a bounded number of the
+layer densities. In the difference the term for \(j=0\) vanishes
+on the support of \(\dz a\). In the product the factor of
+\(\dz a\) vanishes if \(i<j\), and is localized if \(i=j\).
+
+Put \(D=\iota_{R_0}\) and solve \(\dz U=a\wedge\dz T\).
+The same Hilbert space estimate applies since
+\(|a\wedge\dz T|\le|a||\dz T|\). Now \(D\dz T=0\) and
+\(Da=1\), so \(T-DU\) is holomorphic with unchanged pairing.
+This proves (5) with a constant depending only on \(\delta\).
+Use (6) and \(l\le C(1+\log(1+N))\) to conclude (7). \done
+
+\newpage
+\pdfbookmark[0]{Separated groups}{clusters}
+\sect{04\quad ARBITRARILY MANY GROUPS}{Separating subfamilies by a disk equation}
+Let \(B_j\) be finite Blaschke products, \(1\le\deg B_j\le N\).
+Assume for each finite subfamily \(J\) and each \(z\in\D\)
+one can omit a single factor so that
+\[
+                  \prod_{i\in J\setminus\{j\}}|B_i(z)|\ge c>0 .   \tag{10}
+\]
+For \(J\ne\varnothing\), write \(B_J=\prod_{i\in J}B_i\).
+Then (7) holds for \(B_J\) with bound \(C_c L_N\) independent
+of the number of groups. In particular Theorem 2 holds with
+commutation modulo every group simultaneously, with an extra
+factor depending only on \(c\).
+
+\lbl{Proof.}
+For each assignment of independent signs \(\epsilon_i=\pm1\)
+write \(P,Q\) for the products over the positive and negative
+signs, respectively. At least one has modulus at least \(c\)
+at every point. Solve \(P a+Q b=1\) by the disk corona theorem,
+with bounded coefficients depending only on \(c\).
+The function \(h_\epsilon=Q b-P a\) is congruent to
+\(\epsilon_i\) modulo \(B_i\). Set \(h_i=\EE(\epsilon_i h_\epsilon)\).
+Bessel's inequality on the space of signs gives
+\[
+          \sum_{i\in J}|h_i(z)|^2\le C_c,\qquad
+                       h_i\equiv\ind_{\{i=j\}}\pmod{B_j}.
+\]
+Use (7) separately to obtain \(F G_i=1\bmod B_i\).
+The column \(G=\sum_{i\in J} h_i^2 G_i\) is bounded by \(C_c L_N\)
+and satisfies \(FG=1\) modulo every \(B_i\).
+The factors have no shared zero by (10). Division by the finite
+Blaschke product \(B_J\) therefore gives \(R=(1-FG)/B_J\)
+of norm at most \(1+\supnorm G\). Apply page 5 to get \(Y\).
+
+For countably many groups take locally uniform limits of \(G\)
+on an exhaustion by finite subfamilies. The relations modulo each
+individual \(B_i\) persist by convergence of derivatives.
+Use
+\[
+           Y=G(z,W)+Y^0(I-A G(z,W))
+\]
+to obtain a single analytic column satisfying all the commutation
+requirements. This form does not require any convention on the
+phases of an infinite product. \done
+
+\newpage
+\pdfbookmark[0]{The singular map}{singular}
+\sect{05\quad THEOREM D}{All sufficiently late copies of one list}
+Put
+\[
+   S(z)=\exp\left(-\frac{1+z}{1-z}\right),\qquad
+   r_k=2^{-2^k},\quad b_k=\frac{1-r_k}{1+r_k},\quad
+   \phik(u)=\frac{b_k+u}{1+b_k u}.
+\]
+Use a holomorphic self-map \(P\) with \(P\circ\phik\to\id\)
+locally uniformly, as constructed on page 4 of
+\emph{Fourier subspaces and the bidisk corona problem}.
+We have \(S\circ\phik\to0\) locally uniformly.
+Use \(q=S\) and the row \(\vF(z,w)=F(P(z),w)\).
+
+Fix \(N\ge1\) points \(u_1,\ldots,u_N\in\D\), allowing repetition.
+Let \(B_k\) have the \(N\) zeros \(\phik(u_i)\) with multiplicities.
+For all sufficiently large \(k_0\) depending on the list,
+the family \((B_k)_{k\ge k_0}\) satisfies (10) with \(c=1/2\).
+
+\lbl{Separation.}
+Write \(v(z)=(1-z)/(1+z)\), so \(v(\phik(u_i))=r_k v(u_i)\).
+For \(x=\log|v(z)|\), \(x_k=\log r_k\), the half-plane formula
+for pseudohyperbolic distance gives
+\[
+  1-\rho(z,\phik(u_i))^2=
+  \frac{4\Rea v(z)\Rea(r_k v(u_i))}{|v(z)+r_k\overline{v(u_i)}|^2}
+              \le C_{\{u_i\}}\exp(-|x-x_k|).
+\]
+Indeed when the moduli differ by at least a factor two use
+the reverse triangle inequality in the denominator. Otherwise
+use the bound one, absorbing the fixed \(|v(u_i)|\) in the constant.
+The gaps between the \(x_k\) tend to infinity.
+For a finite subfamily omit the nearest \(x_k\) to \(x\).
+If the minimum gap is \(D_0\), the sum of the displayed bounds
+over all remaining indices and nodes is at most
+\[
+              2N C_{\{u_i\}}\frac{\exp(-D_0/2)}{1-\exp(-D_0)} .
+\]
+Choosing \(k_0\) sufficiently large makes this less than \(1/2\).
+Use \(\prod(1-t_j)\ge1-\sum t_j\) for squared distances.
+This proves the claim.
+
+\newpage
+\pdfbookmark[1]{Uniform smallness on smaller disks}{error}
+\sect{05\quad CONSEQUENCES}{A quantitative estimate on every upper entry}
+For each \(d\), page 8 gives a column \(G\) with
+\(1-\vF G=0\bmod B_k\) for every \(k\ge k_0\).
+We can use the same \(G\) for all \(d\), since (7) is a scalar
+bidisk assertion. Let \(Y^{(d)}\) be the corresponding right inverse
+from page 8. For each individual group the quotient of
+\(1-\vF G\) by \(B_k\) has supremum norm at most \(1+\supnorm G\).
+Use (9) and the formula for \(Y^{(d)}\) at \(z=\phik(u)\).
+For \(0\le a<b<d\),
+\[
+ \left|Y^{(d)}_{ab}(\phik(u))\right|
+    \le C_\delta L_N\left(
+            |S(\phik(u))|+\prod_{i=1}^N\rho(u,u_i)\right).        \tag{11}
+\]
+Here the left side is the Euclidean norm over the row entries.
+The first term bounds the difference between \(G(z,W(z))\)
+and the lower triangular \(G(z,\Shift(0))\).
+The second bounds \(Y^0(I-A G(z,W))\) using the quotient.
+In particular every upper entry tends to zero at the sampled
+points on all late copies, uniformly in \(d\).
+
+If all \(u_i=0\), then for any fixed \(0<r<1\)
+\[
+ \sup_{\substack{|u|\le r,\ d\ge2\\0\le a<b<d}}
+    |Y^{(d)}_{ab}(\phik(u))|
+      \le C_\delta L_N\left(\exp\left(-\frac{1-r}{(1+r)r_k}\right)
+                                                + r^N\right).
+\]
+This follows from \(\Rea(1/v(u))\ge(1-r)/(1+r)\).
+The choice of \(k_0\) changes with \(N\). The norm bound
+\(\sup_d\supnorm{Y^{(d)}}\le C_\delta L_N\) is valid for each
+chosen \(N\) without any dependence on \(k_0\).
+
+\lbl{Why the norm matters.}
+For fixed \(r<1\), first increasing \(k\) and then \(N\) makes
+the right side arbitrarily small. The bounds \(L_N\) tend to
+infinity in this procedure. The normal family argument on the
+next page would require a sequence of columns with one common
+bound.
+
+\newpage
+\pdfbookmark[0]{The remaining test}{test}
+\sect{06\quad AN EXACT CRITERION}{What would remove the loss?}
+Take \(d_k\to\infty\) and allow arbitrary analytic right inverses
+\(Y^{(k)}\) in (3) for \(\vF,q=S,d=d_k\).
+Suppose they have a common norm bound \(M\) and for an infinite
+sequence \(u_l\) of distinct points with an interior limit point,
+\[
+         \frac1{d_k}\sum_{a=0}^{d_k-1-h}
+           Y^{(k)}_{a,a+h}(\phik(u_l))\longrightarrow0
+                                      \qquad(h,l\ge1).            \tag{12}
+\]
+Then \(F\) has a bounded analytic solution of norm at most \(M\).
+The converse holds with the same bound. This is the test in
+Section 6 of \emph{Scalar corona equations on cyclic covers}.
+
+\lbl{Verification.}
+Write \(d=d_k\) and take the Laurent polynomial on the \(w\) circle
+\[
+      Z_k(u,w)=d^{-1}\sum_{a,b=0}^{d-1}
+                         w^{a-b}Y^{(k)}_{ab}(\phik(u)).
+\]
+Its norm is at most \(M\) by the input and output vector bounds.
+Take a subsequence with all Fourier coefficients converging
+locally uniformly in \(u\). All negative limits vanish by (12).
+The remaining series defines a holomorphic column \(G\) of norm
+at most \(M\), by Poisson averaging at each interior \(w\).
+
+At fixed \(u\), replacing \(W\) by \(J=\Shift(0)\) in \(A\)
+costs at most \(2|S(\phik(u))|\) by Schwarz's lemma.
+Thus \(\vF(\phik(u),J)Y^{(k)}(\phik(u))\to I\) in the sense of
+vanishing norm error. For fixed \(n\ge0\), the coefficient at \(w^n\)
+of \(\vF(\phik(u),w)Z_k\) is the normalized sum of that matrix
+product on diagonal \(a-b=n\), plus terms from \(b+n\ge d\).
+There are at most \(n\) such columns, each costing at most \(M/d\)
+by Cauchy--Schwarz on the Taylor coefficients of the row.
+The coefficient therefore tends to \(\ind_{\{n=0\}}\).
+It also tends to the coefficient of \(FG\) by Parseval,
+since the row coefficients converge in \(\ell^2\) by analytic
+dependence on the first variable. Hence \(FG=1\).
+
+Conversely use \(G(P(z),W(z))\) and Schwarz's lemma as in (9).
+The unresolved issue in (11) is precisely the dependence on \(N\).
+\done
+\end{document}

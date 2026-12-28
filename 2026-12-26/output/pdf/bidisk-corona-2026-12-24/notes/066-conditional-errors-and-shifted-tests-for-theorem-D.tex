@@ -1,0 +1,1008 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Conditional errors and shifted Hardy tests for Theorem D},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\cost}{\mathfrak c}
+\newcommand{\costw}{\mathfrak c_2}
+\newcommand{\wn}{\mathsf N}
+\newcommand{\cn}{\mathsf C}
+\newcommand{\ds}{\operatorname{dist}}
+\newcommand{\pl}{\mathfrak P}
+\newcommand{\ex}{\operatorname{e}}
+\newcommand{\phix}{\Phi}
+\newcommand{\AJ}{A_{j,v}}
+\newcommand{\st}{\mathsf S}
+\newcommand{\ac}{\mathcal C}
+
+
+\newcommand{\costone}{\mathfrak c_1}
+\newcommand{\qcost}{\mathfrak d}
+\newcommand{\lmc}{\ell}
+\newcommand{\De}{\mathcal X}
+\newcommand{\tco}{\Lambda}
+\newcommand{\Uu}{\mathcal U}
+\newcommand{\vvc}{\mathcal V}
+\newcommand{\Cd}{\mathcal C}
+\newcommand{\Ah}{\mathcal A}
+\newcommand{\Ase}{\mathrm{Av}}
+\newcommand{\NNv}{\mathcal N}
+\newcommand{\EEr}{\mathcal E}
+\newcommand{\blk}{\mathsf K}
+\newcommand{\Lp}{L^{\vphantom1}}
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{The shifted tests}{cover}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+Conditional errors and shifted\\[2pt] Hardy tests for Theorem D\par}
+\vspace{6pt}
+{\color{sea}\hrule height 1pt}
+\vspace{7pt}
+Write \(\cost(F)\) for the infimum of uniform column norms
+in \(FY=1\) on \(\sq\), with value infinity if impossible.
+Use Euclidean norms and Haar probability \(m\) on the
+distinguished boundary \(\TT\). For a row \(G\), a positive
+probability weight \(W\) and a scalar target \(a\), put
+\[
+   \costone(G,W;a)=
+     \inf\left\{\int_{\TT}|Y|W\dd m:
+                  Y\in H^1(\sq),\quad GY=a\right\}
+\]
+with column length understood. Let \(\omega(D)\) be any
+nondecreasing function tending to infinity.
+
+\lbl{Theorem 1.}
+There are a fixed singular inner disk function \(b\), one
+holomorphic self-map \(\Phi\) of the bidisk, positive
+trigonometric probability weights \(W_j\) of degree at most
+\(D_j\uparrow\infty\) in each variable and integers
+\(L_j\ge D_j/\omega(D_j)\) such that for every finite bounded
+holomorphic row \(F\), with either choice
+\[
+             G=F\circ\Phi\qquad\text{or}\qquad
+             G=(b(zw),F\circ\Phi),
+\]
+we have
+\[
+ \boxed{\quad\limsup_j\costone(G,W_j;z^{a_j}w^{b_j})
+                         =\cost(F)\quad}                         \tag{1}
+\]
+for \emph{every} choice of integers \(0\le a_j,b_j\le L_j\).
+
+Both marginals of \(W_j\) are exactly Haar. The same objects
+give a dual formula with an error controlled on every
+horizontal and vertical slice. That formula is stated next.
+
+\newpage
+\pdfbookmark[0]{Conditional errors}{dual}
+\sect{01\quad THE DUAL TEST}{The reciprocal of the exact cost}
+For \(1\le q<\infty\) set
+\[
+ \begin{split}
+ E_{q,W}(V)=\max\bigg\{&
+  \operatorname*{ess\,sup}_{z}
+       \left(\int_\T |V(z,w)|^q W(z,w)\dd m(w)\right)^{1/q},\\
+  &\operatorname*{ess\,sup}_{w}
+       \left(\int_\T |V(z,w)|^q W(z,w)\dd m(z)\right)^{1/q}
+                                                   \bigg\}.
+ \end{split}
+\]
+For integer \(L\ge0\) let \(\De_L\) be the bounded rows
+whose Fourier support is in \(\{(k,l):k>L\ \text{or}\ l>L\}\).
+These rows annihilate every analytic polynomial under
+bilinear integration. Define
+\[
+     \qcost_{q,L}(G,W)=
+            \inf_{R\in\De_L} E_{q,W}(G-R/W).
+\]
+
+\lbl{Theorem 2.}
+Given in advance \emph{any} sequence \(1\le q_j<\infty\),
+the objects in Theorem 1 can be chosen so that, simultaneously
+for both choices of \(G\) and all rows \(F\),
+\[
+       \boxed{\quad
+       \liminf_j \qcost_{q_j,L_j}(G,W_j)=\frac1{\cost(F)} .
+       \quad}                                                     \tag{2}
+\]
+Use \(1/\infty=0\). The exponents can increase as fast as
+desired in the index \(j\). The degrees \(D_j\) are chosen
+after these exponents.
+
+For \(G=F\circ\Phi\) the same identity holds if \(R\)
+must be a trigonometric polynomial of degrees at most \(D_j\)
+and must satisfy the diagonal restriction on the following
+page. For the augmented row those extra restrictions can
+be imposed on all components except the first.
+
+\newpage
+\pdfbookmark[0]{Sparsity and implications}{implications}
+\sect{02\quad RESTRICTIONS}{The weights and the errors}
+We retain the restrictions from \emph{A fixed sequence of
+weighted Hardy space tests for Theorem D}, referred to below
+as the preceding construction. In addition to both Haar
+marginals we have
+\[
+ \begin{gathered}
+ \omega(D_j)^{-1}\le W_j\le\omega(D_j),\qquad
+    \ft W_j(k,l)=0\quad\text{unless } k-l\in L_j\mathbb Z,\\
+  \sum_{(k,l)\in\ell}|\widehat{W_j-1}(k,l)|
+              \le \omega(D_j) D_j^{-1/2}                         \tag{3}
+ \end{gathered}
+\]
+on every affine line \(\ell\) transverse to the direction
+\((1,1)\). The number of possible diagonals is at most
+\(\omega(D_j)\). We may replace \(\omega\) by its minimum
+with \(\log(2+D)\) so that the last bound vanishes.
+
+\lbl{One side of both theorems.}
+A bounded solution for \(F\) pulls back to one for \(G\),
+with a zero first entry in the augmented case. Multiply
+by the shifted target to get the upper bound in (1).
+For \(R\in\De_L\), pairing with that unshifted solution
+gives
+\[
+           1\le E_{q,W}(G-R/W)\supnorm Y ,
+\]
+using the analytic boundary coefficients of \(Y\).
+This proves the lower bound in (2).
+
+\lbl{Scope.}
+A positive lower bound for the liminf in (2) for every
+row with a positive pointwise lower bound would imply the
+bidisk corona theorem. It suffices to test the single fixed
+\(b\) in (2) with the stated pullbacks. These formulas do
+not give that positive lower bound.
+
+\newpage
+\pdfbookmark[0]{The unshifted endpoint}{endpoint}
+\sect{03\quad AN UNRESTRICTED IDENTITY}{First moments already suffice}
+Let \(\pl\) be the countable set of strictly positive
+trigonometric probability densities with rational real and
+imaginary parts of their coefficients. Then
+\[
+               \sup_{P\in\pl}\costone(F,P;1)=\cost(F).           \tag{4}
+\]
+Only the inequality from right to left needs proof.
+Suppose the supremum on the left is less than \(C<\infty\).
+For any finite initial segment \(P_1,\ldots,P_n\), including
+\(P_1=1\), the same strict upper bound holds for all convex
+combinations. Approximate the coefficients by rational convex
+coefficients and compare the weights multiplicatively, using
+their common positive lower bound.
+
+Consider the vectors of weighted first moments of analytic
+\(H^1\) solutions. Their coordinatewise upper set is convex.
+It must intersect \((-\infty,C)^n\). Otherwise separating
+from this open box gives nonnegative coefficients, normalized
+to sum to one, contradicting the bound for the corresponding
+convex combination. Thus there are solutions \(Y_n\) controlling
+the first \(n\) moments simultaneously.
+
+Because \(P_1=1\), the \(H^1\) norms are bounded.
+Take a locally uniform subsequential limit \(Y\), still
+solving \(FY=1\). For fixed \(P\) in the list, product
+Poisson majorization with kernel \(K_r\) gives
+\[
+    \int |Y_n(r\,\cdot)|P\dd m\le
+                    \int |Y_n|(K_r*P)\dd m .
+\]
+First pass to the subsequence at fixed \(r\), then take
+\(r\uparrow1\), using uniform convergence of \(K_r*P\)
+to \(P\) and radial \(H^1\) convergence.
+Hence \(\int |Y|P\dd m\le C\) for all \(P\).
+Density among positive continuous probability densities
+gives \(|Y|\le C\) almost everywhere and (4) follows.
+
+\newpage
+\pdfbookmark[0]{An extremal measure}{extremal}
+\sect{04\quad ONE DUAL MODEL}{Continuous data on the closed bidisk}
+Put \(\tco(F)=1/\cost(F)\). On bounded analytic rows,
+\[
+                  |\tco(F)-\tco(H)|\le\supnorm{F-H}.             \tag{5}
+\]
+Indeed a solution \(FY=1\) gives one for \(H\) by dividing
+\(Y\) by \(HY\) whenever \(\supnorm{F-H}\supnorm Y<1\).
+If this inequality fails the corresponding lower estimate
+for \(\tco(H)\) is trivial. Interchange \(F,H\).
+Also \(\tco(F(r\,\cdot))\to\tco(F)\) as \(r\uparrow1\),
+by dilating solutions and taking normal limits in the
+opposite direction.
+
+For a continuous analytic row \(H\) on the closed bidisk
+there exist a probability \(\mu\) on \(\TT\) and a bounded
+measurable row \(v\), \(|v|\le1\), with
+\[
+                   \sigma=(H-\tco(H)v)\mu\perp A(\sq) .         \tag{6}
+\]
+Here orthogonality means that each entry integrates to zero
+against every member of the bidisk algebra. If \(H\) has
+a common zero on the closed bidisk, use a product of harmonic
+measures representing that point, with point masses at
+boundary coordinates. Then \(\tco(H)=0\).
+
+Otherwise a bidisk algebra inverse \(Y_0\) exists by the
+maximal ideal theorem and polynomial density.
+The cost using algebra solutions is unchanged by dilating
+any bounded solution and correcting by its pairing with \(H\).
+Choose a norm-one functional on algebra columns, annihilating
+\(\ker H\), taking \(Y_0\) to \(\cost(H)\).
+Extend it to continuous columns by Hahn--Banach and write it
+as \(\int vY\dd\mu\) by the polar decomposition.
+For any algebra column \(Y\), apply it to \(Y-Y_0 H Y\).
+Testing one component at a time gives (6).
+
+\newpage
+\pdfbookmark[1]{Polynomial models}{polynomial}
+\sect{04\quad ONE DUAL MODEL, CONTINUED}{Positive and annihilating polynomials}
+Fix \(1\le q<\infty\) and \(0<\varepsilon<1\).
+From (6) one obtains a strictly positive trigonometric
+probability density \(P\) and a trigonometric row
+\(U\in\De_0\) such that
+\[
+ \begin{aligned}
+    |U|&\le 2\supnorm H\,P,\\
+    \left(\int_{\TT}|H-U/P|^q P\dd m\right)^{1/q}
+                          &\le\tco(H)+\varepsilon .
+ \end{aligned}              \tag{7}
+\]
+Indeed convolve \(\mu,\sigma\) with a common positive
+trigonometric approximate identity. One can use product
+Fej\'er kernels with a vanishing positive proportion of
+the constant kernel. The outputs are \(P,U\).
+The vanished coefficients persist and (6) gives the
+first bound, using \(\tco(H)\le\supnorm H\).
+
+For the second bound choose \(x\) with law \(\mu\), then
+\(y\) with the kernel centered at \(x\).
+The conditional expectation of \(H(x)-\tco(H)v(x)\)
+given \(y\) is \(U(y)/P(y)\). By conditional Jensen
+and the triangle inequality the second left side in (7)
+is at most
+\[
+                  \tco(H)+(\EE|H(y)-H(x)|^q)^{1/q}.
+\]
+The last term tends to zero by uniform continuity.
+This proves (7). The degree of the polynomials can depend
+on all the chosen data, including \(q\).
+
+\lbl{Reason for using polynomials.}
+After moving such a model close to a boundary point by
+two automorphisms, we will approximate the transported
+densities to degree \(O(N)\), with constants depending on the
+model. Maintaining the zero coefficients of \(U\) requires
+a separate approximation for each monomial.
+
+\newpage
+\pdfbookmark[0]{A universal list}{list}
+\sect{05\quad A COMMON SEQUENCE}{Fixing the rows before the geometry}
+For each integer \(n\ge2\) use \(r=1-1/n\).
+For each length \(m\le n\) form a finite \(1/n\)-net
+in uniform norm for
+\[
+       \{F(r\,\cdot):\supnorm F\le n,\ F\text{ of length }m\}.
+\]
+Such a net exists by normal families, with centers belonging
+to the family. List the centers as \(H_j\) in successive
+finite blocks. Also include one auxiliary index in each
+block, at which a prescribed \(P_j\in\pl\) is used.
+Schedule the auxiliary indices so every member of \(\pl\)
+occurs infinitely often. Write \(n=n(j)\) and \(r_j=1-1/n\).
+
+On each ordinary index \(j\) take the model \(P_j,U_j\)
+of (7) for \(H_j,q_j,\varepsilon=1/n\).
+At an auxiliary index use \(U_j=0\). No test row \(F\)
+has been specified. All choices from here on are made
+for this common list.
+
+For one fixed bounded analytic \(F\) we can later select
+one ordinary index per sufficiently large block with
+\[
+       \supnorm{F(r_j\,\cdot)-H_j}\le1/n .
+\]
+Along these indices \(\supnorm{H_j}\) is bounded, and
+by (5) and (7),
+\[
+    \left(\int |F(r_j\,\cdot)-U_j/P_j|^{q_j}
+                       P_j\dd m\right)^{1/q_j}
+                           \le \tco(F)+o(1).                     \tag{8}
+\]
+The auxiliary indices allow fixed input weights in the
+proof of (1). They do not need to approximate the selected
+row.
+
+\newpage
+\pdfbookmark[0]{Moving the model}{moving}
+\sect{06\quad ONE SCALE}{Transport without losing the Fourier condition}
+Suppress \(j\) and fix its model \(P,U\).
+Choose a large integer \(J\) before choosing the much
+larger integer \(N=N_j\). Write \(s=1-1/N\),
+\[
+ L_s(z)=\frac{s+z}{1+sz},\qquad
+ K_s(z)=\frac{1-s^2}{|1-sz|^2},\qquad
+ A_\xi(z,w)=\big(\xi_1 L_s(z),\xi_2 L_s(w)\big).
+\]
+Use \(P^\xi,U^\xi\) for the densities of the images
+under \(A_\xi\) of \(P\dd m,U\dd m\). Thus
+\[
+   P^\xi(Z)=P(A_\xi^{-1}Z)K_s(\bar\xi_1 z)K_s(\bar\xi_2 w)
+\]
+and likewise for \(U\). After rotation these functions
+are independent of \(\xi\).
+
+As in (7) of the preceding construction, there is a
+trigonometric probability density \(P_0^\xi\) with
+\[
+ (1-J^{-1})P^\xi\le P_0^\xi\le(1+J^{-1})P^\xi.
+\]
+There is also a trigonometric row \(U_0^\xi\in\De_0\) with
+\[
+                        |U_0^\xi-U^\xi|\le J^{-1}P^\xi .          \tag{9}
+\]
+Both have degrees at most \((B-2)N\) for a fixed integer
+\(B=B_j\ge3\), independent of \(N\), and can be taken as
+rotates of the choices at \(\xi=(1,1)\).
+
+For \(P\) multiply the rational density, in rotated
+coordinates, by
+\(\big|(1-(sz)^H)(1-(sw)^H)\big|^{2(d_0+1)}\),
+where \(d_0\) bounds its original degrees and \(H=C N\).
+This clears denominators and converges uniformly to one
+as a multiplier when \(C\) increases, since \(s^H\le e^{-C}\).
+Normalize its integral.
+
+\newpage
+\pdfbookmark[1]{Signs and averaging}{signs}
+\sect{06\quad ONE SCALE, CONTINUED}{Signs and the choice of centers}
+For (9) use the transported monomials of \(U\). In one
+coordinate, for \(a>0\),
+\[
+    K_s(z)L_{-s}(z)^a
+       =(1-s^2)\frac{z(z-s)^{a-1}}{(1-sz)^{a+1}} .
+\]
+Multiplication by \((1-(sz)^H)^{a+1}\) makes this a
+polynomial with strictly positive frequencies. For negative
+\(a\) use conjugation, and for \(a=0\) clear both denominators
+of the Poisson kernel as before. Each product monomial thus
+retains at least one strictly positive index. The pointwise
+error is at most \(C_U e^{-C}K_s(z)K_s(w)\). Use \(\min P>0\)
+and increase \(C,B\) to obtain (9).
+
+\lbl{Centers.}
+Use the arrays of Sections 3--4 of the preceding construction
+with \(J\) replacing the scale index there. Set
+\[
+       D=BN,\qquad L=\lfloor N/J^7\rfloor,\qquad
+       R\ge 12B(J^7+2^J J^2).
+\]
+Here \(R\) is a separation parameter that we may further
+increase before choosing \(N\). Their centers \(\Xi\subset\TT\)
+are separated by \(J^6/N\) in the maximum angular distance
+using turns. For fixed \(J,B,R\) their number is at least
+\(c_j N^2\). They lie over product values \(u=\xi_1\xi_2\)
+in a set \(E\) of size at most \(3BN/R\).
+On each product fiber each coordinate runs over a rotated
+grid of \(L\) equally spaced points.
+
+The mean of \(\xi_1^k\xi_2^l\), for \(|k|,|l|\le D\),
+is zero unless \(k-l\in L\mathbb Z\), and has modulus at
+most \(C_j/\sqrt D\) except at \((0,0)\).
+Here and below \(C_j\) may depend on the parameters fixed
+at this scale before \(N\). Only this finite array result
+from the earlier discrepancy argument is needed.
+
+\newpage
+\pdfbookmark[0]{A mixing estimate}{mix}
+\sect{07\quad THE SLICE BOUND}{Averaging a single marginal}
+Use \(\av_\xi\) for the uniform mean over \(\Xi\) and put
+\(H=\av_\xi P_0^\xi,\ W^0=\av_\xi P^\xi\).
+Write \(H_z,H_w\) for the two marginal densities of \(H\).
+Counting the allowed diagonal indices and using the Fourier
+bounds on the preceding page gives
+\[
+       \supnorm{H_z-1}+\supnorm{H_w-1}\le C_j/\sqrt D .
+\]
+Also \(\supnorm H\le C_j\), by the product bound
+\(C_j N^2(1+N\ds(z,\xi_1))^{-2}(1+N\ds(w,\xi_2))^{-2}\)
+and separation. Indeed each box of side \(1/N\) has at most
+one center, the two series converge and \(|\Xi|\ge c_jN^2\).
+For sufficiently large \(N\), the weight
+\[
+                W=(1-J^{-1})(H-H_z-H_w+2)+J^{-1}
+\]
+has Haar marginals and satisfies
+\[
+      W\ge (1-J^{-1})^2 W^0+(2J)^{-1},\qquad
+               W\le C_j.                                       \tag{10}
+\]
+Only the axes have been removed and the remaining coefficients
+scaled. This proves (3) for sufficiently large \(N\), since
+the number of possible diagonals is at most \(1+4BJ^7\)
+for large \(N\) and \(\omega(D)\to\infty\).
+
+\lbl{A useful consequence.}
+For a fixed continuous real function \(V\) on \(\TT\)
+one can arrange, in both coordinates,
+\[
+   \operatorname*{ess\,sup}_{z}
+   \int_\T\av_\xi\big[P^\xi(Z)\,V(A_\xi^{-1}Z)\big]\dd m(w)
+                   \le\int_{\TT} P V\dd m+\varepsilon            \tag{11}
+\]
+for any prescribed tolerance, increasing \(B\) before the array is chosen. The next page
+justifies (11) even at fixed \(J\).
+
+\newpage
+\pdfbookmark[1]{Continuous tests}{continuous}
+\sect{07\quad THE SLICE BOUND, CONTINUED}{Controlling the exceptional arcs}
+To prove (11), approximate \(P V\) uniformly by a
+trigonometric polynomial and transport it by the monomial
+construction of Section 6. The errors can be made arbitrarily
+small multiples of \(P^\xi\), since \(\min P>0\).
+Choose the needed factor in the degree and then increase
+\(B\) to include it before setting \(R\).
+The transported polynomial models have uniformly bounded
+\(L^1\) norms for these fixed inputs. By the axis Fourier
+bound of Section 7 their averaged marginals converge uniformly
+to their total integrals as \(N\) increases. The original
+errors in the average have small marginal norms by (10).
+This gives (11) in both directions for any fixed finite
+list of tests and tolerances.
+
+For an ordinary index put \(q=q_j\). Include the test
+\[
+                        V=|H_j-U_j/P_j|^q
+\]
+with tolerance \(j^{-q}\). Also include a continuous cutoff
+between zero and one supported where
+\(\min(|1+x|,|1+y|)<2J^{-1/4}\), equal to one where the
+minimum is at most \(J^{-1/4}\). Call this latter set
+the exceptional arcs. Increase \(J\) before the construction
+so that the integral against \(P_j\) of the cutoff is at
+most \(j^{-q}\). Use tolerance \(j^{-q}\) again.
+Thus in the mixture of the transported probabilities,
+the exceptional part has mass at most \(2j^{-q}\) on
+almost every slice, in either direction.
+
+For later estimates we use the notation
+\[
+                 \theta=(1-J^{-1})^2,\qquad W^1=W-\theta W^0.
+\]
+By (9)--(10) and the marginal bound on \(H\), increasing
+\(N\) if needed, \(W^1\ge0\) and both its marginal
+densities are at most \(5/J\). We require
+\((5/J)^{1/q}\le1/j\). The auxiliary indices need only
+the estimates (9)--(10).
+
+\newpage
+\pdfbookmark[0]{The fixed generator}{generator}
+\sect{08\quad THE FIXED GENERATOR}{Handling its boundary values}
+At scale \(j\), attach mass \(A_j/N_j\) to each product
+value in \(E_j\), with \(A_j\ge j\) fixed before \(R,N\).
+Require \(3 A_j B_j/R\le2^{-j}\), giving finite total mass.
+Define
+\[
+  b(t)=\exp\left(-\sum_j\frac{A_j}{N_j}
+                  \sum_{u\in E_j}\frac{u+t}{u-t}\right),
+             \qquad h(z,w)=b(zw).
+\]
+This is a disk singular inner function composed with \(zw\).
+For \(X\) in any fixed compact subset of \(\sq\) and
+\(t=(A_\xi X)_1(A_\xi X)_2\), the automorphism formula gives
+\[
+       1-|t|\ge c/N_j,\qquad |t-\xi_1\xi_2|\le C/N_j .
+\]
+The indicated atom therefore gives
+\(|h(A_\xi X)|\le \exp(-c' A_j)\), uniformly in the centers.
+The constants can depend on the compact set.
+
+On each ordinary index let \(V_\xi\) be the Fourier part
+with both indices nonpositive of \(P_j (h\circ A_\xi)\).
+Only finitely many Taylor coefficients of \(h\circ A_\xi\)
+enter this expression, since \(P_j\) is a polynomial.
+Thus by Cauchy estimates, using for instance the torus
+of radius \(1/2\), one may choose \(A_j\) so large that
+\[
+                  |V_\xi|\le j^{-1}\min P_j .                  \tag{12}
+\]
+All atoms at other scales only improve the interior
+bound. The remaining function
+\(P_j(h\circ A_\xi)-V_\xi\) belongs to \(\De_0\).
+This step uses the small interior values of \(h\).
+Its boundary modulus is one almost everywhere, so it
+cannot simply be discarded in the error on the torus.
+
+\newpage
+\pdfbookmark[0]{A boundary map}{map}
+\sect{09\quad ONE MAP AT ALL SCALES}{Where the map follows an inverse}
+Here are the weights from Section 5 of the preceding
+construction, now with our larger scale parameters.
+For a center \(\xi\), put \(a=1-\bar\xi_1 z,\ c=1-\bar\xi_2 w\),
+\(\rho=J/N,\ \rho_0=J^4/N\), and use principal roots in
+\[
+ V_\xi^0=\frac{\rho}{\rho+a+c+\sqrt a\sqrt c},\qquad
+ p_\xi^0=V_\xi^0
+       \left(\frac{\rho_0}{\rho_0+a}\frac{\rho_0}{\rho_0+c}\right)^4 .
+\]
+For \(d=\max(|a|,|c|)\) we have
+\[
+ |V_\xi^0|^2+|1-V_\xi^0|^2\le1,\quad
+ |p_\xi^0-V_\xi^0|\le C J^{-3},\quad
+ |p_\xi^0|\le C\min(1,(\rho_0/d)^4).
+\]
+The first bound uses the right half-plane. For the second
+use \(|V_\xi^0|\le C\rho/(\rho+d)\) and the error
+\(C\min(1,d/\rho_0)\) for the last factors.
+For the bound on \(V_\xi^0\), after normalizing \(\rho+d=1\),
+the denominator cannot vanish. Vanishing would require
+\(\rho=0\) and purely imaginary \(a,c\), where opposite
+nonzero signs give a positive real part from the roots.
+
+With \(S_j=\sum_{\xi\in\Xi_j}p_\xi^0\), set
+\[
+        p_{j,\xi}=p_\xi^0/(1+e_j),\qquad
+        q_j^0=(1-S_j)/(1+e_j),\qquad e_j=C_0 J_j^{-3}.
+\]
+The sum of \(|p_\xi^0|\) away from a closest center is
+\(O(J^{-8})\) by separation, summing the fourth powers on
+dyadic annuli. Consequently with an absolute \(C_0\)
+large enough,
+\(\sum_\xi |p_{j,\xi}|^2+|q_j^0|^2\le1\).
+
+\newpage
+\pdfbookmark[1]{Future contributions}{tail}
+\sect{09\quad ONE MAP, CONTINUED}{Keeping later contributions small}
+Denote by \(\n V_{\rm sl}\) the maximum of the two
+essential supremum norms of the marginal integrals of
+\(|V|\). The product factors on the preceding page give
+\[
+                  \n{S_j}_{\rm sl}\le C J_j^4 B_j/R .           \tag{13}
+\]
+Indeed fix one coordinate and one product fiber. The sum
+over its centers of the fourth powers of the corresponding
+one-coordinate factor is bounded by an absolute constant,
+since their spacing \(1/L\) exceeds \(J^4/N\).
+The other coordinate has integral at most \(C J^4/N\)
+for each such fourth power. Sum over at most \(3BN/R\)
+fibers. Interchanging the coordinates gives both estimates.
+
+Choose a small \(\gamma_j>0\) before \(J_j\), with
+\[
+          \gamma_j\le 2^{-j},\qquad
+      \sum_{k>j}\gamma_k\le
+            \frac{j^{-2q_j}}{1+\supnorm{W^0_j}}                 \tag{14}
+\]
+at every index. This is a recursive prescription. When
+choosing \(\gamma_k\), all earlier \(W^0_j\) are known,
+and one may impose \(2^{-k}\) times every earlier right
+side as an upper bound. By (13) we can ensure
+\(\n{1-q_j^0}_{\rm sl}\le\gamma_j\) by increasing \(J_j\)
+and then \(R\). Here \(W_j^0\) denotes the weight \(W^0\)
+at that stage.
+
+Define on the bidisk
+\[
+          \Phi=\sum_{j,\xi} p_{j,\xi}^2
+               \left(\prod_{k>j}(q_k^0)^2\right) r_j A_\xi^{-1}.
+                                                                    \tag{15}
+\]
+The sum of the absolute scalar weights is at most one
+by telescoping. The factors \(r_j<1\) give values strictly
+inside the bidisk.
+
+\newpage
+\pdfbookmark[1]{Convergence}{convergence}
+\sect{09\quad ONE MAP, CONTINUED}{Convergence and the core estimate}
+The estimates give \(\sum_j\n{1-q_j^0}_{L^1}<\infty\).
+Also \(\sum_{j,\xi}\n{|p_{j,\xi}|^2}_{L^1}<\infty\)
+since \(1-|q_j^0|^2\le 2|1-q_j^0|\).
+Poisson majorization on compact subsets therefore yields
+locally uniform convergence in (15). Almost everywhere
+on the boundary the products and sums converge as well,
+with total absolute scalar weight at most one.
+The finite constructions, using only scales through a
+cutoff, converge almost everywhere on \(\TT\) by these
+summable bounds. Their Poisson integrals identify the
+limit there with the boundary values of (15).
+The factors \(r_j<1\) again give interior values almost
+everywhere. Thus for every bounded analytic \(F\) the
+boundary values of \(F\circ\Phi\) are obtained by evaluation.
+
+Set \(T_j=\min(1,\sum_{k>j}|1-q_k^0|)\). On the complement
+of the exceptional arcs in Section 7, put \(Z=A_\xi X\).
+Then \(d\le C J^{1/4}/N\), this center is closest and
+\(p_{j,\xi}(Z)=1+O(J^{-3/4})\).
+The later product differs from one by at most \(2T_j(Z)\).
+Using the bound on the total scalar weights,
+\[
+                |\Phi(Z)-r_j X|\le C(J^{-3/4}+T_j(Z)).           \tag{16}
+\]
+The same argument on compact subsets in \(X\) gives
+\(\Phi(A_\xi X)\to X\) locally uniformly, uniformly in
+the chosen centers, when the later scales are sufficiently
+large. In fact enlarge each \(N_k\) to require
+\(N_k\ge 2^k J_k N_{k-1}\). On such images the distance
+to each boundary circle is at least \(c/N_j\).
+Thus for \(k>j\) we have
+\(|1-q_k^0|\le C(J_k N_j/N_k+J_k^{-3})\) by the closest
+center bounds, proving this assertion.
+
+\newpage
+\pdfbookmark[0]{Building the annihilator}{ann}
+\sect{10\quad THE DUAL CONSTRUCTION}{A simultaneous shift on every copy}
+For an ordinary index let
+\[
+  \alpha_\xi(z,w)=(\bar\xi_1 z)^L(\bar\xi_2 w)^L .
+\]
+We now construct the row \(R_j\) for the augmented test.
+For the \(F\) entries and for the first entry, respectively,
+use
+\[
+ \begin{aligned}
+  R_j^F&=\theta\,\av_\xi\big[\alpha_\xi U_0^\xi\big],\\
+  R_j^h&=\theta\,\av_\xi\left[
+        \alpha_\xi P^\xi \left(h-
+            (V_\xi/P_j)\circ A_\xi^{-1}\right)\right].
+ \end{aligned}                                                    \tag{17}
+\]
+All factors here live on the boundary, and
+\(\theta=(1-J^{-1})^2\). The row \(R_j^F\) is trigonometric.
+Before the shifts, \(U_0^\xi\in\De_0\) by construction.
+For the first entry the unshifted density is the image
+under \(A_\xi\) of \(P_j(h\circ A_\xi)-V_\xi\).
+It belongs to \(\De_0\) since analytic polynomials composed
+with this automorphism are in the bidisk algebra.
+Equation (12) bounds the relative correction by \(1/j\).
+Thus (17) gives \(R_j\in\De_L\).
+
+For \(R_j^F\) the polynomial degrees after the shift
+are at most \(D\), and each summand is a rotate of a common
+polynomial. The center averages therefore enforce
+\(k-l\in L\mathbb Z\) for every retained frequency.
+The number of possible diagonals is bounded as in (3).
+
+Finally on the core in (16),
+\[
+               |1-\alpha_\xi(A_\xi X)|
+                    \le C L J^{1/4}/N\le C J^{-27/4} .           \tag{18}
+\]
+This explains why a large simultaneous shift is possible.
+The same bound holds with either exponent decreased.
+
+\newpage
+\pdfbookmark[1]{Errors on slices}{errors}
+\sect{10\quad THE DUAL CONSTRUCTION, CONTINUED}{Comparing the normalized errors}
+Use the selected subsequence in (8). The suprema of
+\(|U_j|/P_j\) are bounded along it by (7).
+In a summand before averaging in (17), divide by
+\(P^\xi\) and write the augmented error as
+\[
+     \big(0,\ F(r_j X)-U_j(X)/P_j(X)\big)+\mathrm{Err}_\xi(Z),
+                \qquad X=A_\xi^{-1} Z .
+\]
+From (9), (12), (16), (18) we have, with constants depending
+on the fixed row,
+\[
+  |\mathrm{Err}_\xi|
+   \le C_F\left(j^{-1}+ n(j)J^{-3/4}
+                 + n(j)T_j+\ind_{\rm exc}(X)\right).             \tag{19}
+\]
+For the change in \(F\) use its derivative estimate on the
+polydisk of radius \((1+r_j)/2\).
+If the displacement exceeds \((1-r_j)/2\), the same
+estimate follows by boundedness after increasing the constant.
+On the exceptional arcs use boundedness directly.
+
+Use on each slice the \(L^q\) norm in the joint variables
+consisting of the center index and the free circle coordinate,
+with weight \(\theta P^\xi\) and uniform averaging over
+centers. The total mass is at most one by (10).
+The exceptional indicator has norm at most \(2/j\).
+Moreover
+\[
+   \n{T_j^q W_j^0}_{\rm sl}
+       \le\supnorm{W_j^0}\sum_{k>j}\gamma_k\le j^{-2q}
+\]
+by \(0\le T_j\le1\) and (14).
+Since \(n(j)\le j+2\), by requiring \(n(j)J^{-3/4}\le1/j\)
+we see that the norm of (19) tends to zero uniformly on
+the slices, in both directions.
+
+\newpage
+\pdfbookmark[1]{Conclusion of the dual theorem}{enddual}
+\sect{10\quad PROOF OF THEOREM 2}{Taking the weighted average}
+The main term of the preceding page, with \(F(r_j\,\cdot)\)
+replaced by \(H_j\), has slice norm at most
+\[
+                 \tco(H_j)+1/n(j)+1/j
+\]
+by (7) and the particular test used in (11).
+Restoring \(F(r_j\,\cdot)\) adds at most \(1/n(j)\).
+The resulting upper bound converges to \(\tco(F)\).
+
+By (10) the total probability weight \(W\) is a sum
+of the weighted copies \(\theta P^\xi/|\Xi|\) and a
+nonnegative residual \(W^1\). Give the residual the zero
+approximant. The error \(G-R_j/W\) is precisely the weighted
+average at each point of the individual errors and \(G\)
+on this residual. By convexity of \(|\cdot|^q\), taking
+each slice integral is bounded by first taking the integrals
+on these separate copies and adding the residual integral.
+The latter contributes at most
+\(\supnorm G(5/J)^{1/q}\) to the norm.
+With (19) this proves
+\[
+      E_{q_j,W_j}(G-R_j/W_j)\le\tco(F)+o(1)
+\]
+on the selected subsequence. The reverse bound was proved
+in Section 2. This proves (2), including for the polynomial
+restrictions and for omission of the first entry. \done
+
+\lbl{Order of choices.}
+At stage \(j\), the list, \(q_j\) and all earlier scales
+are known. Choose \(\gamma_j\) as in (14), then \(J_j\ge j+2\)
+large enough for all its requirements. Choose \(B_j\)
+for the finitely many polynomial approximations and
+\(A_j\) for (12). Choose \(R\) for separation, (13) and
+the mass bound. Finally take \(N_j\) sufficiently large,
+including strict increase of \(D_j\). This order also
+permits the compact convergence requirement in Section 9.
+
+
+\newpage
+\pdfbookmark[0]{Proof of Theorem 1}{endprimal}
+\sect{11\quad THE SHIFTED EQUATIONS}{Pulling back an analytic solution}
+Fix \(P\in\pl\) and pass to the auxiliary indices where
+\(P_j=P\). Let \(M\) be the lower limit of the costs
+on this subsequence for any prescribed shifts in (1).
+We will show
+\[
+                         \costone(F,P;1)\le M.                  \tag{20}
+\]
+If \(M\) is finite pass to a further subsequence and
+take solutions \(Y_j\) with \(\int |Y_j| W_j\dd m\to M\).
+By (10) and averaging, at each such index some center
+\(\xi\) satisfies
+\[
+ \int_{\TT}|Y_j\circ A_\xi|P\dd m
+       \le(1-J_j^{-1})^{-2}\int_{\TT}|Y_j|W_j\dd m .
+\]
+Composition preserves \(H^1\) here. For each automorphism
+approximate in \(H^1\) by polynomials and use its bounded
+boundary change of density, with the bound allowed to
+depend on the index.
+
+Multiply the composed column by
+\(\bar\xi_1^{a_j}\bar\xi_2^{b_j}\).
+Its equation now has right side
+\(L_s(x)^{a_j}L_s(y)^{b_j}\), tending to one on compact
+subsets since \(L_j/N_j\to0\) and \(1-L_s=O(1/N_j)\)
+there. The composed row converges locally uniformly
+to \(F\) or \((0,F)\), by Sections 8--9.
+
+Because \(\min P>0\), the columns are bounded in \(H^1\).
+Take a locally uniform subsequential limit and drop the
+first component in the augmented case. This gives a solution
+for \(F\), with weighted first moment at most \(M\) by the
+Poisson argument of Section 3. This proves (20).
+Take the supremum over \(P\) and use (4). With Section 2
+this proves (1) for every allowed choice of shifts. \done
+
+\newpage
+\pdfbookmark[0]{Analytic families on the two circles}{families}
+\sect{12\quad A CONSEQUENCE}{What failure would imply on each axis}
+Suppose \(F\) is bounded, \(|F|\ge\delta>0\) on \(\sq\)
+and \(\cost(F)=\infty\). Use \(G=F\circ\Phi\) and the
+polynomial rows \(R_j=R_j^F\) from (17) along the selected
+indices. Let \(E\) be the disk algebra of columns of the
+appropriate length with the uniform Euclidean norm. Put
+\[
+ \begin{aligned}
+  B_j(z)g&=\int_\T R_j(z,w)g(w)\dd m(w),\\
+  C_j(z)g&=\int_\T G(z,w)g(w) W_j(z,w)\dd m(w)
+                    \qquad (g\in E,\ z\in\T).
+ \end{aligned}
+\]
+The function \(B_j\) extends to an \(E^*\)-valued analytic
+polynomial in \(z\) of degree at most \(D_j\) with a zero
+of order at least \(L_j+1\) at zero. Indeed only indices
+\(l\le0\) of \(R_j\) contribute. Even if \(g\) is replaced
+by \(w^{-b}g\), \(0\le b\le L_j\), this conclusion holds.
+For all these tests,
+\[
+          \operatorname*{ess\,sup}_{z\in\T}
+                      \n{B_j(z)-C_j(z)}_{E^*}=o(1)
+\]
+by (2) with the constructed rows and the Haar marginals.
+
+For the unshifted tests,
+\(c_{\delta,F}\le\n{C_j(z)}_{E^*}\le\supnorm G\) almost
+everywhere, uniformly in \(j\). For almost every \(z\)
+the disk slice of \(G\) has lower bound \(\delta\),
+by radial limits first on a countable dense subset and
+normality. Apply the disk corona theorem and test against
+dilations of the resulting bounded column, passing to the
+limit by dominated convergence. This gives the lower bound.
+The other axis gives the same conclusions with the roles
+interchanged.
+
+These high order zeros are compatible with nonvanishing
+boundary norms. The remaining question is whether both
+families can arise from a single row and the same positive
+weights with the errors in (2) tending to zero.
+\end{document}

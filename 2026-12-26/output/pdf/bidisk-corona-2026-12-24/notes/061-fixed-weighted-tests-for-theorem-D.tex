@@ -1,0 +1,791 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{slate}{HTML}{4D6372}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={A fixed sequence of weighted Hardy space tests for Theorem D},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.107}
+\pagestyle{myheadings}
+\markright{\color{slate}\sffamily\small SEVERAL COMPLEX VARIABLES\hspace{1em}/\hspace{1em}THE BIDISK CORONA PROBLEM \hfill}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{sea}\small #1}\par\vspace{1pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lbl}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hi}{H^\infty}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dz}{\partial_{\bar z}}
+\newcommand{\dw}{\partial_{\bar w}}
+\newcommand{\dt}{\partial_{\bar t}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\supnorm}[1]{\n{#1}_{\infty}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\overline{\mathbb D}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\bF}{\overline F}
+\newcommand{\rg}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sq}{\mathbb D^2}
+\newcommand{\Bds}{\overline{\mathbb D}^{\,2}}
+\newcommand{\inv}{\mathfrak c}
+\newcommand{\sym}{\mathfrak s}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\cm}{\mathfrak M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pneg}{\mathcal P_-}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\VV}{\mathcal V}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ru}{r}
+\newcommand{\idn}{I}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dev}{\mathcal E}
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sc}{\mathfrak C}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\dm}{\dd m_{\T}}
+\newcommand{\A}{A(\D^2)}
+\newcommand{\Ad}{A(\D)}
+\newcommand{\M}{\mathcal M}
+\newcommand{\td}{\widetilde D}
+\newcommand{\mk}{\mathfrak m}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\sh}{\mathfrak h}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ap}{\mathcal P}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\po}{\mathsf P}
+\newcommand{\fst}{\mathsf F}
+
+\newcommand{\TT}{\mathbb T^2}
+\newcommand{\HH}{H^\infty(\sq)}
+\newcommand{\Qa}{\mathcal Q}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\HHd}{H^\infty(\D)}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Mk}{\mathfrak m}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\ta}{\theta}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\aaB}{\mathcal B}
+\newcommand{\mx}{\mathfrak K}
+\newcommand{\mhh}{\mathcal H}
+\newcommand{\smm}{\mathsf M}
+
+\newcommand{\lv}{\mathcal L}
+\newcommand{\vx}{\xi}
+\newcommand{\al}{\alpha}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Dsk}{\mathcal D}
+\newcommand{\nt}{n}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\mg}{m_2}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Ps}{\Psi}
+\newcommand{\As}{\mathcal A}
+\newcommand{\sss}{\mathcal S}
+\newcommand{\kk}{\mathcal K}
+
+\newcommand{\Rnorm}{\mathfrak R}
+\newcommand{\mmax}{\mathfrak M}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\CCt}{\mathsf C}
+\newcommand{\Mh}{\mathcal M}
+\newcommand{\NNu}{\mathfrak N}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Apq}{\mathcal A}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\HA}{H^2(\sq)}
+\newcommand{\Jd}{\mathcal J}
+
+\newcommand{\Asx}{\mathcal X}
+\newcommand{\Asy}{\mathcal Y}
+\newcommand{\MA}{\mathsf M}
+\newcommand{\EEp}{\mathbb E_{\nu}}
+\newcommand{\PX}{\mathbb P}
+\newcommand{\mkA}{\widehat A}
+\newcommand{\mkB}{\widehat B}
+\newcommand{\LLL}{\mathsf L}
+
+\newcommand{\hs}{\mathfrak H}
+\newcommand{\hv}{\mathcal H}
+\newcommand{\hh}{H^2(\sq)}
+\newcommand{\gx}{\Gamma}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dr}{\mathfrak D}
+\newcommand{\mrr}{\mathscr M}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\uvec}{\mathbf u}
+\newcommand{\vvec}{\mathbf v}
+
+\newcommand{\cdv}{\operatorname{div}}
+\newcommand{\HR}{\mathcal R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\KKr}{\mathsf K}
+\newcommand{\pois}{\mathsf P}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dtrans}{\mathsf D}
+\newcommand{\fff}{\mathcal F}
+
+
+\newcommand{\cost}{\mathfrak c}
+\newcommand{\costw}{\mathfrak c_2}
+\newcommand{\wn}{\mathsf N}
+\newcommand{\cn}{\mathsf C}
+\newcommand{\ds}{\operatorname{dist}}
+\newcommand{\pl}{\mathfrak P}
+\newcommand{\ex}{\operatorname{e}}
+\newcommand{\phix}{\Phi}
+\newcommand{\AJ}{A_{j,v}}
+\newcommand{\st}{\mathsf S}
+\newcommand{\ac}{\mathcal C}
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Summary}{summary}
+{\sffamily\color{sea}\bfseries RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{8pt}
+{\color{ink}\fontsize{23}{27}\selectfont
+A fixed sequence of weighted\\[2pt] Hardy space tests for Theorem D\par}
+\vspace{7pt}
+{\color{sea}\hrule height 1pt}
+\vspace{6pt}
+For a bounded holomorphic row \(F\) on \(\sq\) write
+\(\cost(F)\) for the least uniform norm of a holomorphic
+column solving \(FG=1\). Let \(\costw(F,W)\) be the
+corresponding infimum of
+\((\int_{\TT}|G|^2 W\dd m)^{1/2}\) over analytic Hardy
+space columns, using boundary values and Haar probability.
+An impossible equation has cost \(+\infty\).
+
+\lbl{Theorem 1.}
+There are a fixed singular inner function \(b\) on the disk,
+one holomorphic self-map \(\Phi\) of the bidisk and a sequence
+of strictly positive trigonometric probability densities
+\(W_j\) on \(\TT\) such that for every finite row \(F\)
+\[
+ \boxed{\quad\limsup_{j\to\infty}
+     \costw\big((b(zw), F\circ\Phi), W_j\big)=\cost(F).\quad}     \tag{1}
+\]
+The same formula holds after dropping \(b(zw)\).
+Both coordinate marginals of every density are exactly Haar.
+The maximal correlation of the two coordinates tends to zero.
+
+\lbl{Further restrictions.}
+The Fourier coefficients of \(W_j-1\) occupy very few
+parallel diagonals. The sum of their absolute values in
+any row, column or line transverse to those diagonals
+is at most \(D_j^{-1/2}\omega(D_j)\), where \(D_j\) is a
+degree bound and \(\omega\) may grow arbitrarily slowly.
+
+\lbl{Scope.}
+The result reduces the bidisk question to uniformity along
+one fixed sequence in the weighted Hardy space problem.
+It does not establish that uniformity.
+
+\newpage
+\pdfbookmark[0]{The weights}{weights}
+\sect{01\quad THE TEST}{The restrictions on the densities}
+Prescribe any positive nondecreasing function
+\(\omega(D)\to\infty\) on the integers. We may replace it
+by \(\min\{\omega(D),\log(2+D)\}\) and hence assume the
+latter logarithm is an upper bound. The construction depends
+on this choice, independently of \(F\) and its length.
+
+There are increasing integers \(D_j\to\infty\) and integers
+\(M_j\ge D_j/\omega(D_j)\) with the following properties,
+writing \(D=D_j,\ M=M_j,\ W=W_j\) at a given index.
+\[
+ \begin{gathered}
+  1/\omega(D)\le W\le\omega(D),\qquad
+     \int_\T W(z,w)\dd m(w)=\int_\T W(w,z)\dd m(w)=1,\\
+  \ft W(k,l)=0\quad\text{unless}\quad
+           |k|,|l|\le D,\qquad k-l\in M\mathbb Z.                \tag{2}
+ \end{gathered}
+\]
+Here and below Haar probability on either torus is denoted
+by \(m\), with the variables specifying the dimension.
+The number of possible diagonals in (2) can be taken
+at most \(\omega(D)\). For every affine line \(L\)
+whose direction differs from \((1,1)\) we have
+\[
+        \sum_{(k,l)\in L\cap\mathbb Z^2}
+               |\widehat{W-1}(k,l)|
+                        \le\frac{\omega(D)}{\sqrt D}.             \tag{3}
+\]
+
+\lbl{Consequences.}
+Under \(W\dd m\) the circle variable \(z^p w^q\),
+for any integers \(p\ne q\), has density within
+\(\omega(D)/\sqrt D\) of 1 in uniform norm. Indeed its
+nonconstant Fourier coefficients occur on one line in (3).
+For a nonzero integer \(k\), the conditional mean of \(z^k\)
+given \(w\) is bounded in modulus by the same number,
+and likewise with the coordinates interchanged.
+This uses (2) for the marginal and (3) for a row or column.
+The projection \(zw\) is deliberately exceptional.
+
+\newpage
+\pdfbookmark[1]{Implications for the corona problem}{implications}
+\sect{01\quad THE TEST, CONTINUED}{Consequences for the full problem}
+Taking horizontal and vertical lines in (3), the two Schur
+sums of the Fourier matrix of \(W-1\) are bounded by
+\(\omega(D)/\sqrt D\). Thus for mean-zero \(f,g\in L^2(\T)\),
+\[
+       \abs{\int f(z)g(w) W(z,w)\dd m(z,w)}
+             \le\frac{\omega(D)}{\sqrt D}\n f_2\n g_2 .          \tag{4}
+\]
+This proves the maximal correlation assertion. Since the
+matrix has rank at most \(2D+1\), even its Schatten norm
+of every fixed order \(p>2\) tends to zero.
+
+\lbl{Corollary 2.}
+Fix any finite length \(m\). For the \(b,W_j\) of Theorem 1
+the following are equivalent.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Every \(m\)-entry bounded holomorphic row on \(\sq\)
+with positive lower bound has a bounded holomorphic inverse.
+\item For each such \(G\),
+\(\limsup_j\costw((b(zw),G),W_j)<\infty\).
+\item For each such \(G\), \(\limsup_j\costw(G,W_j)<\infty\).
+\end{enumerate}
+The bounds in the latter assertions may depend on \(G\).
+The solving columns may change at every index.
+The implications from 1 follow by using a bounded inverse.
+Apply either test to \(G=F\circ\Phi\) in (1) for the converse.
+
+\lbl{Relation to Theorem D.}
+The fixed disk function \(b\) below has atoms in its singular
+measure. At any one of them \(b\) tends uniformly to zero
+on pseudohyperbolic disks of fixed radius with centers
+approaching the atom radially, by the Poisson formula.
+A diagonal choice gives this property for radii tending to
+one. Thus \(b(zw)\) belongs to the large-disk case of
+Theorem D. The proof below retains this generator while
+restricting the test measures.
+
+\newpage
+\pdfbookmark[0]{An unrestricted identity}{minimax}
+\sect{02\quad AN UNRESTRICTED IDENTITY}{Recovering the uniform norm from weights}
+Use strictly positive real trigonometric polynomials \(P\)
+on \(\TT\) of integral one with rational real and imaginary
+parts of their coefficients. They form a countable family
+\(\pl\). We claim
+\[
+                     \cost(F)=\sup_{P\in\pl}\costw(F,P).         \tag{5}
+\]
+The upper bound for the right side follows immediately
+by testing any bounded inverse.
+
+Suppose the supremum is less than \(C<\infty\).
+For a finite list \(P_1,\ldots,P_d\) including 1,
+every convex combination of these weights also has cost
+less than \(C\). Indeed approximate the coefficients of
+the combination by rational convex coefficients. The
+resulting weights converge uniformly and are bounded below
+by a common positive constant, giving comparison of the
+squared norms by factors tending to one.
+
+Consider the convex upper set in \(\mathbb R^d\) of vectors
+dominating the lists
+\[
+              \left(\int |G|^2 P_i\dd m\right)_{i=1}^d,
+                    \qquad G\in (\hh)^m,\quad FG=1 .
+\]
+Convexity follows from convexity of the squared norm.
+If disjoint from the open set of vectors all of whose
+coordinates are less than \(C^2\), separation would give
+a nonzero vector of nonnegative coefficients. Normalizing
+them to sum one gives a convex combination with cost
+at least \(C\), a contradiction.
+
+Thus the weakly closed constraints with bound \(C^2\)
+have the finite intersection property in the weakly compact
+Hardy space ball of radius \(C\), with \(FG=1\) imposed.
+A single \(G\) meets them all. Approximate positive
+continuous weights of integral one by \(\pl\), first using
+Fej\'er means and then coefficient approximation.
+It follows that \(|G|\le C\) almost everywhere.
+The product Poisson formula gives this bound in the open
+bidisk. Letting \(C\) decrease proves (5). \done
+
+\newpage
+\pdfbookmark[0]{A discrepancy argument}{signs}
+\sect{03\quad A FINITE CONSTRUCTION}{Choosing signs with small sums}
+We give the elementary discrepancy argument used below.
+It is the square-matrix form of
+\link{https://doi.org/10.2307/2000258}
+{Spencer's six standard deviations theorem}.
+
+\lbl{Lemma 3.}
+If a real matrix has at most \(n\) rows and \(n\) columns,
+with entries bounded by 1 in modulus, signs can be assigned
+to its columns so that every signed row sum has modulus
+at most \(C\sqrt n\).
+
+\lbl{Proof.}
+With \(k\) columns still free, put independent fair signs on
+them. Round each resulting row sum divided by
+\(L\sqrt k\) to the nearest integer, where
+\(L=A\sqrt{\log(2n/k)}\). For each rounded variable \(Z\),
+\[
+           \pr(|Z|\ge l)\le2 e^{-L^2(l-1/2)^2/2},\qquad l\ge1 ,
+\]
+by the exponential moment bound from
+\(\cosh t\le e^{t^2/2}\). Its entropy in bits is
+at most \(C e^{-cL^2}\) for large \(A\).
+Indeed the zero term is at most a constant times
+\(\pr(Z\ne0)\), and for the others use
+\(p\log_2(1/p)\le C\sqrt p\) and sum the displayed tails.
+By subadditivity, joint entropy is at most \(k/20\)
+on taking \(A\) sufficiently large.
+
+Some fixed list of rounded values therefore occurs for
+at least \(2^{19k/20}\) assignments, using the lower
+bound on entropy by minus the logarithm of the largest
+probability. Two such assignments differ on at least
+\(k/4\) coordinates. Indeed a Hamming ball of radius
+\(k/4\) has at most \(2^{k H_2(1/4)}\) points by the
+binomial theorem, with binary entropy \(H_2(1/4)<0.82\).
+Half their difference fixes signs at those differing
+positions with discrepancy at most \(L\sqrt k\).
+The free count drops by a factor at most \(3/4\).
+Summing \(O(\sqrt{k\log(2n/k)})\) over the steps gives
+\(O(\sqrt n)\), by grouping \(k\) into dyadic intervals.
+\done
+
+\newpage
+\pdfbookmark[1]{Separated indices with small sums}{indices}
+\sect{03\quad A FINITE CONSTRUCTION, CONTINUED}{Separation and cancellation together}
+Write \(\ex(t)=\exp(2\pi i t)\).
+Fix a positive integer \(R\) and a power of two \(T\).
+For sufficiently large multiples \(Q\) of \(R+1\), there is
+a set \(E\subset\mathbb Z/Q\mathbb Z\) and a coloring
+\(c:E\to\{0,\ldots,T-1\}\) with
+\[
+ \begin{gathered}
+    \text{cyclic gaps greater than } R,\qquad
+       |E|=2^{-R-1}Q+O_R(\sqrt Q),\\
+    \abs{\sum_{u\in E}\ex(hu/Q+s c(u)/T)}
+                       \le C_{R,T}\sqrt Q                         \tag{6}
+ \end{gathered}
+\]
+whenever \(h,s\) are integers, with at least one of
+\(Q\nmid h,\ T\nmid s\).
+
+Start with independent fair bits \(x_i\) on the cyclic group.
+Let \(u\in E\) precisely when
+\(x_u=1,\ x_{u+1}=\cdots=x_{u+R}=0\). This ensures the
+gaps, and the expected indicator is \(2^{-R-1}\).
+Consider the \(Q\) Fourier sums of the indicators.
+Fix one residue class of bits modulo \(R+1\) at a time.
+In each summand the window of bits contains at most one
+of that class. Hence the changes of the conditional
+expectations of all sums are linear forms in the new
+signs \(2x_i-1\), with coefficients of modulus at most
+\(R+1\). A bit affects at most \(R+1\) summands.
+Apply Lemma 3 to the real and imaginary parts. At each
+step every expectation changes by at most \(C_R\sqrt Q\).
+After \(R+1\) steps this proves the cardinality estimate
+and (6) for trivial color frequency and nonzero \(h\)
+modulo \(Q\).
+
+Bisect \(E\) by another assignment of signs using the
+same Fourier sums. Each half has all its sums within
+\(C\sqrt Q\) of half the original ones. Iterate within
+each half to get \(T\) colors. Each color has sums within
+\(C_T\sqrt Q\) of \(1/T\) times the original sums.
+On summing the colors the main term cancels for
+\(T\nmid s\), proving (6). \done
+
+\newpage
+\pdfbookmark[0]{Preparing a weight}{single}
+\sect{04\quad ONE SCALE}{A polynomial density near a boundary point}
+List \(\pl\) as a sequence \(P_j\) in which each member
+occurs infinitely often. Start at a sufficiently large
+integer \(j_0\). During step \(j\), quantities called
+\(C_j\) may depend on \(P_j,j\), but never on the
+large integer \(N\) to be selected. Put \(s=1-1/N\),
+\(L_s(z)=(s+z)/(1+sz)\). The image of \(P_j\dd m\)
+under \((L_s,L_s)\) has density
+\[
+     U(z,w)=P_j(L_{-s}(z),L_{-s}(w))
+             \frac{1-s^2}{|1-sz|^2}\frac{1-s^2}{|1-sw|^2}.
+\]
+We can fix an integer \(B_j\ge1\) such that for each
+\(N\ge2\) there is a positive trigonometric polynomial
+\(U_0\) of integral one and degree at most \(D=B_j N\)
+in each variable with
+\[
+                        (1-1/j)U\le U_0\le (1+1/j)U .           \tag{7}
+\]
+
+Indeed if \(d\) bounds both absolute degrees of \(P_j\),
+the denominator after clearing \(U\) can be taken as
+\(|(1-sz)(1-sw)|^{2(d+1)}\).
+The numerator has degree bounded in terms of \(d\) only.
+This follows by writing negative powers on the circle
+as conjugate powers before clearing denominators.
+Multiply by
+\[
+                 \big|(1-(sz)^H)(1-(sw)^H)\big|^{2(d+1)},
+                             \qquad H=A_j N
+\]
+for a sufficiently large integer \(A_j\).
+The geometric sum identity makes the result polynomial
+of degree at most \(B_j N\) for a fixed \(B_j\).
+As \(s^H\le e^{-A_j}\), the factor is uniformly as close
+to one as needed. Normalize the integral to obtain (7).
+
+The linear degree bound is useful here because the final
+Fourier estimates are measured in terms of the degree.
+
+\newpage
+\pdfbookmark[1]{The centers}{centers}
+\sect{04\quad ONE SCALE, CONTINUED}{An array over the product coordinate}
+Set \(M=\lfloor N/j^7\rfloor\) and \(D=B_j N\).
+Choose an integer
+\[
+                 R\ge 12 B_j(j^7+2^j j^2)
+\]
+and a power of two \(T>5B_j j^7\), both fixed before \(N\).
+For all sufficiently large \(N\) choose a multiple \(Q\)
+of \(R+1\) in \([2D+1,3D]\) and use \(E,c\) from (6).
+With \(u\in E,\ 0\le v<M\), take the following centers
+in \(\TT\):
+\[
+       t=\ex\big((v+c(u)/T)/M\big),\qquad
+             \xi=(t,\ex(u/Q)/t).
+\]
+Use \(\av_\xi\) for their uniform average.
+
+In normalized circle distances and their maximum on
+\(\TT\), the centers are separated by at least
+\(d_j=j^6/N\). On the same product fiber this follows
+from \(1/M\). On different fibers the product angles
+are separated by at least \(R/Q\ge 2d_j\), so one
+coordinate is separated by at least \(d_j\).
+Also \(|E|\le Q/R\), so
+\[
+                         j|E|/N\le 2^{-j}.                       \tag{8}
+\]
+
+\lbl{The Fourier sums.}
+The average of \(\xi_1^k\xi_2^l\) vanishes unless
+\(k-l=M a\) for some integer \(a\), in which case it equals
+\[
+               \frac1{|E|}\sum_{u\in E}
+                      \ex\big(lu/Q+a c(u)/T\big).
+\]
+If \(|k|,|l|\le D\) then \(|l|<Q,\ |a|\le 2D/M<T\)
+for all sufficiently large \(N\). Therefore except for
+the constant frequency the absolute average is at most
+\(C_j/\sqrt D\) by (6). This includes both coordinate axes.
+The number of diagonals intersecting the frequency square
+is bounded by \(1+4D/M\le C_j\).
+
+\newpage
+\pdfbookmark[1]{Correcting the marginals}{marginals}
+\sect{04\quad ONE SCALE, CONTINUED}{The final weight at this scale}
+Let
+\[
+ H(z,w)=\av_\xi U_0(\bar\xi_1 z,\bar\xi_2 w),\qquad
+     H_z(z)=\int_\T H(z,w)\dd m(w),\quad
+     H_w(w)=\int_\T H(z,w)\dd m(z).
+\]
+The Fourier coefficients are those of \(U_0\) multiplied
+by the conjugate averages on page 8. Since \(U_0\) is a
+probability density, (3) holds for \(H\) with \(C_j\)
+in place of \(\omega(D)\). In particular
+\[
+         \supnorm{H_z-1}+\supnorm{H_w-1}\le C_j/\sqrt D .
+\]
+
+There is also a bound \(\supnorm H\le C_j\).
+In fact (7) and the Poisson formula give for each rotated
+density the bound
+\[
+       \frac{C_j N^2}
+       {(1+N\ds(z,\xi_1))^2(1+N\ds(w,\xi_2))^2}.
+\]
+Partition each circle into intervals of length \(1/N\).
+Each resulting box contains at most one center by separation.
+The product of the two summable series bounds the sum by
+\(C_j N^2\). There are \(M|E|\ge c_j N^2\) centers by
+(6), giving the bound for \(H\).
+
+Now set
+\[
+          W_j=(1-1/j)(H-H_z-H_w+2)+1/j .
+\]
+It has integral one and both marginals equal to one.
+For sufficiently large \(N\),
+\[
+   W_j\ge(1-1/j)H+1/(2j)
+       \ge(1-1/j)^2\av_\xi U(\bar\xi_1 z,\bar\xi_2 w)+1/(2j).
+                                                                    \tag{9}
+\]
+Only axis coefficients were removed, and all the other
+nonconstant coefficients were multiplied by \(1-1/j\).
+Choose \(N=N_j\) sufficiently large that (2)--(3) and the
+diagonal count hold with the prescribed \(\omega(D_j)\).
+Require \(D_j=B_j N_j\) strictly increasing and
+\(N_j\ge 2^j N_{j-1}\) after the first step.
+
+\newpage
+\pdfbookmark[0]{The generator and change of variables}{generator}
+\sect{05\quad THEOREM D}{One singular inner function for the sequence}
+Indicate scale-dependent sets and integers by \(E_j,Q_j\).
+Let \(\Xi_j\) be the full set of centers at scale \(j\).
+For \(\xi\in\Xi_j\) put
+\[
+     A_{j,\xi}(x,y)=
+          \big(\xi_1 L_{s_j}(x),\xi_2 L_{s_j}(y)\big),
+                     \qquad s_j=1-1/N_j.
+\]
+These are automorphisms. Write \(h(z,w)=b(zw)\), where
+\[
+    b(t)=\exp\left(-\sum_j\frac j{N_j}\sum_{u\in E_j}
+                \frac{\ex(u/Q_j)+t}{\ex(u/Q_j)-t}\right).
+\]
+It is a disk singular inner function for a finite positive
+atomic measure by (8). At every compact \(K\subset\sq\),
+uniformly in \(X\in K\) and in \(\xi\in\Xi_j\),
+\[
+                          h(A_{j,\xi}(X))\longrightarrow0.       \tag{10}
+\]
+In fact if \(t\) is the product of the two coordinates
+of \(A_{j,\xi}(X)\), then
+\(1-|t|\ge c_K/N_j\) and
+\(|t-\xi_1\xi_2|\le C_K/N_j\) from the automorphism formula.
+The product \(\xi_1\xi_2\) is one of the atoms at this scale.
+Its Poisson kernel is at least \(c'_K N_j\), so
+\(|b(t)|\le e^{-c'_K j}\).
+
+\lbl{The second requirement.}
+We also need one holomorphic map \(\Phi:\sq\to\sq\) with
+\[
+             \Phi\circ A_{j,\xi}\ \longrightarrow\ \id
+              \quad\text{locally uniformly, uniformly in }\xi .
+                                                                    \tag{11}
+\]
+We include the construction next. Only the separation of
+the centers and the growth of the \(N_j\)'s enter this step.
+The map and the singular generator are both independent of
+the row used later in (1).
+
+\newpage
+\pdfbookmark[1]{Analytic weights}{weightsphi}
+\sect{05\quad THE CHANGE OF VARIABLES}{An analytic weight at a center}
+For a fixed \(j,\xi\), \(Z=(z,w)\in\sq\), put
+\[
+ \begin{gathered}
+  a=1-\bar\xi_1 z,\quad c=1-\bar\xi_2 w,\quad
+       \rho=j/N_j,\quad R_0=j^4/N_j,\quad d=\max(|a|,|c|),\\
+  V=\frac{\rho}{\rho+a+c+\sqrt a\sqrt c},\qquad
+  P_{j,\xi}=V
+       \left(\frac{R_0}{R_0+a}\right)^4
+       \left(\frac{R_0}{R_0+c}\right)^4 .
+ \end{gathered}
+\]
+Take principal square roots. The real part of
+\(a+c+\sqrt a\sqrt c\) is nonnegative, hence
+\(|V|^2\le\re V\) and \(|V|^2+|1-V|^2\le1\).
+Also \(|V|\le C\rho/(\rho+d)\). To see this normalize
+\(\rho+d=1\) and pass to the compact set with nonnegative
+real parts and \(\rho\ge0\). A vanishing denominator would
+force \(\rho=0\) and \(a,c\) purely imaginary. For opposite
+nonzero signs the square root product has positive real
+part. In all other cases the imaginary parts cannot cancel.
+
+The product of the last two factors of \(P_{j,\xi}\) has
+modulus at most one and differs from one by at most
+\(C\min(1,d/R_0)\). We obtain
+\[
+        |P_{j,\xi}-V|\le C j^{-3},\qquad
+        |P_{j,\xi}|\le C\min(1,(R_0/d)^4).                      \tag{12}
+\]
+Take a center closest to the pair of arguments of \(Z\),
+choosing arguments at zero arbitrarily. The sum of the
+absolute weights of all the other centers is at most
+\[
+        C\sum_{l\ge0}2^{2l}(R_0/(2^l d_j))^4\le Cj^{-8}.
+\]
+Indeed other centers have distance at least \(d_j/2\),
+and a ball of radius \(2^l d_j\) contains \(O(2^{2l})\)
+centers by separation. The quantity \(d\) dominates
+a fixed multiple of the angular distance at all radii.
+
+\newpage
+\pdfbookmark[1]{A single map}{phi}
+\sect{05\quad THE CHANGE OF VARIABLES, CONTINUED}{Combining all the scales}
+Set \(S_j=\sum_{\xi\in\Xi_j}P_{j,\xi}\).
+The bounds on the nearest center and on the sum over the
+rest imply
+\[
+            \sum_\xi|P_{j,\xi}|^2+|1-S_j|^2\le1+\epsilon_j ,
+                    \qquad\epsilon_j=C_0 j^{-3}
+\]
+for an absolute \(C_0\).
+Let \(p_{j,\xi}=P_{j,\xi}/(1+\epsilon_j)\)
+and \(q_j=(1-S_j)/(1+\epsilon_j)\).
+Then \(\sum_\xi|p_{j,\xi}|^2\le1-|q_j|^2\). Define
+\[
+       \theta_{j,\xi}=p_{j,\xi}^2\prod_{k>j}q_k^2,\qquad
+       \Phi(Z)=\sum_{j,\xi}\theta_{j,\xi}(Z)\,
+                                      A_{j,\xi}^{-1}(Z).
+\]
+On compact subsets the sum of \(|P_{j,\xi}|\) at scale \(j\)
+is at most \(C_K j/N_j+Cj^{-8}\), using the estimate for
+\(V\) and the separation estimate. Thus the products and
+the series converge locally uniformly.
+Telescoping gives \(\sum_{j,\xi}|\theta_{j,\xi}|\le1\).
+The map takes values in the open bidisk, since at a fixed
+point every inverse automorphism does, including any one
+having a nonzero weight there.
+
+At \(Z=A_{j,\xi}(X)\), with \(X\) in a fixed compact set,
+the indicated center is closest for all large \(j\).
+Here \(d\le C_K/N_j\), so \(p_{j,\xi}(Z)\to1\).
+The distance from each coordinate to the circle is at
+least \(c_K/N_j\). Therefore
+\[
+     \sum_{k>j}|1-q_k(Z)|
+         \le C_K\sum_{k>j}(k N_j/N_k+k^{-3})\longrightarrow0 .
+\]
+It follows that \(\theta_{j,\xi}(Z)\to1\) and the sum of
+the other absolute weights tends to zero. This proves
+(11) with the stated uniformity. \done
+
+\newpage
+\pdfbookmark[0]{Proof of the identity}{proof}
+\sect{06\quad PROOF OF THEOREM 1}{Selecting one copy at each scale}
+Fix the bounded holomorphic row \(F\) and write
+\(G=(h,F\circ\Phi)\).
+If \(F\) has a bounded inverse, compose the inverse with
+\(\Phi\) and add a zero first entry. Since \(W_j\dd m\)
+is a probability, this proves
+\(\costw(G,W_j)\le\cost(F)\), which also holds trivially
+when the latter cost is infinite.
+
+Fix a particular \(P\in\pl\) and consider indices with
+\(P_j=P\). We claim
+\[
+              \liminf_{\{j:P_j=P\}}\costw(G,W_j)
+                                           \ge\costw(F,P).        \tag{13}
+\]
+If the left side is infinite this is automatic. Otherwise
+pass to a subsequence on which the costs tend to the finite
+lower limit \(B\), and take Hardy space columns \(Y_j\)
+solving \(G Y_j=1\) with weighted norms tending to \(B\).
+
+For every single automorphism, composition on Hardy space
+is bounded, since the transformed boundary measure has
+a bounded density. The change of variables for boundary
+values follows by polynomial approximation in Hardy norm.
+Consequently (9) gives
+\[
+   (1-1/j)^2 \av_{\xi\in\Xi_j}
+       \int |Y_j\circ A_{j,\xi}|^2 P\dd m
+                         \le \int |Y_j|^2 W_j\dd m .             \tag{14}
+\]
+Choose a center \(\xi_j\) giving at most the average on
+the left. The composed columns have uniformly bounded
+ordinary Hardy norms since \(P\) is fixed and strictly
+positive. A subsequence converges weakly to a column
+\((V,U)^{\mathsf T}\) with weighted norm at most \(B\),
+by weak lower semicontinuity. The first component here
+is scalar and the rest form a column of length \(m\).
+
+\newpage
+\pdfbookmark[1]{The limit}{limit}
+\sect{06\quad COMPLETION AND A BOUND}{What the Fourier decay can give directly}
+Point evaluations are continuous on \(\hh\). At every
+point of the open bidisk pass to the limit in the
+composed equations, using both (10) and (11). The term
+involving \(h\) tends to zero and the others give \(FU=1\).
+Thus \(\costw(F,P)\le B\), proving (13).
+Since every test occurs infinitely often, (5) proves (1).
+Dropping the added entry only increases the weighted cost,
+and the same upper bound by composition applies. \done
+
+\lbl{The scale of (3).}
+Suppose \(W\) is a probability density of degree at most
+\(D\) in each variable with the row sums in (3) bounded
+by \(L/\sqrt D\) for \(L\ge1\).
+By Parseval,
+\[
+            \n W_2^2\le1+(2D+1)L^2/D .
+\]
+For normalized corona data \(\delta\le |G|\le1\),
+the ordinary \(H^p\) estimate on the bidisk gives
+a solution \(Y\) of \(GY=1\) with
+\(\n Y_p\le C_{\delta,m} p\), \(p\ge4\).
+One direct proof uses the two bounded one-variable inverses
+and their bounded exterior correction in Section 2 of
+\emph{Fourier subspaces and the bidisk corona problem}.
+Split the correction by the Riesz projection in the
+first variable. Its negative part is analytic in the
+second variable by the support condition there.
+The two formulas for the solution agree by contraction,
+and the one-variable projection costs \(O(p)\) in \(L^p\).
+
+By H\"older and interpolation between \(1\) and \(2\),
+\[
+    \costw(G,W)\le \n Y_p\n W_{p/(p-2)}^{1/2}
+                   \le C_{\delta,m} p (C L)^{2/p}.
+\]
+Choosing \(p=4+2\log L\) gives \(C'_{\delta,m}(1+\log L)\).
+In particular a fixed \(L\) gives an unconditional bound.
+Theorem 1 allows every prescribed slowly diverging \(L\).
+The estimate above retains a dependence on it and therefore
+leaves the required uniformity unresolved.
+\end{document}
