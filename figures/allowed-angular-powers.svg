@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 138" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Figure 12.1.1. Angular powers in a fixed residue</title><desc id="desc">The colored squares mark the powers from zero through the slot index. Multiplication by an analytic function of the first coordinate may raise the slot.</desc>
+<rect x="0" y="0" width="472" height="138" fill="#ffffff"/>
+<rect x="0" y="0.4" width="472" height="0.6" fill="#b4c7c9"/>
+<rect x="0" y="137.4" width="472" height="0.6" fill="#b4c7c9"/>
+<rect x="232" y="15" width="0.8" height="108" fill="#b4c7c9"/>
+<text x="12" y="22" font-size="11" font-weight="700" fill="#0c3247">Admissible angular powers</text>
+<text x="12" y="45" font-size="10" font-weight="700" fill="#0c3247">k</text>
+<text x="12" y="127" font-size="10" font-weight="700" fill="#0c3247">Slot n</text>
+<rect x="52" y="33" width="16" height="80" fill="#ebf1f2"/>
+<text x="57.5" y="127" font-size="9" font-weight="400" fill="#445c6b">0</text>
+<rect x="57.5" y="105.5" width="5" height="5" fill="#00675f"/>
+<text x="38" y="111" font-size="9" font-weight="400" fill="#445c6b">0</text>
+<rect x="58.7" y="96.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<text x="38" y="101" font-size="9" font-weight="400" fill="#445c6b">1</text>
+<rect x="58.7" y="86.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<text x="38" y="91" font-size="9" font-weight="400" fill="#445c6b">2</text>
+<rect x="58.7" y="76.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<text x="38" y="81" font-size="9" font-weight="400" fill="#445c6b">3</text>
+<rect x="58.7" y="66.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<text x="38" y="71" font-size="9" font-weight="400" fill="#445c6b">4</text>
+<rect x="58.7" y="56.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<text x="38" y="61" font-size="9" font-weight="400" fill="#445c6b">5</text>
+<rect x="58.7" y="46.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<text x="38" y="51" font-size="9" font-weight="400" fill="#445c6b">6</text>
+<rect x="58.7" y="36.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<text x="38" y="41" font-size="9" font-weight="400" fill="#445c6b">7</text>
+<rect x="73" y="33" width="16" height="80" fill="#ebf1f2"/>
+<text x="78.5" y="127" font-size="9" font-weight="400" fill="#445c6b">1</text>
+<rect x="78.5" y="105.5" width="5" height="5" fill="#00675f"/>
+<rect x="78.5" y="95.5" width="5" height="5" fill="#00675f"/>
+<rect x="79.7" y="86.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="79.7" y="76.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="79.7" y="66.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="79.7" y="56.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="79.7" y="46.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="79.7" y="36.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="94" y="33" width="16" height="80" fill="#ebf1f2"/>
+<text x="99.5" y="127" font-size="9" font-weight="400" fill="#445c6b">2</text>
+<rect x="99.5" y="105.5" width="5" height="5" fill="#00675f"/>
+<rect x="99.5" y="95.5" width="5" height="5" fill="#00675f"/>
+<rect x="99.5" y="85.5" width="5" height="5" fill="#00675f"/>
+<rect x="100.7" y="76.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="100.7" y="66.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="100.7" y="56.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="100.7" y="46.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="100.7" y="36.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="115" y="33" width="16" height="80" fill="#ebf1f2"/>
+<text x="120.5" y="127" font-size="9" font-weight="400" fill="#445c6b">3</text>
+<rect x="120.5" y="105.5" width="5" height="5" fill="#00675f"/>
+<rect x="120.5" y="95.5" width="5" height="5" fill="#00675f"/>
+<rect x="120.5" y="85.5" width="5" height="5" fill="#00675f"/>
+<rect x="120.5" y="75.5" width="5" height="5" fill="#00675f"/>
+<rect x="121.7" y="66.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="121.7" y="56.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="121.7" y="46.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="121.7" y="36.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="136" y="33" width="16" height="80" fill="#ebf1f2"/>
+<text x="141.5" y="127" font-size="9" font-weight="400" fill="#445c6b">4</text>
+<rect x="141.5" y="105.5" width="5" height="5" fill="#00675f"/>
+<rect x="141.5" y="95.5" width="5" height="5" fill="#00675f"/>
+<rect x="141.5" y="85.5" width="5" height="5" fill="#00675f"/>
+<rect x="141.5" y="75.5" width="5" height="5" fill="#00675f"/>
+<rect x="141.5" y="65.5" width="5" height="5" fill="#00675f"/>
+<rect x="142.7" y="56.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="142.7" y="46.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="142.7" y="36.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="157" y="33" width="16" height="80" fill="#ebf1f2"/>
+<text x="162.5" y="127" font-size="9" font-weight="400" fill="#445c6b">5</text>
+<rect x="162.5" y="105.5" width="5" height="5" fill="#00675f"/>
+<rect x="162.5" y="95.5" width="5" height="5" fill="#00675f"/>
+<rect x="162.5" y="85.5" width="5" height="5" fill="#00675f"/>
+<rect x="162.5" y="75.5" width="5" height="5" fill="#00675f"/>
+<rect x="162.5" y="65.5" width="5" height="5" fill="#00675f"/>
+<rect x="162.5" y="55.5" width="5" height="5" fill="#00675f"/>
+<rect x="163.7" y="46.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="163.7" y="36.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="178" y="33" width="16" height="80" fill="#ebf1f2"/>
+<text x="183.5" y="127" font-size="9" font-weight="400" fill="#445c6b">6</text>
+<rect x="183.5" y="105.5" width="5" height="5" fill="#00675f"/>
+<rect x="183.5" y="95.5" width="5" height="5" fill="#00675f"/>
+<rect x="183.5" y="85.5" width="5" height="5" fill="#00675f"/>
+<rect x="183.5" y="75.5" width="5" height="5" fill="#00675f"/>
+<rect x="183.5" y="65.5" width="5" height="5" fill="#00675f"/>
+<rect x="183.5" y="55.5" width="5" height="5" fill="#00675f"/>
+<rect x="183.5" y="45.5" width="5" height="5" fill="#00675f"/>
+<rect x="184.7" y="36.7" width="2.6" height="2.6" fill="#aabbc0"/>
+<rect x="199" y="33" width="16" height="80" fill="#ebf1f2"/>
+<text x="204.5" y="127" font-size="9" font-weight="400" fill="#445c6b">7</text>
+<rect x="204.5" y="105.5" width="5" height="5" fill="#00675f"/>
+<rect x="204.5" y="95.5" width="5" height="5" fill="#00675f"/>
+<rect x="204.5" y="85.5" width="5" height="5" fill="#00675f"/>
+<rect x="204.5" y="75.5" width="5" height="5" fill="#00675f"/>
+<rect x="204.5" y="65.5" width="5" height="5" fill="#00675f"/>
+<rect x="204.5" y="55.5" width="5" height="5" fill="#00675f"/>
+<rect x="204.5" y="45.5" width="5" height="5" fill="#00675f"/>
+<rect x="204.5" y="35.5" width="5" height="5" fill="#00675f"/>
+<text x="248" y="32" font-size="11" font-weight="700" fill="#0c3247">First occurrence</text>
+<text x="248" y="52" font-size="10" font-weight="400" fill="#445c6b">Angular degree k first occurs in slot k.</text>
+<text x="248" y="67" font-size="10" font-weight="400" fill="#445c6b">A factor analytic in z can raise the slot.</text>
+<text x="248" y="89" font-size="10" font-weight="700" fill="#00675f">The two frequency signs</text>
+<text x="248" y="107" font-size="10" font-weight="400" fill="#445c6b">Low powers of w leave room above k.</text>
+<text x="248" y="121" font-size="10" font-weight="400" fill="#445c6b">High powers pay for negative frequencies.</text>
+</svg>

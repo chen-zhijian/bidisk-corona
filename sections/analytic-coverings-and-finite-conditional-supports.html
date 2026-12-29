@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>§11.2 Analytic coverings and finite conditional supports · The bidisk corona problem</title>
+<meta name="description" content="Analytic coverings and finite conditional supports. Semigroup curves and concentrated measures. Approximation and weighted division.">
+<meta property="og:title" content="§11.2 Analytic coverings and finite conditional supports · The bidisk corona problem">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Analytic coverings and finite conditional supports. Semigroup curves and concentrated measures. Approximation and weighted division.">
+<link rel="canonical" href="https://chen-zhijian.github.io/bidisk-corona/sections/analytic-coverings-and-finite-conditional-supports.html">
+<link rel="icon" type="image/svg+xml" href="../assets/bidisk.svg">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/monograph.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/reading.js"></script>
+</head>
+<body class="sectionpage">
+<a href="#main" class="skipper">Skip to main text</a>
+<header class="mast"><div class="wrap"><a class="brand" href="../index.html" aria-label="The bidisk corona problem, home"><img width="38" height="38" src="../assets/bidisk.svg" alt=""><span>Bidisk corona</span></a><nav aria-label="Primary"><a href="../index.html#contents">Contents</a><a href="../results.html">Results</a><a href="the-uniform-bound-and-tests-for-failure.html">Open problems</a><a href="../bibliography.html">Bibliography</a><a href="../downloads.html">Downloads</a></nav></div></header>
+<main class="wrap" id="main">
+<aside class="rail"><details open><summary>In this section</summary><nav aria-label="Section contents"><ul><li><a class="xref" href="#theorem-a-uniform-theorem-for-moving-finite-fibers" title="A uniform theorem for moving finite fibers"><b>Theorem 11.2.1</b> A uniform theorem for moving finite fibers</a></li></ul><h3>Subsections</h3><ul><li><a href="#subsection-analytic-coverings-and-finite-conditional-supports-the-precise-target">(i) The precise target</a></li><li><a href="#subsection-analytic-coverings-and-finite-conditional-supports-a-uniform-theorem-for-moving-finite-fibers">(ii) A uniform theorem for moving finite fibers</a></li><li><a href="#subsection-analytic-coverings-and-finite-conditional-supports-recover-the-analytic-covering-from-the-moments">(iii) Recover the analytic covering from the moments</a></li><li><a href="#subsection-analytic-coverings-and-finite-conditional-supports-a-weaker-division-problem-that-admits-a-green-estimate">(iv) A weaker division problem that admits a Green estimate</a></li><li><a href="#subsection-analytic-coverings-and-finite-conditional-supports-construct-a-bounded-laurent-column-on-the-support">(v) Construct a bounded Laurent column on the support</a></li><li><a href="#subsection-analytic-coverings-and-finite-conditional-supports-remove-the-negative-powers">(vi) Remove the negative powers</a></li><li><a href="#subsection-analytic-coverings-and-finite-conditional-supports-a-further-improvement-for-concentrated-weights">(vii) A further improvement for concentrated weights</a></li><li><a href="#subsection-analytic-coverings-and-finite-conditional-supports-why-the-general-measure-problem-remains">(viii) Why the general measure problem remains</a></li><li><a href="#subsection-analytic-coverings-and-finite-conditional-supports-what-happens-at">(ix) What happens at S_z=1</a></li><li><a href="#subsection-analytic-coverings-and-finite-conditional-supports-sufficient-conditions-for-unrestricted-approximation">(x) Sufficient conditions for unrestricted approximation</a></li></ul><h3>In chapter 11</h3><ul><li><a href="reduction-to-moving-fibers.html">11.1 &ensp;Reduction to moving fibers</a></li><li><a class="selected" href="analytic-coverings-and-finite-conditional-supports.html">11.2 &ensp;Analytic coverings and finite conditional supports</a></li><li><a href="monomial-curves-and-the-inverse-radius.html">11.3 &ensp;Monomial curves and the inverse radius</a></li><li><a href="the-sampling-inequality-and-grouped-tests.html">11.4 &ensp;The sampling inequality and grouped tests</a></li><li><a href="moving-weights-and-exact-hardy-solutions.html">11.5 &ensp;Moving weights and exact Hardy solutions</a></li><li><a href="fixed-scales-and-stopping-arcs.html">11.6 &ensp;Fixed scales and stopping arcs</a></li></ul><h3>Related sections</h3><ul><li><a href="conditional-variance-and-the-half-radius-threshold.html">§2.6 &nbsp;Conditional variance and the half-radius threshold</a></li><li><a href="projection-duality-and-the-sharp-power-estimate.html">§2.8 &nbsp;Projection duality and the sharp power estimate</a></li><li><a href="fourier-subspaces-and-finite-sections.html">§22.1 &nbsp;Fourier subspaces and finite sections</a></li><li><a href="reduction-to-moving-fibers.html">§11.1 &nbsp;Reduction to moving fibers</a></li><li><a href="uniform-matrix-inverses-on-branched-covers.html">§30.3 &nbsp;Uniform matrix inverses on branched covers</a></li></ul></nav></details><a class="return" href="#main">Back to top ↑</a></aside>
+<article class="paper"><nav aria-label="Breadcrumb" class="crumb"><a href="../volumes/weighted-division.html">Volume III</a><span>/</span><a href="../volumes/weighted-division.html#chapter-semigroup-curves-and-concentrated-measures">Chapter 11 &ensp;Semigroup curves and concentrated measures</a></nav>
+<h1 id="section-analytic-coverings-and-finite-conditional-supports"><span class="headnum">§11.2</span> Analytic coverings and finite conditional supports</h1>
+<div class="booktabs"><a class="download" href="../books/weighted-division.pdf#page=20">PDF · p. 20</a><a class="download" href="../books/weighted-division.tex" download>LaTeX</a><a class="download" href="../chapters/semigroup-curves-and-concentrated-measures.md" download>Chapter in Markdown</a></div>
+<div class="lead abstract"><p>Finite conditional supports lead to a covering argument in which counting and mass enter separately. The local count bound and the bound on individual masses give an exact column in the weighted analytic closure. The proof identifies where loss of either bound affects the construction.</p></div>
+
+<h2 class="part" id="subsection-analytic-coverings-and-finite-conditional-supports-the-precise-target"><a class="partno" href="#subsection-analytic-coverings-and-finite-conditional-supports-the-precise-target" aria-label="§11.2(i)">(i)</a> The precise target</h2>
+<p>Fix <span class="math">m</span> and <span class="math">0&lt;\delta&lt;1</span>. Write <span class="math">A=A(\mathbb D^2)</span>, and assume throughout that <span class="display"><span class="math block">F\in A^{1\times m},\qquad \delta\le |F|\le1.</span></span> Recall that <span class="display"><span class="math block">\mathcal P_z=
+\left\{\nu\in\operatorname{Prob}(\mathbb T^2):
+\int zf\,d\nu=0\quad(f\in A)\right\}.</span></span></p>
+<p>Each such measure has a disintegration <span class="display"><span class="math block">d\nu(\zeta,w)=dm(\zeta)\,d\nu_\zeta(w)</span></span> in which the conditional moments <span class="display"><span class="math block">a_k(\zeta)=\int w^k\,d\nu_\zeta(w)</span></span> are boundary values of bounded analytic functions.</p>
+<p>The desired approximation lemma is <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-the-precise-target"><span class="math block">\boxed{
+\lim_{K\to\infty}
+\sup_{F\ {\rm admissible},\ \nu\in\mathcal P_z}
+\inf_{\substack{G\in A^m\\\|G\|_{L^2(\nu)}\le K}}
+\|1-FG\|_{L^2(\nu)}=0.
+}</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-the-precise-target" aria-label="Equation 11.2.1">(11.2.1)</a></span></p>
+<p>See <a class="xref" href="conditional-variance-and-the-half-radius-threshold.html#subsection-conditional-variance-and-the-half-radius-testing-fewer-measures" title="Testing fewer measures">§2.6(vii)</a> and <a class="xref" href="projection-duality-and-the-sharp-power-estimate.html#section-projection-duality-and-the-sharp-power-estimate" title="Projection duality and the sharp power estimate">§2.8</a> for the two approximation costs.</p>
+<h2 class="part" id="subsection-analytic-coverings-and-finite-conditional-supports-a-uniform-theorem-for-moving-finite-fibers"><a class="partno" href="#subsection-analytic-coverings-and-finite-conditional-supports-a-uniform-theorem-for-moving-finite-fibers" aria-label="§11.2(ii)">(ii)</a> A uniform theorem for moving finite fibers</h2>
+<p>Here is the principal partial result.</p>
+<p><span id="theorem-a-uniform-theorem-for-moving-finite-fibers" class="statement embedded established" role="heading" aria-level="3"><a class="number" href="#theorem-a-uniform-theorem-for-moving-finite-fibers" title="A uniform theorem for moving finite fibers">Theorem 11.2.1</a></span> Suppose <span class="math">\nu\in\mathcal P_z</span> and, almost everywhere, <span class="display"><span class="math block">\nu_\zeta=\sum_{i=1}^{N}p_i(\zeta)\delta_{\lambda_i(\zeta)},
+\qquad \lambda_i(\zeta)\in\mathbb T,</span></span> where the support points are distinct. Assume that</p>
+<ul>
+<li>every arc of normalized length <span class="math">1/N</span> contains at most <span class="math">B</span> support points,</li>
+<li><span class="math">p_i(\zeta)\le A_0/N</span>.</li>
+</ul>
+<p>Then there exists <span class="display"><span class="math block">G\in\mathcal H_\nu^m,\qquad
+\mathcal H_\nu=\overline A^{\,L^2(\nu)},</span></span> such that <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-a-uniform-theorem-for-moving-finite"><span class="math block">\boxed{
+FG=1,\qquad
+\|G\|_{L^2(\nu)}
+\le C_{\delta,m,B}\sqrt{A_0}.
+}</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-a-uniform-theorem-for-moving-finite" aria-label="Equation 11.2.2">(11.2.2)</a></span></p>
+<p>The constant is independent of <span class="math">N</span>. The roots need not admit global analytic labels. Arbitrarily close roots are allowed, subject to the counting assumption.</p>
+<p>In particular, <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-the-precise-target" title="Analytic coverings and finite conditional supports">(11.2.1)</a> holds uniformly on this class, by approximating <span class="math">G</span> in <span class="math">\mathcal H_\nu^m</span> with algebra columns.</p>
+<h2 class="part" id="subsection-analytic-coverings-and-finite-conditional-supports-recover-the-analytic-covering-from-the-moments"><a class="partno" href="#subsection-analytic-coverings-and-finite-conditional-supports-recover-the-analytic-covering-from-the-moments" aria-label="§11.2(iii)">(iii)</a> Recover the analytic covering from the moments</h2>
+<p>Consider the Hankel determinant <span class="display"><span class="math block">D_N(z)=\det(a_{j+k}(z))_{0\le j,k&lt;N}.</span></span></p>
+<p>On the boundary this determinant is the product of the <span class="math">N</span> weights and the square of the Vandermonde determinant. It is therefore nonzero almost everywhere.</p>
+<p>Solve the recurrence <span class="display"><span class="math block">a_{\ell+N}+\sum_{j=0}^{N-1}c_j a_{\ell+j}=0</span></span> first for <span class="math">0\le\ell&lt;N</span>, by Cramer&#x27;s rule. The other recurrences follow by boundary uniqueness after clearing the denominator.</p>
+<p>The resulting coefficients are initially meromorphic. To remove the possible poles, fix a point where <span class="math">D_N\ne0</span> and consider the vectors <span class="display"><span class="math block">v_\ell=(a_\ell,\ldots,a_{\ell+N-1})^t.</span></span></p>
+<p>The companion matrix takes <span class="math">v_\ell</span> to <span class="math">v_{\ell+1}</span>. The first <span class="math">N</span> vectors form a basis, and every <span class="math">v_\ell</span> is bounded. Consequently every eigenvalue of the companion matrix has modulus at most one.</p>
+<p>The elementary symmetric functions of those eigenvalues are bounded, so the possible poles of the <span class="math">c_j</span> are removable.</p>
+<p>We obtain a monic polynomial <span class="display"><span class="math block">P(z,w)=w^N+\sum_{j=0}^{N-1}c_j(z)w^j</span></span> with bounded analytic coefficients, all roots in <span class="math">\overline{\mathbb D}</span>, and boundary roots exactly <span class="math">\lambda_i(\zeta)</span>.</p>
+<p>This supplies the analytic structure required below, including when the original conditional weights vary.</p>
+<h2 class="part" id="subsection-analytic-coverings-and-finite-conditional-supports-a-weaker-division-problem-that-admits-a-green-estimate"><a class="partno" href="#subsection-analytic-coverings-and-finite-conditional-supports-a-weaker-division-problem-that-admits-a-green-estimate" aria-label="§11.2(iv)">(iv)</a> A weaker division problem that admits a Green estimate</h2>
+<p>Temporarily give the roots equal weights. More generally, for <span class="math">1\le k\le B</span>, take the measure <span class="math">\tau_k</span> obtained by summing over the ordered distinct <span class="math">k</span>-tuples of roots and integrating in <span class="math">\zeta</span>. Use counting measure on the tuples.</p>
+<p>Define <span class="display"><span class="math block">\mathcal H_{*,k}
+=
+\left\{g\in L^2(\tau_k):
+\int zg f\,d\tau_k=0
+\quad\text{for every analytic polynomial }f
+\right\}.</span></span></p>
+<p>This space is larger than the ordinary analytic closure. Its useful feature is that, for <span class="math">g\in\mathcal H_{*,k}</span>, each expression <span class="display"><span class="math block">\sum_I g_I(\zeta)
+       \lambda_{i_1}(\zeta)^{a_1}\cdots
+       \lambda_{i_k}(\zeta)^{a_k}</span></span> is analytic in the first variable, in the Hardy-space sense.</p>
+<p>Write <span class="display"><span class="math block">F_I(z)=
+F(z,\lambda_{i_1}(z))\otimes\cdots\otimes
+F(z,\lambda_{i_k}(z)).</span></span></p>
+<p>The following auxiliary division estimate will be used. For analytic input <span class="math">h</span> on the tuple covering, there is a column <span class="math">g\in\mathcal H_{*,k}^{m^k}</span> satisfying <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-a-weaker-division-problem-that-admits"><span class="math block">F_Ig_I=h_I,\qquad
+\|g\|_{L^2(\tau_k)}
+\le C_{\delta,m,k}\|h\|_{L^2(\tau_k)}.</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-a-weaker-division-problem-that-admits" aria-label="Equation 11.2.3">(11.2.3)</a></span></p>
+<p>The important point is uniformity over the degree and branching of the covering.</p>
+<p>Here is the Green argument. On each regular sheet write <span class="math">f=F_I</span>, and put <span class="display"><span class="math block">\Phi=\frac{f^*}{ff^*},\qquad
+\Pi=I-\Phi f.</span></span> For an analytic test column <span class="math">u</span> divisible by <span class="math">z</span>, set <span class="display"><span class="math block">\xi=\Pi\bar u.</span></span></p>
+<p>The one-dimensional curvature identities give <span class="display"><span class="math block">\partial\bar\partial|\xi|^2
+=
+|\bar\partial\xi|^2-|\partial\xi|^2,
+\qquad
+|\partial\xi|\le C_{\delta,k}|f&#x27;||\xi|.</span></span></p>
+<p>Applying Green&#x27;s identity to <span class="display"><span class="math block">e^{C|f|^2}|\xi|^2</span></span> with <span class="math">C</span> sufficiently large gives <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-a-weaker-division-problem-that-admits-2"><span class="math block">\int_{\mathbb D}\ell
+\sum_I\left(
+|f_I&#x27;|^2|\xi_I|^2+|\bar\partial\xi_I|^2
+\right)dA
+\le C_{\delta,k}\|\xi\|_2^2,</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-a-weaker-division-problem-that-admits-2" aria-label="Equation 11.2.4">(11.2.4)</a></span> where <span class="math">\ell(z)=\log(1/|z|^2)</span>.</p>
+<p>The same argument for <span class="math">h</span> controls <span class="display"><span class="math block">\int_{\mathbb D}\ell\sum_I
+\left(|h_I&#x27;|^2+|f_I&#x27;|^2|h_I|^2\right)dA.</span></span></p>
+<p>Since <span class="math">\bar\partial\Phi</span> takes values in <span class="math">\ker f</span>, differentiating the Green pairing and applying Cauchy–Schwarz now gives <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-a-weaker-division-problem-that-admits-3"><span class="math block">\left|\int \Phi h\cdot u\,d\tau_k\right|
+\le C_{\delta,k}\|h\|_2\|\Pi\bar u\|_2.</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-a-weaker-division-problem-that-admits-3" aria-label="Equation 11.2.5">(11.2.5)</a></span></p>
+<p><strong>Branch points cause no additional degree factor.</strong> The sums of the sheetwise quantities are single-valued and continuous there. In a local ramification coordinate, the derivatives have at worst an integrable fractional-power singularity. The boundary terms on circles shrinking to a collision tend to zero. One can first integrate on compact subdisks and then take radial limits.</p>
+<p>Hilbert-space duality applied to <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-a-weaker-division-problem-that-admits-3" title="Analytic coverings and finite conditional supports">(11.2.5)</a> produces a correction <span class="math">v\in\ker f</span> such that <span class="math">g=\Phi h-v</span> lies in <span class="math">\mathcal H_{*,k}^{m^k}</span>. This proves <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-a-weaker-division-problem-that-admits" title="Analytic coverings and finite conditional supports">(11.2.3)</a>.</p>
+<h2 class="part" id="subsection-analytic-coverings-and-finite-conditional-supports-construct-a-bounded-laurent-column-on-the-support"><a class="partno" href="#subsection-analytic-coverings-and-finite-conditional-supports-construct-a-bounded-laurent-column-on-the-support" aria-label="§11.2(v)">(v)</a> Construct a bounded Laurent column on the support</h2>
+<p>We apply <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-a-weaker-division-problem-that-admits" title="Analytic coverings and finite conditional supports">(11.2.3)</a>.</p>
+<p>There exist <span class="math">D\le C_{\delta,m,B}N</span> and a column <span class="math">Q</span> such that <span class="display"><span class="math block">w^D Q\ \text{is bounded and analytic},\qquad
+\|Q\|_\infty\le C_{\delta,m,B},</span></span> and <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on"><span class="math block">\boxed{
+|1-F(\zeta,\lambda_i(\zeta))
+       Q(\zeta,\lambda_i(\zeta))|
+\le\frac12
+}</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on" aria-label="Equation 11.2.6">(11.2.6)</a></span> at every conditional support point, almost everywhere in <span class="math">\zeta</span>.</p>
+<p>Here the negative powers of <span class="math">w</span> are permitted temporarily.</p>
+<p>Take <span class="math">d=\lceil MN\rceil</span>, where <span class="math">M</span> will be chosen sufficiently large, and use <span class="display"><span class="math block">L_i(w)=
+\left(\frac1d\sum_{a=0}^{d-1}
+                   (\lambda_i/w)^a\right)^2.</span></span></p>
+<p>On the unit circle, <span class="display"><span class="math block">|L_i(w)|\le
+\min\left(1,\frac{C}{d^2|w-\lambda_i|^2}\right).</span></span> The counting hypothesis implies <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on-2"><span class="math block">\sum_i|L_i(w)|\le C_B.</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on-2" aria-label="Equation 11.2.7">(11.2.7)</a></span></p>
+<p>Moreover, outside an arc of length <span class="math">1/N</span> centered at <span class="math">w</span>, the same sum is <span class="math">O_B(M^{-2})</span>.</p>
+<p>For an ordered distinct tuple <span class="math">I</span> of size <span class="math">k</span>, apply <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-a-weaker-division-problem-that-admits" title="Analytic coverings and finite conditional supports">(11.2.3)</a> simultaneously to the monomial inputs occurring in <span class="display"><span class="math block">\prod_{i\in I}L_i(w).</span></span></p>
+<p>The disk lifting argument used in <a class="xref" href="uniform-matrix-inverses-on-branched-covers.html#subsection-uniform-matrix-inverses-on-branched-covers-a-disk-multiplier-argument" title="A disk multiplier argument">§30.3(iii)</a> applies here. Indeed, multiplication by <span class="math">z</span> on <span class="math">\mathcal H_{*,k}</span> is a pure isometry. A vector belonging to all its positive powers would have every analytic moment identically zero, hence would vanish on the finite fibers.</p>
+<p>The resulting tuple columns <span class="math">g_I(w)</span> satisfy <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on-3"><span class="math block">F_Ig_I(w)=\prod_{i\in I}L_i(w),
+\qquad
+\sum_I|g_I(w)|^2\le C_{\delta,m,k,B}.</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on-3" aria-label="Equation 11.2.8">(11.2.8)</a></span></p>
+<p>The normalization in this estimate is important. Evaluating a polynomial of degree below <span class="math">2d</span> at the roots has norm at most <span class="math">C_B\sqrt d</span> for counting measure. The coefficient vector of <span class="math">L_i</span>, considered as a polynomial in <span class="math">\lambda_i</span>, has norm at most <span class="math">d^{-1/2}</span>. These factors cancel in each of the <span class="math">k</span> tensor coordinates.</p>
+<p>Expand the identity <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on-4"><span class="math block">\begin{aligned}
+F(z,w)U_I(w)
+={}&amp;F_Ig_I(w)\\
+&amp;-\left(\bigotimes_{i\in I}
+      [F(z,\lambda_i)-F(z,w)]\right)g_I(w).
+\end{aligned}</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on-4" aria-label="Equation 11.2.9">(11.2.9)</a></span> Each term of the difference defining <span class="math">U_I</span> contains a factor of <span class="math">F(z,w)</span>, so this expansion defines a column of norm at most <span class="math">2^k|g_I|</span>.</p>
+<p>At <span class="math">w=\lambda_j</span> with <span class="math">j\in I</span>, the second line of <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on-4" title="Analytic coverings and finite conditional supports">(11.2.9)</a> vanishes.</p>
+<p>Now put <span class="math">S_i=L_i^2</span>, and let <span class="math">e_s</span> denote an elementary symmetric polynomial. Define <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on-5"><span class="math block">Q=
+\sum_{k=1}^{\min(B,N)}\frac1{k!}
+\sum_{|I|=k}
+\left(\prod_{i\in I}L_i\right)
+\left(\sum_{s=0}^{B-k}(-1)^s
+e_s(S_l:l\notin I)\right)U_I.</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on-5" aria-label="Equation 11.2.10">(11.2.10)</a></span></p>
+<p>All sums here are over ordered distinct tuples. The moment condition defining <span class="math">\mathcal H_{*,k}</span> makes the coefficients analytic in <span class="math">z</span>. The negative degree in <span class="math">w</span> is at most <span class="math">4Bd</span>.</p>
+<p>At a root <span class="math">w=\lambda_j</span>, the terms containing <span class="math">j</span> contribute exactly one by inclusion–exclusion. For the remaining terms, the factor <span class="math">S_j=1</span> cancels all but the final elementary symmetric term. Every surviving product then involves <span class="math">B</span> distinct indices other than <span class="math">j</span>.</p>
+<p>At least one of those indices is outside the arc of length <span class="math">1/N</span> centered at <span class="math">\lambda_j</span>. Thus <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on-2" title="Analytic coverings and finite conditional supports">(11.2.7)</a>–<a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on-3" title="Analytic coverings and finite conditional supports">(11.2.8)</a> bound the total remaining contribution by <span class="display"><span class="math block">C_{\delta,m,B}M^{-2}.</span></span></p>
+<p>Choose <span class="math">M</span> large enough. This proves <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-construct-a-bounded-laurent-column-on" title="Analytic coverings and finite conditional supports">(11.2.6)</a>.</p>
+<h2 class="part" id="subsection-analytic-coverings-and-finite-conditional-supports-remove-the-negative-powers"><a class="partno" href="#subsection-analytic-coverings-and-finite-conditional-supports-remove-the-negative-powers" aria-label="§11.2(vi)">(vi)</a> Remove the negative powers</h2>
+<p>Use the ordinary product Hardy-space corona theorem to choose <span class="display"><span class="math block">FP=1,\qquad
+\|P\|_{H^2(\mathbb D^2)}\le C_{\delta,m}.</span></span> For fixed <span class="math">m</span> use <a class="xref" href="fourier-subspaces-and-finite-sections.html#theorem-logarithmic-dependence-on-the-number-of-distinct-rows-or-columns" title="Logarithmic dependence on the number of distinct rows or columns">Theorem 22.1.2</a> on the constant array with <span class="math">k=1</span>, as explained in <a class="xref" href="fourier-subspaces-and-finite-sections.html#subsection-fourier-subspaces-and-finite-sections-two-projections-that-fail-to-commute" title="Two projections that fail to commute">§22.1(xviii)</a>. See also <a class="xref" href="reduction-to-moving-fibers.html#lemma-a-product-estimate-with-bounded-residual" title="A product estimate with bounded residual">Lemma 11.1.8</a> for a related estimate with bounded residuals.</p>
+<p>Let <span class="math">P_j</span> retain the <span class="math">w</span>-degrees below <span class="math">jD</span>, and write <span class="display"><span class="math block">h_j=1-FP_j,\qquad R=1-FQ.</span></span> Then <span class="math">h_j</span> is divisible by <span class="math">w^{jD}</span>.</p>
+<p>By the elementary polynomial sampling inequality and the counting and weight assumptions, <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-remove-the-negative-powers"><span class="math block">\|P_j\|_{L^2(\nu)}
+\le C_{\delta,m,B}\sqrt{A_0j}.</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-remove-the-negative-powers" aria-label="Equation 11.2.11">(11.2.11)</a></span></p>
+<p>Start with <span class="math">G_0=P_1</span>, and define <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-remove-the-negative-powers-2"><span class="math block">\boxed{
+G_{j+1}=G_j+
+QR^j h_{j+1}
++R^{j+1}(P_{j+2}-P_{j+1}).
+}</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-remove-the-negative-powers-2" aria-label="Equation 11.2.12">(11.2.12)</a></span></p>
+<p>Both new terms are analytic. Their negative degrees are at most <span class="math">(j+1)D</span>, and the factors multiplying them vanish to at least that order in <span class="math">w</span>.</p>
+<p>Direct multiplication gives <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-remove-the-negative-powers-3"><span class="math block">1-FG_j=R^j h_{j+1}.</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-remove-the-negative-powers-3" aria-label="Equation 11.2.13">(11.2.13)</a></span></p>
+<p>On the support of <span class="math">\nu</span>, <span class="math">|R|\le1/2</span>. Consequently <span class="display"><span class="math block">\|G_{j+1}-G_j\|_{L^2(\nu)}
+\le C_{\delta,m,B}\sqrt{A_0}\,2^{-j}\sqrt{j+2}.</span></span></p>
+<p>The series converges in <span class="math">\mathcal H_\nu^m</span>, and <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-remove-the-negative-powers-3" title="Analytic coverings and finite conditional supports">(11.2.13)</a> tends to zero in <span class="math">L^2(\nu)</span>. This proves <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-a-uniform-theorem-for-moving-finite" title="Analytic coverings and finite conditional supports">(11.2.2)</a>.</p>
+<p>The proof gives an exact solution for the constant target in the weighted Hardy closure. It does not assert a bounded analytic inverse in the supremum norm.</p>
+<h2 class="part" id="subsection-analytic-coverings-and-finite-conditional-supports-a-further-improvement-for-concentrated-weights"><a class="partno" href="#subsection-analytic-coverings-and-finite-conditional-supports-a-further-improvement-for-concentrated-weights" aria-label="§11.2(vii)">(vii)</a> A further improvement for concentrated weights</h2>
+<p>The weight assumption can be relaxed. Put <span class="display"><span class="math block">D_0(\zeta)=N\max_i p_i(\zeta).</span></span></p>
+<p>For a family of measures satisfying the same counting bound, it suffices for the approximation lemma that <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-a-further-improvement-for-concentrated-weights"><span class="math block">\boxed{
+\lim_{M\to\infty}\sup_\nu
+\int_{\mathbb T}
+\log^+\frac{D_0(\zeta)}{M^2}\,dm(\zeta)=0.
+}</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-a-further-improvement-for-concentrated-weights" aria-label="Equation 11.2.14">(11.2.14)</a></span></p>
+<p>To see this, take outer functions <span class="math">a,b</span>, positive at the origin, with <span class="display"><span class="math block">|a|=\min(1,M/\sqrt{D_0}),\qquad
+|b|=\sqrt{D_0}.</span></span></p>
+<p>Use the preceding construction with product Hardy target <span class="math">ab</span>, whose norm is at most <span class="math">M</span>, and divide the resulting column by <span class="math">b</span>. This gives a column <span class="math">G</span> satisfying <span class="display"><span class="math block">FG=a,\qquad
+\|G\|_{L^2(\nu)}\le C_{\delta,m,B}M.</span></span></p>
+<p>Replace <span class="math">G</span> by <span class="math">a(0)G</span>. Its error satisfies <span class="display"><span class="math block">\begin{aligned}
+\|1-a(0)a\|_2^2
+&amp;\le 1-a(0)^2\\
+&amp;=1-\exp\left(
+-\int\log^+\frac{D_0}{M^2}\,dm
+\right).
+\end{aligned}</span></span></p>
+<p>Thus <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-a-further-improvement-for-concentrated-weights" title="Analytic coverings and finite conditional supports">(11.2.14)</a> gives the desired uniform approximation.</p>
+<p>This permits large conditional weights on exceptional arcs, provided their logarithmic tails are uniformly integrable.</p>
+<h2 class="part" id="subsection-analytic-coverings-and-finite-conditional-supports-why-the-general-measure-problem-remains"><a class="partno" href="#subsection-analytic-coverings-and-finite-conditional-supports-why-the-general-measure-problem-remains" aria-label="§11.2(viii)">(viii)</a> Why the general measure problem remains</h2>
+<p>The moment condition does not imply either of the uniformity assumptions above.</p>
+<p>For example, let <span class="display"><span class="math block">\lambda_j(\zeta)=e^{ij/N^2}\zeta,\qquad
+\nu_\zeta=\frac1N\sum_{j=1}^N\delta_{\lambda_j(\zeta)}.</span></span></p>
+<p>Every conditional moment is a constant times <span class="math">\zeta^k</span>, so <span class="math">\nu\in\mathcal P_z</span>. All <span class="math">N</span> points lie in an arc of length comparable to <span class="math">1/N</span>. The counting constant diverges.</p>
+<p>Alternatively, take the equally spaced roots <span class="math">\omega_j\zeta</span>, give one of them weight <span class="math">1/2</span>, and distribute the remaining weight equally among the others. These measures also belong to <span class="math">\mathcal P_z</span>, but <span class="math">D_0=N/2</span>.</p>
+<p>These examples identify limitations of the estimates. They are not counterexamples to the approximation lemma.</p>
+<p><strong>Caution on the Hardy input.</strong> For the kernel line in <a class="xref" href="fourier-subspaces-and-finite-sections.html#subsection-fourier-subspaces-and-finite-sections-two-projections-that-fail-to-commute" title="Two projections that fail to commute">§22.1(xviii)</a> the defective projection can also be computed explicitly. Take <span class="display"><span class="math block">F=(1,z+w)/\sqrt5,\qquad v=(-z-w,1)^t.</span></span> The vector <span class="math">\bar wv</span> belongs to the kernel space analytic in <span class="math">z</span>. Its orthogonal projection onto the kernel space analytic in <span class="math">w</span> is <span class="display"><span class="math block">v\,\frac{\alpha\bar z}{1+\alpha\bar z w},
+\qquad
+\alpha=\frac{3-\sqrt5}{2},</span></span> which is not analytic in <span class="math">z</span>. This calculation concerns the projection assertion. The removal of negative powers uses the separate product estimate.</p>
+<h2 class="part" id="subsection-analytic-coverings-and-finite-conditional-supports-what-happens-at"><a class="partno" href="#subsection-analytic-coverings-and-finite-conditional-supports-what-happens-at" aria-label="§11.2(ix)">(ix)</a> What happens at <span class="math">S_z=1</span></h2>
+<p>Write <span class="math">B_z</span> for the left-hand side of <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-the-precise-target" title="Analytic coverings and finite conditional supports">(11.2.1)</a>. Under failure of uniform corona bounds, <a class="xref" href="projection-duality-and-the-sharp-power-estimate.html#equation-projection-duality-and-the-sharp-power-estimate-2" title="Projection duality and the sharp power estimate">(2.8.2)</a> gives <span class="display"><span class="math block">B_z^2=1-S_z^{-2}.</span></span></p>
+<p>The constrained error <span class="math">A_z</span> satisfies the separate identity <span class="display"><span class="math block">S_z^2=1+A_z^2,</span></span> as established in <a class="xref" href="conditional-variance-and-the-half-radius-threshold.html#subsection-conditional-variance-and-the-half-radius-testing-fewer-measures" title="Testing fewer measures">§2.6(vii)</a>.</p>
+<p>Therefore a complete proof of <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-the-precise-target" title="Analytic coverings and finite conditional supports">(11.2.1)</a> would give <span class="display"><span class="math block">S_z=1,\qquad A_z=B_z=0</span></span> under the failure assumption.</p>
+<p>In this case, assuming <span class="math">S_z\le1</span>, the degree-dependent inverse bound can be improved to <span class="display" id="equation-moving-finite-fibers-and-uniform-l2-approximation-what-happens-at"><span class="math block">\boxed{
+M(F)\le C_{\delta,m,\alpha}
+       (1+\log(2+D))^\alpha
+\qquad\text{for every }\alpha&gt;0,
+}</span><a class="eqno" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-what-happens-at" aria-label="Equation 11.2.15">(11.2.15)</a></span> when <span class="math">F</span> has degree at most <span class="math">D</span> in <span class="math">z</span>.</p>
+<p>For the balanced recursion proving <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-what-happens-at" title="Analytic coverings and finite conditional supports">(11.2.15)</a> from <a class="xref" href="projection-duality-and-the-sharp-power-estimate.html#equation-projection-duality-and-the-sharp-power-estimate-sharp-control-of-the-second-coefficient" title="Projection duality and the sharp power estimate">(2.8.3)</a>, see <a class="xref" href="reduction-to-moving-fibers.html#subsection-reduction-to-moving-fibers-every-positive-logarithmic-exponent" title="Every positive logarithmic exponent">§11.1(xiv)</a> and <a class="xref" href="reduction-to-moving-fibers.html#subsection-reduction-to-moving-fibers-combining-the-lifts" title="Combining the lifts">§11.1(xv)</a>. The constants depend on <span class="math">\alpha</span>, so sending <span class="math">\alpha</span> to zero gives no degree-independent bound.</p>
+<h2 class="part" id="subsection-analytic-coverings-and-finite-conditional-supports-sufficient-conditions-for-unrestricted-approximation"><a class="partno" href="#subsection-analytic-coverings-and-finite-conditional-supports-sufficient-conditions-for-unrestricted-approximation" aria-label="§11.2(x)">(x)</a> Sufficient conditions for unrestricted approximation</h2>
+<p>It would suffice to remove the counting and weight dependence from the construction of the Laurent column and the subsequent sampling estimate.</p>
+<p>In particular, the following would be sufficient for the first endpoint problem. For every admissible <span class="math">F</span> and every <span class="math">\nu\in\mathcal P_z</span>, find an integer <span class="math">D</span>, allowed to depend on the data, and a Laurent column <span class="math">Q</span> such that <span class="display"><span class="math block">\begin{gathered}
+w^D Q\text{ is analytic},\qquad
+\|Q\|_\infty\le C_{\delta,m},\\
+|1-FQ|\le\theta&lt;1\quad \nu\text{-almost everywhere},
+\end{gathered}</span></span> together with a product Hardy solution <span class="math">P</span> for which <span class="display"><span class="math block">\sup_{j\ge1}
+\frac{\|P_{&lt;jD}\|_{L^2(\nu)}}{\sqrt j}
+\le C_{\delta,m}.</span></span></p>
+<p>The series <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-remove-the-negative-powers-2" title="Analytic coverings and finite conditional supports">(11.2.12)</a> would then prove <a class="xref" href="#equation-moving-finite-fibers-and-uniform-l2-approximation-the-precise-target" title="Analytic coverings and finite conditional supports">(11.2.1)</a> for all restricted measures.</p>
+<p>The separate strictness question asks for <span class="display"><span class="math block">S_z&lt;1,</span></span> or equivalently a finite-budget conditional-variation estimate strictly below <span class="math">1/2</span>, precisely as stated in <a class="xref" href="conditional-variance-and-the-half-radius-threshold.html#subsection-conditional-variance-and-the-half-radius-three-thresholds" title="Three thresholds">§2.6(xix)</a>.</p>
+
+<nav aria-label="Adjacent sections" class="pager"><a class="back" href="reduction-to-moving-fibers.html"><small>Previous &nbsp; §11.1</small>Reduction to moving fibers</a><a class="forward" href="monomial-curves-and-the-inverse-radius.html"><small>Next &nbsp; §11.3</small>Monomial curves and the inverse radius</a></nav></article>
+</main>
+<footer><div class="wrap"><a href="../index.html">The bidisk corona problem</a><a href="../index.html#notation">Citation conventions</a><a href="../computations.html">Computations</a><a href="https://github.com/chen-zhijian/bidisk-corona">Repository</a><a href="https://chen-zhijian.github.io/#bidisk-corona">Zhijian Chen</a></div></footer>
+</body>
+</html>
